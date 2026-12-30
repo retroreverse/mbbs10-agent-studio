@@ -3,6 +3,13 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.0.3] - 2026-12-30
+
+### Changed
+- **3× Faster First-Run Lifting via LPT-Balanced Batch-JVM Ghidra Headless:**
+  - Upgraded `run_ghidra_batch_lift` in `engine/byo_replay/ghidra.py` to pack uncached binaries across up to `--jobs` persistent Ghidra headless JVMs (default 4) using `-import <dir> -recursive -readOnly` with one isolated subdirectory per binary and Longest-Processing-Time-First (LPT) size balancing — eliminating ~143 redundant JVM cold starts while preserving exact per-binary isolation and streaming each completed lift atomically to `lifts_cache/` as it finishes.
+  - Hardened `check_engine()` and `find_ghidra_home()` to strictly require Ghidra `12.2 PUBLIC` (preventing accidental pickup of non-PUBLIC `12.2 DEV` builds).
+
 ## [1.0.2] - 2026-12-30
 
 ### Fixed

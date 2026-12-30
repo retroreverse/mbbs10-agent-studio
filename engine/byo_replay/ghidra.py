@@ -18,6 +18,7 @@ import stat
 import subprocess
 import tarfile
 import tempfile
+import threading
 import time
 import urllib.request
 import zipfile
@@ -238,11 +239,18 @@ def _headless_launcher(home: Path) -> Optional[Path]:
     return None
 
 
+def _is_pinned_public_ghidra(home: Path) -> bool:
+    props = _read_ghidra_properties(home)
+    ver = props.get("application.version", "")
+    rel = props.get("application.release.name", "")
+    return ver.startswith(PINNED_GHIDRA_VERSION) and rel.upper() == "PUBLIC"
+
+
 def find_ghidra_home(
     explicit_home: Optional[Path] = None,
     tools_dir: Optional[Path] = None,
 ) -> Optional[Path]:
-    """Locate a Ghidra installation with a Unix or Windows headless launcher."""
+    """Locate a Ghidra installation, preferring pinned 12.2 PUBLIC."""
     tdir = tools_dir or default_tools_dir()
     candidates: List[Path] = []
     if explicit_home is not None:
@@ -253,10 +261,14 @@ def find_ghidra_home(
     candidates.append(tdir / f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC")
     candidates.extend(_DEFAULT_SEARCH_HOMES)
 
+    first_valid: Optional[Path] = None
     for cand in candidates:
         if _headless_launcher(cand) is not None:
-            return cand
-    return None
+            if _is_pinned_public_ghidra(cand):
+                return cand
+            if first_valid is None:
+                first_valid = cand
+    return first_valid
 
 
 def check_engine(
@@ -289,7 +301,7 @@ def check_engine(
         props = _read_ghidra_properties(home)
         ver = props.get("application.version", "")
         rel = props.get("application.release.name", "")
-        ok = ver.startswith(PINNED_GHIDRA_VERSION)
+        ok = ver.startswith(PINNED_GHIDRA_VERSION) and (rel.upper() == "PUBLIC")
         gh_info = {
             "found": True,
             "home": str(home),
@@ -302,7 +314,7 @@ def check_engine(
             "message": (
                 f"Ghidra {ver} ({rel or 'PUBLIC'}) found at {home}"
                 if ok
-                else f"Ghidra at {home} has version {ver!r}; pinned version is {PINNED_GHIDRA_VERSION}"
+                else f"Ghidra at {home} is {ver!r} ({rel or 'unknown'}); pinned release is {PINNED_GHIDRA_VERSION} PUBLIC"
             ),
         }
 
@@ -575,12 +587,34 @@ public class ExportByoFunctions extends GhidraScript {
     protected void run() throws Exception {
         String[] args = getScriptArgs();
         if (args.length < 1) {
-            throw new IllegalArgumentException("Usage: ExportByoFunctions <out_json> [entry_addrs_file]");
+            throw new IllegalArgumentException("Usage: ExportByoFunctions <out_json|@manifest_tsv> [entry_addrs_file]");
         }
-        Path outPath = Path.of(args[0]);
+        String batchKey = null;
+        Path outPath;
+        String addrsArg = args.length >= 2 ? args[1] : "";
+        if (args[0].startsWith("@")) {
+            Path manifestPath = Path.of(args[0].substring(1));
+            Map<String, String[]> manifest = new HashMap<>();
+            for (String line : Files.readAllLines(manifestPath, StandardCharsets.UTF_8)) {
+                if (line.isBlank()) continue;
+                String[] parts = line.split("\t", -1);
+                if (parts.length >= 2) manifest.put(parts[0], parts);
+            }
+            String execStr = currentProgram.getExecutablePath().replace('\\', '/');
+            String[] segs = execStr.split("/");
+            batchKey = segs.length >= 2 ? segs[segs.length - 2] : "";
+            String[] entry = manifest.get(batchKey);
+            if (entry == null) {
+                throw new IllegalStateException("No manifest entry for batch key '" + batchKey + "' (" + execStr + ")");
+            }
+            outPath = Path.of(entry[1]);
+            addrsArg = entry.length >= 3 ? entry[2] : "";
+        } else {
+            outPath = Path.of(args[0]);
+        }
         Set<String> targetAddrs = new LinkedHashSet<>();
-        if (args.length >= 2 && !args[1].isEmpty()) {
-            for (String line : Files.readAllLines(Path.of(args[1]), StandardCharsets.UTF_8)) {
+        if (addrsArg != null && !addrsArg.isEmpty()) {
+            for (String line : Files.readAllLines(Path.of(addrsArg), StandardCharsets.UTF_8)) {
                 String trimmed = line.trim();
                 if (!trimmed.isEmpty() && !trimmed.startsWith("#")) {
                     targetAddrs.add(trimmed.split("\\s+")[0].toLowerCase());
@@ -670,6 +704,10 @@ public class ExportByoFunctions extends GhidraScript {
           .append(",\n  \"decompiled_ok\": ").append(okCount).append("\n}\n");
         ifc.dispose();
         Files.writeString(outPath, sb.toString(), StandardCharsets.UTF_8);
+        if (batchKey != null) {
+            System.out.println("BYO_BATCH_DONE\t" + batchKey);
+            System.out.flush();
+        }
     }
 }
 """
@@ -687,6 +725,226 @@ def run_ghidra_lift(
     return run_ghidra_batch_lift([(binary_path, out_json, entry_addrs)], ghidra_home, project_base, force)[0]
 
 
+def _pack_lpt_batches(
+    pending: Sequence[Tuple[int, Path, Path, Optional[Sequence[str]]]],
+    n_workers: int,
+    max_per_batch: int = 40,
+) -> List[List[Tuple[int, Path, Path, Optional[Sequence[str]]]]]:
+    """Pack jobs into LPT size-balanced batches so parallel JVMs finish together."""
+    if len(pending) <= 1:
+        return [list(pending)] if pending else []
+    n_buckets = max(1, min(n_workers, len(pending)))
+    # Ensure no bucket exceeds max_per_batch so JVM heap stays bounded
+    min_buckets = (len(pending) + max_per_batch - 1) // max_per_batch
+    n_buckets = max(n_buckets, min_buckets)
+
+    sized = sorted(
+        pending,
+        key=lambda item: item[1].stat().st_size if item[1].is_file() else 0,
+        reverse=True,
+    )
+    buckets: List[List[Tuple[int, Path, Path, Optional[Sequence[str]]]]] = [[] for _ in range(n_buckets)]
+    loads = [0] * n_buckets
+    for item in sized:
+        bi = min(range(n_buckets), key=lambda k: (loads[k], len(buckets[k])))
+        buckets[bi].append(item)
+        loads[bi] += item[1].stat().st_size if item[1].is_file() else 1
+    return [b for b in buckets if b]
+
+
+def _finalize_lift_json(binary_path: Path, raw_path: Path, out_json: Path, wall_s: float) -> Dict[str, Any]:
+    """Tokenize Ghidra's raw JSON output and atomically persist the final lift JSON."""
+    from .codec import tokenize_c, tokens_sha256
+
+    raw = json.loads(raw_path.read_text("utf-8"))
+    bin_sha = hashlib.sha256(binary_path.read_bytes()).hexdigest()
+    funcs_out: List[Dict[str, Any]] = []
+    for f in raw["functions"]:
+        c_code = f["c"].replace("\r\n", "\n")
+        try:
+            toks = tokenize_c(c_code)
+            sha = tokens_sha256(toks)
+        except Exception:
+            toks = []
+            sha = tokens_sha256([])
+        funcs_out.append(
+            {
+                "entry": f["entry"].lower(),
+                "block": f["block"],
+                "name": f["name"],
+                "size": f["size"],
+                "ok": f["ok"],
+                "num_tokens": len(toks),
+                "ghidra_tokens_sha256": sha,
+                "c": c_code,
+            }
+        )
+
+    result = {
+        "lifter": f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC",
+        "binary_sha256": bin_sha,
+        "language": raw["language"],
+        "cspec": raw["cspec"],
+        "wall_s": wall_s,
+        "blocks": raw["blocks"],
+        "total_functions": raw["total_functions"],
+        "decompiled_ok": raw["decompiled_ok"],
+        "functions": funcs_out,
+    }
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    tmp_out = out_json.with_suffix(out_json.suffix + f".tmp.{os.getpid()}")
+    tmp_out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    tmp_out.replace(out_json)
+    return result
+
+
+def _spawn_headless_popen(
+    cmd: List[str],
+    jdk_home: Optional[Path] = None,
+) -> subprocess.Popen[str]:
+    env = dict(os.environ)
+    if jdk_home is not None:
+        env["JAVA_HOME"] = str(jdk_home)
+        env["PATH"] = str(jdk_home / "bin") + os.pathsep + env.get("PATH", "")
+    if _IS_WINDOWS and cmd[0].lower().endswith(".bat"):
+        if any(re.search(r'["%!\r\n]', arg) for arg in cmd):
+            raise GhidraEngineError("Unsupported character in a Windows Ghidra headless path")
+        shell = env.get("COMSPEC", "cmd.exe")
+        quoted = " ".join(f'"{arg}"' for arg in cmd)
+        return subprocess.Popen(
+            f'"{shell}" /d /v:off /s /c "{quoted}"',
+            executable=shell,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+        )
+    return subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+    )
+
+
+def _lift_batch_jvm(
+    batch: Sequence[Tuple[int, Path, Path, Optional[Sequence[str]]]],
+    launcher: str,
+    project_base: Path,
+    *,
+    jdk_home: Optional[Path] = None,
+    on_item_done: Optional[Callable[[Path], None]] = None,
+) -> Dict[int, Dict[str, Any]]:
+    """Lift a batch of isolated binaries in a single Ghidra headless JVM using `-readOnly`."""
+    out_map: Dict[int, Dict[str, Any]] = {}
+    if len(batch) == 1:
+        idx, binary_path, out_json, entry_addrs = batch[0]
+        res = _lift_binary(binary_path, out_json, entry_addrs, launcher, project_base, jdk_home=jdk_home)
+        out_map[idx] = res
+        if on_item_done:
+            on_item_done(binary_path)
+        return out_map
+
+    with tempfile.TemporaryDirectory(prefix="gh_byo_b_", dir=project_base) as tmp:
+        tmp_dir = Path(tmp)
+        proj_dir = tmp_dir / "proj"
+        script_dir = tmp_dir / "scripts"
+        batch_in = tmp_dir / "in"
+        raw_dir = tmp_dir / "raw"
+        proj_dir.mkdir()
+        script_dir.mkdir()
+        batch_in.mkdir()
+        raw_dir.mkdir()
+        (script_dir / "ExportByoFunctions.java").write_text(_EXPORT_SCRIPT_JAVA, encoding="utf-8")
+
+        key_to_job: Dict[str, Tuple[int, Path, Path, Path]] = {}
+        manifest_lines: List[str] = []
+        for k_idx, (orig_idx, binary_path, out_json, entry_addrs) in enumerate(batch):
+            key = f"b{k_idx:03d}"
+            sub = batch_in / key
+            sub.mkdir()
+            shutil.copy2(binary_path, sub / binary_path.name)
+            raw_path = raw_dir / f"{key}.raw.json"
+            addrs_str = ""
+            if entry_addrs:
+                af = tmp_dir / f"{key}.addrs.txt"
+                af.write_text("\n".join(entry_addrs) + "\n", encoding="utf-8")
+                addrs_str = str(af)
+            manifest_lines.append(f"{key}\t{raw_path}\t{addrs_str}")
+            key_to_job[key] = (orig_idx, binary_path, out_json, raw_path)
+
+        manifest_file = tmp_dir / "manifest.tsv"
+        manifest_file.write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
+
+        cmd = [
+            launcher, str(proj_dir), "byo_batch",
+            "-import", str(batch_in), "-recursive", "-readOnly",
+            "-scriptPath", str(script_dir),
+            "-postScript", "ExportByoFunctions.java", f"@{manifest_file}",
+            "-deleteProject",
+        ]
+
+        t0 = time.monotonic()
+        t_last = t0
+        tail_lines: List[str] = []
+        proc = _spawn_headless_popen(cmd, jdk_home=jdk_home)
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            s = line.rstrip("\r\n")
+            if s.startswith("BYO_BATCH_DONE\t"):
+                key = s.split("\t", 1)[1].strip()
+                if key in key_to_job and key_to_job[key][0] not in out_map:
+                    orig_idx, binary_path, out_json, raw_path = key_to_job[key]
+                    now = time.monotonic()
+                    item_wall = round(now - t_last, 2)
+                    t_last = now
+                    if raw_path.is_file():
+                        out_map[orig_idx] = _finalize_lift_json(binary_path, raw_path, out_json, item_wall)
+                        if on_item_done:
+                            on_item_done(binary_path)
+            else:
+                tail_lines.append(s)
+                if len(tail_lines) > 40:
+                    del tail_lines[0]
+
+        timeout_s = max(600, len(batch) * 180)
+        rc = proc.wait(timeout=timeout_s)
+
+        # Finalize any item whose raw JSON was written even if stdout marker was buffered/missed
+        for key, (orig_idx, binary_path, out_json, raw_path) in key_to_job.items():
+            if orig_idx not in out_map and raw_path.is_file():
+                out_map[orig_idx] = _finalize_lift_json(
+                    binary_path, raw_path, out_json, round((time.monotonic() - t0) / max(1, len(batch)), 2)
+                )
+                if on_item_done:
+                    on_item_done(binary_path)
+
+        missing = [
+            (orig_idx, binary_path, out_json, entry_addrs)
+            for orig_idx, binary_path, out_json, entry_addrs in batch
+            if orig_idx not in out_map
+        ]
+        if missing:
+            if rc != 0 and len(missing) == len(batch):
+                raise GhidraEngineError(
+                    f"Ghidra batch headless failed rc={rc}:\n" + "\n".join(tail_lines[-25:])
+                )
+            # Fall back to single-binary lifting for any straggler
+            for orig_idx, binary_path, out_json, entry_addrs in missing:
+                out_map[orig_idx] = _lift_binary(
+                    binary_path, out_json, entry_addrs, launcher, project_base, jdk_home=jdk_home
+                )
+                if on_item_done:
+                    on_item_done(binary_path)
+
+    return out_map
+
+
 def run_ghidra_batch_lift(
     binaries: Sequence[Tuple[Path, Path, Optional[Sequence[str]]]],
     ghidra_home: Optional[Path] = None,
@@ -699,8 +957,11 @@ def run_ghidra_batch_lift(
 ) -> List[Dict[str, Any]]:
     """Lift (binary, output JSON, optional entry addresses) jobs in input order.
 
-    Existing output JSONs act as caches unless forced. Uncached jobs share one
-    engine check and project base, with a fresh temporary project per binary.
+    Existing output JSONs act as caches unless forced. Multiple uncached binaries
+    are packed across up to `workers` persistent Ghidra headless JVMs using
+    `-import <dir> -recursive -readOnly` (one isolated subdirectory per binary),
+    eliminating per-binary JVM startup overhead while persisting each lift JSON
+    atomically as soon as it finishes.
     """
     results: List[Optional[Dict[str, Any]]] = [None] * len(binaries)
     pending: List[Tuple[int, Path, Path, Optional[Sequence[str]]]] = []
@@ -728,28 +989,35 @@ def run_ghidra_batch_lift(
         clean_base.mkdir(parents=True, exist_ok=True)
 
         total_pending = len(pending)
-        if workers <= 1 or total_pending == 1:
-            for done_n, (idx, binary_path, out_json, entry_addrs) in enumerate(pending, 1):
-                if on_progress:
-                    on_progress(done_n, total_pending, f"Lifting {binary_path.name}")
-                results[idx] = _lift_binary(
-                    binary_path, out_json, entry_addrs, launcher, clean_base, jdk_home=jdk_home
-                )
+        done_lock = threading.Lock()
+        done_counter = [0]
+
+        def _mark_done(bpath: Path) -> None:
+            with done_lock:
+                done_counter[0] += 1
+                cur = done_counter[0]
+            if on_progress:
+                on_progress(cur, total_pending, f"Lifted {bpath.name}")
+
+        n_workers = max(1, workers)
+        batches = _pack_lpt_batches(pending, n_workers)
+        if len(batches) == 1:
+            batch_res = _lift_batch_jvm(
+                batches[0], launcher, clean_base, jdk_home=jdk_home, on_item_done=_mark_done
+            )
+            for idx, r in batch_res.items():
+                results[idx] = r
         else:
-            done_n = 0
-            with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-                fut_map = {
+            with ThreadPoolExecutor(max_workers=min(n_workers, len(batches))) as ex:
+                futs = [
                     ex.submit(
-                        _lift_binary, binary_path, out_json, entry_addrs, launcher, clean_base, jdk_home=jdk_home
-                    ): (idx, binary_path.name)
-                    for idx, binary_path, out_json, entry_addrs in pending
-                }
-                for fut in as_completed(fut_map):
-                    idx, bname = fut_map[fut]
-                    results[idx] = fut.result()
-                    done_n += 1
-                    if on_progress:
-                        on_progress(done_n, total_pending, f"Lifted {bname}")
+                        _lift_batch_jvm, b, launcher, clean_base, jdk_home=jdk_home, on_item_done=_mark_done
+                    )
+                    for b in batches
+                ]
+                for fut in as_completed(futs):
+                    for idx, r in fut.result().items():
+                        results[idx] = r
 
     return [r for r in results if r is not None]
 

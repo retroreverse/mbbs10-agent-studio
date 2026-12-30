@@ -64,7 +64,7 @@ from zpatch import (  # noqa: E402
     write_base_archive,
 )
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 _MSG_ENTRY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*\{")
 
