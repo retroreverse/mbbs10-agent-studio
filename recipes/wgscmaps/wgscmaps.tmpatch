@@ -1,0 +1,403 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 1937e0a58047908ab3c60d69d6bcfd85fa3a1633d4e94c79049188f258e1467f
+min_engine_version byo-replay>=1.2.0
+unit cmaps.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<windows.h> pp:#include%20<stdio.h>
+pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20<direct.h> pp:#include%20<io.h>
+pp:#include%20"GCOMM.H" pp:#include%20"MAJORBBS.H" pp:#include%20"FIOAPI.H" pp:#include%20"TFSCAN.H"
+pp:#include%20"MSGRDR.H" pp:#include%20"resource.h" pp:#include%20"cmaps.h" abi:BOOL abi:g_quiet g:=
+abi:FALSE g:; abi:BOOL abi:g_dontHide g:= abi:FALSE g:; g:struct abi:complog g:* g:* abi:g_clog g:=
+abi:NULL g:; g:unsigned g:int abi:g_nlogd g:= imm:3:u8:dec g:;
+endpreamble
+preamble
+g:static g:void fn:0 g:( g:const g:char g:* abi:path g:, g:const g:char g:* abi:filnam g:, g:long
+abi:size g:) g:{ g:if g:( abi:g_nlogd g:>= g:( imm:10d:u8:dec g:* imm:72:u8:dec g:) g:) g:{ g:return
+g:; g:} abi:g_clog g:[ abi:g_nlogd g:] g:= g:( g:struct abi:complog g:* g:) abi:alczer g:( g:sizeof
+g:( g:struct abi:complog g:) g:) g:; abi:g_clog g:[ abi:g_nlogd g:] g:-> abi:path g:= abi:alcdup g:(
+abi:path g:) g:; abi:g_clog g:[ abi:g_nlogd g:] g:-> abi:name g:= abi:alcdup g:( abi:filnam g:) g:;
+abi:g_clog g:[ abi:g_nlogd g:] g:-> abi:size g:= abi:size g:; abi:g_nlogd g:++ g:; g:}
+endpreamble
+preamble
+g:char g:* abi:compfil g:( g:const g:char g:* abi:filnam g:) g:{ g:static g:char abi:retval g:[
+abi:FNEXSZ g:] g:; g:char g:* abi:s g:; abi:stlcpy g:( abi:retval g:, abi:filnam g:, abi:FNEXSZ g:)
+g:; abi:s g:= abi:strrchr g:( abi:retval g:, imm:74:u8:char g:) g:; g:if g:( abi:s g:== abi:NULL g:)
+g:{ abi:stlcat g:( abi:retval g:, str:22af8 g:, abi:FNEXSZ g:) g:; g:} g:else g:{ g:if g:(
+abi:strlen g:( abi:s g:) g:== imm:8:u8:dec g:) g:{ abi:retval g:[ abi:strlen g:( abi:retval g:) g:-
+imm:4a:u8:dec g:] g:= imm:476:u8:char g:; g:} g:else g:{ abi:stlcat g:( abi:retval g:, str:2ac2 g:,
+abi:FNEXSZ g:) g:; g:} g:} g:return abi:retval g:; g:}
+endpreamble
+preamble
+g:char g:* abi:pathconv g:( g:const g:char g:* abi:path g:) g:{ g:static g:char v:0 g:[ abi:GCMAXPTH
+g:] g:; abi:size_t abi:len g:; abi:stzcpy g:( v:0 g:, abi:path g:, abi:GCMAXPTH g:) g:; abi:len g:=
+abi:strlen g:( v:0 g:) g:; g:if g:( abi:len g:> imm:3:u8:dec g:&& g:( v:0 g:[ abi:len g:-
+imm:4a:u8:dec g:] g:== imm:422:u8:char g:|| v:0 g:[ abi:len g:- imm:4a:u8:dec g:] g:==
+imm:686:u8:char g:) g:) g:{ v:0 g:[ abi:len g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:} g:return
+v:0 g:; g:}
+endpreamble
+preamble
+g:struct abi:finf g:* abi:inlist g:( g:int abi:iscmp g:, g:char g:* abi:filnam g:, g:unsigned
+g:short abi:nlist g:, g:struct abi:finf g:* g:* abi:flist g:) g:{ g:int abi:i g:; g:if g:( abi:iscmp
+g:) g:{ g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< g:( g:int g:) abi:nlist g:; abi:i g:++ g:)
+g:{ g:if g:( abi:sameas g:( abi:filnam g:, abi:compfil g:( abi:flist g:[ abi:i g:] g:-> abi:name g:)
+g:) g:) g:{ g:return abi:flist g:[ abi:i g:] g:; g:} g:} g:} g:else g:{ abi:filnam g:= abi:compfil
+g:( abi:filnam g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< g:( g:int g:) abi:nlist g:;
+abi:i g:++ g:) g:{ g:if g:( abi:sameas g:( abi:filnam g:, abi:flist g:[ abi:i g:] g:-> abi:name g:)
+g:) g:{ g:return abi:flist g:[ abi:i g:] g:; g:} g:} g:} g:return abi:NULL g:; g:}
+endpreamble
+preamble
+g:void abi:procpth g:( g:char g:* abi:path g:) g:{ g:struct abi:finf g:* g:* abi:reg g:, g:* g:* v:1
+g:; g:int v:2 g:= imm:3:u8:dec g:, v:3 g:= imm:3:u8:dec g:; g:struct abi:ffblk abi:fb g:; g:int v:4
+g:, v:5 g:; g:struct abi:finf g:* abi:fptr g:; g:char g:* abi:fname g:; abi:reg g:= g:( g:struct
+abi:finf g:* g:* g:) abi:alczer g:( imm:16e4:u16:dec g:* g:sizeof g:( g:struct abi:finf g:* g:) g:)
+g:; v:1 g:= g:( g:struct abi:finf g:* g:* g:) abi:alczer g:( imm:16e4:u16:dec g:* g:sizeof g:(
+g:struct abi:finf g:* g:) g:) g:; g:if g:( abi:fnd1st g:( g:& abi:fb g:, abi:spr g:( str:22aec g:,
+abi:path g:) g:, imm:3:u8:dec g:) g:) g:{ g:do g:{ g:if g:( v:2 g:>= imm:16e4:u16:dec g:) g:{
+g:break g:; g:} abi:reg g:[ v:2 g:] g:= g:( g:struct abi:finf g:* g:) abi:alczer g:( g:sizeof g:(
+g:struct abi:finf g:) g:) g:; abi:reg g:[ v:2 g:] g:-> abi:name g:= abi:alcdup g:( abi:fb g:.
+abi:ff_name g:) g:; abi:reg g:[ v:2 g:] g:-> abi:date g:= abi:fb g:. abi:ff_fdate g:; abi:reg g:[
+v:2 g:] g:-> abi:time g:= abi:fb g:. abi:ff_ftime g:; abi:reg g:[ v:2 g:] g:-> abi:size g:= abi:fb
+g:. abi:ff_fsize g:; v:2 g:++ g:; g:} g:while g:( abi:fndnxt g:( g:& abi:fb g:) g:) g:; g:} g:for
+g:( v:4 g:= imm:3:u8:dec g:; v:4 g:< v:2 g:- imm:4a:u8:dec g:; v:4 g:++ g:) g:{ abi:fname g:=
+abi:alcdup g:( abi:compfil g:( abi:reg g:[ v:4 g:] g:-> abi:name g:) g:) g:; g:for g:( v:5 g:= v:4
+g:+ imm:4a:u8:dec g:; v:5 g:< v:2 g:; v:5 g:++ g:) g:{ g:if g:( abi:sameas g:( abi:fname g:,
+abi:compfil g:( abi:reg g:[ v:5 g:] g:-> abi:name g:) g:) g:) g:{ abi:free g:( abi:reg g:[ v:5 g:]
+g:-> abi:name g:) g:; g:* abi:reg g:[ v:5 g:] g:= g:* abi:reg g:[ g:-- v:2 g:] g:; abi:free g:(
+abi:reg g:[ v:2 g:] g:) g:; abi:free g:( abi:reg g:[ v:4 g:] g:-> abi:name g:) g:; g:* abi:reg g:[
+v:4 g:-- g:] g:= g:* abi:reg g:[ g:-- v:2 g:] g:; abi:free g:( abi:reg g:[ v:2 g:] g:) g:; g:break
+g:; g:} g:} abi:free g:( abi:fname g:) g:; g:} g:if g:( abi:fnd1st g:( g:& abi:fb g:, abi:spr g:(
+str:22adc g:, abi:path g:) g:, imm:3:u8:dec g:) g:) g:{ g:do g:{ g:if g:( v:3 g:>= imm:16e4:u16:dec
+g:) g:{ g:break g:; g:} v:1 g:[ v:3 g:] g:= g:( g:struct abi:finf g:* g:) abi:alczer g:( g:sizeof
+g:( g:struct abi:finf g:) g:) g:; v:1 g:[ v:3 g:] g:-> abi:name g:= abi:alcdup g:( abi:fb g:.
+abi:ff_name g:) g:; v:1 g:[ v:3 g:] g:-> abi:date g:= abi:fb g:. abi:ff_fdate g:; v:1 g:[ v:3 g:]
+g:-> abi:time g:= abi:fb g:. abi:ff_ftime g:; v:1 g:[ v:3 g:] g:-> abi:size g:= abi:fb g:.
+abi:ff_fsize g:; v:3 g:++ g:; g:} g:while g:( abi:fndnxt g:( g:& abi:fb g:) g:) g:; g:} g:for g:(
+v:4 g:= imm:3:u8:dec g:; v:4 g:< v:3 g:; v:4 g:++ g:) g:{ g:if g:( abi:inlist g:( abi:TRUE g:, v:1
+g:[ v:4 g:] g:-> abi:name g:, g:( g:unsigned g:short g:) v:2 g:, abi:reg g:) g:== abi:NULL g:) g:{
+abi:fname g:= abi:spr g:( str:22acc g:, abi:path g:, v:1 g:[ v:4 g:] g:-> abi:name g:) g:;
+abi:_unlink g:( abi:fname g:) g:; abi:free g:( v:1 g:[ v:4 g:] g:-> abi:name g:) g:; g:* v:1 g:[ v:4
+g:-- g:] g:= g:* v:1 g:[ g:-- v:3 g:] g:; abi:free g:( v:1 g:[ v:3 g:] g:) g:; g:} g:} g:for g:( v:4
+g:= imm:3:u8:dec g:; v:4 g:< v:2 g:; v:4 g:++ g:) g:{ g:if g:( abi:inlist g:( abi:FALSE g:, abi:reg
+g:[ v:4 g:] g:-> abi:name g:, g:( g:unsigned g:short g:) v:3 g:, v:1 g:) g:== abi:NULL g:) g:{ fn:0
+g:( abi:path g:, abi:reg g:[ v:4 g:] g:-> abi:name g:, abi:reg g:[ v:4 g:] g:-> abi:size g:) g:;
+abi:free g:( abi:reg g:[ v:4 g:] g:-> abi:name g:) g:; g:* abi:reg g:[ v:4 g:-- g:] g:= g:* abi:reg
+g:[ g:-- v:2 g:] g:; abi:free g:( abi:reg g:[ v:2 g:] g:) g:; g:} g:} g:for g:( v:4 g:= imm:3:u8:dec
+g:; v:4 g:< v:2 g:; v:4 g:++ g:) g:{ abi:fptr g:= abi:inlist g:( abi:FALSE g:, abi:reg g:[ v:4 g:]
+g:-> abi:name g:, g:( g:unsigned g:short g:) v:3 g:, v:1 g:) g:; g:if g:( abi:fptr g:!= abi:NULL g:)
+g:{ g:if g:( abi:fptr g:-> abi:date g:== abi:reg g:[ v:4 g:] g:-> abi:date g:&& abi:fptr g:->
+abi:time g:== abi:reg g:[ v:4 g:] g:-> abi:time g:) g:{ abi:free g:( abi:reg g:[ v:4 g:] g:->
+abi:name g:) g:; g:* abi:reg g:[ v:4 g:-- g:] g:= g:* abi:reg g:[ g:-- v:2 g:] g:; abi:free g:(
+abi:reg g:[ v:2 g:] g:) g:; g:} abi:free g:( abi:fptr g:-> abi:name g:) g:; g:* abi:fptr g:= g:* v:1
+g:[ g:-- v:3 g:] g:; abi:free g:( v:1 g:[ v:3 g:] g:) g:; g:} g:} g:for g:( v:4 g:= imm:3:u8:dec g:;
+v:4 g:< v:2 g:; v:4 g:++ g:) g:{ fn:0 g:( abi:path g:, abi:reg g:[ v:4 g:] g:-> abi:name g:, abi:reg
+g:[ v:4 g:] g:-> abi:size g:) g:; abi:free g:( abi:reg g:[ v:4 g:] g:-> abi:name g:) g:; abi:free
+g:( abi:reg g:[ v:4 g:] g:) g:; g:} g:for g:( v:4 g:= imm:3:u8:dec g:; v:4 g:< v:3 g:; v:4 g:++ g:)
+g:{ abi:free g:( v:1 g:[ v:4 g:] g:-> abi:name g:) g:; abi:free g:( v:1 g:[ v:4 g:] g:) g:; g:}
+abi:free g:( v:1 g:) g:; abi:free g:( abi:reg g:) g:; g:}
+endpreamble
+preamble
+g:static glb:0000 abi:CALLBACK fn:1 g:( abi:HWND v:6 g:, abi:UINT abi:msg g:, abi:WPARAM v:7 g:,
+abi:LPARAM v:8 g:) g:{ g:( g:void g:) v:6 g:; g:( g:void g:) v:7 g:; g:( g:void g:) v:8 g:; g:if g:(
+abi:msg g:== v:9 g:) g:{ g:return abi:TRUE g:; g:} g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:void abi:AddLocalFiles g:( abi:HINSTANCE abi:hInst g:) g:{ g:int abi:num g:= imm:3:u8:dec g:;
+g:char g:* g:* v:10 g:; g:int v:11 g:, abi:i g:; g:char abi:fname g:[ abi:FNEXSZ g:] g:; g:char g:*
+abi:s g:; g:if g:( abi:g_clog g:== abi:NULL g:) g:{ abi:g_clog g:= g:( g:struct abi:complog g:* g:*
+g:) abi:alczer g:( g:( imm:10d:u8:dec g:* imm:72:u8:dec g:) g:* g:sizeof g:( g:struct abi:complog
+g:* g:) g:) g:; g:} g:if g:( g:( abi:num g:= abi:tfsopn g:( str:22aac g:) g:) g:> imm:3:u8:dec g:)
+g:{ abi:HWND v:12 g:= abi:NULL g:; g:if g:( g:! abi:g_quiet g:&& abi:hInst g:!= abi:NULL g:) g:{
+v:12 g:= v:13 g:( abi:hInst g:, v:14 g:( abi:IDD_CHECKINGDIALOG g:) g:, abi:NULL g:, fn:1 g:,
+imm:3:u8:dec g:) g:; g:if g:( v:12 g:) g:{ v:15 g:( v:12 g:, v:16 g:) g:; v:17 g:( v:12 g:) g:; g:}
+g:} v:10 g:= g:( g:char g:* g:* g:) abi:alczer g:( abi:num g:* g:sizeof g:( g:char g:* g:) g:) g:;
+v:11 g:= imm:3:u8:dec g:; g:while g:( abi:tfsrdl g:( g:) g:!= abi:TFSDUN g:) g:{ g:if g:(
+abi:tfstate g:== abi:TFSLIN g:&& abi:tfspfx g:( str:22a9c g:) g:) g:{ abi:stzcpy g:( abi:fname g:,
+abi:tfsfb g:. abi:ff_name g:, abi:FNEXSZ g:) g:; g:if g:( g:( abi:s g:= abi:strchr g:( abi:fname g:,
+imm:74:u8:char g:) g:) g:!= abi:NULL g:) g:{ g:* abi:s g:= imm:3:u8:char g:; g:} g:if g:( v:11 g:<
+abi:num g:) g:{ v:10 g:[ v:11 g:++ g:] g:= abi:alcdup g:( abi:fname g:) g:; g:} g:} g:} g:for g:(
+abi:i g:= imm:3:u8:dec g:; abi:i g:< v:11 g:; abi:i g:++ g:) g:{ abi:procpth g:( v:10 g:[ abi:i g:]
+g:) g:; abi:free g:( v:10 g:[ abi:i g:] g:) g:; g:} abi:free g:( v:10 g:) g:; g:if g:( v:12 g:!=
+abi:NULL g:) g:{ v:18 g:( v:12 g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:void abi:AddHypermediaFiles g:( g:void g:) g:{ g:char g:* abi:s g:; g:if g:( abi:g_clog g:==
+abi:NULL g:) g:{ abi:g_clog g:= g:( g:struct abi:complog g:* g:* g:) abi:alczer g:( g:(
+imm:10d:u8:dec g:* imm:72:u8:dec g:) g:* g:sizeof g:( g:struct abi:complog g:* g:) g:) g:; g:} abi:s
+g:= abi:mstscan g:( str:22ab4 g:, str:22ac4 g:, imm:803:u8:dec g:) g:; g:if g:( abi:s g:!= abi:NULL
+g:) g:{ abi:procpth g:( abi:pathconv g:( abi:s g:) g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:AddFile g:( g:const g:char g:* abi:lpszParam g:) g:{ g:if g:( abi:g_clog g:== abi:NULL
+g:) g:{ abi:g_clog g:= g:( g:struct abi:complog g:* g:* g:) abi:alczer g:( g:( imm:10d:u8:dec g:*
+imm:72:u8:dec g:) g:* g:sizeof g:( g:struct abi:complog g:* g:) g:) g:; g:} abi:procpth g:(
+abi:pathconv g:( abi:lpszParam g:) g:) g:; g:}
+endpreamble
+preamble
+g:void abi:ClearClog g:( g:void g:) g:{ g:if g:( abi:g_clog g:!= abi:NULL g:) g:{ g:unsigned g:int
+abi:count g:; g:for g:( abi:count g:= imm:3:u8:dec g:; abi:count g:< abi:g_nlogd g:; abi:count g:++
+g:) g:{ g:if g:( abi:g_clog g:[ abi:count g:] g:!= abi:NULL g:) g:{ abi:free g:( abi:g_clog g:[
+abi:count g:] g:-> abi:path g:) g:; abi:free g:( abi:g_clog g:[ abi:count g:] g:-> abi:name g:) g:;
+abi:free g:( abi:g_clog g:[ abi:count g:] g:) g:; g:} g:} abi:free g:( abi:g_clog g:) g:; abi:g_clog
+g:= abi:NULL g:; abi:g_nlogd g:= imm:3:u8:dec g:; g:} abi:clsmsgrdr g:( g:) g:; g:}
+endpreamble
+preamble
+g:static glb:0000 abi:CALLBACK fn:2 g:( abi:HWND v:6 g:, abi:UINT abi:msg g:, abi:WPARAM v:7 g:,
+abi:LPARAM v:8 g:) g:{ g:( g:void g:) v:8 g:; g:switch g:( abi:msg g:) g:{ g:case v:9 g:: g:return
+abi:TRUE g:; g:case v:19 g:: g:if g:( v:20 g:( v:7 g:) g:== v:21 g:|| v:20 g:( v:7 g:) g:== v:22 g:)
+g:{ v:23 g:( v:6 g:, v:20 g:( v:7 g:) g:) g:; g:return abi:TRUE g:; g:} g:break g:; g:} g:return
+abi:FALSE g:; g:}
+endpreamble
+preamble
+g:void abi:dsphlp g:( abi:HINSTANCE abi:hInst g:) g:{ v:24 g:( abi:hInst g:, v:14 g:(
+abi:IDD_HELPDIALOG g:) g:, abi:NULL g:, fn:2 g:, imm:3:u8:dec g:) g:; g:}
+endpreamble
+endunit
+unit threadshell.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"threadshell.h" pp:#include%20<stdio.h>
+pp:#include%20<string.h> pp:#include%20<io.h>
+endpreamble
+preamble
+abi:ThreadShell g::: abi:ThreadShell g:( g:) g:{ abi:m_threadHand g:= abi:INVALID_HANDLE_VALUE g:;
+abi:m_processHand g:= abi:INVALID_HANDLE_VALUE g:; abi:m_consoleCreated g:= abi:FALSE g:;
+abi:m_batName g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:m_title g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:char g:; abi:m_error g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:}
+endpreamble
+preamble
+abi:ThreadShell g::: g:~ abi:ThreadShell g:( g:) g:{ g:if g:( abi:m_threadHand g:!=
+abi:INVALID_HANDLE_VALUE g:) g:{ abi:CloseHandle g:( abi:m_threadHand g:) g:; abi:m_threadHand g:=
+abi:INVALID_HANDLE_VALUE g:; g:} g:if g:( abi:m_processHand g:!= abi:INVALID_HANDLE_VALUE g:) g:{
+abi:CloseHandle g:( abi:m_processHand g:) g:; abi:m_processHand g:= abi:INVALID_HANDLE_VALUE g:; g:}
+g:if g:( abi:m_batName g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:) g:{ abi:remove g:( abi:m_batName
+g:) g:; abi:m_batName g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:} abi:KillConsole g:( g:) g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:ThreadShell g::: abi:Error g:( g:void g:) g:const g:{ g:return abi:m_error
+g:; g:} g:void abi:ThreadShell g::: abi:GetTempName g:( g:char g:* abi:out g:, abi:size_t
+abi:outSize g:) g:{ g:char v:25 g:[ imm:ad:u8:dec g:] g:; abi:strcpy g:( v:25 g:, str:22bfc g:) g:;
+g:if g:( v:26 g:( v:25 g:) g:!= abi:NULL g:) g:{ abi:_snprintf g:( abi:out g:, abi:outSize g:,
+str:22ad8 g:, v:25 g:) g:; g:} g:else g:{ abi:_snprintf g:( abi:out g:, abi:outSize g:,
+strc:22bfc:2+22f50:3+22f50:3 g:) g:; g:} abi:out g:[ abi:outSize g:- imm:4a:u8:dec g:] g:=
+imm:3:u8:char g:; g:}
+endpreamble
+preamble
+abi:HWND abi:ThreadShell g::: abi:FindConsoleWindow g:( g:const g:char g:* abi:st g:, abi:DWORD
+abi:maxMs g:) g:{ abi:HWND v:27 g:= abi:NULL g:; g:int v:28 g:= g:( g:int g:) g:( abi:maxMs g:/
+imm:a5a:u8:dec g:) g:; g:for g:( g:int abi:count g:= imm:3:u8:dec g:; abi:count g:<= v:28 g:;
+abi:count g:++ g:) g:{ v:27 g:= v:29 g:( abi:NULL g:, abi:st g:) g:; g:if g:( v:27 g:!= abi:NULL g:)
+g:{ g:break g:; g:} abi:Sleep g:( imm:a5a:u8:dec g:) g:; g:} g:return v:27 g:; g:}
+endpreamble
+preamble
+abi:BOOL abi:ThreadShell g::: abi:CreateBatchFile g:( g:const g:char g:* abi:cmdLine g:, g:char g:*
+abi:batOut g:, abi:size_t abi:batOutSize g:) g:{ g:char abi:tmp g:[ abi:MAX_PATH g:] g:;
+abi:GetTempName g:( abi:tmp g:, g:sizeof g:( abi:tmp g:) g:) g:; abi:_snprintf g:( abi:batOut g:,
+abi:batOutSize g:, strc:22de9:3+22be4:3 g:, abi:tmp g:) g:; abi:batOut g:[ abi:batOutSize g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; abi:FILE g:* abi:outf g:= abi:fopen g:( abi:batOut g:,
+str:1ef18 g:) g:; g:if g:( abi:outf g:== abi:NULL g:) g:{ abi:_snprintf g:( abi:m_error g:, g:sizeof
+g:( abi:m_error g:) g:, strc:22bd4:27+22acc:2 g:, abi:batOut g:) g:; abi:m_error g:[ g:sizeof g:(
+abi:m_error g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:return abi:FALSE g:; g:} abi:fprintf
+g:( abi:outf g:, str:22bc0 g:, abi:cmdLine g:) g:; abi:fclose g:( abi:outf g:) g:; g:return abi:TRUE
+g:; g:}
+endpreamble
+preamble
+abi:BOOL abi:ThreadShell g::: abi:StartApp g:( g:const g:char g:* abi:cmdStr g:, abi:BOOL
+abi:runMinimized g:, g:const g:char g:* abi:title g:) g:{ g:static abi:BOOL v:30 g:= abi:FALSE g:;
+abi:BOOL abi:success g:= abi:FALSE g:; abi:m_error g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:if
+g:( abi:m_batName g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:) g:{ abi:remove g:( abi:m_batName g:)
+g:; abi:m_batName g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:} g:if g:( abi:title g:!= abi:NULL
+g:&& abi:FindConsoleWindow g:( abi:title g:, imm:3:u8:dec g:) g:== abi:NULL g:) g:{ abi:_snprintf
+g:( abi:m_title g:, g:sizeof g:( abi:m_title g:) g:, str:22ad8 g:, abi:title g:) g:; g:} g:else g:{
+g:char abi:tmp g:[ imm:18:u8:dec g:] g:; abi:GetTempName g:( abi:tmp g:, g:sizeof g:( abi:tmp g:)
+g:) g:; abi:_snprintf g:( abi:m_title g:, g:sizeof g:( abi:m_title g:) g:, strc:22db3:3+22acc:2 g:,
+abi:cmdStr g:, abi:tmp g:) g:; g:} abi:m_title g:[ g:sizeof g:( abi:m_title g:) g:- imm:4a:u8:dec
+g:] g:= imm:3:u8:char g:; g:if g:( g:! abi:m_consoleCreated g:) g:{ abi:m_consoleCreated g:= v:31
+g:( g:) g:; g:} g:if g:( abi:m_consoleCreated g:) g:{ v:32 g:( abi:m_title g:) g:; abi:HWND v:33 g:=
+abi:FindConsoleWindow g:( abi:m_title g:, imm:24f20:u16:dec g:) g:; g:if g:( v:33 g:!= abi:NULL g:)
+g:{ g:if g:( abi:runMinimized g:) g:{ g:if g:( g:! v:30 g:) g:{ v:15 g:( v:33 g:, v:34 g:) g:; v:30
+g:= abi:TRUE g:; g:} v:15 g:( v:33 g:, v:35 g:) g:; g:} g:if g:( abi:CreateBatchFile g:( abi:cmdStr
+g:, abi:m_batName g:, g:sizeof g:( abi:m_batName g:) g:) g:) g:{ v:36 v:37 g:; v:38 v:39 g:; v:40
+g:( g:& v:39 g:) g:; abi:success g:= v:41 g:( abi:NULL g:, abi:m_batName g:, abi:NULL g:, abi:NULL
+g:, abi:FALSE g:, v:42 g:, abi:NULL g:, abi:NULL g:, g:& v:39 g:, g:& v:37 g:) g:; g:if g:(
+abi:success g:) g:{ abi:m_processHand g:= v:37 g:. fld:0 g:; abi:m_threadHand g:= v:37 g:. fld:1 g:;
+g:} g:else g:{ abi:_snprintf g:( abi:m_error g:, g:sizeof g:( abi:m_error g:) g:,
+strc:22b7c:15+22d51:3 g:, abi:cmdStr g:) g:; abi:m_error g:[ g:sizeof g:( abi:m_error g:) g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:} g:} g:} g:else g:{ abi:_snprintf g:( abi:m_error g:,
+g:sizeof g:( abi:m_error g:) g:, str:22b5c g:) g:; abi:m_error g:[ g:sizeof g:( abi:m_error g:) g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; abi:success g:= abi:FALSE g:; v:43 g:( g:) g:;
+abi:m_consoleCreated g:= abi:FALSE g:; g:} g:} g:else g:{ abi:_snprintf g:( abi:m_error g:, g:sizeof
+g:( abi:m_error g:) g:, str:22b40 g:) g:; abi:m_error g:[ g:sizeof g:( abi:m_error g:) g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; abi:success g:= abi:FALSE g:; g:} g:return abi:success g:;
+g:}
+endpreamble
+preamble
+abi:BOOL abi:ThreadShell g::: abi:Complete g:( g:void g:) g:{ g:if g:( abi:m_processHand g:==
+abi:INVALID_HANDLE_VALUE g:) g:{ g:return abi:TRUE g:; g:} g:if g:( v:44 g:( abi:m_processHand g:,
+imm:3:u8:dec g:) g:!= v:45 g:) g:{ g:return abi:FALSE g:; g:} abi:DWORD v:46 g:= imm:3:u8:dec g:;
+v:47 g:( abi:m_processHand g:, g:& v:46 g:) g:; g:if g:( v:46 g:== v:48 g:) g:{ g:return abi:FALSE
+g:; g:} abi:CloseHandle g:( abi:m_processHand g:) g:; abi:CloseHandle g:( abi:m_threadHand g:) g:;
+abi:m_processHand g:= abi:INVALID_HANDLE_VALUE g:; abi:m_threadHand g:= abi:INVALID_HANDLE_VALUE g:;
+g:if g:( abi:m_batName g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:) g:{ g:if g:( abi:remove g:(
+abi:m_batName g:) g:!= imm:3:u8:dec g:) g:{ abi:_snprintf g:( abi:m_error g:, g:sizeof g:(
+abi:m_error g:) g:, strc:22b94:17+22acc:2 g:, abi:m_batName g:) g:; abi:m_error g:[ g:sizeof g:(
+abi:m_error g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:} g:else g:{ abi:m_batName g:[
+imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:} g:} g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+abi:BOOL abi:ThreadShell g::: abi:Cancel g:( g:void g:) g:{ g:if g:( abi:Complete g:( g:) g:) g:{
+g:return abi:TRUE g:; g:} abi:BOOL abi:success g:= v:49 g:( abi:m_processHand g:, imm:466:u32:hex
+g:) g:; g:if g:( abi:success g:) g:{ abi:Complete g:( g:) g:; g:} g:return abi:success g:; g:}
+endpreamble
+preamble
+g:void abi:ThreadShell g::: abi:KillConsole g:( g:void g:) g:{ g:if g:( g:! abi:m_consoleCreated g:)
+g:{ g:return g:; g:} abi:HWND v:33 g:= abi:FindConsoleWindow g:( abi:m_title g:, imm:24f20:u16:dec
+g:) g:; g:if g:( v:33 g:!= abi:NULL g:) g:{ abi:GetTempName g:( abi:m_title g:, g:sizeof g:(
+abi:m_title g:) g:) g:; v:32 g:( abi:m_title g:) g:; abi:Sleep g:( imm:72:u8:dec g:) g:; g:} g:if
+g:( g:! v:43 g:( g:) g:) g:{ abi:_snprintf g:( abi:m_error g:, g:sizeof g:( abi:m_error g:) g:,
+str:22ba8 g:) g:; abi:m_error g:[ g:sizeof g:( abi:m_error g:) g:- imm:4a:u8:dec g:] g:=
+imm:3:u8:char g:; g:} g:else g:{ abi:Sleep g:( imm:72:u8:dec g:) g:; v:33 g:= abi:FindConsoleWindow
+g:( abi:m_title g:, imm:3:u8:dec g:) g:; g:if g:( v:33 g:!= abi:NULL g:) g:{ v:15 g:( v:33 g:, v:34
+g:) g:; abi:Sleep g:( imm:72:u8:dec g:) g:; v:17 g:( v:33 g:) g:; abi:Sleep g:( imm:72:u8:dec g:)
+g:; v:50 g:( v:33 g:, v:51 g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; abi:Sleep g:( imm:72:u8:dec g:)
+g:; g:} g:else g:{ abi:_snprintf g:( abi:m_error g:, g:sizeof g:( abi:m_error g:) g:, str:22b5c g:)
+g:; abi:m_error g:[ g:sizeof g:( abi:m_error g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:} g:}
+abi:m_consoleCreated g:= abi:FALSE g:; g:}
+endpreamble
+endunit
+unit wgscmaps.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<windows.h> pp:#include%20<commctrl.h>
+pp:#include%20<ctype.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20<direct.h> pp:#include%20<io.h> pp:#include%20"GCOMM.H" pp:#include%20"FIOAPI.H"
+pp:#include%20"resource.h" pp:#include%20"cmaps.h" pp:#include%20"threadshell.h" g:struct st:0 g:{
+abi:BOOL fld:2 g:; g:} g:;
+endpreamble
+preamble
+g:static g:void fn:3 g:( st:0 g:* glb:0001 g:, abi:HINSTANCE abi:hInst g:, g:const g:char g:*
+abi:lpszParam g:, abi:BOOL v:52 g:) g:{ g:if g:( v:52 g:) g:{ g:char v:53 g:= g:( g:char g:)
+abi:tolower g:( g:( g:unsigned g:char g:) abi:lpszParam g:[ imm:3:u8:dec g:] g:) g:; g:switch g:(
+v:53 g:) g:{ g:case imm:421:u8:char g:: abi:g_quiet g:= abi:TRUE g:; g:break g:; g:case
+imm:6b6:u8:char g:: abi:dsphlp g:( abi:hInst g:) g:; glb:0001 g:-> fld:2 g:= abi:TRUE g:; g:break
+g:; g:case imm:59:u8:char g:: abi:AddLocalFiles g:( abi:hInst g:) g:; g:break g:; g:case
+imm:4f:u8:char g:: abi:AddHypermediaFiles g:( g:) g:; g:break g:; g:case imm:5d:u8:char g:: g:if g:(
+abi:_stricmp g:( abi:lpszParam g:, str:22a84 g:) g:== imm:3:u8:dec g:) g:{ abi:g_dontHide g:=
+abi:TRUE g:; g:} g:break g:; g:default g:: glb:0001 g:-> fld:2 g:= abi:TRUE g:; g:break g:; g:} g:}
+g:else g:{ abi:AddFile g:( abi:lpszParam g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:void fn:4 g:( st:0 g:* glb:0001 g:, abi:HINSTANCE abi:hInst g:, g:const g:char g:*
+abi:cmdLine g:) g:{ g:const g:char g:* abi:p g:= abi:cmdLine g:? abi:cmdLine g:: str:3 g:; g:while
+g:( g:* abi:p g:) g:{ g:while g:( g:* abi:p g:== imm:52:u8:char g:|| g:* abi:p g:== imm:46:u8:char
+g:|| g:* abi:p g:== imm:75:u8:char g:|| g:* abi:p g:== imm:77:u8:char g:) g:{ abi:p g:++ g:; g:}
+g:if g:( g:! g:* abi:p g:) g:{ g:break g:; g:} abi:BOOL v:52 g:= abi:FALSE g:; g:if g:( g:* abi:p
+g:== imm:18f7:u8:char g:|| g:* abi:p g:== imm:686:u8:char g:) g:{ v:52 g:= abi:TRUE g:; abi:p g:++
+g:; g:} g:char abi:token g:[ imm:bc:u16:dec g:] g:; abi:size_t v:54 g:= imm:3:u8:dec g:; abi:BOOL
+v:55 g:= abi:FALSE g:; g:while g:( g:* abi:p g:) g:{ g:if g:( g:* abi:p g:== imm:695:u8:char g:) g:{
+v:55 g:= g:! v:55 g:; abi:p g:++ g:; g:continue g:; g:} g:if g:( g:! v:55 g:&& g:( g:* abi:p g:==
+imm:52:u8:char g:|| g:* abi:p g:== imm:46:u8:char g:|| g:* abi:p g:== imm:75:u8:char g:|| g:* abi:p
+g:== imm:77:u8:char g:) g:) g:{ g:break g:; g:} g:if g:( v:54 g:+ imm:4a:u8:dec g:< g:sizeof g:(
+abi:token g:) g:) g:{ abi:token g:[ v:54 g:++ g:] g:= g:* abi:p g:; g:} abi:p g:++ g:; g:} abi:token
+g:[ v:54 g:] g:= imm:3:u8:char g:; g:if g:( v:54 g:> imm:3:u8:dec g:|| v:52 g:) g:{ fn:3 g:(
+glb:0001 g:, abi:hInst g:, abi:token g:, v:52 g:) g:; g:} g:} g:}
+endpreamble
+preamble
+pp:#ifndef%20WGSCMAPS_TEST_LIB g:struct st:1 g:{ abi:HINSTANCE abi:hInst g:; abi:HWND v:6 g:; v:56
+fld:3 g:; abi:ThreadShell fld:4 g:; g:int fld:5 g:; abi:BOOL abi:done g:; g:long fld:6 g:; g:long
+fld:7 g:; g:char fld:8 g:[ abi:MAX_PATH g:] g:; g:char fld:9 g:[ abi:MAX_PATH g:] g:; g:} g:;
+g:static st:1 g:* glb:0002 g:= abi:NULL g:; g:static g:const g:char g:* glb:0003 g:= abi:NULL g:;
+endpreamble
+preamble
+g:static glb:0000 abi:CALLBACK fn:5 g:( abi:HWND v:6 g:, abi:UINT abi:msg g:, abi:WPARAM v:7 g:,
+abi:LPARAM v:8 g:) g:{ g:( g:void g:) v:8 g:; g:switch g:( abi:msg g:) g:{ g:case v:9 g:: g:if g:(
+glb:0003 g:) g:{ v:57 g:( v:6 g:, abi:IDC_EXPLANATION g:, glb:0003 g:) g:; g:} g:return abi:TRUE g:;
+g:case v:19 g:: g:if g:( v:20 g:( v:7 g:) g:== v:21 g:|| v:20 g:( v:7 g:) g:== v:22 g:) g:{ v:23 g:(
+v:6 g:, v:20 g:( v:7 g:) g:) g:; g:return abi:TRUE g:; g:} g:break g:; g:} g:return abi:FALSE g:;
+g:}
+endpreamble
+preamble
+g:static g:void fn:6 g:( st:1 g:* abi:d g:, g:const g:char g:* abi:path g:, g:const g:char g:*
+abi:name g:) g:{ g:struct abi:ffblk abi:fb g:; g:static abi:GBOOL v:58 g:= abi:FALSE g:; g:if g:(
+g:! v:58 g:) g:{ g:if g:( g:! abi:fnd1st g:( g:& abi:fb g:, str:22b2c g:, imm:3:u8:dec g:) g:) g:{
+abi:catastro g:( str:22afc g:) g:; g:} v:58 g:= abi:TRUE g:; g:} g:char abi:cmdStr g:[ abi:MAX_PATH
+g:* imm:8a:u8:dec g:] g:; abi:_snprintf g:( abi:cmdStr g:, g:sizeof g:( abi:cmdStr g:) g:, str:22c4c
+g:, abi:path g:, abi:name g:) g:; abi:cmdStr g:[ g:sizeof g:( abi:cmdStr g:) g:- imm:4a:u8:dec g:]
+g:= imm:3:u8:char g:; g:const g:char g:* v:59 g:= abi:compfil g:( abi:name g:) g:; g:char v:60 g:[
+abi:MAX_PATH g:] g:; abi:_snprintf g:( v:60 g:, g:sizeof g:( v:60 g:) g:, strn:22acc:11 g:, abi:path
+g:) g:; v:60 g:[ g:sizeof g:( v:60 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; abi:_mkdir g:(
+v:60 g:) g:; abi:d g:-> fld:4 g:. abi:StartApp g:( abi:cmdStr g:, g:! abi:g_dontHide g:) g:;
+abi:_snprintf g:( abi:d g:-> fld:8 g:, g:sizeof g:( abi:d g:-> fld:8 g:) g:, str:22c5c g:, abi:path
+g:, v:59 g:) g:; abi:d g:-> fld:8 g:[ g:sizeof g:( abi:d g:-> fld:8 g:) g:- imm:4a:u8:dec g:] g:=
+imm:3:u8:char g:; abi:_snprintf g:( abi:d g:-> fld:9 g:, g:sizeof g:( abi:d g:-> fld:9 g:) g:,
+str:22acc g:, abi:path g:, v:59 g:) g:; abi:d g:-> fld:9 g:[ g:sizeof g:( abi:d g:-> fld:9 g:) g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:}
+endpreamble
+preamble
+g:static abi:BOOL fn:7 g:( st:1 g:* abi:d g:) g:{ g:if g:( g:! abi:d g:-> fld:4 g:. abi:Complete g:(
+g:) g:) g:{ abi:Sleep g:( imm:10d:u8:dec g:) g:; g:return abi:FALSE g:; g:} g:if g:( abi:d g:->
+fld:8 g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:&& abi:d g:-> fld:9 g:[ imm:3:u8:dec g:] g:!=
+imm:3:u8:char g:) g:{ abi:_unlink g:( abi:d g:-> fld:9 g:) g:; g:int v:61 g:= g:- imm:4a:u8:dec g:;
+g:int abi:tries g:= imm:3:u8:dec g:; g:do g:{ v:61 g:= abi:rename g:( abi:d g:-> fld:8 g:, abi:d
+g:-> fld:9 g:) g:; g:if g:( v:61 g:!= imm:3:u8:dec g:) g:{ abi:Sleep g:( imm:a5a:u8:dec g:) g:; g:}
+abi:tries g:++ g:; g:} g:while g:( v:61 g:!= imm:3:u8:dec g:&& abi:tries g:< imm:705:u8:dec g:) g:;
+abi:d g:-> fld:8 g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:d g:-> fld:9 g:[ imm:3:u8:dec g:]
+g:= imm:3:u8:char g:; g:} g:if g:( abi:d g:-> fld:5 g:>= g:( g:int g:) abi:g_nlogd g:|| abi:d g:->
+abi:done g:) g:{ abi:d g:-> fld:4 g:. abi:KillConsole g:( g:) g:; abi:d g:-> abi:done g:= abi:TRUE
+g:; g:return abi:TRUE g:; g:} g:if g:( abi:d g:-> fld:6 g:<= imm:3:u8:dec g:) g:{ g:for g:(
+g:unsigned g:int abi:count g:= imm:3:u8:dec g:; abi:count g:< abi:g_nlogd g:; abi:count g:++ g:) g:{
+abi:d g:-> fld:6 g:+= abi:g_clog g:[ abi:count g:] g:-> abi:size g:; g:} g:} g:char abi:fn g:[
+abi:MAX_PATH g:] g:; g:if g:( abi:g_clog g:[ abi:d g:-> fld:5 g:] g:-> abi:path g:[ imm:3:u8:dec g:]
+g:!= imm:3:u8:char g:) g:{ abi:_snprintf g:( abi:fn g:, g:sizeof g:( abi:fn g:) g:, str:22c5c g:,
+abi:g_clog g:[ abi:d g:-> fld:5 g:] g:-> abi:path g:, abi:g_clog g:[ abi:d g:-> fld:5 g:] g:->
+abi:name g:) g:; g:} g:else g:{ abi:_snprintf g:( abi:fn g:, g:sizeof g:( abi:fn g:) g:, str:22ad8
+g:, abi:g_clog g:[ abi:d g:-> fld:5 g:] g:-> abi:name g:) g:; g:} abi:fn g:[ g:sizeof g:( abi:fn g:)
+g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; v:57 g:( abi:d g:-> v:6 g:, abi:IDC_FNAME g:, abi:fn g:)
+g:; g:int v:62 g:= abi:d g:-> fld:6 g:> imm:3:u8:dec g:? g:( g:int g:) g:( g:( abi:d g:-> fld:7 g:*
+imm:72:u8:dec g:) g:/ abi:d g:-> fld:6 g:) g:: imm:3:u8:dec g:; g:char v:63 g:[ imm:52:u8:dec g:]
+g:; abi:_snprintf g:( v:63 g:, g:sizeof g:( v:63 g:) g:, str:22c10 g:, v:62 g:) g:; v:63 g:[
+g:sizeof g:( v:63 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; v:57 g:( abi:d g:-> v:6 g:,
+abi:IDC_PERCENT g:, v:63 g:) g:; v:64 g:( abi:d g:-> v:6 g:, abi:IDC_PROGRESS1 g:, v:65 g:, g:(
+abi:WPARAM g:) v:62 g:, imm:3:u8:dec g:) g:; v:17 g:( abi:d g:-> v:6 g:) g:; fn:6 g:( abi:d g:,
+abi:g_clog g:[ abi:d g:-> fld:5 g:] g:-> abi:path g:, abi:g_clog g:[ abi:d g:-> fld:5 g:] g:->
+abi:name g:) g:; abi:d g:-> fld:7 g:+= abi:g_clog g:[ abi:d g:-> fld:5 g:] g:-> abi:size g:; abi:d
+g:-> fld:5 g:++ g:; g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static glb:0000 abi:CALLBACK fn:8 g:( abi:HWND v:6 g:, abi:UINT abi:msg g:, abi:WPARAM v:7 g:,
+abi:LPARAM v:8 g:) g:{ g:( g:void g:) v:8 g:; g:switch g:( abi:msg g:) g:{ g:case v:9 g:: g:if g:(
+glb:0002 g:&& glb:0002 g:-> fld:3 g:) g:{ v:50 g:( v:6 g:, v:66 g:, v:67 g:, g:( abi:LPARAM g:)
+glb:0002 g:-> fld:3 g:) g:; v:50 g:( v:6 g:, v:66 g:, v:68 g:, g:( abi:LPARAM g:) glb:0002 g:->
+fld:3 g:) g:; g:} g:return abi:TRUE g:; g:case v:51 g:: g:if g:( glb:0002 g:&& glb:0002 g:->
+abi:done g:) g:{ v:18 g:( v:6 g:) g:; glb:0002 g:-> v:6 g:= abi:NULL g:; v:69 g:( imm:3:u8:dec g:)
+g:; g:} g:return abi:TRUE g:; g:case v:19 g:: g:if g:( v:20 g:( v:7 g:) g:== abi:IDC_CANCELOP g:&&
+glb:0002 g:) g:{ abi:BOOL v:70 g:= abi:FALSE g:; glb:0003 g:= str:22ca0 g:; glb:0000 abi:sure g:=
+v:24 g:( glb:0002 g:-> abi:hInst g:, v:14 g:( abi:IDD_AREYOUSURE g:) g:, v:6 g:, fn:5 g:,
+imm:3:u8:dec g:) g:; g:if g:( abi:sure g:== v:21 g:) g:{ v:70 g:= glb:0002 g:-> fld:4 g:.
+abi:Complete g:( g:) g:|| glb:0002 g:-> fld:4 g:. abi:Cancel g:( g:) g:; g:if g:( g:! v:70 g:) g:{
+v:71 g:( v:6 g:, str:22c64 g:, str:22c88 g:, v:72 g:| v:73 g:| v:74 g:) g:; g:} g:} g:if g:( v:70
+g:) g:{ glb:0002 g:-> abi:done g:= abi:TRUE g:; v:75 g:( v:6 g:, v:51 g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:) g:; g:} g:return abi:TRUE g:; g:} g:break g:; g:} g:return abi:FALSE g:; g:}
+endpreamble
+func fn_9 addr 0041df21 ghidra_tokens_sha256 a0df845c7a54fa0a
+c:34 abi:WINAPI fn:9 r:97,2 v:76 c:74 c:98 v:77 c:74 abi:LPSTR v:78 c:74 c:34 v:79 r:4,2 r:2,3 v:77
+c:9 r:2,3 v:79 c:9 v:80 r:40,3 st:0 glb:0001 c:9 glb:0001 g:. fld:2 c:38 abi:FALSE c:9 fn:4 c:2 g:&
+glb:0001 c:74 v:76 c:74 v:78 r:140,4 glb:0001 g:. fld:2 g:|| abi:g_nlogd c:278 r:248,3 abi:ClearClog
+r:40,3 c:380 r:262,3 st:1 v:81 c:9 v:81 g:. abi:hInst c:38 v:76 c:9 v:81 g:. v:6 c:38 abi:NULL c:9
+v:81 g:. fld:3 c:38 v:82 c:2 v:76 c:74 v:14 c:2 abi:IDR_MAINFRAME r:105,3 v:81 g:. fld:5 r:261,3
+v:81 g:. abi:done c:38 abi:FALSE c:9 v:81 g:. fld:6 r:261,3 v:81 g:. fld:7 r:261,3 v:81 g:. fld:8
+c:122 c:156 c:124 r:80,3 v:81 g:. fld:9 c:122 c:156 c:124 r:80,3 glb:0002 c:38 g:& v:81 c:9 v:81 g:.
+v:6 c:38 v:13 c:2 v:76 c:74 v:14 c:2 abi:IDD_WGSCMAPS_DIALOG r:181,2 abi:NULL c:74 fn:8 r:199,4
+r:142,2 g:! v:81 g:. v:6 r:4,2 abi:ClearClog r:40,3 c:380 c:45 r:119,2 abi:MSG abi:msg c:9 g:for c:2
+c:9 c:9 r:4,2 r:54,2 v:83 c:2 g:& abi:msg c:74 abi:NULL r:199,2 r:199,2 c:74 v:84 c:4 r:283,4
+abi:msg g:. abi:message c:278 v:85 r:4,2 abi:ClearClog r:40,3 glb:0002 c:38 abi:NULL c:9 c:380
+r:146,2 c:4 abi:msg g:. v:7 r:330,4 c:2 abi:msg g:. abi:message c:278 v:86 g:|| abi:msg g:.
+abi:message c:278 v:87 r:157,2 abi:msg g:. v:7 c:278 v:88 r:4,2 g:continue r:330,4 g:! v:89 c:2 v:81
+g:. v:6 c:74 g:& abi:msg r:190,3 v:90 c:2 g:& abi:msg r:41,2 v:91 c:2 g:& abi:msg r:118,3 r:331,3
+fn:7 c:2 g:& v:81 r:190,3 v:69 c:2 r:200,4 r:264,2
+endfunc
+preamble
+pp:#endif
+endpreamble
+endunit
+end

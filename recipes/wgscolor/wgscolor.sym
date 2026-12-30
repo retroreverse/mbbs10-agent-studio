@@ -1,0 +1,250 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "check_and_swap_line",
+    "fn_1": "swap_all_files",
+    "fn_2": "checkCanRunUtil",
+    "fn_3": "screen_position",
+    "fn_4": "console_event",
+    "fn_5": "draw_cells",
+    "fn_6": "mode_is",
+    "fn_7": "next_row",
+    "fn_8": "console_control",
+    "fn_9": "select_found",
+    "fn_10": "search_list"
+  },
+  "globals": {
+    "g_0000": "savbuf",
+    "g_0001": "linebuf",
+    "g_0002": "c1",
+    "g_0003": "c2",
+    "g_0004": "c3",
+    "g_0005": "swap_count",
+    "g_0006": "console_output",
+    "g_0007": "console_input",
+    "g_0008": "CONSOLE_CURSOR_INFO",
+    "g_0009": "original_cursor",
+    "g_000a": "COORD",
+    "g_000b": "original_input_mode",
+    "g_000c": "have_input_mode",
+    "g_000d": "have_cursor",
+    "g_000e": "origin_x",
+    "g_000f": "origin_y",
+    "g_0010": "CONSOLE_SCREEN_BUFFER_INFO",
+    "g_0011": "saved_info",
+    "g_0012": "saved_console",
+    "g_0013": "file_ansi",
+    "g_0014": "installed_handler",
+    "g_0015": "video_users",
+    "g_0016": "search",
+    "g_0017": "pattern"
+  },
+  "structs": {},
+  "fields": {
+    "f0": "dwOSVersionInfoSize",
+    "f1": "dwPlatformId",
+    "f2": "dwCursorPosition",
+    "f3": "dwSize",
+    "f4": "srWindow",
+    "f5": "wAttributes",
+    "f6": "bVisible",
+    "f7": "dwFileAttributes",
+    "f8": "nFileSizeLow",
+    "f9": "ftLastWriteTime",
+    "f10": "cFileName"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "LPEXCEPTION_POINTERS",
+      "v1": "ep",
+      "v21": "SCREEN_COLS",
+      "v22": "SCREEN_ROWS"
+    },
+    "preamble_1": {
+      "v2": "changed",
+      "v3": "saved",
+      "v21": "SCREEN_COLS"
+    },
+    "preamble_2": {
+      "v4": "curpos"
+    },
+    "preamble_3": {
+      "v5": "hWgs",
+      "v6": "hUtil",
+      "v7": "OpenEventA",
+      "v8": "EVENT_ALL_ACCESS",
+      "v9": "CreateEventA",
+      "v10": "ERROR_ALREADY_EXISTS",
+      "v23": "event",
+      "v24": "CTRL_BREAK_EVENT",
+      "v25": "CTRL_CLOSE_EVENT",
+      "v16": "MessageBoxA",
+      "v17": "MB_OK",
+      "v18": "MB_ICONHAND",
+      "v19": "MB_TASKMODAL",
+      "v20": "MB_SETFOREGROUND",
+      "v26": "CTRL_C_EVENT",
+      "v27": "CTRL_LOGOFF_EVENT",
+      "v28": "CTRL_SHUTDOWN_EVENT"
+    },
+    "addr:004012e0": {
+      "v11": "mode_choices",
+      "v12": "choices",
+      "v13": "attrs",
+      "v14": "fg",
+      "v15": "bg",
+      "v16": "MessageBoxA",
+      "v17": "MB_OK",
+      "v18": "MB_ICONHAND",
+      "v19": "MB_TASKMODAL",
+      "v20": "MB_SETFOREGROUND"
+    },
+    "preamble_4": {
+      "v21": "SCREEN_COLS",
+      "v22": "SCREEN_ROWS",
+      "v29": "SMALL_RECT",
+      "v30": "OSVERSIONINFOA",
+      "v31": "CreateFileA",
+      "v32": "GENERIC_READ",
+      "v33": "GENERIC_WRITE",
+      "v34": "FILE_SHARE_READ",
+      "v35": "FILE_SHARE_WRITE",
+      "v36": "OPEN_EXISTING",
+      "v37": "FILE_ATTRIBUTE_NORMAL",
+      "v38": "GetConsoleMode",
+      "v39": "SetConsoleMode",
+      "v40": "ENABLE_PROCESSED_INPUT",
+      "v41": "ENABLE_MOUSE_INPUT",
+      "v42": "GetVersionExA",
+      "v43": "VER_PLATFORM_WIN32_NT",
+      "v44": "SetConsoleCtrlHandler",
+      "v45": "GetConsoleScreenBufferInfo",
+      "v46": "GetConsoleCursorInfo",
+      "v47": "SetConsoleScreenBufferSize",
+      "v48": "SetConsoleWindowInfo",
+      "v49": "SetConsoleTextAttribute",
+      "v50": "AreFileApisANSI",
+      "v51": "SetFileApisToOEM"
+    },
+    "preamble_5": {
+      "v39": "SetConsoleMode",
+      "v44": "SetConsoleCtrlHandler",
+      "v47": "SetConsoleScreenBufferSize",
+      "v48": "SetConsoleWindowInfo",
+      "v49": "SetConsoleTextAttribute",
+      "v52": "SetConsoleCursorPosition",
+      "v53": "SetConsoleCursorInfo",
+      "v54": "SetFileApisToANSI",
+      "v51": "SetFileApisToOEM"
+    },
+    "preamble_6": {
+      "v52": "SetConsoleCursorPosition"
+    },
+    "preamble_7": {
+      "v46": "GetConsoleCursorInfo",
+      "v53": "SetConsoleCursorInfo"
+    },
+    "preamble_10": {
+      "v21": "SCREEN_COLS",
+      "v13": "attrs",
+      "v55": "cell",
+      "v56": "chars_read",
+      "v57": "attrs_read",
+      "v58": "ReadConsoleOutputCharacterA",
+      "v59": "ReadConsoleOutputAttribute"
+    },
+    "preamble_11": {
+      "v21": "SCREEN_COLS",
+      "v13": "attrs",
+      "v55": "cell",
+      "v60": "written",
+      "v61": "WriteConsoleOutputCharacterA",
+      "v62": "WriteConsoleOutputAttribute"
+    },
+    "preamble_16": {
+      "v63": "actual",
+      "v64": "cells"
+    },
+    "preamble_17": {
+      "v21": "SCREEN_COLS"
+    },
+    "preamble_19": {
+      "v22": "SCREEN_ROWS",
+      "v21": "SCREEN_COLS",
+      "v65": "row",
+      "v60": "written",
+      "v66": "FillConsoleOutputCharacterA",
+      "v67": "FillConsoleOutputAttribute"
+    },
+    "preamble_20": {
+      "v60": "written",
+      "v68": "MessageBeep",
+      "v21": "SCREEN_COLS",
+      "v66": "FillConsoleOutputCharacterA",
+      "v22": "SCREEN_ROWS",
+      "v67": "FillConsoleOutputAttribute"
+    },
+    "preamble_21": {
+      "v69": "args",
+      "v70": "va_start",
+      "v71": "va_end",
+      "v45": "GetConsoleScreenBufferInfo",
+      "v21": "SCREEN_COLS",
+      "v22": "SCREEN_ROWS",
+      "v60": "written",
+      "v61": "WriteConsoleOutputCharacterA",
+      "v67": "FillConsoleOutputAttribute",
+      "v52": "SetConsoleCursorPosition"
+    },
+    "preamble_22": {
+      "v72": "buffers",
+      "v73": "frame",
+      "v69": "args",
+      "v70": "va_start",
+      "v71": "va_end"
+    },
+    "preamble_23": {
+      "v74": "_getch"
+    },
+    "preamble_24": {
+      "v75": "rows",
+      "v65": "row",
+      "v76": "typed_len",
+      "v21": "SCREEN_COLS",
+      "v77": "bottom",
+      "v78": "have_more",
+      "v22": "SCREEN_ROWS",
+      "v79": "attempt",
+      "v80": "label"
+    },
+    "preamble_25": {
+      "v81": "WIN32_FIND_DATAA",
+      "v82": "excluded",
+      "v83": "FILETIME",
+      "v84": "FileTimeToLocalFileTime",
+      "v85": "FileTimeToDosDateTime",
+      "v86": "lstrcpynA"
+    },
+    "preamble_26": {
+      "v13": "attrs",
+      "v87": "FindFirstFileA"
+    },
+    "preamble_27": {
+      "v88": "FindNextFileA",
+      "v89": "FindClose"
+    },
+    "preamble_28": {
+      "v90": "lstrlenA",
+      "v91": "lstrcpyA"
+    },
+    "preamble_29": {
+      "v86": "lstrcpynA"
+    },
+    "preamble_32": {
+      "v0": "LPEXCEPTION_POINTERS",
+      "v1": "ep",
+      "v92": "EXCEPTION_EXECUTE_HANDLER"
+    }
+  },
+  "labels": {}
+}

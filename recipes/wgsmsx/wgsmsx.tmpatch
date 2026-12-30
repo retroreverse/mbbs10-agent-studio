@@ -1,0 +1,92 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 2e546004eab6205109e997dda3ceded8136479525bbd8a07b3c26fc5a1049c5b
+min_engine_version byo-replay>=1.1.0
+unit wgsmsx.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<windows.h> pp:#include%20<commctrl.h>
+pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20"resource.h" g:class glb:0000 g:;
+g:class glb:0001 g:; g:class glb:0002 g:; g:struct st:0 g:{ g:char abi:pad g:[ imm:201:u8:hex g:]
+g:; abi:HWND fld:0 g:; g:char v:0 g:[ imm:621:u8:hex g:] g:; g:void g:* v:1 g:; g:} g:;
+pp:#ifndef%20WGSMSX_NO_DLL_IMPORTS g:extern str:14dfa g:__declspec g:( g:dllimport g:) g:void
+g:__cdecl glb:0003 g:( glb:0000 g:* glb:0004 g:, glb:0001 g:* glb:0005 g:) g:; g:__declspec g:(
+g:dllimport g:) g:short g:__cdecl glb:0006 g:( g:int abi:argc g:, g:char g:* g:* abi:argv g:) g:;
+g:__declspec g:( g:dllimport g:) g:void g:__cdecl glb:0007 g:( g:int abi:argc g:, g:char g:* g:*
+abi:argv g:, glb:0000 g:* glb:0004 g:, glb:0001 g:* glb:0005 g:, glb:0001 g:* glb:0008 g:, glb:0002
+g:* glb:0009 g:, glb:0002 g:* glb:000a g:, g:void g:( g:__cdecl g:* glb:000b g:) g:( g:int v:2 g:,
+g:char g:* glb:000c g:) g:) g:; pp:#endif g:struct st:1 g:{ g:char g:* fld:1 g:[ imm:77:u8:dec g:]
+g:; g:int fld:2 g:; st:1 g:( g:) g:: fld:2 g:( imm:3:u8:dec g:) g:{ abi:memset g:( fld:1 g:,
+imm:3:u8:dec g:, g:sizeof g:( fld:1 g:) g:) g:; g:} g:~ st:1 g:( g:) g:{ g:for g:( g:int abi:i g:=
+imm:3:u8:dec g:; abi:i g:< fld:2 g:; abi:i g:++ g:) g:{ abi:free g:( fld:1 g:[ abi:i g:] g:) g:;
+fld:1 g:[ abi:i g:] g:= abi:NULL g:; g:} fld:2 g:= imm:3:u8:dec g:; g:} g:void v:3 g:( g:const
+g:char g:* v:4 g:, abi:BOOL v:5 g:, abi:BOOL v:6 g:) g:{ g:( g:void g:) v:6 g:; g:if g:( fld:2 g:>=
+imm:77:u8:dec g:|| g:! v:4 g:) g:{ g:return g:; g:} abi:size_t abi:len g:= abi:strlen g:( v:4 g:)
+g:; abi:size_t v:7 g:= abi:len g:+ g:( v:5 g:? imm:8a:u8:dec g:: imm:4a:u8:dec g:) g:; g:char g:*
+abi:buf g:= g:( g:char g:* g:) abi:malloc g:( v:7 g:) g:; g:if g:( g:! abi:buf g:) g:{ g:return g:;
+g:} g:if g:( v:5 g:) g:{ abi:buf g:[ imm:3:u8:dec g:] g:= imm:106f:u8:char g:; abi:memcpy g:(
+abi:buf g:+ imm:4a:u8:dec g:, v:4 g:, abi:len g:+ imm:4a:u8:dec g:) g:; g:} g:else g:{ abi:memcpy
+g:( abi:buf g:, v:4 g:, abi:len g:+ imm:4a:u8:dec g:) g:; g:} fld:1 g:[ fld:2 g:++ g:] g:= abi:buf
+g:; g:} g:void fld:3 g:( g:const g:char g:* v:8 g:) g:{ g:if g:( g:! v:8 g:) g:{ g:return g:; g:}
+g:const g:char g:* abi:p g:= v:8 g:; g:while g:( g:* abi:p g:) g:{ g:while g:( g:* abi:p g:==
+imm:52:u8:char g:|| g:* abi:p g:== imm:46:u8:char g:|| g:* abi:p g:== imm:75:u8:char g:|| g:* abi:p
+g:== imm:77:u8:char g:) g:{ abi:p g:++ g:; g:} g:if g:( g:! g:* abi:p g:) g:{ g:break g:; g:}
+abi:BOOL v:5 g:= abi:FALSE g:; g:if g:( g:* abi:p g:== imm:106f:u8:char g:|| g:* abi:p g:==
+imm:6b6:u8:char g:) g:{ v:5 g:= abi:TRUE g:; abi:p g:++ g:; g:} g:char abi:token g:[ imm:bc:u16:dec
+g:] g:; abi:size_t v:9 g:= imm:3:u8:dec g:; abi:BOOL v:10 g:= abi:FALSE g:; g:while g:( g:* abi:p
+g:) g:{ g:if g:( g:* abi:p g:== imm:df6:u8:char g:) g:{ v:10 g:= g:! v:10 g:; abi:p g:++ g:;
+g:continue g:; g:} g:if g:( g:! v:10 g:&& g:( g:* abi:p g:== imm:52:u8:char g:|| g:* abi:p g:==
+imm:46:u8:char g:|| g:* abi:p g:== imm:75:u8:char g:|| g:* abi:p g:== imm:77:u8:char g:) g:) g:{
+g:break g:; g:} g:if g:( v:9 g:+ imm:4a:u8:dec g:< g:sizeof g:( abi:token g:) g:) g:{ abi:token g:[
+v:9 g:++ g:] g:= g:* abi:p g:; g:} abi:p g:++ g:; g:} abi:token g:[ v:9 g:] g:= imm:3:u8:char g:;
+g:if g:( v:9 g:> imm:3:u8:dec g:|| v:5 g:) g:{ g:const g:char g:* abi:rest g:= abi:p g:; g:while g:(
+g:* abi:rest g:== imm:52:u8:char g:|| g:* abi:rest g:== imm:46:u8:char g:|| g:* abi:rest g:==
+imm:75:u8:char g:|| g:* abi:rest g:== imm:77:u8:char g:) g:{ abi:rest g:++ g:; g:} v:3 g:( abi:token
+g:, v:5 g:, g:* abi:rest g:== imm:3:u8:char g:) g:; g:} g:} g:} g:} g:; pp:#ifndef%20WGSMSX_TEST_LIB
+g:static abi:HWND glb:000d g:= abi:NULL g:;
+endpreamble
+preamble
+g:static g:void fn:0 g:( st:0 g:* abi:w g:, abi:HWND v:11 g:) g:{ abi:memset g:( abi:w g:,
+imm:3:u8:dec g:, g:sizeof g:( g:* abi:w g:) g:) g:; abi:w g:-> fld:0 g:= v:11 g:; g:}
+endpreamble
+preamble
+g:static glb:000e abi:CALLBACK fn:1 g:( abi:HWND v:12 g:, abi:UINT abi:msg g:, abi:WPARAM v:13 g:,
+abi:LPARAM v:14 g:) g:{ g:( g:void g:) v:13 g:; g:( g:void g:) v:14 g:; g:switch g:( abi:msg g:) g:{
+g:case v:15 g:: g:return abi:TRUE g:; g:case v:16 g:: v:17 g:( v:12 g:) g:; g:return abi:TRUE g:;
+g:} g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:void g:__cdecl fn:2 g:( g:int v:18 g:, g:char g:* glb:000f g:) g:{ g:( g:void g:) v:18 g:; g:if
+g:( glb:000d g:!= abi:NULL g:) g:{ v:19 g:( glb:000d g:, v:20 g:) g:; v:17 g:( glb:000d g:) g:;
+glb:000d g:= abi:NULL g:; g:} v:21 g:( abi:NULL g:, glb:000f g:? glb:000f g:: str:3 g:, str:1b6ac
+g:, imm:3:u8:dec g:) g:; abi:exit g:( imm:4a:u8:dec g:) g:; g:}
+endpreamble
+func fn_3 addr 00417ab7 ghidra_tokens_sha256 a0df845c7a54fa0a
+c:34 abi:WINAPI fn:3 r:97,2 v:22 c:74 c:98 v:23 c:74 abi:LPSTR v:24 c:74 c:34 v:25 r:4,2 r:2,3 v:23
+c:9 r:2,3 v:25 c:9 v:26 r:40,3 st:1 v:27 c:9 v:27 g:. fld:3 c:2 v:24 r:41,2 glb:0003 c:2 abi:NULL
+c:74 abi:NULL r:41,2 st:0 v:28 c:74 v:29 c:74 v:30 c:74 v:31 c:74 v:32 c:9 glb:0002 c:7 glb:000a
+c:38 abi:NULL c:9 abi:BOOL v:33 c:38 glb:0006 c:2 v:27 g:. fld:2 c:74 v:27 g:. fld:1 r:154,3 r:141,3
+v:33 r:4,2 glb:000d c:38 v:34 c:2 v:22 c:74 v:35 c:2 abi:IDD_MPROGRESS r:181,2 abi:NULL c:74 fn:1
+r:199,4 r:142,2 glb:000d r:4,2 v:36 c:2 glb:000d c:74 str:1b688 r:41,2 v:19 c:2 glb:000d c:74 v:37
+r:41,2 v:38 c:2 glb:000d r:118,3 fn:0 c:2 g:& v:28 c:74 glb:000d r:41,2 fn:0 c:2 g:& v:29 c:74
+glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_PRCFIL c:4 g:: abi:NULL r:41,2 fn:0 c:2 g:& v:30 c:74
+glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_GENFIL c:4 g:: abi:NULL r:41,2 fn:0 c:2 g:& v:31 c:74
+glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_GENPROGS2 c:4 g:: abi:NULL r:41,2 fn:0 c:2 g:& v:32 c:74
+glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_GENPROG c:4 g:: abi:NULL r:41,2 glb:000a r:109,2
+glb:0002 r:71,2 g:& v:32 r:119,2 g:else c:5 glb:000d c:38 v:34 c:2 v:22 c:74 v:35 c:2
+abi:IDD_SPROGRESS r:181,2 abi:NULL c:74 fn:1 r:199,4 r:142,2 glb:000d r:4,2 v:36 c:2 glb:000d c:74
+str:1b688 r:41,2 v:19 c:2 glb:000d c:74 v:37 r:41,2 v:38 c:2 glb:000d r:118,3 fn:0 c:2 g:& v:28 c:74
+glb:000d r:41,2 fn:0 c:2 g:& v:29 c:74 glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_PRCFILS c:4 g::
+abi:NULL r:41,2 fn:0 c:2 g:& v:30 c:74 glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_GENFILS c:4 g::
+abi:NULL r:41,2 fn:0 c:2 g:& v:31 c:74 glb:000d g:? v:39 c:2 glb:000d c:74 abi:IDC_GENPROGS c:4 g::
+abi:NULL r:41,2 glb:000a c:38 abi:NULL r:119,2 glb:0007 c:2 v:27 g:. fld:2 c:74 v:27 g:. fld:1 c:74
+c:2 glb:0000 r:71,2 g:& v:28 c:74 c:2 glb:0001 r:71,2 g:& v:29 c:74 c:2 glb:0001 r:71,2 g:& v:30
+c:74 c:2 glb:0002 r:71,2 g:& v:31 c:74 glb:000a c:74 fn:2 r:140,4 glb:000d c:58 abi:NULL r:4,2 v:17
+c:2 glb:000d r:41,2 glb:000d c:38 abi:NULL c:9 r:379,2 r:262,3
+endfunc
+preamble
+pp:#endif
+endpreamble
+endunit
+end

@@ -1,0 +1,1428 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "read_subindex",
+    "fn_1": "read_app_info",
+    "fn_2": "read_attachment",
+    "fn_3": "read_backtrack",
+    "fn_4": "read_elist",
+    "fn_5": "read_slist",
+    "fn_6": "tag_index",
+    "fn_7": "f_read",
+    "fn_8": "f_write",
+    "fn_9": "fxdone",
+    "fn_10": "fabort",
+    "fn_11": "ccreatef",
+    "fn_12": "cdelmsg",
+    "fn_13": "cfordel",
+    "fn_14": "cformod",
+    "fn_15": "cgetfdft",
+    "fn_16": "cgrpcrt",
+    "fn_17": "cgrpdel",
+    "fn_18": "cgrpfor",
+    "fn_19": "cgrpgrp",
+    "fn_20": "cgrpmodf",
+    "fn_21": "cgrpmodh",
+    "fn_22": "cmkforf",
+    "fn_23": "cmkgrpf",
+    "fn_24": "cmodmsg",
+    "fn_25": "cpyfdet",
+    "fn_26": "crd4apv",
+    "fn_27": "crd4xmt",
+    "fn_28": "crdfmsg",
+    "fn_29": "crdpmsg",
+    "fn_30": "crdsmsg",
+    "fn_31": "crdtinf",
+    "fn_32": "crdtmsg",
+    "fn_33": "crdumsg",
+    "fn_34": "createf",
+    "fn_35": "crsvfbuf",
+    "fn_36": "dlfhook",
+    "fn_37": "dpk2grp",
+    "fn_38": "fdpk2def",
+    "fn_39": "fdpk2dsk",
+    "fn_40": "fdsk2dpk",
+    "fn_41": "findntfy",
+    "fn_42": "getbasinf",
+    "fn_43": "getfdft",
+    "fn_44": "getfms",
+    "fn_45": "iniscan",
+    "fn_46": "mdfhook",
+    "fn_47": "mkforf",
+    "fn_48": "mkgrpf",
+    "fn_49": "ntfyfchg",
+    "fn_50": "nwfhook",
+    "fn_51": "rd4apv",
+    "fn_52": "rd4xmt",
+    "fn_53": "rdfmsg",
+    "fn_54": "rdformsg",
+    "fn_55": "rdparmsg",
+    "fn_56": "rdpmsg",
+    "fn_57": "rdscnmsg",
+    "fn_58": "rdsmsg",
+    "fn_59": "rdthrmsg",
+    "fn_60": "rdtinf",
+    "fn_61": "rdtmsg",
+    "fn_62": "rdumsg",
+    "fn_63": "rdunamsg",
+    "fn_64": "rmvntfy",
+    "fn_65": "rsvfbuf",
+    "fn_66": "fixfdfnam",
+    "fn_67": "channel_path",
+    "fn_68": "next_fordef",
+    "fn_69": "next_forgrp",
+    "fn_70": "parse_echoes",
+    "fn_71": "is_quoted",
+    "fn_72": "skip_quotes",
+    "fn_73": "excerpt",
+    "fn_74": "read_to",
+    "fn_75": "read_from",
+    "fn_76": "set_default_access",
+    "fn_77": "cdelfor",
+    "fn_78": "finish_list",
+    "fn_79": "truncate_list_line",
+    "fn_80": "spin_step",
+    "fn_81": "append_cc"
+  },
+  "globals": {
+    "g_0000": "galmsg_cs_strings",
+    "g_0001": "cs_msgid_buf",
+    "g_0002": "galmsg_cseml_strings",
+    "g_0003": "cs_eml_key",
+    "g_0004": "cs_anno_aid",
+    "g_0005": "cs_anno_cmd",
+    "g_0006": "eml_agent",
+    "g_0007": "eml_slst_fda",
+    "g_0008": "eml_acc_fda",
+    "g_0009": "eml_exp_fda",
+    "g_000a": "arr",
+    "g_000b": "galmsg_csfor_strings",
+    "g_000c": "det",
+    "g_000d": "fidp",
+    "g_000e": "msgidp",
+    "g_000f": "cs_ntfycnt",
+    "g_0010": "cs_for_key",
+    "g_0011": "cs_fmgrapid",
+    "g_0012": "cs_ntfynames",
+    "g_0013": "cs_ntfybits",
+    "g_0014": "for_agent",
+    "g_0015": "for_acc_fda",
+    "g_0016": "for_info_fda",
+    "g_0017": "for_crt_fda",
+    "g_0018": "for_cfgacc_fda",
+    "g_0019": "for_det_fda",
+    "g_001a": "for_thr_fda",
+    "g_001b": "for_iniscn_fda",
+    "g_001c": "for_grp_fda",
+    "g_001d": "for_grpinf_fda",
+    "g_001e": "galmsg_eml_strings",
+    "g_001f": "galmsg_for_strings",
+    "g_0020": "galmsg_forcfg_strings",
+    "g_0021": "crt_fmt",
+    "g_0022": "edt_fmt",
+    "g_0023": "crt_tpl",
+    "g_0024": "edt_tpl_op",
+    "g_0025": "edt_tpl_sy",
+    "g_0026": "chg_fmt",
+    "g_0027": "chg_tog",
+    "g_0028": "chg_buf",
+    "g_0029": "scnown",
+    "g_002a": "scnpool",
+    "g_002b": "galmsg_util_strings",
+    "g_002c": "quoter",
+    "g_002d": "ccadder"
+  },
+  "structs": {
+    "s0": "cseml_acc",
+    "s1": "cseml_slst",
+    "s2": "cseml_exp"
+  },
+  "fields": {
+    "f0": "sysuid"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "selectany",
+      "v32": "crtflg",
+      "v33": "inc_paths"
+    },
+    "addr:100155e0": {
+      "v1": "budget",
+      "v2": "t0"
+    },
+    "addr:10016a70": {
+      "v3": "chktxt"
+    },
+    "addr:10017b50": {
+      "v4": "subidx",
+      "v5": "area",
+      "v6": "err_rsp",
+      "v7": "curcc",
+      "v8": "nextcc"
+    },
+    "addr:10018250": {
+      "v9": "sz",
+      "v10": "CSMAXCC",
+      "v11": "CHNPBUF"
+    },
+    "addr:10018830": {
+      "v12": "maxpfn",
+      "v13": "lrsp"
+    },
+    "addr:100188b0": {
+      "v12": "maxpfn",
+      "v13": "lrsp"
+    },
+    "addr:1001ac90": {
+      "v14": "orig"
+    },
+    "addr:1001acf0": {
+      "v4": "subidx",
+      "v14": "orig"
+    },
+    "addr:1001b150": {
+      "v14": "orig",
+      "v15": "maxlvl"
+    },
+    "preamble_4": {
+      "v16": "slstnm",
+      "v483": "np",
+      "v484": "NOADCC",
+      "v148": "POSTWRT"
+    },
+    "preamble_5": {
+      "v16": "slstnm",
+      "v1": "budget",
+      "v2": "t0"
+    },
+    "addr:1001b430": {
+      "v17": "flgs"
+    },
+    "addr:1001b4a0": {
+      "v18": "keybuf"
+    },
+    "addr:1001b930": {
+      "v19": "expkey",
+      "v20": "ei",
+      "v21": "tail"
+    },
+    "preamble_6": {
+      "v22": "lo",
+      "v23": "hi",
+      "v24": "mid",
+      "v25": "delta"
+    },
+    "addr:1001bd10": {
+      "v24": "mid"
+    },
+    "addr:1001c480": {
+      "v26": "CSNEWEML"
+    },
+    "addr:1001c4d0": {
+      "v17": "flgs"
+    },
+    "addr:1001cab0": {
+      "v27": "CSEKEY",
+      "v28": "CSANNO",
+      "v29": "ANNOAID",
+      "v30": "ANNOCMD"
+    },
+    "preamble_7": {
+      "v0": "selectany",
+      "v31": "msg_scan",
+      "v44": "avail"
+    },
+    "fn_7": {
+      "v34": "finfo",
+      "v35": "ginf",
+      "v36": "thr",
+      "v37": "thread"
+    },
+    "fn_8": {
+      "v38": "cfgacc",
+      "v39": "rowlen",
+      "v40": "newacc",
+      "v41": "srcuid"
+    },
+    "preamble_2": {
+      "v42": "_mm_cvtsi128_si32",
+      "v43": "_mm_cvtsi32_si128",
+      "v261": "SNUKIN",
+      "v174": "FOR2DEL",
+      "v262": "FDELERR",
+      "v263": "FDELCNF",
+      "v144": "OPRMNS",
+      "v320": "vis",
+      "v321": "in_esc",
+      "v462": "SNDSTRT"
+    },
+    "fn_18": {
+      "v34": "finfo"
+    },
+    "fn_22": {
+      "v1": "budget",
+      "v2": "t0",
+      "v34": "finfo"
+    },
+    "preamble_21": {
+      "v45": "maxacc",
+      "v46": "sep2",
+      "v47": "endname"
+    },
+    "preamble_22": {
+      "v32": "crtflg",
+      "v46": "sep2"
+    },
+    "preamble_23": {
+      "v33": "inc_paths"
+    },
+    "preamble_29": {
+      "v48": "CSFKEY",
+      "v49": "FMGRAPID"
+    },
+    "preamble_30": {
+      "v50": "fnm",
+      "v51": "fnm2"
+    },
+    "preamble_32": {
+      "v52": "mrq"
+    },
+    "preamble_33": {
+      "v52": "mrq"
+    },
+    "preamble_34": {
+      "v39": "rowlen"
+    },
+    "preamble_42": {
+      "v53": "fst"
+    },
+    "preamble_48": {
+      "v54": "was_spc"
+    },
+    "preamble_52": {
+      "v39": "rowlen",
+      "v55": "row"
+    },
+    "preamble_54": {
+      "v56": "CPYPG"
+    },
+    "preamble_55": {
+      "v57": "dot"
+    },
+    "preamble_56": {
+      "v58": "FWDPG"
+    },
+    "addr:10007a40": {
+      "v59": "yn",
+      "v60": "ERFHLP",
+      "v61": "ERTHLP",
+      "v62": "NONEWE",
+      "v63": "GNMHLP",
+      "v64": "USING",
+      "v65": "prompt",
+      "v18": "keybuf",
+      "v66": "lim",
+      "v67": "SYSHDR",
+      "v68": "QIKHLP",
+      "v69": "QIKPMT",
+      "v70": "QIKEDT",
+      "v71": "INVNUM"
+    },
+    "addr:10007da0": {
+      "v72": "SUMMSG",
+      "v73": "NOPRNT"
+    },
+    "addr:10007fe0": {
+      "v74": "ENRDCRD",
+      "v75": "NOMSGT"
+    },
+    "addr:100080a0": {
+      "v76": "NOMSGF"
+    },
+    "addr:10008170": {
+      "v77": "OKGONE",
+      "v64": "USING"
+    },
+    "addr:10008400": {
+      "v78": "CFNOAC",
+      "v79": "CFNCRD"
+    },
+    "addr:10008630": {
+      "v77": "OKGONE",
+      "v64": "USING"
+    },
+    "addr:10008790": {
+      "v64": "USING",
+      "v78": "CFNOAC",
+      "v79": "CFNCRD"
+    },
+    "addr:10008820": {
+      "v64": "USING"
+    },
+    "addr:100088e0": {
+      "v80": "DLNOW",
+      "v81": "ATTCRD",
+      "v82": "ATTNAP",
+      "v83": "FBNODL",
+      "v84": "ATTNF"
+    },
+    "addr:10008a00": {
+      "v85": "EXITHR"
+    },
+    "addr:10008e10": {
+      "v86": "MISMSG",
+      "v74": "ENRDCRD",
+      "v75": "NOMSGT"
+    },
+    "addr:10008ed0": {
+      "v63": "GNMHLP"
+    },
+    "addr:10008f90": {
+      "v69": "QIKPMT",
+      "v68": "QIKHLP"
+    },
+    "addr:100095c0": {
+      "v64": "USING"
+    },
+    "addr:100097b0": {
+      "v74": "ENRDCRD",
+      "v87": "SCNOMO"
+    },
+    "addr:10009bb0": {
+      "v74": "ENRDCRD",
+      "v87": "SCNOMO"
+    },
+    "addr:10009e00": {
+      "v88": "THREND",
+      "v89": "SCNENDX",
+      "v90": "SCNEND",
+      "v74": "ENRDCRD"
+    },
+    "addr:1000a090": {
+      "v91": "THRBGN",
+      "v92": "SCNBEGX",
+      "v93": "SCNBEG",
+      "v74": "ENRDCRD"
+    },
+    "addr:1000a290": {
+      "v72": "SUMMSG"
+    },
+    "addr:1000a470": {
+      "v94": "APVCNF",
+      "v64": "USING",
+      "v95": "WHOFWD",
+      "v96": "WHOCPY",
+      "v97": "XMPCNF",
+      "v98": "UXMCNF",
+      "v99": "GONUM"
+    },
+    "addr:1000a660": {
+      "v100": "EINFO",
+      "v101": "NWRTCRD",
+      "v102": "NWRTACC",
+      "v103": "EWRTTO"
+    },
+    "addr:1000a6d0": {
+      "v104": "FWDOFF",
+      "v105": "CFWEXP",
+      "v106": "EFWEXP",
+      "v107": "NOAFWD",
+      "v108": "FWDON"
+    },
+    "addr:1000a760": {
+      "v64": "USING",
+      "v95": "WHOFWD",
+      "v96": "WHOCPY",
+      "v109": "FBPHLP",
+      "v85": "EXITHR",
+      "v99": "GONUM"
+    },
+    "addr:1000a8e0": {
+      "v85": "EXITHR",
+      "v99": "GONUM",
+      "v109": "FBPHLP"
+    },
+    "addr:1000a9b0": {
+      "v103": "EWRTTO",
+      "v110": "ESLAVL",
+      "v111": "WELST",
+      "v112": "NOSUCH",
+      "v113": "NOWACC",
+      "v114": "NOWCRD"
+    },
+    "addr:1000e390": {
+      "v115": "QIKHDR",
+      "v116": "QIKENT"
+    },
+    "addr:1000e5a0": {
+      "v79": "CFNCRD"
+    },
+    "addr:1000e700": {
+      "v79": "CFNCRD",
+      "v117": "RPLAFW"
+    },
+    "addr:1000e8c0": {
+      "v118": "SYSADR"
+    },
+    "addr:1000e950": {
+      "v73": "NOPRNT",
+      "v119": "FNRDCRD"
+    },
+    "addr:1000e980": {
+      "v113": "NOWACC",
+      "v114": "NOWCRD"
+    },
+    "addr:1000eb70": {
+      "v120": "WELTLR"
+    },
+    "addr:1000eb90": {
+      "v111": "WELST"
+    },
+    "preamble_1": {
+      "v121": "CNOTIL",
+      "v122": "CFGACCM",
+      "v123": "LOSTACC",
+      "v318": "ENDOFL"
+    },
+    "addr:1000ebb0": {
+      "v124": "ABOLST",
+      "v125": "FMAINM",
+      "v126": "FMAINS",
+      "v127": "FINFO",
+      "v128": "FSCAN",
+      "v129": "FDSCAN",
+      "v130": "FTSCAN",
+      "v131": "FTDSCN",
+      "v132": "FREAD",
+      "v133": "FAREAD",
+      "v134": "FTREAD",
+      "v135": "FOREAD",
+      "v136": "FOPRDA",
+      "v137": "FOPRDX",
+      "v138": "FOPRDU",
+      "v139": "FINDM",
+      "v140": "FINDS",
+      "v141": "FOPMNU",
+      "v142": "FOPMNS",
+      "v143": "OPRMNU",
+      "v144": "OPRMNS",
+      "v145": "ALOFNOW",
+      "v146": "ABOSRCH",
+      "v147": "WHO2CC",
+      "v148": "POSTWRT",
+      "v149": "NAMATT",
+      "v150": "SRCHMNU",
+      "v151": "LSTWHAT",
+      "v152": "QSCFGM",
+      "v153": "OTADF",
+      "v154": "OTRMF",
+      "v155": "OTKWDS",
+      "v156": "OTNMSG",
+      "v157": "OTATONL",
+      "v158": "OT2UONL",
+      "v159": "OTFUONL",
+      "v160": "OTSMSG",
+      "v161": "QCADD",
+      "v162": "QCDEL",
+      "v163": "QSKWDS",
+      "v164": "QSNMSG",
+      "v165": "QSATONL",
+      "v166": "QS2UONL",
+      "v167": "QSFUONL",
+      "v168": "QSSMSG",
+      "v169": "FCRTNAM",
+      "v170": "CRTFORM",
+      "v171": "EDTFMNU",
+      "v172": "FCRTABT",
+      "v173": "FEDTABT",
+      "v174": "FOR2DEL",
+      "v175": "CNFDEL",
+      "v176": "EDECHO",
+      "v177": "ECH2ADD",
+      "v178": "ECH2DEL",
+      "v179": "FSDCHG",
+      "v122": "CFGACCM",
+      "v180": "UID2SET",
+      "v181": "FORUID",
+      "v182": "FSETACH",
+      "v183": "SSETACH",
+      "v184": "UCPYSRC",
+      "v185": "UCPDST",
+      "v186": "UCPDST2",
+      "v187": "SETDFAC",
+      "v188": "MODLOC",
+      "v99": "GONUM",
+      "v80": "DLNOW",
+      "v189": "USEQUO",
+      "v95": "WHOFWD",
+      "v96": "WHOCPY",
+      "v190": "CMTPMT",
+      "v191": "STARTF",
+      "v192": "STARTN",
+      "v193": "FORMTO",
+      "v194": "FORETO",
+      "v195": "FSCEND",
+      "v196": "FSCBEG",
+      "v197": "FSCENDX",
+      "v198": "FSCBEGX",
+      "v199": "FAUTH",
+      "v200": "THRFBP",
+      "v201": "LISTYP",
+      "v202": "STRTLST",
+      "v203": "MODWHT",
+      "v204": "DELMSN",
+      "v205": "WHATFOR",
+      "v63": "GNMHLP",
+      "v206": "NOCURM",
+      "v64": "USING",
+      "v207": "NSUCHM",
+      "v208": "FORHUH",
+      "v209": "RTSHLP",
+      "v210": "NONEWF",
+      "v211": "FSCHLP",
+      "v109": "FBPHLP",
+      "v212": "FAUTHLP",
+      "v94": "APVCNF",
+      "v97": "XMPCNF",
+      "v98": "UXMCNF",
+      "v213": "FOPRDH",
+      "v214": "NOSCNOW",
+      "v215": "NOQSF",
+      "v216": "FNDMHLP",
+      "v121": "CNOTIL",
+      "v217": "OTSHLP",
+      "v218": "wrd",
+      "v219": "OTLFUL",
+      "v220": "FNXST",
+      "v221": "OTFNINL",
+      "v222": "OTNMSGH",
+      "v223": "YORN",
+      "v224": "OTATONH",
+      "v225": "OT2UONH",
+      "v226": "OTFUONH",
+      "v227": "OTSMSGH",
+      "v228": "kw",
+      "v229": "OTKWDSH",
+      "v230": "LISTNG",
+      "v231": "LTPHLP",
+      "v232": "RTLHLP",
+      "v233": "LSTNHD",
+      "v234": "QSCHLP",
+      "v235": "QCDERR",
+      "v236": "QSNMSGH",
+      "v237": "QSATONH",
+      "v238": "QS2UONH",
+      "v239": "QSFUONH",
+      "v240": "QSSMSGH",
+      "v241": "QCKWDH",
+      "v242": "FOPMHLP",
+      "v243": "OPMHLP",
+      "v244": "FNMXST",
+      "v245": "INVFNM",
+      "v246": "CRTFHLP",
+      "v247": "ECHOMEM",
+      "v248": "NOECH2D",
+      "v249": "INVECHO",
+      "v250": "INVECHN",
+      "v251": "DFNXST",
+      "v252": "CANTDC",
+      "v253": "CANTDDF",
+      "v254": "CANTDL",
+      "v255": "FCFGACH",
+      "v256": "MODLOCH",
+      "v123": "LOSTACC",
+      "v257": "BADKYN",
+      "v258": "CURLVL",
+      "v259": "UCPYHLP",
+      "v260": "UIDNFND"
+    },
+    "addr:1000ec30": {
+      "v127": "FINFO",
+      "v145": "ALOFNOW",
+      "v264": "CRFSDN",
+      "v265": "EDFSDN2"
+    },
+    "addr:1000ec80": {
+      "v99": "GONUM",
+      "v80": "DLNOW",
+      "v189": "USEQUO",
+      "v95": "WHOFWD",
+      "v266": "RAFABT",
+      "v96": "WHOCPY",
+      "v190": "CMTPMT",
+      "v191": "STARTF",
+      "v192": "STARTN",
+      "v193": "FORMTO",
+      "v194": "FORETO",
+      "v128": "FSCAN",
+      "v129": "FDSCAN",
+      "v130": "FTSCAN",
+      "v131": "FTDSCN",
+      "v195": "FSCEND",
+      "v196": "FSCBEG",
+      "v197": "FSCENDX",
+      "v198": "FSCBEGX",
+      "v132": "FREAD",
+      "v133": "FAREAD",
+      "v134": "FTREAD",
+      "v135": "FOREAD",
+      "v199": "FAUTH",
+      "v136": "FOPRDA",
+      "v137": "FOPRDX",
+      "v138": "FOPRDU",
+      "v200": "THRFBP",
+      "v201": "LISTYP",
+      "v202": "STRTLST",
+      "v175": "CNFDEL",
+      "v148": "POSTWRT",
+      "v149": "NAMATT",
+      "v147": "WHO2CC",
+      "v179": "FSDCHG"
+    },
+    "addr:1000ed30": {
+      "v9": "sz",
+      "v267": "CRFSDA",
+      "v264": "CRFSDN",
+      "v268": "NOMEM"
+    },
+    "addr:1000edf0": {
+      "v64": "USING",
+      "v269": "NMODHDR",
+      "v99": "GONUM",
+      "v208": "FORHUH"
+    },
+    "addr:1000ee30": {
+      "v270": "FCRTCNF",
+      "v271": "DUPFNM",
+      "v272": "NMEMFOR",
+      "v273": "NOFIDS",
+      "v274": "FOR2MNY",
+      "v275": "FIL2MNY",
+      "v276": "FCRTERR",
+      "v144": "OPRMNS"
+    },
+    "addr:1000eeb0": {
+      "v277": "FEDTCNF",
+      "v271": "DUPFNM",
+      "v278": "FEDTERR",
+      "v144": "OPRMNS",
+      "v142": "FOPMNS"
+    },
+    "addr:1000ef70": {
+      "v192": "STARTN",
+      "v191": "STARTF",
+      "v119": "FNRDCRD",
+      "v279": "NOFMSG",
+      "v280": "READERR"
+    },
+    "addr:1000efb0": {
+      "v123": "LOSTACC"
+    },
+    "addr:1000f330": {
+      "v281": "s_chgadl",
+      "v282": "s_chgatt",
+      "v283": "s_chgmsg",
+      "v284": "s_ccr",
+      "v127": "FINFO",
+      "v285": "INFFLM",
+      "v286": "INFFUL",
+      "v287": "FHLPTRL",
+      "v125": "FMAINM"
+    },
+    "addr:1000f850": {
+      "v64": "USING",
+      "v207": "NSUCHM",
+      "v77": "OKGONE",
+      "v288": "DELERR"
+    },
+    "addr:1000fd00": {
+      "v268": "NOMEM"
+    },
+    "addr:1000fe20": {
+      "v289": "EDHLPABT"
+    },
+    "addr:10010060": {
+      "v290": "UNOWOP",
+      "v291": "UNEWAC",
+      "v292": "SNOTIFD"
+    },
+    "addr:10010200": {
+      "v78": "CFNOAC",
+      "v79": "CFNCRD",
+      "v293": "COPYERR"
+    },
+    "addr:10010300": {
+      "v294": "NOBLFNM",
+      "v169": "FCRTNAM",
+      "v170": "CRTFORM",
+      "v172": "FCRTABT",
+      "v144": "OPRMNS"
+    },
+    "addr:10010540": {
+      "v77": "OKGONE",
+      "v64": "USING",
+      "v288": "DELERR"
+    },
+    "addr:10010720": {
+      "v295": "FDEDABT",
+      "v171": "EDTFMNU"
+    },
+    "addr:10010740": {
+      "v296": "crdat"
+    },
+    "addr:10010a90": {
+      "v64": "USING",
+      "v78": "CFNOAC",
+      "v79": "CFNCRD",
+      "v297": "FWDERR"
+    },
+    "addr:10010ad0": {
+      "v298": "SCANAP"
+    },
+    "addr:10010b30": {
+      "v298": "SCANAP"
+    },
+    "addr:10010c80": {
+      "v298": "SCANAP"
+    },
+    "addr:10010d50": {
+      "v299": "FLSTLR"
+    },
+    "addr:10010dc0": {
+      "v300": "FLSTLIN"
+    },
+    "addr:10010ea0": {
+      "v64": "USING",
+      "v301": "SENTOK",
+      "v302": "MODERR"
+    },
+    "addr:10010ef0": {
+      "v303": "MARKERR",
+      "v82": "ATTNAP",
+      "v80": "DLNOW",
+      "v81": "ATTCRD",
+      "v83": "FBNODL",
+      "v84": "ATTNF"
+    },
+    "addr:10010f80": {
+      "v85": "EXITHR"
+    },
+    "addr:10011000": {
+      "v267": "CRFSDA"
+    },
+    "addr:100110c0": {
+      "v171": "EDTFMNU"
+    },
+    "addr:10011110": {
+      "v269": "NMODHDR",
+      "v207": "NSUCHM",
+      "v280": "READERR"
+    },
+    "addr:10011180": {
+      "v304": "FSMAINS",
+      "v305": "FOMAINS",
+      "v306": "FTMAINS",
+      "v126": "FMAINS",
+      "v307": "FSMAINM",
+      "v308": "FOMAINM",
+      "v309": "FTMAINM",
+      "v125": "FMAINM"
+    },
+    "addr:100111d0": {
+      "v136": "FOPRDA",
+      "v138": "FOPRDU",
+      "v137": "FOPRDX"
+    },
+    "addr:10011250": {
+      "v134": "FTREAD",
+      "v135": "FOREAD",
+      "v133": "FAREAD",
+      "v132": "FREAD"
+    },
+    "addr:10011340": {
+      "v119": "FNRDCRD",
+      "v279": "NOFMSG",
+      "v310": "SUOMGON",
+      "v311": "QSOMGON",
+      "v312": "OTOMGON",
+      "v280": "READERR",
+      "v86": "MISMSG"
+    },
+    "addr:10011430": {
+      "v131": "FTDSCN",
+      "v130": "FTSCAN",
+      "v129": "FDSCAN",
+      "v128": "FSCAN"
+    },
+    "addr:100114b0": {
+      "v85": "EXITHR",
+      "v208": "FORHUH"
+    },
+    "addr:10011720": {
+      "v85": "EXITHR"
+    },
+    "addr:100119e0": {
+      "v85": "EXITHR"
+    },
+    "addr:10011a40": {
+      "v313": "FORTLC"
+    },
+    "addr:10011d30": {
+      "v230": "LISTNG"
+    },
+    "addr:10011df0": {
+      "v314": "NOECHOS",
+      "v315": "ECHOES",
+      "v316": "ECHOLST"
+    },
+    "addr:10011e80": {
+      "v317": "FLSTHDR"
+    },
+    "addr:100121c0": {
+      "v303": "MARKERR",
+      "v318": "ENDOFL"
+    },
+    "addr:10012620": {
+      "v124": "ABOLST"
+    },
+    "addr:10012870": {
+      "v64": "USING",
+      "v301": "SENTOK",
+      "v302": "MODERR"
+    },
+    "addr:10012b70": {
+      "v119": "FNRDCRD",
+      "v319": "FSCNOM",
+      "v280": "READERR",
+      "v195": "FSCEND",
+      "v197": "FSCENDX"
+    },
+    "addr:10012eb0": {
+      "v119": "FNRDCRD",
+      "v319": "FSCNOM",
+      "v280": "READERR",
+      "v196": "FSCBEG",
+      "v198": "FSCBEGX"
+    },
+    "addr:10013120": {
+      "v322": "SUMLST",
+      "v323": "BRFLST"
+    },
+    "addr:10013280": {
+      "v88": "THREND",
+      "v324": "QSCMPL",
+      "v325": "EOSRCH",
+      "v197": "FSCENDX",
+      "v195": "FSCEND",
+      "v119": "FNRDCRD",
+      "v280": "READERR"
+    },
+    "addr:100133f0": {
+      "v326": "OTSLST"
+    },
+    "addr:100139c0": {
+      "v91": "THRBGN",
+      "v198": "FSCBEGX",
+      "v196": "FSCBEG",
+      "v119": "FNRDCRD",
+      "v280": "READERR"
+    },
+    "addr:10013a20": {
+      "v327": "EOSCAN"
+    },
+    "addr:10013ac0": {
+      "v126": "FMAINS"
+    },
+    "addr:10013fe0": {
+      "v72": "SUMMSG"
+    },
+    "addr:10014010": {
+      "v328": "SCANNG"
+    },
+    "addr:100142a0": {
+      "v329": "FORDSP2",
+      "v9": "sz",
+      "v330": "EDFSDA2",
+      "v265": "EDFSDN2",
+      "v268": "NOMEM",
+      "v179": "FSDCHG",
+      "v176": "EDECHO",
+      "v331": "EDTFHLP",
+      "v332": "EDFCFL",
+      "v121": "CNOTIL"
+    },
+    "addr:10014530": {
+      "v125": "FMAINM",
+      "v333": "FHLPHDR",
+      "v334": "FNOWRT",
+      "v335": "FNOCRD",
+      "v194": "FORETO",
+      "v193": "FORMTO",
+      "v139": "FINDM",
+      "v121": "CNOTIL",
+      "v205": "WHATFOR",
+      "v336": "MODWRN",
+      "v203": "MODWHT",
+      "v204": "DELMSN",
+      "v298": "SCANAP",
+      "v143": "OPRMNU",
+      "v141": "FOPMNU"
+    },
+    "addr:100145f0": {
+      "v337": "FTEHLP",
+      "v338": "FTMHLP",
+      "v112": "NOSUCH",
+      "v334": "FNOWRT",
+      "v335": "FNOCRD"
+    },
+    "addr:10014710": {
+      "v339": "fop",
+      "v121": "CNOTIL",
+      "v183": "SSETACH",
+      "v182": "FSETACH",
+      "v123": "LOSTACC",
+      "v340": "NOACROOM",
+      "v40": "newacc",
+      "v341": "DFTSOV",
+      "v342": "RMNSYS2",
+      "v343": "BAKDFT",
+      "v344": "MXNLOVN",
+      "v345": "SETACERR",
+      "v144": "OPRMNS",
+      "v142": "FOPMNS"
+    },
+    "addr:100147d0": {
+      "v346": "RNOTAVL",
+      "v334": "FNOWRT",
+      "v335": "FNOCRD",
+      "v347": "UIDGON",
+      "v113": "NOWACC",
+      "v114": "NOWCRD",
+      "v199": "FAUTH",
+      "v208": "FORHUH",
+      "v200": "THRFBP",
+      "v99": "GONUM",
+      "v348": "FRDHLP"
+    },
+    "addr:10014940": {
+      "v127": "FINFO"
+    },
+    "addr:10014970": {
+      "v218": "wrd",
+      "v349": "plus_all",
+      "v350": "QSLFUL",
+      "v152": "QSCFGM",
+      "v220": "FNXST"
+    },
+    "addr:10014b10": {
+      "v208": "FORHUH"
+    },
+    "addr:10014b50": {
+      "v215": "NOQSF",
+      "v328": "SCANNG"
+    },
+    "addr:10015000": {
+      "v233": "LSTNHD"
+    },
+    "addr:10015040": {
+      "v351": "NCFLST",
+      "v79": "CFNCRD",
+      "v78": "CFNOAC",
+      "v352": "CFNSUCH",
+      "v353": "CFNUPL"
+    },
+    "addr:100152b0": {
+      "v351": "NCFLST",
+      "v79": "CFNCRD",
+      "v78": "CFNOAC",
+      "v352": "CFNSUCH",
+      "v353": "CFNUPL"
+    },
+    "addr:10015350": {
+      "v73": "NOPRNT",
+      "v119": "FNRDCRD",
+      "v280": "READERR"
+    },
+    "addr:10015490": {
+      "v354": "OTVWF"
+    },
+    "addr:10015580": {
+      "v355": "QUICKC",
+      "v356": "QSFLST"
+    },
+    "addr:100155c0": {
+      "v357": "buflen",
+      "v358": "abvlen",
+      "v359": "blwlen",
+      "v360": "orig_txtlen",
+      "v44": "avail"
+    },
+    "addr:1001dff0": {
+      "v361": "ALWCPY",
+      "v362": "ABVCMT",
+      "v363": "BLWCMT",
+      "v364": "NSCNPOOL"
+    },
+    "addr:1001e120": {
+      "v361": "ALWCPY",
+      "v362": "ABVCMT",
+      "v363": "BLWCMT",
+      "v364": "NSCNPOOL"
+    },
+    "addr:1001e270": {
+      "v365": "RRGPG"
+    },
+    "addr:1001e3a0": {
+      "v366": "ETOUPG",
+      "v367": "FTOUPG"
+    },
+    "addr:10003a90": {
+      "v9": "sz",
+      "v368": "CB4HDR",
+      "v369": "TAGKEY",
+      "v370": "MSGATR",
+      "v371": "CCMAX"
+    },
+    "addr:100039c0": {
+      "v372": "EMAINS",
+      "v373": "EMAINM",
+      "v374": "LSPECFS",
+      "v375": "LSPECFN",
+      "v376": "SPECFS",
+      "v377": "SPECFN",
+      "v126": "FMAINS",
+      "v125": "FMAINM",
+      "v140": "FINDS",
+      "v139": "FINDM",
+      "v142": "FOPMNS",
+      "v141": "FOPMNU",
+      "v144": "OPRMNS",
+      "v143": "OPRMNU",
+      "v378": "LONRDN",
+      "v379": "L2EDPMT",
+      "v380": "ACCLVK",
+      "v381": "SYSENT",
+      "v69": "QIKPMT",
+      "v382": "ENTFWD",
+      "v383": "NEMPRF",
+      "v384": "FMTPRF",
+      "v385": "RMDPRF",
+      "v386": "QUOPRF",
+      "v387": "CARPRF",
+      "v388": "CMTPRF",
+      "v389": "ERTFQN",
+      "v390": "ERTFQL",
+      "v391": "ERFQF",
+      "v392": "ESCAN",
+      "v99": "GONUM",
+      "v393": "ERDTO",
+      "v394": "ERDFR",
+      "v395": "ERDPAR",
+      "v189": "USEQUO",
+      "v95": "WHOFWD",
+      "v266": "RAFABT",
+      "v96": "WHOCPY",
+      "v190": "CMTPMT",
+      "v90": "SCNEND",
+      "v93": "SCNBEG",
+      "v89": "SCNENDX",
+      "v92": "SCNBEGX",
+      "v103": "EWRTTO",
+      "v147": "WHO2CC",
+      "v203": "MODWHT",
+      "v204": "DELMSN",
+      "v191": "STARTF",
+      "v192": "STARTN",
+      "v193": "FORMTO",
+      "v194": "FORETO",
+      "v128": "FSCAN",
+      "v129": "FDSCAN",
+      "v130": "FTSCAN",
+      "v131": "FTDSCN",
+      "v195": "FSCEND",
+      "v196": "FSCBEG",
+      "v197": "FSCENDX",
+      "v198": "FSCBEGX",
+      "v396": "EFREAD",
+      "v397": "EFOREAD",
+      "v132": "FREAD",
+      "v133": "FAREAD",
+      "v134": "FTREAD",
+      "v135": "FOREAD",
+      "v199": "FAUTH",
+      "v136": "FOPRDA",
+      "v137": "FOPRDX",
+      "v138": "FOPRDU",
+      "v200": "THRFBP",
+      "v153": "OTADF",
+      "v154": "OTRMF",
+      "v155": "OTKWDS",
+      "v156": "OTNMSG",
+      "v157": "OTATONL",
+      "v158": "OT2UONL",
+      "v159": "OTFUONL",
+      "v160": "OTSMSG",
+      "v151": "LSTWHAT",
+      "v201": "LISTYP",
+      "v202": "STRTLST",
+      "v161": "QCADD",
+      "v162": "QCDEL",
+      "v163": "QSKWDS",
+      "v164": "QSNMSG",
+      "v165": "QSATONL",
+      "v166": "QS2UONL",
+      "v167": "QSFUONL",
+      "v168": "QSSMSG",
+      "v205": "WHATFOR",
+      "v179": "FSDCHG",
+      "v169": "FCRTNAM",
+      "v176": "EDECHO",
+      "v177": "ECH2ADD",
+      "v178": "ECH2DEL",
+      "v174": "FOR2DEL",
+      "v187": "SETDFAC",
+      "v180": "UID2SET",
+      "v181": "FORUID",
+      "v182": "FSETACH",
+      "v183": "SSETACH",
+      "v184": "UCPYSRC",
+      "v185": "UCPDST",
+      "v186": "UCPDST2",
+      "v150": "SRCHMNU",
+      "v152": "QSCFGM",
+      "v170": "CRTFORM",
+      "v171": "EDTFMNU",
+      "v175": "CNFDEL",
+      "v122": "CFGACCM",
+      "v188": "MODLOC",
+      "v148": "POSTWRT",
+      "v149": "NAMATT",
+      "v398": "NAMATN",
+      "v80": "DLNOW",
+      "v399": "ATTNOT",
+      "v70": "QIKEDT",
+      "v400": "SETPRF"
+    },
+    "addr:10004550": {
+      "v121": "CNOTIL",
+      "v148": "POSTWRT",
+      "v401": "DETING",
+      "v147": "WHO2CC",
+      "v402": "PWHHDR",
+      "v403": "PWAHLP",
+      "v404": "PWRHLP",
+      "v405": "PWPHLP",
+      "v406": "PWCHLP",
+      "v407": "PWHTLR"
+    },
+    "addr:10002e00": {
+      "v50": "fnm",
+      "v149": "NAMATT",
+      "v408": "NUPLD",
+      "v148": "POSTWRT"
+    },
+    "addr:100020d0": {
+      "v409": "clen"
+    },
+    "addr:10003050": {
+      "v410": "CPYATT"
+    },
+    "addr:10005500": {
+      "v410": "CPYATT",
+      "v411": "DSTSTRT",
+      "v412": "CCSTART",
+      "v413": "FILAVL",
+      "v414": "FILNVL",
+      "v415": "DISTOK",
+      "v292": "SNOTIFD",
+      "v416": "CCNOCRD",
+      "v417": "SENDERR"
+    },
+    "addr:10001a30": {
+      "v418": "FWDCAP",
+      "v419": "FWDCNA",
+      "v420": "CPYCNF",
+      "v292": "SNOTIFD"
+    },
+    "addr:10002f80": {
+      "v418": "FWDCAP",
+      "v419": "FWDCNA",
+      "v421": "FWDCNF",
+      "v292": "SNOTIFD"
+    },
+    "addr:10002950": {
+      "v422": "dl",
+      "v423": "DLAGON",
+      "v424": "DLAFOR",
+      "v425": "DLAFRM",
+      "v426": "DLATO",
+      "v427": "DLADEL",
+      "v428": "DLAFGON",
+      "v429": "DLACRD"
+    },
+    "addr:10002160": {
+      "v430": "pfx",
+      "v431": "pfxl",
+      "v432": "lnlen",
+      "v433": "textlen",
+      "v434": "linelen"
+    },
+    "addr:10004cb0": {
+      "v435": "rpl",
+      "v436": "hist",
+      "v437": "forstr",
+      "v438": "exrrr",
+      "v439": "attached",
+      "v440": "hdrfor"
+    },
+    "addr:10001140": {
+      "v441": "rem"
+    },
+    "addr:10001420": {
+      "v442": "wrt",
+      "v101": "NWRTCRD",
+      "v102": "NWRTACC",
+      "v443": "CFHLP",
+      "v444": "ep",
+      "v445": "WEXHLP",
+      "v446": "CFHLP2"
+    },
+    "addr:10001760": {
+      "v145": "ALOFNOW"
+    },
+    "addr:10001990": {
+      "v14": "orig"
+    },
+    "addr:10001a80": {
+      "v447": "CMTNOW",
+      "v190": "CMTPMT"
+    },
+    "addr:10001c30": {
+      "v448": "cr"
+    },
+    "addr:10002500": {
+      "v449": "WABORT",
+      "v148": "POSTWRT"
+    },
+    "addr:100027e0": {
+      "v450": "sav_num",
+      "v451": "sav_ptr",
+      "v452": "mu"
+    },
+    "addr:10002a60": {
+      "v453": "initial_tag",
+      "v454": "NDLACC",
+      "v455": "NDLCRD",
+      "v456": "NDLFIL"
+    },
+    "addr:10003000": {
+      "v457": "q2"
+    },
+    "addr:10003c10": {
+      "v449": "WABORT"
+    },
+    "addr:10003c80": {
+      "v458": "MUCH2P",
+      "v459": "RAUNCH",
+      "v460": "PFNMSG"
+    },
+    "addr:10003fa0": {
+      "v223": "YORN",
+      "v190": "CMTPMT"
+    },
+    "addr:10004040": {
+      "v461": "DLHDR",
+      "v223": "YORN"
+    },
+    "preamble_3": {
+      "v417": "SENDERR",
+      "v463": "SENDTLR",
+      "v464": "AUTOLOF",
+      "v465": "ALOFFAST"
+    },
+    "addr:100042c0": {
+      "v466": "PWHDR",
+      "v467": "PWDET",
+      "v468": "PWATT",
+      "v469": "PWCRR",
+      "v470": "PWRRR",
+      "v471": "PWCHP",
+      "v472": "PWRHP",
+      "v473": "PWCPY",
+      "v474": "PWNLC",
+      "v475": "PWYLC",
+      "v476": "PWMOD",
+      "v148": "POSTWRT"
+    },
+    "addr:10004400": {
+      "v477": "ALOFABT"
+    },
+    "addr:10004460": {
+      "v478": "nm",
+      "v479": "NOBLANK",
+      "v149": "NAMATT",
+      "v148": "POSTWRT",
+      "v480": "ATNMHLP",
+      "v481": "INVANM"
+    },
+    "addr:10004b50": {
+      "v482": "QUOUSD",
+      "v346": "RNOTAVL"
+    },
+    "addr:10004f60": {
+      "v59": "yn",
+      "v223": "YORN",
+      "v189": "USEQUO"
+    },
+    "addr:10004fc0": {
+      "v485": "NOCCLST",
+      "v486": "CCLIST",
+      "v148": "POSTWRT",
+      "v487": "CCDONE",
+      "v147": "WHO2CC",
+      "v112": "NOSUCH",
+      "v113": "NOWACC",
+      "v114": "NOWCRD"
+    },
+    "addr:10005380": {
+      "v413": "FILAVL",
+      "v414": "FILNVL",
+      "v301": "SENTOK",
+      "v292": "SNOTIFD"
+    },
+    "addr:10005440": {
+      "v442": "wrt",
+      "v101": "NWRTCRD",
+      "v102": "NWRTACC",
+      "v488": "WEHELP",
+      "v444": "ep",
+      "v445": "WEXHLP",
+      "v489": "WEHLP2"
+    }
+  },
+  "labels": {
+    "addr:10016a70": {
+      "L0": "err_32768"
+    },
+    "addr:10007a40": {
+      "L1": "check_mode",
+      "L2": "next_cmd"
+    },
+    "addr:1000ebb0": {
+      "L1": "check_mode",
+      "L3": "check_cycle",
+      "L4": "return_main",
+      "L5": "do_listyp",
+      "L2": "next_cmd"
+    },
+    "addr:100142a0": {
+      "L6": "no_memory"
+    },
+    "addr:100027e0": {
+      "L7": "conflict"
+    },
+    "preamble_4": {
+      "L8": "nomem_cc"
+    }
+  }
+}

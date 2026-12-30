@@ -1,0 +1,1010 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 6cf5861cac3b0f1c651b9599c929e409754c9baf62d4c40980a853f2adea32f6
+min_engine_version byo-replay>=1.1.0
+unit galpop3.c
+preamble
+pp:#include%20"galpop3_int.h" g:struct abi:module glb:0000 g:= g:{ str:3 g:, abi:NULL g:,
+abi:pop3inp g:, abi:pop3sts g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:,
+abi:pop3fin g:} g:; g:static abi:HMCVFILE glb:0001 g:; g:static g:int glb:0002 g:; g:static g:int
+glb:0003 g:; g:static abi:GBOOL glb:0004 g:; g:static abi:GBOOL glb:0005 g:; g:static g:unsigned
+g:int glb:0006 g:; g:static g:char glb:0007 g:[ abi:GCMAXPTH g:] g:; g:static g:unsigned g:int
+glb:0008 g:; g:static g:char g:* glb:0009 g:; g:static g:int glb:000a g:; g:static abi:GBOOL
+glb:000b g:; g:static abi:GBOOL glb:000c g:; g:static g:int glb:000d g:; g:static g:int glb:000e g:;
+g:static g:long glb:000f g:; abi:GBOOL abi:pop3log g:; g:char g:* abi:pop3lnam g:; abi:GBOOL
+abi:pop3newm g:; g:struct g:{ g:char g:* fld:0 g:; g:int fld:1 g:; g:} glb:0010 g:; g:static
+g:__forceinline g:void fn:0 g:( g:void g:) g:; g:static g:void fn:1 g:( g:int v:0 g:, g:int
+abi:msgid g:) g:; g:static g:__forceinline g:void fn:2 g:( g:void g:) g:; g:static g:__forceinline
+g:void fn:3 g:( g:void g:) g:; g:static g:__forceinline g:const g:char g:* fn:4 g:( g:const g:char
+g:* abi:arg g:) g:; g:static g:__forceinline g:void fn:5 g:( g:const g:char g:* abi:userid g:) g:;
+g:static g:__forceinline g:void fn:6 g:( g:const g:char g:* abi:userid g:) g:; g:static
+g:__forceinline g:void fn:7 g:( g:const g:char g:* abi:userid g:) g:; g:static g:__forceinline
+g:void fn:8 g:( g:const g:char g:* abi:userid g:) g:; g:static g:__forceinline g:void fn:9 g:(
+g:const g:char g:* abi:userid g:) g:; g:static g:__forceinline g:void fn:10 g:( g:const g:char g:*
+abi:userid g:) g:;
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:11 g:( g:void g:) g:{ g:if g:( g:* abi:prfbuf g:!= imm:3:u8:char
+g:) g:{ abi:stpans g:( abi:prfbuf g:) g:; abi:logpop3 g:( abi:prfbuf g:, imm:3d:u8:dec g:) g:;
+abi:outprf g:( abi:usrnum g:) g:; abi:clrprf g:( g:) g:; g:} g:}
+endpreamble
+func addr:10001980 addr 10001980 ghidra_tokens_sha256 37dccc6d073960b0
+abi:GBOOL abi:pop3inp r:2,4 c:168 r:805,3
+endfunc
+func addr:10002390 addr 10002390 ghidra_tokens_sha256 733e51048047882a
+c:3 abi:pop3sts r:2,4 abi:setmbk c:2 glb:0001 r:72,2 abi:clrprf r:262,3 r:84,2 abi:status c:90
+r:415,2 r:444,3 abi:usrptr g:-> abi:state c:90 imm:46:u8:dec g:|| abi:usrptr g:-> abi:state c:90
+c:361 r:4,2 abi:sktcnc c:2 c:185 r:244,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:socket r:72,2 abi:btuinj c:2 abi:usrnum c:166 imm:5fe:u8:hex r:535,3 r:191,2 abi:prgfin c:2
+c:408 c:390 r:535,3 r:191,2 r:84,2 abi:status c:184 imm:5fe:u8:hex r:4,2 c:516 r:191,2 r:84,2
+glb:0006 g:> c:185 g:&& r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:ticker r:184,4
+r:84,2 c:2 g:unsigned r:410,3 abi:btuTicker c:2 r:476,2 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:ticker c:4 g:> glb:0006 r:4,2 abi:prgfin c:2 abi:POP3TMOT c:4 r:83,3
+glb:0005 r:4,2 abi:pop3aud c:2 str:52fc c:166 str:52d8 r:244,2 c:2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:cli_ip r:440,3 c:516 r:749,3 r:84,2 abi:usrptr g:-> abi:state c:90 c:517
+r:4,2 c:116 abi:rc c:8 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:ticker c:62 c:185
+c:8 abi:rc c:62 abi:blddrop r:262,3 r:84,2 abi:rc c:90 r:185,3 abi:rc c:62 abi:blddrop r:439,4
+r:84,2 abi:rc c:90 c:390 r:4,2 c:27 abi:totbytes c:8 c:116 abi:cnt c:8 abi:drpsiz c:2 c:276 abi:cnt
+c:166 c:276 abi:totbytes r:72,2 abi:prfmsg c:2 abi:POP3MDR c:166 abi:cnt r:244,2 c:2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:userid c:166 abi:l2as c:2 abi:totbytes c:4 r:72,2
+abi:fclose c:2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp r:72,2 r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp c:62 abi:fopen c:2 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:fname c:166 str:5310 r:72,2 abi:usrptr g:-> abi:state c:62
+imm:8:u8:dec c:8 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inbuf c:48 c:185 c:50
+c:62 c:397 c:8 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen c:62 c:185 c:8
+abi:pop3prf r:262,3 abi:enatmo r:439,5 r:84,2 abi:rc c:90 imm:4:u8:dec r:4,2 abi:usrptr g:->
+abi:state c:62 imm:4:u8:dec c:8 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate
+c:62 c:185 r:749,3 c:443 r:84,2 abi:usrptr g:-> abi:state c:90 imm:4:u8:dec r:4,2 abi:pop3mim
+r:439,5 r:84,2 abi:usrptr g:-> abi:state c:90 imm:116:u8:dec r:4,2 c:116 abi:n c:166 abi:i c:8 abi:n
+r:194,2 abi:btuoba c:2 abi:usrnum c:4 g:/ f:648:dec g:< r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:nmsgs r:408,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:cur
+c:4 g:? c:2 abi:btuoba c:2 abi:usrnum c:4 g:/ f:648:dec c:4 c:95 c:2 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs r:408,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:cur r:72,2 g:for c:2 abi:i c:62 c:185 c:8 abi:i g:< abi:n c:8 abi:i g:++ c:4 r:444,3 g:! c:2
+r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 abi:i c:50 g:. abi:flags c:276
+r:415,2 r:4,2 abi:prfmsg c:2 abi:POP3LST2 r:244,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:cur c:70 r:418,2 abi:l2as c:2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:cur c:50 g:. abi:size c:4
+r:440,3 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:cur g:++ r:191,2 r:84,2 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs c:90 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:cur r:4,2 fn:0 r:262,3 abi:usrptr g:-> abi:state c:62 imm:8:u8:dec r:191,2
+fn:11 r:439,5 r:84,2 abi:usrptr g:-> abi:state c:90 imm:150:u8:dec r:4,2 c:116 abi:n c:166 abi:i c:8
+abi:n r:194,2 abi:btuoba c:2 abi:usrnum c:4 g:/ f:648:dec g:< r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:nmsgs r:408,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:cur
+c:4 g:? c:2 abi:btuoba c:2 abi:usrnum c:4 g:/ f:648:dec c:4 c:95 c:2 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs r:408,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:cur r:72,2 g:for c:2 abi:i c:62 c:185 c:8 abi:i g:< abi:n c:8 abi:i g:++ c:4 r:444,3 g:! c:2
+r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:cur c:50 g:. abi:flags c:276 r:415,2 g:&& r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr
+c:4 g:-> abi:cur c:50 g:. abi:msgid r:184,4 abi:prfmsg c:2 abi:POP3UID3 r:244,2 c:2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:cur c:70 r:418,2 abi:l2as c:2 r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr
+c:4 g:-> abi:cur c:50 g:. abi:msgid c:4 r:440,3 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:cur g:++ r:191,2 r:84,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs
+c:90 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:cur r:4,2 fn:0 r:262,3 abi:usrptr
+g:-> abi:state c:62 imm:8:u8:dec r:191,2 fn:11 r:439,5 r:84,2 abi:usrptr g:-> abi:state c:90
+imm:1b5:u8:dec r:4,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:ticker c:62 c:185
+r:83,3 g:! abi:retrmsg r:262,2 c:4 r:444,3 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:retr_mode c:90 c:185 g:&& r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:mark_active r:4,2 c:27 v:1 r:194,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:retr_idx c:50 g:. abi:size
+c:31 glb:0003 c:4 g:/ imm:7:u16:dec c:70 glb:0002 r:83,3 v:1 r:184,4 r:84,2 g:! abi:ndedcrd c:2
+r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:userid c:166 v:1 c:166 c:185 r:417,2 c:4
+r:4,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:mark_active c:62 c:185 r:749,3
+c:192 r:84,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:retr_mode c:90 c:185 g:&&
+r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:mark_active g:&& r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr
+c:4 g:-> abi:retr_idx c:50 g:. abi:msgid r:184,4 abi:msgctx c:2 c:276 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:gmewrk r:244,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:retr_idx c:50 g:.
+abi:msgid r:72,2 abi:usrptr g:-> abi:state c:62 imm:1b4:u8:dec c:8 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:del_state c:62 c:185 r:441,4 abi:usrptr g:-> abi:state c:62
+imm:8:u8:dec c:8 abi:enatmo r:439,4 c:192 r:442,2 r:84,2 abi:usrptr g:-> abi:state c:90
+imm:1b4:u8:dec r:4,3 abi:tag c:48 f:648:dec c:50 r:507,3 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:del_state r:511,5 r:508,2 abi:readmsg c:2 c:276 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:gmewrk c:166 c:276 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:msg c:166 abi:vdatmp c:4 r:511,3 abi:GMEAGAIN c:95 g:break r:518,2 abi:GMEOK c:95 r:84,2
+r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msg g:. abi:flags c:276 abi:FILATT r:4,2
+c:116 abi:rc c:62 abi:tagatt c:2 c:276 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:gmewrk c:166 c:276 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msg c:166 abi:tag
+c:4 r:83,3 abi:rc c:90 abi:GMECRD r:4,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:mark_active c:62 c:185 c:8 c:483 lbl:0 r:191,2 r:84,2 abi:rc c:90 abi:GMEOK r:4,2 abi:gdlatt c:2
+r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:userid c:166 abi:tag r:440,3 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:del_state c:62 c:390 r:441,4 r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:del_state c:62 r:390,3 g:break r:518,2 abi:GMECRD
+r:542,2 abi:GMEACC c:95 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:mark_active c:62
+c:185 c:8 g:default c:95 abi:usrptr g:-> abi:state c:62 imm:8:u8:dec c:8 abi:enatmo r:262,3 g:break
+r:191,2 g:break r:518,4 r:84,2 glb:0010 g:. fld:1 g:> r:185,3 r:84,2 glb:0010 g:. fld:1 g:++ c:471
+imm:7:u16:dec r:4,2 g:break r:191,2 c:483 lbl:0 r:191,2 glb:0010 g:. fld:1 c:62 r:390,2 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:del_state c:62 r:517,3 c:517 c:95 r:508,2
+abi:markread c:2 c:276 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:gmewrk c:166
+c:276 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msg c:166 glb:0010 g:. fld:0 c:4
+r:511,3 abi:GMEAGAIN c:95 g:break r:518,2 abi:GMEOK r:542,2 abi:GMEAFWD r:542,2 abi:GMERRG c:95
+g:default c:95 glb:0010 g:. fld:1 c:62 c:185 c:8 lbl:0 c:95 abi:usrptr g:-> abi:state c:62
+imm:8:u8:dec c:8 abi:enatmo r:262,3 g:break r:191,2 g:break r:749,3 c:443 r:84,2 abi:usrptr g:->
+abi:state c:90 imm:46:u8:dec r:4,2 r:393,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:cur g:< r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs c:4 r:444,3 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:cur c:50 g:. abi:flags c:276 c:390 r:4,2 c:27 abi:id c:62 r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr
+c:4 g:-> abi:cur c:50 g:. abi:msgid r:83,3 abi:id r:184,4 abi:msgctx c:2 c:276 r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:gmewrk c:166 abi:id r:72,2 abi:delmsg c:2 c:276 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:gmewrk r:72,2 r:99,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:48 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:cur c:50 g:. abi:flags g:&= g:~ r:390,2 g:break r:749,3 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:cur g:++ r:191,2 r:84,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:cur c:90 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs r:4,2 abi:usrptr
+g:-> abi:state c:62 c:361 r:749,3 c:443 r:84,2 abi:usrptr g:-> abi:state c:90 c:361 r:4,2 abi:prgfin
+c:2 abi:POP3QUIT r:440,5 c:116 v:2 c:8 r:393,2 c:2 v:2 c:62 imm:1558:u16:dec r:408,2 c:2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen c:4 g:> r:185,3 c:116 abi:n c:62 abi:btuica c:2
+abi:usrnum r:244,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inbuf c:70 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen c:166 v:2 c:4 r:29,3 v:3 r:83,3 abi:n
+c:471 r:185,3 g:break r:191,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen c:62
+abi:memstp c:2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inbuf r:244,2 c:2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen c:70 abi:n c:166 r:397,3 r:99,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inbuf c:48 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:inlen c:50 c:62 c:397 c:8 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:inlen c:62 r:404,3 abi:strlen c:2 abi:strstp c:2 r:99,2 g:struct abi:pop3_vda r:80,2
+abi:vdaptr c:4 g:-> abi:inbuf c:166 f:359:char c:4 r:72,2 r:393,2 c:2 v:3 c:62 abi:strchr c:2 r:99,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inbuf c:166 f:361:char c:4 c:4 c:184 abi:NULL
+r:4,2 c:31 v:3 c:62 c:397 c:8 abi:pop3lin c:2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:inbuf r:72,2 abi:strcpy c:2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:inbuf c:166 v:3 r:414,3 c:8 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen
+c:62 r:404,3 abi:strlen c:2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inbuf
+r:440,3 r:84,2 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen g:>=
+imm:1558:u16:dec r:4,2 abi:setmbk c:2 glb:0001 r:72,2 abi:prfmsg c:2 abi:POP3LTL r:72,2 fn:11
+r:262,3 abi:rstmbk r:262,3 r:99,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:inlen c:62
+c:185 r:749,3 c:192 abi:btuinj c:2 abi:usrnum c:166 imm:5fe:u8:hex r:440,3
+endfunc
+func addr:100026c0 addr 100026c0 ghidra_tokens_sha256 9f9177608beeb4fe
+c:0 abi:pop3fin c:3 c:0 r:11,2 abi:clsmsg c:3 glb:0001 r:170,3
+endfunc
+preamble
+g:static g:void fn:12 g:( g:void g:) g:;
+endpreamble
+preamble
+g:static g:__forceinline g:int fn:13 g:( g:int abi:i g:) g:{ g:return abi:i g:> imm:3:u8:dec g:&&
+abi:i g:<= g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:nmsgs g:&& g:! g:( g:( g:(
+g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:msgs g:[ abi:i g:- imm:3d:u8:dec g:] g:.
+abi:flags g:& imm:3d:u8:dec g:) g:; g:}
+endpreamble
+func addr:10003410 addr 10003410 ghidra_tokens_sha256 86d02ec1da2669fb
+c:0 abi:pop3lin r:3,3 abi:line r:7,2 r:4,2 abi:arg r:24,3 v:4 r:28,2 abi:i c:12 abi:setmbk c:3
+glb:0001 r:1306,7 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:ticker c:69 abi:btuTicker
+r:71,2 c:7 r:95,4 r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:ticker g:++ r:132,2
+abi:clrprf r:71,3 abi:logpop3 c:3 abi:line r:141,4 g:switch c:3 abi:usrptr g:-> abi:state r:7,2
+g:case c:96 c:556 r:92,2 abi:sameto c:3 str:5314 c:141 abi:line c:7 r:394,5 abi:arg c:69 abi:getarg
+c:3 abi:line c:7 r:1379,2 abi:NULL r:7,2 abi:stlcpy r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr
+c:7 g:-> abi:userid c:141 abi:arg c:141 abi:UIDSIZ r:66,2 abi:usrptr g:-> abi:state r:244,3
+abi:prfmsg c:3 abi:POP3PASS r:208,5 abi:prfmsg c:3 abi:POP3NARG c:7 r:1925,4 r:92,2 abi:sameto c:3
+str:531c c:141 abi:line r:308,3 abi:arg c:69 abi:getarg c:3 abi:line r:161,4 abi:arg c:183 abi:NULL
+r:290,2 v:4 r:293,3 abi:arg c:141 f:207:char c:7 r:1379,2 abi:NULL r:290,2 c:5 v:4 g:++ r:313,2
+c:141 abi:strcpy r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid c:141 abi:arg
+r:299,2 abi:valuact r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid c:141 v:4
+r:385,3 c:7 r:394,5 glb:0002 g:> c:96 c:404 glb:0003 g:> c:96 r:289,2 g:! abi:ntstcrd r:397,3
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid r:425,5 r:394,4 glb:0005 r:7,2 fn:5 c:3
+abi:arg r:208,3 abi:usrptr g:-> abi:state r:543,3 abi:prfmsg c:3 abi:POP3CRD c:7 r:585,6 glb:0004
+r:7,2 fn:6 r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid r:208,3 abi:shochl
+r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid c:141 f:827:dec c:141 f:829:dec
+r:66,2 r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:drp_start c:69 abi:btuTicker
+r:861,5 abi:prpdrop c:3 r:308,3 abi:usrptr g:-> abi:state r:910,3 r:280,2 g:struct abi:pop3_vda
+r:77,2 abi:vdaptr c:7 g:-> abi:mark_active r:244,3 r:210,3 abi:usrptr g:-> abi:state r:889,4 c:133
+r:586,5 glb:0005 r:7,2 fn:7 c:3 fn:4 c:3 abi:arg r:1718,4 abi:usrptr g:-> abi:state r:543,3
+abi:prfmsg c:3 abi:POP3DNA c:7 r:1925,4 r:92,2 abi:sameto c:3 str:5324 c:141 abi:line r:308,3
+abi:popquit c:3 r:208,5 abi:prfmsg c:3 abi:POP3ERR c:141 abi:line r:208,3 g:break c:12 g:case c:131
+c:556 r:92,2 abi:sameto c:3 str:532c c:141 abi:line c:7 r:394,5 abi:arg c:69 abi:getarg c:3 abi:line
+c:7 r:1379,2 abi:NULL c:290 abi:valuact r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:->
+abi:userid c:141 abi:arg r:141,3 r:394,5 glb:0002 g:> c:96 c:404 glb:0003 g:> c:96 r:289,2 g:!
+abi:ntstcrd r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid r:425,5 r:394,4
+glb:0005 r:7,2 fn:8 r:397,3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid r:208,3
+abi:usrptr g:-> abi:state r:543,3 abi:prfmsg c:3 abi:POP3CRD c:7 r:585,6 glb:0004 r:7,2 fn:9 r:397,3
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid r:208,3 abi:shochl r:397,3 g:struct
+abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:userid c:141 f:827:dec c:141 f:829:dec r:66,2 r:280,2
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:drp_start c:69 abi:btuTicker r:861,5
+abi:prpdrop c:3 r:308,3 abi:usrptr g:-> abi:state r:910,3 r:280,2 g:struct abi:pop3_vda r:77,2
+abi:vdaptr c:7 g:-> abi:mark_active r:244,3 r:210,3 abi:usrptr g:-> abi:state r:889,4 c:133 r:586,5
+abi:arg c:183 abi:NULL r:7,2 abi:prfmsg c:3 abi:POP3BPW r:66,2 abi:usrptr g:-> abi:state r:889,6
+abi:prfmsg c:3 abi:POP3NARG c:7 r:454,4 glb:0005 r:7,2 fn:10 r:397,3 g:struct abi:pop3_vda r:77,2
+abi:vdaptr c:7 g:-> abi:userid r:208,3 r:1926,3 r:92,2 abi:sameto c:3 str:5334 c:141 abi:line
+r:308,3 abi:prfmsg c:3 abi:POP3NIMP r:208,4 r:92,2 abi:sameto c:3 str:5324 c:141 abi:line r:308,3
+abi:popquit c:3 r:208,5 abi:prfmsg c:3 abi:POP3ERR c:141 abi:line r:208,3 g:break c:12 g:case c:1029
+c:556 r:92,2 abi:sameto c:3 str:533c c:141 abi:line r:308,3 c:29 abi:nmsgs c:12 g:long abi:totbytes
+c:12 abi:drpsiz r:173,2 abi:nmsgs r:1055,2 abi:totbytes r:66,2 abi:prfmsg c:3 abi:POP3STAT c:141
+abi:nmsgs c:141 abi:l2as c:3 abi:totbytes c:7 r:208,4 r:92,2 abi:sameto c:3 str:5344 c:141 abi:line
+c:7 r:394,5 abi:arg c:69 abi:getarg c:3 abi:line c:7 r:1379,2 abi:NULL r:7,2 abi:i r:1183,3 abi:arg
+r:161,4 fn:13 c:3 abi:i r:308,3 abi:prfmsg c:3 abi:POP3LST1 c:141 abi:i c:141 abi:l2as r:397,3
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:msgs c:1478 abi:i r:1995,3 g:. abi:size c:7
+r:208,5 abi:prfmsg c:3 abi:POP3NSM c:7 r:1925,5 g:long abi:totbytes r:28,2 abi:nmsgs c:12 abi:drpsiz
+r:173,2 abi:nmsgs r:1055,2 abi:totbytes r:66,2 abi:prfmsg c:3 abi:POP3STAT c:141 abi:nmsgs c:141
+abi:l2as c:3 abi:totbytes r:1266,3 abi:usrptr g:-> abi:state r:1155,3 r:280,2 g:struct abi:pop3_vda
+r:77,2 abi:vdaptr c:7 g:-> abi:cur r:889,4 r:210,2 r:92,2 abi:sameto c:3 str:534c c:141 abi:line c:7
+r:394,5 abi:arg c:69 abi:getarg c:3 abi:line c:7 r:1379,2 abi:NULL r:7,2 abi:i r:1183,3 abi:arg
+r:161,4 fn:13 c:3 abi:i r:308,3 abi:prfmsg c:3 abi:POP3RETR c:141 abi:l2as r:397,3 g:struct
+abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:msgs c:1478 abi:i r:1995,3 g:. abi:size r:1266,3 r:280,2
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:cur r:317,2 c:3 g:struct abi:pop3_vda r:77,2
+abi:vdaptr c:7 g:-> abi:msgs c:1478 abi:i r:1995,3 g:. abi:size r:1453,4 c:3 g:struct abi:pop3_vda
+r:77,2 abi:vdaptr c:7 g:-> abi:fp r:520,2 c:3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:->
+abi:msgs c:1478 abi:i r:1995,3 g:. abi:file_off c:141 abi:SEEK_SET r:66,2 r:280,2 g:struct
+abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:retr_mode r:543,3 r:280,2 g:struct abi:pop3_vda r:77,2
+abi:vdaptr c:7 g:-> abi:retr_idx c:69 abi:i r:1525,3 abi:usrptr g:-> abi:state r:1543,3 abi:logpop3
+c:3 abi:getMsgBlk c:3 abi:POP3SMB c:7 r:385,4 r:210,3 abi:prfmsg c:3 abi:POP3NSM c:7 r:1925,5
+abi:prfmsg c:3 abi:POP3NSM c:7 r:1925,4 r:92,2 abi:sameto c:3 str:5354 c:141 abi:line c:7 r:394,5
+abi:arg c:69 abi:getarg c:3 abi:line c:7 r:1379,2 abi:NULL r:7,2 abi:i r:1183,3 abi:arg r:161,4
+fn:13 c:3 abi:i r:308,3 r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:msgs c:1478
+abi:i r:1995,3 g:. abi:flags g:|= r:131,2 abi:prfmsg c:3 abi:POP3DEL c:141 abi:i r:208,5 abi:prfmsg
+c:3 abi:POP3NSM c:7 r:1925,5 abi:prfmsg c:3 abi:POP3NSM c:7 r:1925,4 r:92,2 abi:sameto c:3 str:535c
+c:141 abi:line r:308,3 abi:prfmsg c:3 abi:POP3NOOP r:208,4 r:92,2 abi:sameto c:3 str:5364 c:141
+abi:line r:308,3 fn:12 c:3 r:208,4 r:92,2 abi:sameto c:3 str:536c c:141 abi:line c:7 r:394,5 abi:arg
+c:69 abi:getarg c:3 abi:line c:7 r:1379,2 abi:NULL r:394,5 v:4 c:69 abi:getarg c:3 abi:arg c:7
+r:1379,2 abi:NULL r:7,2 v:4 r:1994,7 r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:->
+abi:top_lines r:1183,3 v:4 r:1187,6 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:top_lines
+c:401 r:96,3 r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:top_lines r:889,4 r:210,3
+r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:top_lines r:889,4 abi:i r:1183,3
+abi:arg r:161,4 fn:13 c:3 abi:i r:308,3 abi:prfmsg c:3 abi:POP3RETR c:141 abi:l2as r:397,3 g:struct
+abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:msgs c:1478 abi:i r:1995,3 g:. abi:size r:1266,3 r:280,2
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:cur r:317,2 c:3 g:struct abi:pop3_vda r:77,2
+abi:vdaptr c:7 g:-> abi:msgs c:1478 abi:i r:1995,3 g:. abi:size r:1453,4 c:3 g:struct abi:pop3_vda
+r:77,2 abi:vdaptr c:7 g:-> abi:fp r:520,2 c:3 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:->
+abi:msgs c:1478 abi:i r:1995,3 g:. abi:file_off c:141 abi:SEEK_SET r:66,2 r:280,2 g:struct
+abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:retr_mode r:244,3 abi:usrptr g:-> abi:state r:1543,3
+r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:retr_idx c:69 abi:i r:1525,3
+abi:logpop3 c:3 abi:getMsgBlk c:3 abi:POP3SMB c:7 r:385,4 r:210,3 abi:prfmsg c:3 abi:POP3NSM c:7
+r:1925,5 abi:prfmsg c:3 abi:POP3NSM c:7 r:1925,4 r:92,2 abi:sameto c:3 str:5370 c:141 abi:line c:7
+r:394,5 abi:arg c:69 abi:getarg c:3 abi:line c:7 r:1379,2 abi:NULL r:7,2 abi:i r:1183,3 abi:arg
+r:161,4 fn:13 c:3 abi:i r:1221,4 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:msgs c:1478
+abi:i r:1995,3 g:. abi:msgid r:183,4 abi:prfmsg c:3 abi:POP3UID1 c:141 abi:i c:141 abi:l2as r:397,3
+g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:msgs c:1478 abi:i r:1995,3 g:. abi:msgid c:7
+r:208,5 abi:prfmsg c:3 abi:POP3NSM c:7 r:1925,5 abi:prfmsg c:3 abi:POP3UID2 r:66,2 abi:usrptr g:->
+abi:state r:1810,3 r:280,2 g:struct abi:pop3_vda r:77,2 abi:vdaptr c:7 g:-> abi:cur r:889,4 r:210,2
+r:92,2 abi:sameto c:3 str:5378 c:141 abi:line r:308,3 abi:prfmsg c:3 abi:POP3NIMP r:208,4 r:92,2
+abi:sameto c:3 str:5324 c:141 abi:line r:308,3 abi:popquit c:3 r:208,5 abi:prfmsg c:3 abi:POP3ERR
+c:141 abi:line r:208,3 g:break r:132,2 abi:rstmbk r:71,3 fn:11 r:2485,4
+endfunc
+preamble
+g:static g:void fn:12 g:( g:void g:) g:{ g:int abi:i g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i
+g:< g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:nmsgs g:; abi:i g:++ g:) g:{ g:(
+g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:msgs g:[ abi:i g:] g:. abi:flags g:&= g:~
+imm:3d:u8:dec g:; g:} abi:prfmsg g:( abi:POP3RSET g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:const g:char g:* fn:4 g:( g:const g:char g:* abi:arg g:) g:{ g:return
+abi:arg g:? abi:arg g:: str:3 g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:5 g:( g:const g:char g:* abi:userid g:) g:{ abi:pop3aud g:(
+str:53a0 g:, str:5380 g:, abi:userid g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:6 g:( g:const g:char g:* abi:userid g:) g:{ abi:pop3aud g:(
+str:53c8 g:, str:53b4 g:, abi:userid g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:7 g:( g:const g:char g:* abi:userid g:) g:{ abi:pop3aud g:(
+str:53a0 g:, str:53d8 g:, abi:userid g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:8 g:( g:const g:char g:* abi:userid g:) g:{ abi:pop3aud g:(
+str:53f0 g:, str:5380 g:, abi:userid g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:9 g:( g:const g:char g:* abi:userid g:) g:{ abi:pop3aud g:(
+str:5404 g:, str:53b4 g:, abi:userid g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:10 g:( g:const g:char g:* abi:userid g:) g:{ abi:pop3aud g:(
+str:53f0 g:, str:53d8 g:, abi:userid g:) g:; g:}
+endpreamble
+func addr:10004760 addr 10004760 ghidra_tokens_sha256 713d10cc3c8fda9b
+abi:GBOOL abi:valuact r:147,3 abi:userid c:6 g:const r:26,2 abi:secret c:6 abi:GBOOL abi:is_apop
+r:12,3 c:27 abi:uid r:25,3 abi:dig c:16 abi:GBOOL abi:ok r:335,3 g:struct abi:usracc v:5 c:16
+g:struct abi:usracc c:27 abi:uap c:54 abi:NULL r:81,3 c:3 abi:uid c:54 abi:usrofals c:3 abi:userid
+r:331,2 c:85 abi:NULL r:181,8 abi:onsysn c:3 abi:uid r:98,3 r:12,2 abi:uap c:54 abi:othuap r:157,4
+abi:dfaSetBlk c:3 abi:accbb r:80,4 abi:dfaAcqLock r:275,2 v:5 c:6 abi:uid r:126,7 r:12,2 abi:uap
+c:54 c:194 v:5 r:91,2 abi:dfaRstBlk c:3 r:307,5 abi:uap c:197 abi:NULL g:&& g:! c:3 abi:uap g:->
+abi:flags c:194 c:3 abi:SUSPEN g:| abi:DELTAG c:12 r:331,3 abi:strcpy c:3 abi:userid c:6 abi:uap
+g:-> abi:userid r:80,4 abi:is_apop r:12,2 abi:dig c:54 abi:strmd5 c:3 abi:spr c:3 str:5414 c:6
+r:188,2 g:struct abi:pop3_vda r:74,2 abi:vdaptr c:12 g:-> abi:apop_ts c:6 abi:uap g:-> abi:psword
+c:12 r:64,2 abi:ok r:67,2 abi:GBOOL r:59,2 abi:sameas c:3 abi:secret c:6 abi:dig c:12 g:&&
+abi:uhskey c:3 abi:userid c:6 glb:0009 c:12 r:156,5 abi:ok r:67,2 abi:GBOOL r:59,2 abi:sameas c:3
+abi:uap g:-> abi:psword c:6 abi:secret c:12 g:&& abi:uhskey c:3 abi:userid c:6 glb:0009 c:12 r:156,3
+r:188,2 g:struct abi:pop3_vda r:74,2 abi:vdaptr c:12 g:-> abi:read_from c:54 abi:pop3newm g:?
+abi:uap g:-> abi:emllim g:: r:90,3 c:89 abi:ok r:91,2
+endfunc
+func addr:10002720 addr 10002720 ghidra_tokens_sha256 74761b208074f620
+c:23 abi:blddrop r:2,4 c:23 abi:retval c:8 g:char c:15 abi:p c:8 g:struct abi:message abi:msg r:32,3
+c:2 c:2 g:struct abi:pop3_vda r:18,2 abi:vdaptr c:4 g:-> abi:nmsgs c:36 imm:17b1:u16:dec g:|| c:2
+glb:0008 g:> c:37 g:&& c:2 abi:btuTicker r:12,2 g:- c:2 c:2 g:struct abi:pop3_vda r:18,2 abi:vdaptr
+c:4 g:-> abi:drp_start c:4 g:>= glb:0008 c:4 r:4,2 fn:1 c:2 abi:POP3LES g:, abi:POP3LEB r:13,2
+abi:retval c:10 r:72,3 g:else c:5 g:switch c:2 abi:nextmsg c:2 g:& c:2 c:2 g:struct abi:pop3_vda
+r:18,2 abi:vdaptr c:4 g:-> abi:gmewrk g:, g:& abi:msg g:, abi:vdatmp c:4 r:4,2 g:case abi:GMEOK g::
+abi:retval c:10 abi:msg2drop c:2 g:& abi:msg g:, abi:vdatmp r:13,2 g:break c:8 g:case abi:GMEAGAIN
+g:: abi:retval c:10 imm:126:u8:dec c:8 g:break c:8 g:case abi:GMECRD g:: g:case abi:GMEACC g::
+abi:clrprf r:12,3 abi:prfmsg c:2 abi:POP3ICB g:, abi:now r:12,2 g:, abi:hstdom g:, abi:alsofusr c:2
+str:541c c:4 g:, abi:smtihst g:? abi:hstdom g:: abi:domain g:, c:2 c:2 g:struct abi:pop3_vda r:18,2
+abi:vdaptr c:4 g:-> abi:userid g:, abi:cvtdate c:2 abi:now r:12,2 g:, abi:today r:12,2 c:4 r:13,2
+abi:p c:10 abi:strrpl c:2 abi:stpans c:2 abi:prfbuf c:4 g:, imm:75:u8:char g:, imm:77:u8:char r:13,2
+abi:fwrite c:2 abi:p g:, abi:strlen c:2 abi:p c:4 g:, c:72 g:, c:2 c:2 g:struct abi:pop3_vda r:18,2
+abi:vdaptr c:4 g:-> abi:fp r:13,2 abi:clrprf r:12,3 abi:endmsg r:12,3 g:default g:: abi:retval c:10
+r:72,2 g:break r:73,2 r:74,2 abi:retval r:73,2
+endfunc
+func addr:10002750 addr 10002750 ghidra_tokens_sha256 5f9e4873880b08e1
+abi:NOINL c:0 abi:drpsiz r:88,3 abi:nmsgs c:29 c:13 c:7 abi:totbytes r:4,2 c:10 abi:i r:86,2
+abi:totbytes r:37,2 abi:nmsgs c:37 abi:i c:37 imm:3:u8:dec c:9 g:for c:2 c:9 abi:i g:< r:56,2
+g:struct abi:pop3_vda r:26,2 abi:vdaptr c:4 g:-> abi:nmsgs c:9 abi:i g:++ r:4,2 g:if c:2 g:! c:2
+r:56,2 g:struct abi:pop3_vda r:26,2 abi:vdaptr c:4 g:-> abi:msgs c:49 abi:i c:51 g:. abi:flags c:30
+c:119 c:4 r:4,2 r:20,2 abi:nmsgs c:4 g:++ r:86,2 abi:totbytes g:+= r:56,2 g:struct abi:pop3_vda
+r:26,2 abi:vdaptr c:4 g:-> abi:msgs c:49 abi:i c:51 g:. abi:size r:140,2 c:141 c:141
+endfunc
+func addr:100027c0 addr 100027c0 ghidra_tokens_sha256 a03c84815d80744c
+abi:NOINL c:0 abi:enatmo c:3 c:0 r:12,2 g:if c:3 c:3 c:3 c:3 g:struct abi:pop3_vda r:38,2 abi:vdaptr
+c:12 g:-> abi:ticker c:26 abi:btuTicker r:41,2 c:12 g:== c:32 r:12,2 c:3 c:3 g:struct abi:pop3_vda
+r:38,2 abi:vdaptr c:12 g:-> abi:ticker g:++ r:64,2 c:65
+endfunc
+func addr:10002b90 addr 10002b90 ghidra_tokens_sha256 f0ecf1de0afc370f
+c:20 abi:msg2drop c:3 g:struct abi:message c:5 abi:msg r:7,3 abi:text r:11,3 abi:adr c:55 abi:MAXADR
+r:57,2 g:const r:8,2 abi:appinf r:31,3 abi:p r:19,2 v:6 c:15 r:88,2 g:struct abi:pop3_vda r:81,2
+abi:vdaptr c:11 g:-> abi:msgs c:55 r:88,2 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11 g:->
+abi:nmsgs c:57 g:. abi:file_off r:86,4 c:3 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11 g:-> abi:fp
+r:73,2 r:88,2 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11 g:-> abi:msgs c:55 r:88,2 g:struct
+abi:pop3_vda r:81,2 abi:vdaptr c:11 g:-> abi:nmsgs c:57 g:. abi:msgid c:63 abi:msg g:-> abi:msgid
+c:15 abi:clrprf r:149,3 abi:appinf c:63 abi:gmeGetAppInfo r:159,5 abi:appinf c:250 abi:NULL c:1217
+c:5 abi:appinf r:250,3 c:12 r:1240,3 abi:cfgGetStr r:191,5 str:3 c:7 abi:prfbuf c:7 abi:outbsz c:7
+abi:appinf c:11 r:250,3 c:12 abi:strmove c:3 abi:prfbuf c:7 abi:skptwht c:3 abi:prfbuf r:560,3
+abi:strrpl c:3 abi:prfbuf c:7 f:667:char c:7 f:669:char r:73,2 abi:stlcat c:3 abi:prfbuf c:7
+str:1538 c:7 abi:outbsz r:73,2 g:goto lbl:1 r:244,2 c:245 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen
+c:3 abi:prfbuf c:11 r:257,3 abi:msg g:-> abi:msgid c:7 abi:hstdom r:73,2 abi:stlcpy c:3 abi:adr c:7
+abi:msg g:-> abi:from c:7 abi:MAXADR r:160,4 abi:xltGME2Int c:3 abi:adr r:220,3 abi:sprintf c:3
+abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf c:11 r:421,3 abi:adr r:382,5 abi:sprintf c:3 abi:prfbuf
+c:71 abi:strlen c:3 abi:prfbuf r:377,4 abi:alsofusr c:3 abi:msg g:-> abi:from r:214,2 abi:smtpHost
+r:149,2 r:382,3 abi:stlcpy c:3 abi:adr c:7 abi:msg g:-> abi:to c:7 abi:MAXADR r:73,2 abi:xltGME2Int
+c:3 abi:adr r:73,2 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf c:11 r:484,3 abi:adr
+r:73,2 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf r:579,4 abi:cvtdate c:3 abi:msg
+g:-> abi:crtime c:7 abi:msg g:-> abi:crdate r:560,3 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3
+abi:prfbuf c:11 r:620,3 abi:msg g:-> abi:topic r:73,2 lbl:1 g:: r:728,2 abi:prfbuf c:7 abi:strlen
+c:3 abi:prfbuf r:744,5 c:3 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11 g:-> abi:fp r:160,4 abi:msg
+g:-> abi:flags c:196 abi:FILATT r:11,2 abi:clrprf r:149,3 abi:gmimid r:163,3 g:struct abi:pop3_vda
+r:81,2 abi:vdaptr c:11 g:-> abi:boundary r:259,2 g:const r:1419,4 c:43 c:11 abi:msg g:-> abi:msgid
+r:73,2 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf c:11 r:835,2 r:73,2 abi:sprintf c:3
+abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf c:11 r:875,4 c:3 g:struct abi:pop3_vda r:81,2 abi:vdaptr
+c:11 g:-> abi:boundary r:73,2 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf r:214,2
+abi:strrpl c:3 abi:getMsgBlk c:3 abi:POP3MWR r:214,2 f:667:char c:7 f:669:char r:560,3 abi:sprintf
+c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf c:11 r:1003,4 c:3 g:struct abi:pop3_vda r:81,2
+abi:vdaptr c:11 g:-> abi:boundary r:73,2 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf
+c:11 r:1054,2 r:73,2 abi:sprintf c:3 abi:prfbuf c:71 abi:strlen c:3 abi:prfbuf c:11 r:1094,2 r:726,4
+abi:prfbuf c:7 abi:strlen c:3 abi:prfbuf r:744,5 c:3 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11
+g:-> abi:fp r:382,3 abi:clrprf r:149,3 v:6 r:1270,4 abi:_txtlen c:15 abi:p c:63 abi:strrpl c:3
+abi:text c:7 f:667:char c:7 f:669:char r:73,2 c:12 r:8,2 abi:base c:63 abi:p c:15 abi:p r:1199,3
+abi:base c:7 f:669:char r:1205,4 abi:p c:250 abi:NULL r:11,2 r:162,2 abi:p c:372 abi:base g:>= v:6
+r:11,2 g:break r:244,2 abi:p g:++ r:1239,4 abi:p r:1244,4 r:1291,2 abi:p r:1281,2 c:7 abi:p r:242,2
+c:7 abi:strlen c:3 abi:p r:560,3 abi:p g:++ r:110,2 abi:p r:1304,4 abi:p r:1199,3 abi:p c:7
+f:669:char r:382,3 c:245 r:728,2 abi:text c:7 abi:strlen c:3 abi:text r:744,5 c:3 g:struct
+abi:pop3_vda r:81,2 abi:vdaptr c:11 g:-> abi:fp r:160,4 abi:msg g:-> abi:flags c:196 abi:FILATT
+r:11,2 abi:strcpy r:163,3 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11 g:-> abi:attpath c:7
+abi:dlname c:3 abi:msg r:560,3 abi:strcpy r:163,3 g:struct abi:pop3_vda r:81,2 abi:vdaptr c:11 g:->
+abi:attname c:7 abi:msg g:-> abi:attname r:1527,6 abi:endmsg r:1398,7
+endfunc
+func addr:100042f0 addr 100042f0 ghidra_tokens_sha256 c7f933f0f4708c37
+abi:NOINL abi:GBOOL abi:prpdrop r:2,4 r:105,2 g:struct abi:pop3_vda r:22,2 abi:vdaptr c:4 g:->
+abi:inbuf g:[ c:35 g:] c:34 f:35:char c:8 r:105,2 g:struct abi:pop3_vda r:22,2 abi:vdaptr c:4 g:->
+abi:inlen r:34,3 abi:stlcpy c:2 r:105,2 g:struct abi:pop3_vda r:22,2 abi:vdaptr c:4 g:-> abi:fname
+c:65 glb:0007 c:65 abi:GCMAXPTH r:70,2 abi:stlcat c:2 r:105,2 g:struct abi:pop3_vda r:22,2
+abi:vdaptr c:4 g:-> abi:fname c:65 abi:spr r:75,3 abi:usrnum r:119,2 abi:GCMAXPTH c:4 r:134,3 c:2
+r:105,2 g:struct abi:pop3_vda r:22,2 abi:vdaptr c:4 g:-> abi:fp r:103,4 c:2 g:struct abi:pop3_vda
+r:22,2 abi:vdaptr c:4 g:-> abi:fname r:120,3 c:4 c:138 abi:NULL r:4,2 abi:pop3aud r:147,4 r:70,2
+abi:prfmsg c:2 abi:POP3MDE r:158,6 abi:inigmerq c:2 c:66 r:105,2 g:struct abi:pop3_vda r:22,2
+abi:vdaptr c:4 g:-> abi:gmewrk r:70,2 abi:inormrd c:2 c:66 r:105,2 g:struct abi:pop3_vda r:22,2
+abi:vdaptr c:4 g:-> abi:gmewrk c:65 r:105,2 g:struct abi:pop3_vda r:22,2 abi:vdaptr c:4 g:->
+abi:userid r:194,3 r:105,2 g:struct abi:pop3_vda r:22,2 abi:vdaptr c:4 g:-> abi:read_from r:207,6
+endfunc
+func addr:100027f0 addr 100027f0 ghidra_tokens_sha256 c6929f8748593223
+abi:NOINL g:void abi:endmsg c:4 g:void r:8,2 abi:fprintf c:4 r:48,2 g:struct abi:pop3_vda r:32,2
+abi:vdaptr c:8 g:-> abi:fp c:22 str:5564 r:24,2 r:48,2 g:struct abi:pop3_vda r:32,2 abi:vdaptr c:8
+g:-> abi:msgs c:56 r:48,2 g:struct abi:pop3_vda r:32,2 abi:vdaptr c:8 g:-> abi:nmsgs c:58 g:.
+abi:size c:18 abi:ftell c:4 r:48,2 g:struct abi:pop3_vda r:32,2 abi:vdaptr c:8 g:-> abi:fp c:8 g:-
+r:48,2 g:struct abi:pop3_vda r:32,2 abi:vdaptr c:8 g:-> abi:msgs c:56 r:48,2 g:struct abi:pop3_vda
+r:32,2 abi:vdaptr c:8 g:-> abi:nmsgs c:58 g:. abi:file_off c:13 r:48,2 g:struct abi:pop3_vda r:32,2
+abi:vdaptr c:8 g:-> abi:nmsgs g:++ c:13 abi:usrptr g:-> abi:state c:18 c:80 r:43,2
+endfunc
+preamble
+g:static g:__forceinline g:void fn:0 g:( g:void g:) g:{ abi:prf g:( str:5565 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:14 g:( g:void g:) g:{ g:char g:* abi:p g:; abi:clrprf g:( g:) g:; abi:prfmsg
+g:( abi:POP3ICB g:, abi:now g:( g:) g:, abi:hstdom g:, abi:alsofusr g:( str:541c g:) g:, abi:smtihst
+g:? abi:hstdom g:: abi:domain g:, g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:->
+abi:userid g:, abi:cvtdate g:( abi:now g:( g:) g:, abi:today g:( g:) g:) g:) g:; abi:prf g:(
+str:5564 g:) g:; abi:p g:= abi:strrpl g:( abi:stpans g:( abi:prfbuf g:) g:, imm:75:u8:char g:,
+imm:77:u8:char g:) g:; g:if g:( g:( g:int g:) abi:strlen g:( abi:p g:) g:< abi:btuoba g:( abi:usrnum
+g:) g:) g:{ fn:11 g:( g:) g:; abi:clrprf g:( g:) g:; g:return imm:3:u8:dec g:; g:} g:else g:{
+abi:clrprf g:( g:) g:; g:return imm:3d:u8:dec g:; g:} g:}
+endpreamble
+func addr:100043e0 addr 100043e0 ghidra_tokens_sha256 25c73d034f471a66
+abi:GBOOL abi:retrmsg r:2,4 c:31 abi:n c:8 abi:GBOOL abi:more c:68 c:253 r:26,3 abi:p r:26,3 v:7
+r:75,4 c:2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:retr_mode r:89,2 c:92 g:! r:77,2
+g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:mark_active r:434,3 fn:14 r:364,4 abi:n c:68
+r:1111,4 c:2 r:77,2 g:long c:4 abi:btuoba c:2 abi:usrnum r:106,2 r:409,2 r:77,2 g:struct
+abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:cur r:106,2 g:? r:77,2 g:long c:4 abi:btuoba c:2
+abi:usrnum r:106,2 c:853 c:2 r:77,2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:cur c:4
+r:286,4 abi:n r:432,5 abi:more r:132,2 abi:clrprf c:2 r:472,5 r:446,2 abi:prfbuf r:455,3 r:384,2 c:4
+abi:n r:459,2 c:2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:fp r:660,2 r:384,2 c:4 abi:n
+r:480,2 r:485,3 c:2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:fp r:106,3 abi:pop3aud
+r:508,4 r:111,2 abi:prfmsg c:2 abi:POP3LERR r:111,2 abi:prf c:2 str:5564 r:111,2 abi:more r:641,3
+fn:11 r:364,4 g:else c:5 r:77,2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:cur g:-= c:2
+g:long c:4 abi:n c:8 abi:prfbuf g:[ abi:n g:] c:68 c:273 r:75,4 c:2 g:struct abi:pop3_vda r:72,2
+abi:vdaptr c:4 g:-> abi:cur c:89 f:90:long r:4,2 abi:more r:1047,4 abi:p c:68 v:7 c:68 abi:prfbuf
+r:75,4 c:2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:retr_mode r:702,4 r:269,2 c:2 abi:p
+r:707,3 abi:p c:162 f:235:char c:4 r:660,2 abi:NULL r:755,4 c:2 abi:p c:296 v:7 r:701,5 abi:p g:++
+r:75,4 c:2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:top_lines r:432,4 abi:strcpy c:2
+abi:p r:783,2 r:111,2 abi:more r:1047,4 g:else c:5 r:77,2 g:struct abi:pop3_vda r:72,2 abi:vdaptr
+c:4 g:-> abi:retr_mode r:812,3 c:133 r:932,3 v:7 c:68 g:++ abi:p r:860,3 r:76,3 c:2 g:struct
+abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:retr_mode r:882,4 g:for c:2 c:8 r:77,2 g:struct
+abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:top_lines g:> r:642,2 r:77,2 g:struct abi:pop3_vda
+r:72,2 abi:vdaptr c:4 g:-> abi:top_lines g:-- r:755,4 abi:sameas c:2 abi:p r:783,2 r:106,3 abi:more
+r:929,6 r:76,3 abi:p r:707,3 abi:p c:162 f:235:char c:4 r:660,2 abi:NULL r:4,2 abi:p g:++ r:132,2
+g:else c:5 r:932,3 r:315,3 r:77,2 g:struct abi:pop3_vda r:72,2 abi:vdaptr c:4 g:-> abi:top_lines
+r:432,4 abi:strcpy c:2 abi:p r:783,2 r:111,2 abi:more r:1047,5 abi:stpans c:2 abi:prfbuf r:111,2
+abi:btuxct c:2 abi:usrnum r:1105,4 abi:strlen c:2 abi:prfbuf r:499,2 abi:prfbuf r:111,2 abi:clrprf
+r:579,5 abi:more r:132,2
+endfunc
+func addr:10004180 addr 10004180 ghidra_tokens_sha256 2a3ac84ccff93ea7
+abi:NOINL c:0 abi:pop3prf r:2,4 fn:11 r:57,3 c:22
+endfunc
+func addr:100041c0 addr 100041c0 ghidra_tokens_sha256 880ebb4c2e52a9e6
+abi:NOINL c:0 abi:popquit r:2,6 abi:usrptr g:-> abi:state r:23,4 abi:usrptr g:-> abi:state r:42,3
+c:2 c:2 g:struct abi:pop3_vda r:11,2 abi:vdaptr c:4 g:-> abi:cur r:60,6 abi:prgfin c:2 abi:POP3QUIT
+c:4 r:64,2
+endfunc
+func addr:100041f0 addr 100041f0 ghidra_tokens_sha256 c95c9069ee92404b
+abi:NOINL c:0 abi:prgfin r:3,2 abi:msgnum r:6,2 r:68,4 g:struct abi:pop3_vda r:15,2 abi:vdaptr c:6
+g:-> abi:fp c:25 abi:NULL r:31,5 c:3 g:struct abi:pop3_vda r:15,2 abi:vdaptr c:6 g:-> abi:fp r:47,2
+abi:unlink r:69,3 g:struct abi:pop3_vda r:15,2 abi:vdaptr c:6 g:-> abi:fname r:65,5 abi:usrptr g:->
+abi:state r:87,2 c:90 abi:usrptr g:-> abi:state r:107,2 c:90 abi:gmerqopn c:3 g:& r:12,2 g:struct
+abi:pop3_vda r:15,2 abi:vdaptr c:6 g:-> abi:gmewrk r:130,3 abi:clsgmerq c:3 g:& r:12,2 g:struct
+abi:pop3_vda r:15,2 abi:vdaptr c:6 g:-> abi:gmewrk r:65,5 abi:msgnum c:25 r:150,6 glb:0004 r:6,2
+abi:pop3aud r:214,6 c:3 g:struct abi:pop3_vda r:15,2 abi:vdaptr c:6 g:-> abi:userid r:65,3
+abi:byetcp c:3 abi:msgnum r:47,2 abi:usrptr g:-> abi:state r:200,8 glb:0005 r:6,2 abi:pop3aud
+r:162,6 c:3 g:struct abi:pop3_vda r:15,2 abi:vdaptr c:6 g:-> abi:userid r:65,3 abi:rstchn r:182,3
+abi:usrptr g:-> abi:state r:200,3 c:67
+endfunc
+func addr:10003cf0 addr 10003cf0 ghidra_tokens_sha256 2517fe6533c512e0
+c:0 abi:pop3mim r:2,4 c:13 abi:ext r:49,4 c:36 abi:n c:108 abi:i r:25,2 abi:len r:35,2 v:8 c:9
+abi:setmbk c:2 glb:0001 c:4 r:83,3 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:attstate r:90,5 r:938,4 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp r:96,4
+c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attpath r:108,3 c:4 c:496 abi:NULL r:4,2
+abi:shocst c:2 str:5630 c:108 str:5600 r:67,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:attstate r:1229,4 r:1205,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:attstate r:157,3 c:163 c:172 r:425,4 abi:n c:57 r:337,3 r:431,2 abi:vdatmp r:350,4 c:26 c:4
+abi:vdasiz r:336,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp r:458,4 abi:n
+r:945,2 c:542 r:1155,3 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp r:498,3
+abi:shocst c:2 str:567c c:108 str:5648 r:67,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4
+g:-> abi:attstate r:1229,3 r:659,3 g:for c:2 abi:i r:502,3 abi:i c:465 abi:n c:9 abi:i g:++ r:4,2
+g:unsigned c:13 abi:c r:390,2 g:unsigned r:1266,2 abi:vdatmp c:49 abi:i c:51 r:130,3 abi:c g:>
+f:538:char r:542,2 abi:c c:465 f:549:char c:471 abi:c c:134 f:554:char c:471 abi:c c:134 f:288:char
+c:471 abi:c c:134 f:290:char r:571,5 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:attfp r:592,3 abi:SEEK_SET r:67,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:attstate r:613,3 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:49 r:98,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs c:51 g:. abi:flags g:|= r:657,5 r:679,3
+abi:n c:465 abi:vdasiz r:572,4 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp
+r:592,3 abi:SEEK_SET r:67,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate
+r:734,6 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate r:755,3 c:5 r:659,3
+r:174,3 abi:clrprf r:180,3 abi:fileparts c:2 abi:GCPART_EXTN r:336,2 c:2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:attname c:108 abi:ext c:108 g:sizeof c:2 abi:ext r:1291,3 abi:prfmsg
+r:543,4 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:49 r:98,2 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:nmsgs c:51 g:. abi:flags r:415,2 c:4 g:? abi:BININC1 c:94 abi:ASCINC1
+r:336,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:boundary c:108 abi:gmimctyp c:2
+abi:ext r:107,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attname r:336,2 c:2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attname r:67,2 abi:strrpl c:2 abi:stpans c:2
+abi:prfbuf r:107,2 f:288:char c:108 f:290:char r:331,4 abi:prfbuf c:108 abi:strlen c:2 abi:prfbuf
+r:349,5 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp r:67,2 abi:clrprf r:180,3 r:98,2
+g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate c:57 r:543,3 g:struct abi:pop3_vda
+r:80,2 abi:vdaptr c:4 g:-> abi:msgs c:49 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:nmsgs c:51 g:. abi:flags r:415,2 c:4 g:? r:1133,2 c:903 r:774,6 abi:prfmsg c:2 abi:BADATT r:67,2
+abi:strrpl c:2 abi:stpans c:2 abi:prfbuf r:107,2 f:288:char c:108 f:290:char r:331,4 abi:prfbuf
+c:108 abi:strlen c:2 abi:prfbuf r:349,5 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp
+r:67,2 abi:clrprf r:180,3 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate
+r:896,3 c:172 r:901,4 abi:n c:57 r:337,3 r:431,2 abi:vdatmp r:350,4 c:26 r:62,2 abi:vdasiz c:341
+r:348,3 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp r:458,4 abi:n r:945,2
+c:542 r:1155,3 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp r:498,3 abi:shocst c:2
+str:567c c:108 str:5694 r:67,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate
+r:1229,3 r:659,3 abi:vdatmp c:49 abi:n c:51 c:57 c:330 c:9 abi:len c:57 abi:strlen c:2 abi:strstp
+c:2 abi:vdatmp c:108 f:288:char c:4 r:458,4 r:333,2 abi:vdatmp r:350,3 abi:len r:336,2 c:2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp r:754,2 abi:len r:4,2 abi:shocst r:1208,3 str:56c0
+r:67,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate r:1229,3 c:172 r:678,4
+abi:n c:134 abi:vdasiz r:463,2 r:4,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:attstate r:1200,4 r:1130,5 v:8 c:57 abi:mimecode r:543,3 g:struct abi:pop3_vda r:80,2 abi:vdaptr
+c:4 g:-> abi:attfp r:336,2 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp c:108
+str:1538 r:350,2 r:458,4 r:1155,3 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp
+r:498,3 abi:shocst r:1208,6 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate
+r:1229,4 c:1205 r:131,2 g:! v:8 r:4,2 r:98,2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:->
+abi:attstate r:1200,4 r:938,4 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attstate r:1249,3
+c:5 r:659,3 r:1255,3 abi:fprintf r:543,3 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:fp
+r:1262,4 c:2 g:struct abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:boundary r:1272,4 r:98,2 g:struct
+abi:pop3_vda r:80,2 abi:vdaptr c:4 g:-> abi:attfp r:67,2 abi:endmsg r:180,3 r:659,3 abi:rstmbk c:2
+r:677,3
+endfunc
+preamble
+g:static g:void fn:1 g:( g:int v:0 g:, g:int abi:msgid g:) g:{ g:char g:* abi:p g:; g:char v:9 g:[
+imm:40b:u8:dec g:] g:; g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:msgs g:[ g:(
+g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:nmsgs g:] g:. abi:file_off g:= abi:ftell
+g:( g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:fp g:) g:; abi:fprintf g:( g:( g:(
+g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:fp g:, str:573c g:, abi:now g:( g:) g:,
+abi:hstdom g:) g:; abi:fprintf g:( g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:fp
+g:, str:5460 g:, abi:alsofusr g:( str:541c g:) g:, abi:smtihst g:? abi:hstdom g:: abi:domain g:) g:;
+abi:fprintf g:( g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:fp g:, str:5470 g:,
+g:( g:( g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:userid g:) g:; abi:fprintf g:( g:( g:(
+g:struct abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:fp g:, str:5478 g:, abi:cvtdate g:( abi:now
+g:( g:) g:, abi:today g:( g:) g:) g:) g:; abi:fprintf g:( g:( g:( g:struct abi:pop3_vda g:* g:)
+abi:vdaptr g:) g:-> abi:fp g:, str:5754 g:, abi:unpad g:( abi:stzcpy g:( v:9 g:, abi:getMsgBlk g:(
+v:0 g:) g:, g:sizeof g:( v:9 g:) g:) g:) g:) g:; abi:clrprf g:( g:) g:; abi:prfmsg g:( abi:msgid g:)
+g:; abi:p g:= abi:strrpl g:( abi:stpans g:( abi:prfbuf g:) g:, imm:75:u8:char g:, imm:77:u8:char g:)
+g:; abi:fwrite g:( abi:p g:, abi:strlen g:( abi:p g:) g:, imm:3d:u8:dec g:, g:( g:( g:struct
+abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:fp g:) g:; abi:endmsg g:( g:) g:; abi:clrprf g:( g:)
+g:; g:}
+endpreamble
+preamble
+abi:NOINL g:char g:* abi:getarg g:( g:char g:* abi:line g:) g:{ g:char g:* abi:p g:= abi:strchr g:(
+abi:line g:, imm:52:u8:char g:) g:; g:if g:( abi:p g:!= abi:NULL g:) g:{ abi:p g:++ g:; g:while g:(
+abi:isspace g:( g:( g:unsigned g:char g:) g:* abi:p g:) g:) g:{ abi:p g:++ g:; g:} g:return abi:p
+g:; g:} g:return abi:NULL g:; g:}
+endpreamble
+func addr:10002840 addr 10002840 ghidra_tokens_sha256 0157baf0321abd45
+c:0 r:2,5 glb:0001 c:32 abi:opnmsg r:47,4 glb:000b c:32 abi:ynopt c:3 abi:POP3ONL r:42,2 glb:000c
+c:32 abi:ynopt c:3 abi:POP3REJ r:63,4 g:! glb:000b c:72 g:! glb:000c r:5,2 abi:clsmsg c:3 glb:0001
+r:83,5 abi:init__tcpip r:89,3 abi:init__galme r:89,3 abi:init__galsmtp r:89,3 abi:setmbk c:3
+glb:0001 r:42,2 glb:0002 c:32 abi:numopt c:3 abi:POP3CHG c:110 g:- f:113:dec c:110 f:113:dec r:42,2
+glb:0003 c:32 abi:numopt c:3 abi:POP3KCH c:110 g:- f:113:dec c:110 f:113:dec r:42,2 glb:000d c:32
+abi:numopt c:3 abi:POP3PRT r:132,3 f:113:dec r:42,2 glb:000e c:32 abi:numopt c:3 abi:MAXPOP3 r:132,3
+f:146:dec r:42,2 glb:0004 c:32 abi:ynopt c:3 abi:AUDPOP3 r:42,2 glb:0005 c:32 c:3 abi:GBOOL r:37,2
+abi:ynopt c:3 abi:AUDPOP3E c:5 g:|| glb:0004 r:42,2 glb:0006 c:32 c:3 g:unsigned c:10 c:5 abi:numopt
+c:3 abi:POP3TMO r:195,3 f:198:dec r:42,2 glb:000f c:32 abi:numopt c:3 abi:MINDSK r:206,5 r:215,3
+abi:stlcpy c:3 glb:0007 c:110 abi:getMsgBlk c:3 abi:WRKDIR r:288,2 abi:GCMAXPTH r:42,2 glb:0008 c:32
+c:3 g:unsigned c:10 c:5 abi:numopt c:3 abi:DRPTMO r:240,3 f:198:dec r:42,2 abi:pop3log c:32
+abi:ynopt c:3 abi:POP3LOG r:42,2 abi:pop3lnam c:32 abi:stgopt c:3 abi:POP3LNAM r:42,2 glb:0009 c:32
+abi:stgopt c:3 abi:POP3KEY r:42,2 abi:pop3newm c:32 abi:ynopt c:3 abi:POP3NEWM r:63,4 abi:pop3log
+r:5,2 abi:shocst r:284,5 r:64,3 glb:000e g:> c:109 r:5,2 glb:000e r:186,3 abi:shocst r:301,7 c:87
+abi:dclvda c:3 g:sizeof c:3 g:struct abi:pop3_vda c:5 r:42,2 abi:dclvda c:3 abi:_txtlen r:42,2
+glb:0010 g:. fld:0 c:32 c:3 c:22 r:318,2 abi:alczer c:3 abi:_txtlen r:42,2 glb:0010 g:. fld:1
+r:179,3 r:65,2 abi:fmdir c:3 glb:0007 r:77,3 abi:fixpth c:3 glb:0007 r:42,2 abi:regtcpsvr c:3
+str:57f8 c:110 glb:000d r:381,3 abi:pop3incall r:42,2 abi:stzcpy c:3 glb:0000 g:. abi:descrp c:110
+abi:gmdnam r:390,2 r:288,2 abi:MNMSIZ r:42,2 glb:000a c:32 abi:register_module r:228,2 glb:0000
+r:42,2 fn:2 r:89,3 r:182,3 abi:shocst r:355,6 abi:clsmsg c:3 glb:0001 r:495,4
+endfunc
+func addr:10002b80 addr 10002b80 ghidra_tokens_sha256 9a6ddbdb3d5eb094
+c:0 r:2,5 abi:init__galpop3 c:3 r:305,3
+endfunc
+func addr:100030c0 addr 100030c0 ghidra_tokens_sha256 740376ae6721d4b9
+c:0 abi:pop3incall r:2,2 abi:gotchn r:5,2 abi:setmbk c:2 glb:0001 r:36,2 abi:clrprf r:39,5
+abi:gotchn r:45,4 c:3 abi:msgno c:64 c:2 abi:kilipg c:61 abi:errcod r:73,3 g:? abi:SRVSHUT g::
+abi:SRVFULL c:9 abi:sprintf c:2 abi:prfbuf c:66 abi:xlttxv c:2 abi:stpans c:2 abi:getasc c:2
+abi:msgno c:5 r:190,2 abi:mxmssz r:190,2 abi:numcdi r:86,3 r:165,4 abi:clskt c:66 abi:prfbuf c:66
+abi:strlen c:2 abi:prfbuf r:190,5 abi:rstmbk r:196,8 abi:vdaptr r:211,3 g:sizeof c:2 g:struct
+abi:pop3_vda c:5 r:36,2 abi:usrptr c:478 abi:subst r:232,3 abi:usrptr c:478 abi:modno c:64 glb:000a
+c:9 abi:usrptr c:478 abi:state r:268,3 abi:usrptr c:478 abi:flags g:|= r:289,2 abi:btuech c:2
+abi:usrnum r:191,4 abi:btutrg c:2 abi:usrnum c:66 abi:outbsz r:319,4 abi:stansi r:39,5 g:! glb:000b
+r:5,2 abi:byetcp c:2 abi:POP3OFF r:36,2 abi:rejinc c:2 str:57f8 r:343,4 abi:rstmbk r:196,6 r:42,2
+abi:numonl c:2 glb:000a c:5 g:> glb:000e r:5,2 abi:byetcp c:2 abi:POP3MANY c:66 glb:000e r:36,2
+abi:rejinc c:2 str:57f8 c:66 abi:spr r:378,3 glb:000e c:5 r:36,2 abi:rstmbk r:196,6 r:42,2
+abi:dskfre c:2 str:1177 c:5 c:364 glb:000f r:5,2 abi:byetcp c:2 abi:POP3TAL r:36,2 abi:pop3aud
+r:423,4 r:36,2 abi:rstmbk r:196,6 abi:shochl c:2 abi:spr r:485,3 r:448,2 abi:tcpipinf g:[ abi:usrnum
+g:] g:. abi:inaddr c:5 r:190,2 f:444:dec c:66 f:440:dec r:36,2 abi:logpop3 c:2 abi:spr r:485,3
+r:448,2 abi:tcpipinf g:[ abi:usrnum g:] g:. abi:inaddr c:5 r:190,2 r:731,3 r:50,2 g:struct
+abi:pop3_vda r:55,2 abi:vdaptr r:477,2 abi:socket c:64 abi:clskt c:9 abi:sktnfy r:580,3 abi:clskt
+c:66 abi:tcpinc r:589,2 abi:tcpipinf g:[ abi:usrnum g:] c:66 abi:usrnum r:36,2 abi:sprintf c:2
+r:50,2 g:struct abi:pop3_vda r:55,2 abi:vdaptr r:477,2 abi:cli_ip c:66 str:58e4 c:66 r:448,2
+abi:tcpipinf g:[ abi:usrnum g:] g:. abi:inaddr c:5 r:36,2 abi:stlcpy c:2 abi:usaptr c:478 abi:userid
+c:66 r:50,2 g:struct abi:pop3_vda r:55,2 abi:vdaptr r:477,2 abi:cli_ip c:66 abi:UIDSIZ r:36,2
+abi:btuinj c:2 abi:usrnum r:702,4 abi:btubsz c:2 abi:usrnum c:66 abi:outbsz r:721,3 abi:outbsz
+r:730,4 fn:3 r:39,3 abi:prfmsg c:2 abi:POP3RDY c:66 r:50,2 g:struct abi:pop3_vda r:55,2 abi:vdaptr
+r:477,2 abi:apop_ts r:36,2 abi:pop3prf r:39,3 abi:enatmo r:39,3 abi:rstmbk r:39,3 c:82
+endfunc
+preamble
+g:static g:__forceinline g:void fn:2 g:( g:void g:) g:{ g:struct abi:ffblk v:10 g:; g:char abi:spec
+g:[ abi:GCMAXPTH g:] g:; g:int abi:n g:; abi:n g:= imm:3:u8:dec g:; abi:sprintf g:( abi:spec g:,
+str:58ec g:, glb:0007 g:) g:; g:if g:( abi:fnd1st g:( g:& v:10 g:, abi:spec g:, imm:3:u8:dec g:) g:)
+g:{ g:do g:{ abi:sprintf g:( abi:spec g:, str:5414 g:, glb:0007 g:, v:10 g:. abi:ff_name g:) g:;
+abi:unlink g:( abi:spec g:) g:; abi:n g:++ g:; g:} g:while g:( abi:fndnxt g:( g:& v:10 g:) g:) g:;
+g:} g:if g:( abi:n g:> imm:3:u8:dec g:) g:{ abi:shocst g:( str:5910 g:, str:58f4 g:, abi:n g:) g:;
+g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:3 g:( g:void g:) g:{ abi:sprintf g:( g:( g:( g:struct
+abi:pop3_vda g:* g:) abi:vdaptr g:) g:-> abi:apop_ts g:, str:5928 g:, abi:usrnum g:, abi:today g:(
+g:) g:, abi:now g:( g:) g:, abi:domain g:) g:; g:}
+endpreamble
+endunit
+unit md5.c
+preamble
+pp:#include%20"galpop3_int.h" g:static g:unsigned g:char glb:0011 g:[ imm:18:u8:dec g:] g:= g:{
+imm:265:u8:hex g:} g:; g:static g:char glb:0012 g:[ imm:48:u8:dec g:] g:;
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:15 g:( g:unsigned g:long g:* abi:output g:, g:const g:unsigned
+g:char g:* abi:input g:, g:unsigned g:int abi:len g:) g:{ g:unsigned g:int abi:i g:, abi:j g:; g:for
+g:( abi:i g:= imm:3:u8:dec g:, abi:j g:= imm:3:u8:dec g:; abi:j g:< abi:len g:; abi:i g:++ g:, abi:j
+g:+= imm:8:u8:dec g:) g:{ abi:output g:[ abi:i g:] g:= g:( g:( g:unsigned g:long g:) abi:input g:[
+abi:j g:] g:) g:| g:( g:( g:( g:unsigned g:long g:) abi:input g:[ abi:j g:+ imm:3d:u8:dec g:] g:)
+g:<< imm:1b4:u8:dec g:) g:| g:( g:( g:( g:unsigned g:long g:) abi:input g:[ abi:j g:+ imm:126:u8:dec
+g:] g:) g:<< imm:3c:u8:dec g:) g:| g:( g:( g:( g:unsigned g:long g:) abi:input g:[ abi:j g:+
+imm:4:u8:dec g:] g:) g:<< imm:241:u8:dec g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:16 g:( g:unsigned g:char g:* abi:output g:, g:const g:unsigned
+g:long g:* abi:input g:, g:unsigned g:int abi:len g:) g:{ g:unsigned g:int abi:i g:, abi:j g:; g:for
+g:( abi:i g:= imm:3:u8:dec g:, abi:j g:= imm:3:u8:dec g:; abi:j g:< abi:len g:; abi:i g:++ g:, abi:j
+g:+= imm:8:u8:dec g:) g:{ abi:output g:[ abi:j g:] g:= g:( g:unsigned g:char g:) g:( abi:input g:[
+abi:i g:] g:& imm:c:u8:hex g:) g:; abi:output g:[ abi:j g:+ imm:3d:u8:dec g:] g:= g:( g:unsigned
+g:char g:) g:( g:( abi:input g:[ abi:i g:] g:>> imm:1b4:u8:dec g:) g:& imm:c:u8:hex g:) g:;
+abi:output g:[ abi:j g:+ imm:126:u8:dec g:] g:= g:( g:unsigned g:char g:) g:( g:( abi:input g:[
+abi:i g:] g:>> imm:3c:u8:dec g:) g:& imm:c:u8:hex g:) g:; abi:output g:[ abi:j g:+ imm:4:u8:dec g:]
+g:= g:( g:unsigned g:char g:) g:( g:( abi:input g:[ abi:i g:] g:>> imm:241:u8:dec g:) g:&
+imm:c:u8:hex g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:17 g:( g:unsigned g:char g:* abi:output g:, g:const g:unsigned
+g:char g:* abi:input g:, g:unsigned g:int abi:len g:) g:{ g:unsigned g:int abi:i g:; g:for g:( abi:i
+g:= imm:3:u8:dec g:; abi:i g:< abi:len g:; abi:i g:++ g:) g:{ abi:output g:[ abi:i g:] g:= abi:input
+g:[ abi:i g:] g:; g:} g:}
+endpreamble
+func addr:10001000 addr 10001000 ghidra_tokens_sha256 567bd27ebbc4f835
+abi:NOINL c:0 abi:MD5Transform c:3 g:unsigned g:long abi:state r:46,3 c:7 g:const g:unsigned g:char
+abi:block c:46 f:1804:dec c:48 r:10,2 g:unsigned g:long abi:a c:87 abi:state r:219,3 c:7 abi:b c:87
+abi:state r:101,3 c:7 abi:c c:87 abi:state r:89,3 c:7 abi:d c:87 abi:state r:108,4 g:unsigned g:long
+abi:x c:46 f:114:dec r:48,2 fn:15 c:3 abi:x c:7 abi:block c:7 f:1804:dec r:126,2 c:11 c:3 abi:a c:10
+g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:c c:10 r:157,2 c:212 r:547,3 c:3 abi:b r:157,2
+c:210 r:149,2 abi:d r:157,2 r:157,2 r:206,2 abi:x r:219,3 r:216,2 c:3 g:unsigned g:long r:121,2
+imm:47f:u32:hex r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2 imm:1b5:u8:dec
+c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:1b5:u8:dec c:10
+r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= c:3
+r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:547,3 c:3 abi:a r:157,2 c:210
+r:149,2 abi:c r:157,2 r:157,2 r:206,2 abi:x r:101,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:241
+r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 f:872:dec c:10 r:157,2 c:212
+r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:872:dec c:10 r:157,2 r:170,3 c:3 abi:d
+c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3 r:1985,3 abi:d r:157,2 c:210
+r:149,2 abi:a c:10 r:157,2 c:212 r:547,3 c:3 abi:d r:157,2 c:210 r:149,2 abi:b r:157,2 r:157,2
+r:206,2 abi:x r:89,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:277 r:126,2 c:3 abi:c c:10 r:117,2
+r:1985,3 abi:c r:157,2 g:<< r:149,2 f:1874:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:1874:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2
+c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c r:157,2 c:210 r:149,2 abi:d c:10 r:157,2 c:212
+r:547,3 c:3 abi:c r:157,2 c:210 r:149,2 abi:a r:157,2 r:157,2 r:206,2 abi:x r:108,3 r:216,2 c:3
+g:unsigned g:long r:121,2 c:313 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2
+f:1841:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1841:dec
+c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= c:3
+r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:c c:10 r:157,2 c:212 r:547,3 c:3 abi:b r:157,2 c:210
+r:149,2 abi:d r:157,2 r:157,2 r:206,2 abi:x r:46,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:360
+r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2 imm:1b5:u8:dec c:10 r:157,2 c:212
+r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:1b5:u8:dec c:10 r:157,2 r:170,3 c:3
+abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= c:3 r:1985,3 abi:a r:157,2
+c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:547,3 c:3 abi:a r:157,2 c:210 r:149,2 abi:c r:157,2 r:157,2
+r:206,2 abi:x c:46 imm:116:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:393 r:126,2 c:3 abi:d
+c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 f:872:dec c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2
+c:231 c:3 f:770:dec c:155 r:149,2 f:872:dec c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10
+r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3 r:1985,3 abi:d r:157,2 c:210 r:149,2 abi:a c:10 r:157,2
+c:212 r:547,3 c:3 abi:d r:157,2 c:210 r:149,2 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46
+imm:150:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:426 r:126,2 c:3 abi:c c:10 r:117,2
+r:1985,3 abi:c r:157,2 g:<< r:149,2 f:1874:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:1874:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2
+c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c r:157,2 c:210 r:149,2 abi:d c:10 r:157,2 c:212
+r:547,3 c:3 abi:c r:157,2 c:210 r:149,2 abi:a r:157,2 r:157,2 r:206,2 abi:x c:46 imm:1b5:u8:dec c:48
+r:216,2 c:3 g:unsigned g:long r:121,2 c:459 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2
+g:<< r:149,2 f:1841:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+f:1841:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10
+g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:c c:10 r:157,2 c:212 r:547,3 c:3 abi:b r:157,2
+c:210 r:149,2 abi:d r:157,2 r:157,2 r:206,2 abi:x c:46 imm:1b4:u8:dec c:48 r:216,2 c:3 g:unsigned
+g:long r:121,2 c:492 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2
+imm:1b5:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+imm:1b5:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d
+c:10 g:+= c:3 r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:547,3 c:3 abi:a
+r:157,2 c:210 r:149,2 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 c:1396 c:48 r:216,2 c:3 g:unsigned
+g:long r:121,2 c:525 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 f:872:dec
+c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:872:dec c:10 r:157,2
+r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3 r:1985,3 abi:d
+r:157,2 c:210 r:149,2 abi:a c:10 r:157,2 c:212 r:547,3 c:3 abi:d r:157,2 c:210 r:149,2 abi:b r:157,2
+r:157,2 r:206,2 abi:x c:46 c:336 c:48 r:216,2 c:3 g:unsigned g:long r:121,2 imm:59d:u32:hex r:126,2
+c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 f:1874:dec c:10 r:157,2 c:212 r:1985,3
+abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1874:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+=
+c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c r:157,2 c:210 r:149,2 abi:d
+c:10 r:157,2 c:212 r:547,3 c:3 abi:c r:157,2 c:210 r:149,2 abi:a r:157,2 r:157,2 r:206,2 abi:x c:46
+f:1903:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:593 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3
+abi:b r:157,2 g:<< r:149,2 f:1841:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec
+c:155 r:149,2 f:1841:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11
+c:3 abi:a c:10 g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:c c:10 r:157,2 c:212 r:547,3 c:3
+abi:b r:157,2 c:210 r:149,2 abi:d r:157,2 r:157,2 r:206,2 abi:x c:46 f:872:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:626 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2
+imm:1b5:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+imm:1b5:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d
+c:10 g:+= c:3 r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:547,3 c:3 abi:a
+r:157,2 c:210 r:149,2 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 imm:75:u8:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:648 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2
+f:872:dec c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:872:dec c:10
+r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3
+r:1985,3 abi:d r:157,2 c:210 r:149,2 abi:a c:10 r:157,2 c:212 r:547,3 c:3 abi:d r:157,2 c:210
+r:149,2 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46 imm:40:u8:dec c:48 r:216,2 c:3 g:unsigned g:long
+r:121,2 c:681 r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 f:1874:dec c:10
+r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1874:dec c:10 r:157,2
+r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c
+r:157,2 c:210 r:149,2 abi:d c:10 r:157,2 c:212 r:547,3 c:3 abi:c r:157,2 c:210 r:149,2 abi:a r:157,2
+r:157,2 r:206,2 abi:x c:46 f:300:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:714 r:126,2 c:3
+abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:1841:dec c:10 r:157,2 c:212 r:1985,3 abi:b
+r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1841:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3
+abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:d c:10
+r:157,2 c:212 r:1985,3 abi:c r:157,2 c:210 r:207,2 c:3 abi:d r:157,2 r:157,2 r:206,2 abi:x r:101,3
+r:216,2 c:3 g:unsigned g:long r:121,2 c:763 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2
+g:<< r:149,2 imm:116:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155
+r:149,2 imm:116:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3
+abi:d c:10 g:+= c:3 r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:c c:10 r:157,2 c:212 r:1985,3 abi:b
+r:157,2 c:210 r:207,2 c:3 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 imm:150:u8:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:796 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2
+c:1396 c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:1396 c:10
+r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3
+r:1985,3 abi:d r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:210 r:207,2
+c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46 f:1903:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2
+c:827 r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 imm:40:u8:dec c:10 r:157,2
+c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:40:u8:dec c:10 r:157,2 r:170,3
+c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c r:157,2
+c:210 r:149,2 abi:a c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:210 r:207,2 c:3 abi:a r:157,2
+r:157,2 r:206,2 abi:x r:219,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:860 r:126,2 c:3 abi:b c:10
+r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:268:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2
+c:231 c:3 f:770:dec c:155 r:149,2 f:268:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10
+r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:d c:10 r:157,2
+c:212 r:1985,3 abi:c r:157,2 c:210 r:207,2 c:3 abi:d r:157,2 r:157,2 r:206,2 abi:x c:46
+imm:116:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:896 r:126,2 c:3 abi:a c:10 r:117,2
+r:1985,3 abi:a r:157,2 g:<< r:149,2 imm:116:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231
+c:3 f:770:dec c:155 r:149,2 imm:116:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10
+r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= c:3 r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:c c:10 r:157,2
+c:212 r:1985,3 abi:b r:157,2 c:210 r:207,2 c:3 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 c:336 c:48
+r:216,2 c:3 g:unsigned g:long r:121,2 c:929 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2
+g:<< r:149,2 c:1396 c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+c:1396 c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+=
+c:3 r:1985,3 abi:d r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:210
+r:207,2 c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46 f:300:dec c:48 r:216,2 c:3 g:unsigned g:long
+r:121,2 c:962 r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 imm:40:u8:dec c:10
+r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:40:u8:dec c:10 r:157,2
+r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c
+r:157,2 c:210 r:149,2 abi:a c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:210 r:207,2 c:3 abi:a
+r:157,2 r:157,2 r:206,2 abi:x r:46,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:995 r:126,2 c:3 abi:b
+c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:268:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2
+c:231 c:3 f:770:dec c:155 r:149,2 f:268:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10
+r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:d c:10 r:157,2
+c:212 r:1985,3 abi:c r:157,2 c:210 r:207,2 c:3 abi:d r:157,2 r:157,2 r:206,2 abi:x c:46 c:1396 c:48
+r:216,2 c:3 g:unsigned g:long r:121,2 c:1028 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2
+g:<< r:149,2 imm:116:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155
+r:149,2 imm:116:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3
+abi:d c:10 g:+= c:3 r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:c c:10 r:157,2 c:212 r:1985,3 abi:b
+r:157,2 c:210 r:207,2 c:3 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 imm:40:u8:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:1061 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2
+c:1396 c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:1396 c:10
+r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3
+r:1985,3 abi:d r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:210 r:207,2
+c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x r:108,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:1094 r:126,2
+c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 imm:40:u8:dec c:10 r:157,2 c:212 r:1985,3
+abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:40:u8:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10
+g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c r:157,2 c:210 r:149,2
+abi:a c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:210 r:207,2 c:3 abi:a r:157,2 r:157,2 r:206,2
+abi:x c:46 imm:1b4:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1130 r:126,2 c:3 abi:b c:10
+r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:268:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2
+c:231 c:3 f:770:dec c:155 r:149,2 f:268:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10
+r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= c:3 r:1985,3 abi:b r:157,2 c:210 r:149,2 abi:d c:10 r:157,2
+c:212 r:1985,3 abi:c r:157,2 c:210 r:207,2 c:3 abi:d r:157,2 r:157,2 r:206,2 abi:x c:46
+imm:75:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1152 r:126,2 c:3 abi:a c:10 r:117,2
+r:1985,3 abi:a r:157,2 g:<< r:149,2 imm:116:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231
+c:3 f:770:dec c:155 r:149,2 imm:116:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10
+r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= c:3 r:1985,3 abi:a r:157,2 c:210 r:149,2 abi:c c:10 r:157,2
+c:212 r:1985,3 abi:b r:157,2 c:210 r:207,2 c:3 abi:c r:157,2 r:157,2 r:206,2 abi:x r:89,3 r:216,2
+c:3 g:unsigned g:long r:121,2 c:1185 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<<
+r:149,2 c:1396 c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:1396
+c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= c:3
+r:1985,3 abi:d r:157,2 c:210 r:149,2 abi:b c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:210 r:207,2
+c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46 imm:1b5:u8:dec c:48 r:216,2 c:3 g:unsigned g:long
+r:121,2 c:1221 r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 imm:40:u8:dec c:10
+r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:40:u8:dec c:10 r:157,2
+r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= c:3 r:1985,3 abi:c
+r:157,2 c:210 r:149,2 abi:a c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:210 r:207,2 c:3 abi:a
+r:157,2 r:157,2 r:206,2 abi:x c:46 f:872:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1254
+r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:268:dec c:10 r:157,2 c:212
+r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:268:dec c:10 r:157,2 r:170,3 c:3 abi:b
+c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:149,2
+abi:c c:10 r:1787,2 r:149,2 abi:d r:157,2 r:216,2 c:3 abi:x c:46 imm:116:u8:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 imm:81c:u32:hex r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<<
+r:149,2 c:47 c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:47 c:10
+r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= r:1985,3
+abi:a c:10 r:1787,2 r:149,2 abi:b c:10 r:1787,2 r:149,2 abi:c r:157,2 r:216,2 c:3 abi:x c:46
+imm:1b4:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1327 r:126,2 c:3 abi:d c:10 r:117,2
+r:1985,3 abi:d r:157,2 g:<< r:149,2 f:1903:dec c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:1903:dec c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2
+c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:d c:10 r:1787,2 r:149,2 abi:a c:10 r:1787,2 r:149,2 abi:b
+r:157,2 r:216,2 c:3 abi:x c:46 f:1903:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1357 r:126,2
+c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 f:114:dec c:10 r:157,2 c:212 r:1985,3
+abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:114:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+=
+c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3 abi:c c:10 r:1787,2 r:149,2 abi:d c:10
+r:1787,2 r:149,2 abi:a r:157,2 r:216,2 c:3 abi:x c:46 imm:40:u8:dec c:48 r:216,2 c:3 g:unsigned
+g:long r:121,2 c:1387 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:807:dec
+c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:807:dec c:10 r:157,2
+r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= r:1985,3 abi:b c:10
+r:1787,2 r:149,2 abi:c c:10 r:1787,2 r:149,2 abi:d r:157,2 r:216,2 c:3 abi:x r:101,3 r:216,2 c:3
+g:unsigned g:long r:121,2 c:1417 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2
+c:47 c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:47 c:10 r:157,2
+r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= r:1985,3 abi:a c:10
+r:1787,2 r:149,2 abi:b c:10 r:1787,2 r:149,2 abi:c r:157,2 r:216,2 c:3 abi:x r:46,3 r:216,2 c:3
+g:unsigned g:long r:121,2 c:1450 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2
+f:1903:dec c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1903:dec
+c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+=
+r:1985,3 abi:d c:10 r:1787,2 r:149,2 abi:a c:10 r:1787,2 r:149,2 abi:b r:157,2 r:216,2 c:3 abi:x
+c:46 imm:1b5:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1480 r:126,2 c:3 abi:c c:10 r:117,2
+r:1985,3 abi:c r:157,2 g:<< r:149,2 f:114:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:114:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2
+c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3 abi:c c:10 r:1787,2 r:149,2 abi:d c:10 r:1787,2 r:149,2 abi:a
+r:157,2 r:216,2 c:3 abi:x c:46 c:336 c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1510 r:126,2 c:3
+abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:807:dec c:10 r:157,2 c:212 r:1985,3 abi:b
+r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:807:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3
+abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:149,2 abi:c c:10
+r:1787,2 r:149,2 abi:d r:157,2 r:216,2 c:3 abi:x c:46 imm:75:u8:dec c:48 r:216,2 c:3 g:unsigned
+g:long r:121,2 c:1540 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2 c:47 c:10
+r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:47 c:10 r:157,2 r:170,3 c:3
+abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= r:1985,3 abi:a c:10 r:1787,2
+r:149,2 abi:b c:10 r:1787,2 r:149,2 abi:c r:157,2 r:216,2 c:3 abi:x r:219,3 r:216,2 c:3 g:unsigned
+g:long r:121,2 c:1570 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 f:1903:dec
+c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1903:dec c:10 r:157,2
+r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:d c:10
+r:1787,2 r:149,2 abi:a c:10 r:1787,2 r:149,2 abi:b r:157,2 r:216,2 c:3 abi:x r:108,3 r:216,2 c:3
+g:unsigned g:long r:121,2 c:1603 r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2
+f:114:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:114:dec c:10
+r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3
+abi:c c:10 r:1787,2 r:149,2 abi:d c:10 r:1787,2 r:149,2 abi:a r:157,2 r:216,2 c:3 abi:x c:46
+imm:150:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1634 r:126,2 c:3 abi:b c:10 r:117,2
+r:1985,3 abi:b r:157,2 g:<< r:149,2 f:807:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:807:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2
+c:14 c:11 c:3 abi:a c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:149,2 abi:c c:10 r:1787,2 r:149,2 abi:d
+r:157,2 r:216,2 c:3 abi:x c:46 c:1396 c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1668 r:126,2 c:3
+abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2 c:47 c:10 r:157,2 c:212 r:1985,3 abi:a
+r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:47 c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b
+c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= r:1985,3 abi:a c:10 r:1787,2 r:149,2 abi:b c:10 r:1787,2
+r:149,2 abi:c r:157,2 r:216,2 c:3 abi:x c:46 f:872:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2
+c:1696 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 f:1903:dec c:10 r:157,2
+c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1903:dec c:10 r:157,2 r:170,3 c:3
+abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:d c:10 r:1787,2
+r:149,2 abi:a c:10 r:1787,2 r:149,2 abi:b r:157,2 r:216,2 c:3 abi:x c:46 f:300:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:1726 r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2
+f:114:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:114:dec c:10
+r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3
+abi:c c:10 r:1787,2 r:149,2 abi:d c:10 r:1787,2 r:149,2 abi:a r:157,2 r:216,2 c:3 abi:x r:89,3
+r:216,2 c:3 g:unsigned g:long r:121,2 c:1756 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2
+g:<< r:149,2 f:807:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+f:807:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10
+g:+= r:1985,3 abi:c c:10 r:1787,2 r:1985,3 abi:b r:157,2 c:212 r:207,2 c:3 abi:d r:157,2 r:157,2
+r:206,2 abi:x r:219,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:1792 r:126,2 c:3 abi:a c:10 r:117,2
+r:1985,3 abi:a r:157,2 g:<< r:149,2 imm:150:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231
+c:3 f:770:dec c:155 r:149,2 imm:150:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10
+r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:1985,3 abi:a r:157,2 c:212
+r:207,2 c:3 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 imm:1b5:u8:dec c:48 r:216,2 c:3 g:unsigned
+g:long r:121,2 c:1828 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 c:336 c:10
+r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:336 c:10 r:157,2 r:170,3
+c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:a c:10
+r:1787,2 r:1985,3 abi:d r:157,2 c:212 r:207,2 c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46
+imm:40:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:1861 r:126,2 c:3 abi:c c:10 r:117,2
+r:1985,3 abi:c r:157,2 g:<< r:149,2 f:300:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:300:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2
+c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3 abi:d c:10 r:1787,2 r:1985,3 abi:c r:157,2 c:212 r:207,2 c:3
+abi:a r:157,2 r:157,2 r:206,2 abi:x c:46 imm:116:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2
+c:1894 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:1340:dec c:10 r:157,2
+c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1340:dec c:10 r:157,2 r:170,3 c:3
+abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= r:1985,3 abi:c c:10 r:1787,2
+r:1985,3 abi:b r:157,2 c:212 r:207,2 c:3 abi:d r:157,2 r:157,2 r:206,2 abi:x c:46 f:872:dec c:48
+r:216,2 c:3 g:unsigned g:long r:121,2 c:1927 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2
+g:<< r:149,2 imm:150:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155
+r:149,2 imm:150:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3
+abi:d c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:1985,3 abi:a r:157,2 c:212 r:207,2 c:3 abi:c r:157,2
+r:157,2 r:206,2 abi:x r:108,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:1960 r:126,2 c:3 abi:d c:10
+r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 c:336 c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231
+c:3 f:770:dec c:155 r:149,2 c:336 c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2
+c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:a c:10 r:1787,2 r:1985,3 abi:d r:157,2 c:212 r:207,2 c:3
+abi:b r:157,2 r:157,2 r:206,2 abi:x c:46 c:336 c:48 r:216,2 c:3 g:unsigned g:long r:121,2
+imm:9f9:u32:hex r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 f:300:dec c:10
+r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:300:dec c:10 r:157,2
+r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3 abi:d c:10
+r:1787,2 r:1985,3 abi:c r:157,2 c:212 r:207,2 c:3 abi:a r:157,2 r:157,2 r:206,2 abi:x r:101,3
+r:216,2 c:3 g:unsigned g:long r:121,2 c:2031 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2
+g:<< r:149,2 f:1340:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+f:1340:dec c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10
+g:+= r:1985,3 abi:c c:10 r:1787,2 r:1985,3 abi:b r:157,2 c:212 r:207,2 c:3 abi:d r:157,2 r:157,2
+r:206,2 abi:x c:46 imm:1b4:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:2067 r:126,2 c:3
+abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2 imm:150:u8:dec c:10 r:157,2 c:212 r:1985,3
+abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 imm:150:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10
+g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:1985,3
+abi:a r:157,2 c:212 r:207,2 c:3 abi:c r:157,2 r:157,2 r:206,2 abi:x c:46 f:300:dec c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:2089 r:126,2 c:3 abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2
+c:336 c:10 r:157,2 c:212 r:1985,3 abi:d r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:336 c:10 r:157,2
+r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:a c:10
+r:1787,2 r:1985,3 abi:d r:157,2 c:212 r:207,2 c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x c:46
+imm:150:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:2133 r:126,2 c:3 abi:c c:10 r:117,2
+r:1985,3 abi:c r:157,2 g:<< r:149,2 f:300:dec c:10 r:157,2 c:212 r:1985,3 abi:c r:157,2 c:231 c:3
+f:770:dec c:155 r:149,2 f:300:dec c:10 r:157,2 r:170,3 c:3 abi:c c:10 g:+= c:3 abi:d c:10 r:191,2
+c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3 abi:d c:10 r:1787,2 r:1985,3 abi:c r:157,2 c:212 r:207,2 c:3
+abi:a r:157,2 r:157,2 r:206,2 abi:x c:46 imm:75:u8:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2
+c:2166 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2 f:1340:dec c:10 r:157,2
+c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1340:dec c:10 r:157,2 r:170,3 c:3
+abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 c:11 c:3 abi:a c:10 g:+= r:1985,3 abi:c c:10 r:1787,2
+r:1985,3 abi:b r:157,2 c:212 r:207,2 c:3 abi:d r:157,2 r:157,2 r:206,2 abi:x r:46,3 r:216,2 c:3
+g:unsigned g:long r:121,2 c:2188 r:126,2 c:3 abi:a c:10 r:117,2 r:1985,3 abi:a r:157,2 g:<< r:149,2
+imm:150:u8:dec c:10 r:157,2 c:212 r:1985,3 abi:a r:157,2 c:231 c:3 f:770:dec c:155 r:149,2
+imm:150:u8:dec c:10 r:157,2 r:170,3 c:3 abi:a c:10 g:+= c:3 abi:b c:10 r:191,2 c:14 c:11 c:3 abi:d
+c:10 g:+= r:1985,3 abi:b c:10 r:1787,2 r:1985,3 abi:a r:157,2 c:212 r:207,2 c:3 abi:c r:157,2
+r:157,2 r:206,2 abi:x c:46 f:1903:dec c:48 r:216,2 c:3 g:unsigned g:long r:121,2 c:2221 r:126,2 c:3
+abi:d c:10 r:117,2 r:1985,3 abi:d r:157,2 g:<< r:149,2 c:336 c:10 r:157,2 c:212 r:1985,3 abi:d
+r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 c:336 c:10 r:157,2 r:170,3 c:3 abi:d c:10 g:+= c:3 abi:a
+c:10 r:191,2 c:14 c:11 c:3 abi:c c:10 g:+= r:1985,3 abi:a c:10 r:1787,2 r:1985,3 abi:d r:157,2 c:212
+r:207,2 c:3 abi:b r:157,2 r:157,2 r:206,2 abi:x r:89,3 r:216,2 c:3 g:unsigned g:long r:121,2 c:2254
+r:126,2 c:3 abi:c c:10 r:117,2 r:1985,3 abi:c r:157,2 g:<< r:149,2 f:300:dec c:10 r:157,2 c:212
+r:1985,3 abi:c r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:300:dec c:10 r:157,2 r:170,3 c:3 abi:c
+c:10 g:+= c:3 abi:d c:10 r:191,2 c:14 c:11 c:3 abi:b c:10 g:+= r:1985,3 abi:d c:10 r:1787,2 r:1985,3
+abi:c r:157,2 c:212 r:207,2 c:3 abi:a r:157,2 r:157,2 r:206,2 abi:x c:46 c:1396 c:48 r:216,2 c:3
+g:unsigned g:long r:121,2 c:2309 r:126,2 c:3 abi:b c:10 r:117,2 r:1985,3 abi:b r:157,2 g:<< r:149,2
+f:1340:dec c:10 r:157,2 c:212 r:1985,3 abi:b r:157,2 c:231 c:3 f:770:dec c:155 r:149,2 f:1340:dec
+c:10 r:157,2 r:170,3 c:3 abi:b c:10 g:+= c:3 abi:c c:10 r:191,2 c:14 abi:state r:219,3 g:+= abi:a
+c:14 abi:state r:101,3 g:+= abi:b c:14 abi:state r:89,3 g:+= abi:c c:14 abi:state r:108,3 g:+= abi:d
+r:191,2
+endfunc
+func addr:10001760 addr 10001760 ghidra_tokens_sha256 a4e4d924e71068be
+abi:NOINL r:5,2 abi:strmd5 c:4 g:const r:5,2 abi:str r:8,2 abi:MD5_CTX abi:context c:12 g:unsigned
+c:5 abi:digest r:54,4 g:unsigned c:5 v:11 c:54 c:174 r:56,2 g:unsigned c:31 abi:index c:127 v:12
+r:30,2 abi:i c:12 abi:context g:. abi:count c:54 c:76 r:175,2 abi:context g:. abi:count r:201,3
+r:75,3 abi:context g:. abi:state c:54 c:76 c:56 r:83,3 abi:context g:. abi:state r:201,3 r:87,3
+abi:context g:. abi:state r:213,3 r:91,3 abi:context g:. abi:state c:54 r:351,3 r:96,2 abi:updmd5
+r:124,2 abi:context r:127,2 g:const g:unsigned r:5,2 c:8 abi:str c:127 abi:strlen c:4 abi:str
+r:145,3 fn:16 c:4 v:11 c:127 abi:context g:. abi:count r:288,4 abi:index r:153,2 g:unsigned r:139,3
+c:4 abi:context g:. abi:count c:54 c:76 c:56 r:240,2 c:8 r:242,2 r:72,2 v:12 r:153,2 abi:index c:233
+f:247:dec c:8 g:? c:4 f:247:dec c:137 abi:index c:8 g:: c:4 f:260:dec c:137 abi:index r:72,2
+abi:updmd5 r:124,2 abi:context c:127 glb:0011 c:127 v:12 r:72,2 abi:updmd5 r:124,2 abi:context c:127
+v:11 r:288,4 fn:16 c:4 abi:digest c:127 abi:context g:. abi:state c:127 c:55 r:72,2 g:for c:4 abi:i
+r:75,3 abi:i c:233 c:55 c:12 abi:i g:++ r:8,2 abi:sprintf r:124,2 glb:0012 c:54 abi:i c:1 r:214,2
+r:393,3 abi:digest c:54 abi:i r:399,3 c:115 c:425 glb:0012 r:114,2
+endfunc
+func addr:100018a0 addr 100018a0 ghidra_tokens_sha256 8c44f216e79912be
+abi:NOINL c:0 abi:updmd5 c:3 abi:MD5_CTX c:5 abi:context c:7 g:const g:unsigned g:char c:5 abi:input
+c:7 g:unsigned c:4 abi:inputLen r:13,2 g:unsigned c:4 abi:i c:7 abi:index c:7 v:13 c:18 abi:index
+r:36,2 g:unsigned r:198,3 c:3 abi:context g:-> abi:count c:41 c:119 r:43,3 c:13 r:46,2 c:13 r:73,3
+c:3 abi:context g:-> abi:count c:41 c:119 c:43 g:+= c:3 c:3 g:unsigned g:long c:13 abi:inputLen g:<<
+c:45 r:204,2 c:77 c:3 c:3 g:unsigned g:long c:13 abi:inputLen g:<< c:45 c:13 r:13,2 abi:context g:->
+abi:count c:41 c:87 c:43 g:++ r:88,2 abi:context g:-> abi:count c:41 c:87 c:43 g:+= c:3 c:3
+g:unsigned g:long c:13 abi:inputLen c:44 f:105:dec r:150,2 v:13 c:36 f:95:dec c:92 abi:index r:73,3
+abi:inputLen g:>= v:13 r:13,2 fn:17 c:3 c:46 abi:context g:-> abi:buffer c:41 abi:index c:43 c:7
+abi:input c:7 v:13 r:150,2 abi:MD5Transform c:3 abi:context g:-> abi:state c:7 abi:context g:->
+abi:buffer r:150,2 g:for c:3 abi:i c:36 v:13 c:18 abi:i c:55 f:47:dec c:77 abi:inputLen c:18 abi:i
+g:+= f:95:dec r:13,2 abi:MD5Transform c:3 abi:context g:-> abi:state c:7 c:46 abi:input c:41 abi:i
+c:43 r:190,3 abi:index r:118,6 abi:i r:118,4 fn:17 c:3 c:46 abi:context g:-> abi:buffer c:41
+abi:index c:43 c:7 c:46 abi:input c:41 abi:i c:43 c:7 abi:inputLen c:92 abi:i r:190,3
+endfunc
+endunit
+unit pop3log.c
+preamble
+pp:#include%20"galpop3_int.h" g:static g:char glb:0013 g:[ imm:3c:u8:dec g:] g:[ imm:8:u8:dec g:]
+g:= g:{ str:6880 g:, str:6884 g:, str:6888 g:, str:688c g:, str:6890 g:, str:6894 g:, str:6898 g:,
+str:689c g:, str:68a0 g:, str:68a4 g:, str:68a8 g:, str:68ac g:, str:68b0 g:, str:6880 g:, str:6880
+g:, str:6880 g:} g:;
+endpreamble
+func addr:100048c0 addr 100048c0 ghidra_tokens_sha256 7bce6d2c7703ee1b
+abi:NOINL g:char c:20 abi:cvtdate c:3 g:unsigned c:36 abi:tim c:6 c:36 abi:dat r:9,2 c:72 abi:spr
+r:29,3 abi:dat r:39,3 glb:0013 g:[ c:3 abi:dat r:53,2 c:9 c:39 f:56:hex g:] c:6 r:45,2 g:unsigned
+r:36,2 abi:dat r:63,4 f:67:dec c:6 abi:nctime c:3 abi:tim c:9 c:6 abi:smttmz c:9 r:73,2
+endfunc
+func addr:10004910 addr 10004910 ghidra_tokens_sha256 7b1a374d5394ff50
+c:0 abi:logpop3 c:3 g:const g:char c:18 abi:str r:6,2 abi:dir r:9,2 r:17,2 abi:fp c:13 g:char
+abi:buf c:33 f:102:dec c:35 r:52,3 g:! abi:pop3log r:9,2 r:93,3 r:53,2 c:3 abi:fp r:61,3
+abi:pop3lnam r:65,3 c:9 c:72 abi:NULL r:9,2 abi:pop3log r:81,3 abi:shocst r:85,5 abi:pop3lnam r:91,5
+abi:stzcpy c:3 abi:buf c:6 abi:str c:6 g:sizeof c:3 abi:buf c:9 r:51,4 abi:fprintf c:3 abi:fp
+r:181,3 abi:ncdate c:3 abi:today c:3 c:9 c:9 c:6 abi:nctime c:3 abi:now c:3 c:9 c:9 c:6 abi:dir
+r:108,2 g:? str:5990 g:: abi:dir c:72 c:57 g:? str:5994 g:: str:5998 c:6 abi:unpad c:3 abi:buf c:9
+c:9 r:190,5 abi:pop3log r:81,3 abi:shocst r:200,9 abi:fp r:204,3
+endfunc
+func addr:10004a30 addr 10004a30 ghidra_tokens_sha256 79ff5c27c80660a3
+c:0 abi:pop3aud c:3 g:const c:143 c:21 abi:title c:6 g:const c:143 c:21 abi:fmt c:6 g:... r:12,2
+abi:va_list v:14 c:16 c:143 abi:msg c:47 f:197:dec r:49,2 c:143 abi:line c:47 imm:7:u16:dec c:75
+imm:126:u8:dec r:49,2 v:15 c:3 v:14 c:6 abi:fmt r:77,2 abi:vsprintf c:3 abi:msg c:6 abi:fmt c:6 v:14
+r:77,2 v:16 c:3 v:14 r:77,2 abi:shocst c:3 abi:title c:6 abi:msg r:77,2 abi:sprintf c:3 abi:line
+r:139,3 abi:title c:6 abi:msg r:146,4 abi:pop3log r:12,2 abi:logpop3 c:3 abi:line c:6 imm:126:u8:dec
+r:266,3 c:190
+endfunc
+endunit
+end

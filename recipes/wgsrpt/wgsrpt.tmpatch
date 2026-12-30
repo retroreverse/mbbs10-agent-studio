@@ -1,0 +1,145 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 6263c660a2437f378c23b8abfe4fb82b7ddad559c5c63e7d527c22f83ad141ae
+min_engine_version byo-replay>=1.2.0
+unit wgsrpt_data.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20"gcomm.h"
+pp:#include%20"wgsrpt_data.h"
+endpreamble
+func addr:00401000 addr 00401000 ghidra_tokens_sha256 bf7d907bdba30146
+abi:BOOL abi:wgsrpt_parse_date c:2 g:const abi:CHAR c:7 abi:input c:70 abi:BOOL abi:isEnd c:70
+abi:CHAR c:7 abi:outYmd c:70 abi:CHAR c:7 abi:outDisp r:4,2 abi:INT abi:m r:51,2 c:70 abi:d r:51,2
+c:70 abi:y r:51,3 g:if c:2 abi:input g:== abi:NULL g:|| abi:input g:[ c:39 g:] g:== f:39:char r:4,2
+abi:strcpy c:2 abi:outYmd c:70 abi:isEnd g:? str:1b8e4 g:: str:1b8ed r:72,2 g:if c:2 abi:outDisp
+c:38 abi:NULL r:4,2 abi:strcpy c:2 abi:outDisp c:70 str:1b8f6 c:4 r:59,2 c:132 abi:TRUE r:59,2 g:if
+c:2 abi:sscanf c:2 abi:input c:70 str:1b908 c:70 c:28 abi:m c:70 c:28 abi:d c:70 c:28 abi:y c:4 c:38
+imm:148:u8:dec g:|| abi:m g:< c:46 g:|| abi:m g:> imm:664:u8:dec g:|| abi:d g:< c:46 g:|| abi:d g:>
+imm:44:u8:dec g:|| abi:y g:< c:2 imm:816:u8:dec c:7 imm:6b:u8:dec c:4 g:|| abi:y g:>
+imm:17e6d:u16:dec r:4,2 c:132 abi:FALSE r:59,2 abi:sprintf c:2 abi:outYmd c:70 str:1b911 c:70 abi:y
+c:70 abi:m c:70 abi:d r:72,2 g:if c:2 abi:outDisp c:38 abi:NULL r:4,2 abi:sprintf c:2 abi:outDisp
+c:70 str:1b908 c:70 abi:m c:70 abi:d c:70 abi:y c:4 r:59,2 c:132 abi:TRUE r:59,2
+endfunc
+func addr:0040126e addr 0040126e ghidra_tokens_sha256 891db7a6f7dcbd17
+abi:BOOL abi:wgsrpt_match_audit_line c:2 g:const abi:CHAR c:47 abi:line g:, abi:RptAuditFilter
+abi:filter g:, g:const abi:CHAR c:47 abi:userId r:56,4 abi:line c:35 abi:NULL r:4,2 c:603 abi:FALSE
+r:49,2 g:switch c:2 abi:filter r:4,2 g:case abi:RPT_AUD_ALL c:94 c:603 abi:TRUE c:8 g:case
+abi:RPT_AUD_TRANSFERS c:94 c:603 abi:strstr c:2 abi:line g:, str:1b520 c:4 c:61 abi:NULL c:8 g:case
+abi:RPT_AUD_CREDITS c:94 c:603 abi:strstr c:2 abi:line g:, str:1b54d c:4 c:61 abi:NULL c:8 g:case
+abi:RPT_AUD_FREE_CREDITS c:94 c:603 abi:strstr c:2 abi:line g:, str:1b54d c:4 c:61 abi:NULL g:&&
+abi:strstr c:2 abi:line g:, str:1b56d c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_PAID_CREDITS c:94
+c:603 abi:strstr c:2 abi:line g:, str:1b54d c:4 c:61 abi:NULL g:&& abi:strstr c:2 abi:line g:,
+str:1b588 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_UPLOADS c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b5a3 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_DOWNLOADS c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b5c0 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_CONSOLE c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b5e3 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_SERVER_UP c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b605 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_SHUTDOWN c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b628 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_CLEANUP c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b64d c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_DELETED c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b66e c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_SUSPENDED c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b699 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_UNSUSPENDED c:94 c:603 abi:strstr c:2 abi:line
+g:, str:1b6c8 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_SIGNUP c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b6fc c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_LINKED c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b71d c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_PROTECTED c:94 c:603 abi:strstr c:2 abi:line g:,
+str:1b749 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_UNPROTECTED c:94 c:603 abi:strstr c:2 abi:line
+g:, str:1b778 c:4 c:61 abi:NULL c:8 g:case abi:RPT_AUD_USER_LOGON c:94 c:603 c:2 abi:userId c:61
+abi:NULL g:&& abi:userId g:[ imm:3:u8:dec g:] c:61 imm:3:u8:char g:&& abi:strstr c:2 abi:line g:,
+abi:userId c:4 c:61 abi:NULL r:18,2 g:case abi:RPT_AUD_USER_LOGOFF c:94 c:603 c:2 abi:strstr c:2
+abi:line g:, str:1b87b c:4 c:61 abi:NULL g:&& abi:userId c:61 abi:NULL g:&& abi:userId g:[
+imm:3:u8:dec g:] c:61 imm:3:u8:char g:&& abi:strstr c:2 abi:line g:, abi:userId c:4 c:61 abi:NULL
+r:18,2 g:default c:94 c:603 abi:FALSE r:298,3
+endfunc
+func addr:004015b9 addr 004015b9 ghidra_tokens_sha256 64b42101fe64572f
+abi:VOID abi:wgsrpt_write_forum_legend_hdr c:2 abi:FILE g:* abi:fp r:4,2 abi:fprintf c:2 abi:fp g:,
+strn:1a148:36 r:8,2 abi:fprintf c:2 abi:fp g:, strn:1a16c:36 r:8,2 abi:fprintf c:2 abi:fp g:,
+strn:1a191:74 r:8,2 abi:fprintf c:2 abi:fp g:, str:1a1db c:4 r:23,2
+endfunc
+func addr:004015d8 addr 004015d8 ghidra_tokens_sha256 aaeec3056798de24
+abi:VOID abi:wgsrpt_write_flags_legend c:2 abi:FILE c:37 abi:fp r:4,2 abi:fprintf c:2 abi:fp c:81
+strn:1a226:35 r:50,2 abi:fprintf c:2 abi:fp c:81 strn:1a16d:35 r:50,2 abi:fprintf c:2 abi:fp c:81
+strn:1a26d:34 r:50,2 abi:fprintf c:2 abi:fp c:81 strn:1a28f:36 r:50,2 abi:fprintf c:2 abi:fp c:81
+strn:1a2b3:36 r:227,3
+endfunc
+func addr:00401b01 addr 00401b01 ghidra_tokens_sha256 ca42649ff212f910
+g:const abi:CHAR c:10 abi:wgsrpt_filter_title c:2 abi:RptAuditFilter abi:filter c:23 g:const
+abi:CHAR c:10 abi:userId c:23 abi:CHAR c:10 abi:buf c:23 abi:size_t abi:bufSz r:4,2 g:const abi:CHAR
+c:10 abi:uid g:= c:2 abi:userId c:54 abi:NULL c:4 g:? abi:userId g:: str:3 c:8 r:2,3 abi:bufSz c:8
+g:switch c:2 abi:filter r:4,2 g:case abi:RPT_AUD_ALL g:: c:58 str:1b7ac c:8 g:case
+abi:RPT_AUD_TRANSFERS g:: c:58 str:1b538 c:8 g:case abi:RPT_AUD_CREDITS g:: c:58 str:1b55c c:8
+g:case abi:RPT_AUD_FREE_CREDITS g:: c:58 str:1b572 c:8 g:case abi:RPT_AUD_PAID_CREDITS g:: c:58
+str:1b58d c:8 g:case abi:RPT_AUD_UPLOADS g:: c:58 str:1b5aa c:8 g:case abi:RPT_AUD_DOWNLOADS g::
+c:58 str:1b5c9 c:8 g:case abi:RPT_AUD_CONSOLE g:: c:58 str:1b5eb c:8 g:case abi:RPT_AUD_SERVER_UP
+g:: c:58 str:1b612 c:8 g:case abi:RPT_AUD_SHUTDOWN g:: c:58 str:1b638 c:8 g:case abi:RPT_AUD_CLEANUP
+g:: c:58 str:1b655 c:8 g:case abi:RPT_AUD_DELETED g:: c:58 str:1b683 c:8 g:case
+abi:RPT_AUD_SUSPENDED g:: c:58 str:1b6b0 c:8 g:case abi:RPT_AUD_UNSUSPENDED g:: c:58 str:1b6e1 c:8
+g:case abi:RPT_AUD_SIGNUP g:: c:58 str:1b70c c:8 g:case abi:RPT_AUD_LINKED g:: c:58 str:1b734 c:8
+g:case abi:RPT_AUD_PROTECTED g:: c:58 str:1b760 c:8 g:case abi:RPT_AUD_UNPROTECTED g:: c:58
+str:1b791 c:8 g:case abi:RPT_AUD_USER_LOGON g:: abi:sprintf c:2 abi:buf c:23 str:1b86d c:23 abi:uid
+r:26,2 c:58 abi:buf c:8 g:case abi:RPT_AUD_USER_LOGOFF g:: abi:sprintf c:2 abi:buf c:23 str:1b882
+c:23 abi:uid r:26,2 c:58 abi:buf c:8 g:default g:: c:58 str:1b7ac r:27,2 c:28
+endfunc
+endunit
+unit wgsrpt_main.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<conio.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20"gcomm.h" pp:#include%20"audapi.h" pp:#include%20"excphand.h"
+pp:#include%20"wgsrpt_data.h" pp:#ifndef%20UNIT_TEST_STATE_ONLY g:static abi:GBOOL fn:0 g:(
+abi:HANDLE v:0 g:) g:; g:static abi:GBOOL fn:1 g:( abi:VOID g:) g:; pp:#endif
+endpreamble
+func fn_2 addr 00401c65 ghidra_tokens_sha256 73d37a4d3e1740d4
+g:static abi:INT fn:2 c:2 g:const abi:CHAR c:22 glb:0000 c:139 abi:RptAuditFilter abi:filter c:139
+g:const abi:CHAR c:22 abi:userId c:139 abi:BOOL v:1 c:139 abi:FILE c:22 glb:0001 r:4,2 abi:HAUDFILE
+abi:haud c:46 abi:NULL c:8 abi:ULONG abi:total c:8 abi:ULONG abi:i c:8 abi:INT v:2 c:46 c:143 c:8
+g:struct abi:audEntry abi:entry c:8 abi:CHAR v:3 g:[ imm:3:u16:dec g:] r:70,3 abi:audfOpen c:2 g:&
+abi:haud c:139 glb:0000 c:139 abi:AUDMODE_READONLY c:4 g:!= abi:AUDERR_OK g:|| abi:haud c:74
+abi:NULL r:155,3 r:238,3 c:93 abi:total c:46 abi:audfNumRecs c:2 abi:haud r:128,2 r:78,2 abi:i c:46
+c:143 c:8 abi:i g:< abi:total c:8 abi:i g:++ r:4,2 abi:ULONG abi:idx c:46 v:1 g:? abi:i g:: c:2
+abi:total r:238,2 c:238 abi:i c:4 r:70,3 abi:audfReadEntry c:2 abi:haud c:139 abi:idx c:139 g:&
+abi:entry c:139 g:sizeof c:2 abi:entry c:4 r:141,2 abi:AUDERR_OK r:4,2 abi:sprintf c:2 v:3 c:139
+strc:1b9e7:7+1b9e8:4 c:139 abi:entry g:. abi:stamp c:139 abi:entry g:. abi:brief c:139 abi:entry g:.
+abi:channel c:139 abi:entry g:. abi:detail c:4 r:70,3 abi:wgsrpt_match_audit_line c:2 v:3 c:139
+abi:filter c:139 abi:userId c:4 r:4,2 abi:fprintf c:2 glb:0001 c:139 str:1a92b c:139 v:3 r:128,2 v:2
+g:++ r:168,3 c:93 abi:audfClose c:2 abi:haud r:128,2 c:94 v:2 r:99,2
+endfunc
+preamble
+g:int abi:main g:( g:int abi:argc g:, g:char g:* g:* abi:argv g:) g:{ abi:__try g:{ abi:CHAR v:4 g:[
+imm:18:u8:dec g:] g:; g:( g:void g:) abi:argc g:; g:if g:( g:! fn:1 g:( g:) g:) g:{ v:5 g:( abi:NULL
+g:, str:1a7b1 g:, abi:argv g:[ imm:3:u8:dec g:] g:, v:6 g:| v:7 g:| v:8 g:| v:9 g:) g:; g:return
+imm:3d:u8:dec g:; g:} abi:printf g:( str:1a92b g:, str:1a7eb g:) g:; abi:printf g:( str:1b985 g:,
+abi:wgsrpt_filter_title g:( abi:RPT_AUD_ALL g:, abi:NULL g:, v:4 g:, g:sizeof g:( v:4 g:) g:) g:)
+g:; fn:2 g:( str:1b957 g:, abi:RPT_AUD_ALL g:, abi:NULL g:, abi:TRUE g:, abi:stdout g:) g:; g:return
+imm:3:u8:dec g:; g:} abi:__except g:( abi:excpFilter g:( abi:GetExceptionInformation g:( g:) g:) g:)
+g:{ g:return imm:3d:u8:dec g:; g:} g:}
+endpreamble
+preamble
+pp:#ifndef%20UNIT_TEST_STATE_ONLY g:static g:const abi:CHAR g:* glb:0002 g:[ imm:148:u8:dec g:] g:=
+g:{ str:249f0 g:, str:24a0c g:, str:24a2a g:} g:;
+endpreamble
+preamble
+g:static abi:GBOOL fn:1 g:( abi:VOID g:) g:{ abi:HANDLE abi:h g:; abi:h g:= v:10 g:( v:11 g:,
+abi:FALSE g:, glb:0002 g:[ imm:3:u8:dec g:] g:) g:; g:if g:( abi:h g:!= abi:NULL g:) g:{
+abi:CloseHandle g:( abi:h g:) g:; g:return abi:FALSE g:; g:} abi:h g:= v:12 g:( abi:NULL g:,
+abi:FALSE g:, abi:FALSE g:, glb:0002 g:[ imm:4:u8:dec g:] g:) g:; g:if g:( abi:h g:== abi:NULL g:)
+g:{ g:return abi:FALSE g:; g:} g:if g:( abi:GetLastError g:( g:) g:== v:13 g:) g:{ abi:CloseHandle
+g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:if g:( g:! fn:0 g:( abi:h g:) g:) g:{ abi:CloseHandle
+g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:0 g:( abi:HANDLE v:0 g:) g:{ abi:GBOOL abi:ok g:= abi:TRUE g:; v:14 v:15 g:;
+g:if g:( g:! abi:isWinNT g:( g:) g:) g:{ g:return abi:TRUE g:; g:} v:15 g:= g:( v:14 g:) v:16 g:(
+v:17 g:, v:18 g:) g:; g:if g:( v:15 g:== abi:NULL g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:if g:(
+abi:ok g:&& g:! v:19 g:( v:15 g:, v:20 g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:if g:( abi:ok g:&&
+g:! v:21 g:( v:15 g:, abi:TRUE g:, abi:NULL g:, abi:FALSE g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:}
+g:if g:( abi:ok g:&& g:! v:22 g:( v:0 g:, v:23 g:, v:15 g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:}
+g:if g:( g:! abi:ok g:&& v:15 g:!= abi:NULL g:) g:{ v:24 g:( v:15 g:) g:; g:} g:return abi:ok g:;
+g:}
+endpreamble
+preamble
+pp:#endif
+endpreamble
+endunit
+end

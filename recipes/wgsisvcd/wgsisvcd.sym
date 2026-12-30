@@ -1,0 +1,150 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "getServiceStartType",
+    "fn_1": "installService",
+    "fn_2": "removeService",
+    "fn_3": "setEventSource",
+    "fn_4": "addServiceParams"
+  },
+  "globals": {
+    "g_0000": "fmtWinError",
+    "g_0001": "fmtLastError"
+  },
+  "structs": {},
+  "fields": {
+    "f0": "dwStartType",
+    "f1": "dwCurrentState"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "err",
+      "v1": "lpServiceName",
+      "v2": "lpdwStartType",
+      "v3": "lpDisplayName",
+      "v4": "lpBinaryPathName",
+      "v5": "lpDependencies",
+      "v6": "msgSize",
+      "v7": "lpSourceName",
+      "v8": "lpEventMessageFile",
+      "v9": "bRemove"
+    },
+    "addr:00401120": {
+      "v10": "startType",
+      "v6": "msgSize",
+      "v11": "buf_wgserver",
+      "v12": "buf_wgssvc",
+      "v13": "buf_wgsmsgs",
+      "v14": "SERVICE_DEMAND_START"
+    },
+    "addr:00401287": {
+      "v6": "msgSize"
+    },
+    "addr:0040130d": {
+      "v10": "startType",
+      "v14": "SERVICE_DEMAND_START"
+    },
+    "addr:00401334": {
+      "v2": "lpdwStartType",
+      "v15": "SERVICE_AUTO_START"
+    },
+    "preamble_1": {
+      "v1": "lpServiceName",
+      "v2": "lpdwStartType",
+      "v16": "SC_HANDLE",
+      "v17": "hService",
+      "v18": "hSCManager",
+      "v19": "ret",
+      "v20": "qscBuf",
+      "v21": "cbBytesNeeded",
+      "v22": "OpenSCManagerA",
+      "v23": "SC_MANAGER_ALL_ACCESS",
+      "v24": "OpenServiceA",
+      "v25": "SERVICE_ALL_ACCESS",
+      "v26": "QueryServiceConfigA",
+      "v27": "LPQUERY_SERVICE_CONFIGA",
+      "v28": "CloseServiceHandle",
+      "v0": "err",
+      "v59": "FormatMessageA",
+      "v60": "LocalFree"
+    },
+    "preamble_2": {
+      "v1": "lpServiceName",
+      "v3": "lpDisplayName",
+      "v4": "lpBinaryPathName",
+      "v5": "lpDependencies",
+      "v6": "msgSize",
+      "v16": "SC_HANDLE",
+      "v17": "hService",
+      "v18": "hSCManager",
+      "v29": "errBuf",
+      "v22": "OpenSCManagerA",
+      "v23": "SC_MANAGER_ALL_ACCESS",
+      "v30": "CreateServiceA",
+      "v25": "SERVICE_ALL_ACCESS",
+      "v31": "SERVICE_WIN32_OWN_PROCESS",
+      "v32": "SERVICE_ERROR_NORMAL",
+      "v33": "ERROR_SERVICE_EXISTS",
+      "v24": "OpenServiceA",
+      "v34": "SERVICE_CHANGE_CONFIG",
+      "v35": "ChangeServiceConfigA",
+      "v36": "SERVICE_NO_CHANGE",
+      "v28": "CloseServiceHandle"
+    },
+    "preamble_3": {
+      "v1": "lpServiceName",
+      "v3": "lpDisplayName",
+      "v6": "msgSize",
+      "v16": "SC_HANDLE",
+      "v17": "hService",
+      "v18": "hSCManager",
+      "v37": "SERVICE_STATUS",
+      "v38": "ss",
+      "v29": "errBuf",
+      "v22": "OpenSCManagerA",
+      "v23": "SC_MANAGER_ALL_ACCESS",
+      "v24": "OpenServiceA",
+      "v25": "SERVICE_ALL_ACCESS",
+      "v39": "ControlService",
+      "v40": "SERVICE_CONTROL_STOP",
+      "v41": "QueryServiceStatus",
+      "v42": "SERVICE_STOP_PENDING",
+      "v43": "DeleteService",
+      "v28": "CloseServiceHandle"
+    },
+    "preamble_4": {
+      "v7": "lpSourceName",
+      "v8": "lpEventMessageFile",
+      "v9": "bRemove",
+      "v6": "msgSize",
+      "v44": "hKey",
+      "v45": "dwTypes",
+      "v46": "keyPath",
+      "v29": "errBuf",
+      "v47": "eventLogPrefix",
+      "v48": "RegDeleteKeyA",
+      "v49": "HKEY_LOCAL_MACHINE",
+      "v50": "ERROR_SUCCESS",
+      "v51": "RegCreateKeyA",
+      "v52": "RegSetValueExA",
+      "v53": "REG_EXPAND_SZ",
+      "v54": "REG_DWORD",
+      "v55": "RegCloseKey"
+    },
+    "preamble_5": {
+      "v6": "msgSize",
+      "v44": "hKey",
+      "v56": "dwZero",
+      "v57": "subkeys",
+      "v58": "valnames",
+      "v29": "errBuf",
+      "v51": "RegCreateKeyA",
+      "v49": "HKEY_LOCAL_MACHINE",
+      "v50": "ERROR_SUCCESS",
+      "v52": "RegSetValueExA",
+      "v54": "REG_DWORD",
+      "v55": "RegCloseKey"
+    }
+  },
+  "labels": {}
+}

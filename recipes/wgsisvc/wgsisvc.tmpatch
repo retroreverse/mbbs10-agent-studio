@@ -1,0 +1,30 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 25505a34e7e3f143140ebe0c8044d65211a7c65afdc8b9364fdb4985158a80f0
+min_engine_version byo-replay>=1.1.0
+unit wgsisvc.c
+preamble
+pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h> pp:#include%20<stdio.h>
+pp:#include%20"gcomm.h" pp:#include%20"excphand.h" g:short abi:WINAPI glb:0000 g:( abi:LPCSTR
+abi:path g:, abi:DWORD v:0 g:, g:char g:* abi:msg g:, abi:size_t v:1 g:) g:; g:short abi:WINAPI
+glb:0001 g:( g:char g:* abi:msg g:, abi:size_t v:1 g:) g:;
+endpreamble
+preamble
+g:void abi:main g:( g:int abi:argc g:, g:char g:* g:* abi:argv g:) g:{ g:char v:2 g:[
+imm:6af:u16:dec g:] g:; g:char v:3 g:[ imm:6af:u16:dec g:] g:; g:short abi:ok g:; g:( g:void g:)
+abi:argc g:; abi:TRY g:{ abi:initvid g:( g:) g:; v:4 g:( g:sizeof g:( v:3 g:) g:, v:3 g:) g:; g:if
+g:( abi:isWinNT g:( g:) g:) g:{ g:if g:( abi:argc g:> imm:3d:u8:dec g:&& g:( abi:argv g:[
+imm:3d:u8:dec g:] g:[ imm:3:u8:dec g:] g:== imm:6d2:u8:char g:|| abi:argv g:[ imm:3d:u8:dec g:] g:[
+imm:3:u8:dec g:] g:== imm:6da:u8:char g:) g:) g:{ g:if g:( abi:sameas g:( str:9888 g:, abi:argv g:[
+imm:3d:u8:dec g:] g:+ imm:3d:u8:dec g:) g:) g:{ abi:ok g:= glb:0000 g:( v:3 g:, v:5 g:, v:2 g:,
+g:sizeof g:( v:2 g:) g:) g:; abi:gprintf g:( v:2 g:) g:; g:if g:( g:! abi:ok g:) g:{ abi:gprintf g:(
+str:9890 g:) g:; g:} g:} g:else g:if g:( abi:sameas g:( str:98ad g:, abi:argv g:[ imm:3d:u8:dec g:]
+g:+ imm:3d:u8:dec g:) g:) g:{ abi:ok g:= glb:0001 g:( v:2 g:, g:sizeof g:( v:2 g:) g:) g:;
+abi:gprintf g:( v:2 g:) g:; g:if g:( g:! abi:ok g:) g:{ abi:gprintf g:( str:98b4 g:) g:; g:} g:}
+g:else g:{ abi:gprintf g:( str:98cc g:) g:; g:} g:} g:else g:{ abi:gprintf g:( str:98cc g:) g:; g:}
+g:} g:else g:{ abi:gprintf g:( str:98ef g:) g:; g:} g:} abi:EXCEPT g:}
+endpreamble
+endunit
+end

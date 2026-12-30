@@ -1,0 +1,178 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "cleanup_and_close",
+    "fn_1": "open_datafiles",
+    "fn_2": "init_screens",
+    "fn_3": "rpt_printf",
+    "fn_4": "pause_prompt",
+    "fn_5": "pct_str",
+    "fn_6": "write_rpt_header",
+    "fn_7": "trim_right",
+    "fn_8": "check_mixed_case",
+    "fn_9": "normalize_uid",
+    "fn_10": "is_multi_choice",
+    "fn_11": "print_tally_bars",
+    "fn_12": "select_main_menu",
+    "fn_13": "select_out_menu",
+    "fn_14": "prompt_out_filename",
+    "fn_15": "prompt_userid",
+    "fn_16": "select_poll_menu",
+    "fn_17": "build_user_poll_list",
+    "fn_18": "build_type_poll_list",
+    "fn_19": "seek_user_poll",
+    "fn_20": "seek_type_poll",
+    "fn_21": "prompt_report_type",
+    "fn_22": "run_user_report",
+    "fn_23": "run_summary_report",
+    "fn_24": "run_template_report",
+    "fn_25": "cmd_user_report",
+    "fn_26": "cmd_poll_report",
+    "fn_27": "cmd_quest_report",
+    "fn_28": "restore_bottom_line",
+    "fn_29": "validate_choice_123",
+    "fn_30": "validate_outfil_char",
+    "fn_31": "set_null_dacl",
+    "fn_32": "checkCanRunUtil",
+    "fn_33": "run_interactive_menu"
+  },
+  "globals": {
+    "g_0000": "galpnqr_scns",
+    "g_0001": "statbb",
+    "g_0002": "pollbb",
+    "g_0003": "quesbb",
+    "g_0004": "ansrbb",
+    "g_0005": "tallybb",
+    "g_0006": "sdata",
+    "g_0007": "tdata",
+    "g_0008": "qkey",
+    "g_0009": "akey",
+    "g_000a": "savscn0",
+    "g_000b": "savscn1",
+    "g_000c": "savscn2",
+    "g_000d": "savscn3",
+    "g_000e": "scrntmp",
+    "g_000f": "uidbuf",
+    "g_0010": "cmd_uid",
+    "g_0011": "cmd_pname",
+    "g_0012": "outmode",
+    "g_0013": "list_buf",
+    "g_0014": "list_ptrs",
+    "g_0015": "poll_cnt",
+    "g_0016": "q_cnt",
+    "g_0017": "q_idx",
+    "g_0018": "first_main",
+    "g_0019": "first_sub",
+    "g_001a": "first_out",
+    "g_001b": "cur_rtype",
+    "g_001c": "to_file",
+    "g_001d": "max_lines",
+    "g_001e": "line_cnt",
+    "g_001f": "polltypes",
+    "g_0020": "main_choices",
+    "g_0021": "type_choices",
+    "g_0022": "qname",
+    "g_0023": "g_eventNames"
+  },
+  "structs": {},
+  "fields": {},
+  "locals": {
+    "preamble": {
+      "v0": "end_of_rpt",
+      "v1": "interactive",
+      "v2": "rtype",
+      "v3": "ptype"
+    },
+    "fn_9": {
+      "v4": "cap",
+      "v5": "mixed"
+    },
+    "fn_5": {
+      "v6": "tenths",
+      "v7": "whole"
+    },
+    "fn_3": {
+      "v8": "ap",
+      "v9": "va_start",
+      "v10": "va_end"
+    },
+    "fn_4": {
+      "v0": "end_of_rpt",
+      "v11": "ox",
+      "v12": "oy"
+    },
+    "fn_11": {
+      "v1": "interactive",
+      "v13": "has_tally"
+    },
+    "fn_22": {
+      "v1": "interactive",
+      "v14": "abort_flag"
+    },
+    "fn_23": {
+      "v1": "interactive",
+      "v14": "abort_flag"
+    },
+    "fn_24": {
+      "v1": "interactive",
+      "v14": "abort_flag",
+      "v15": "qn",
+      "v16": "first_ans"
+    },
+    "fn_28": {
+      "v17": "restore_scr"
+    },
+    "fn_12": {
+      "v18": "saved"
+    },
+    "fn_13": {
+      "v2": "rtype",
+      "v19": "label",
+      "v18": "saved"
+    },
+    "fn_15": {
+      "v18": "saved"
+    },
+    "fn_18": {
+      "v3": "ptype"
+    },
+    "fn_20": {
+      "v3": "ptype"
+    },
+    "preamble_1": {
+      "v20": "hObj"
+    },
+    "fn_33": {
+      "v21": "mchoice"
+    },
+    "preamble_2": {
+      "v22": "argbuf",
+      "v23": "MessageBoxA",
+      "v24": "MB_SETFOREGROUND",
+      "v25": "MB_TASKMODAL",
+      "v26": "MB_ICONINFORMATION",
+      "v27": "MB_OK"
+    },
+    "fn_32": {
+      "v28": "OpenEventA",
+      "v29": "EVENT_ALL_ACCESS",
+      "v30": "CreateEventA",
+      "v31": "ERROR_ALREADY_EXISTS"
+    },
+    "preamble_4": {
+      "v20": "hObj",
+      "v32": "PSECURITY_DESCRIPTOR",
+      "v33": "pSD",
+      "v34": "LocalAlloc",
+      "v35": "LPTR",
+      "v36": "SECURITY_DESCRIPTOR_MIN_LENGTH",
+      "v37": "InitializeSecurityDescriptor",
+      "v38": "SECURITY_DESCRIPTOR_REVISION",
+      "v39": "SetSecurityDescriptorDacl",
+      "v40": "SetKernelObjectSecurity",
+      "v41": "DACL_SECURITY_INFORMATION",
+      "v42": "LocalFree"
+    }
+  },
+  "labels": {}
+}

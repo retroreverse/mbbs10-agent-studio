@@ -1,0 +1,28 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 1946eaa79e6f82ef96701c571a301841b26abfa8ae827c8b992ab63aea3ae6a4
+min_engine_version byo-replay>=1.1.0
+unit wgsuext.c
+preamble
+pp:#include%20"wgserver.h" g:struct st:0 g:{ g:int abi:offset g:; g:int abi:length g:; g:int
+abi:type g:; g:int abi:flags g:; g:int v:0 g:; g:} g:; g:struct st:1 g:{ g:int abi:keynum g:; g:int
+v:1 g:; g:struct st:0 g:* abi:segs g:; g:} g:; g:static g:struct st:0 glb:0000 g:[ imm:3d:u8:dec g:]
+g:= g:{ g:{ imm:3:u8:dec g:, imm:28d:u8:dec g:, imm:120:u8:dec g:, imm:52:u8:dec g:, imm:3:u8:dec
+g:} g:} g:; g:static g:struct st:0 glb:0001 g:[ imm:3d:u8:dec g:] g:= g:{ g:{ imm:28d:u8:dec g:,
+imm:47b:u8:dec g:, imm:120:u8:dec g:, imm:52:u8:dec g:, imm:3:u8:dec g:} g:} g:; g:static g:struct
+st:1 glb:0002 g:[ imm:11e:u8:dec g:] g:= g:{ g:{ imm:3:u8:dec g:, imm:3d:u8:dec g:, glb:0000 g:} g:,
+g:{ imm:4:u8:dec g:, imm:3d:u8:dec g:, glb:0001 g:} g:} g:; g:static g:short glb:0003 g:=
+imm:3:u8:dec g:;
+endpreamble
+func addr:10001000 addr 10001000 ghidra_tokens_sha256 e5cc3a0c58c0d514
+c:0 r:2,5 r:10,2 g:! glb:0003 r:5,2 glb:0003 r:18,3 r:10,2 g:! abi:isfile r:24,3 r:5,2
+abi:dfaCreateSpec r:36,15 glb:0002 r:53,6 c:57
+endfunc
+func addr:10001060 addr 10001060 ghidra_tokens_sha256 d845e75d7f95b006
+c:0 r:2,5 r:10,2 g:! glb:0003 r:5,2 glb:0003 r:18,3 r:10,2 g:! abi:isfile r:24,3 r:5,2
+abi:dfaCreateSpec r:36,15 glb:0002 r:53,6 c:57
+endfunc
+endunit
+end

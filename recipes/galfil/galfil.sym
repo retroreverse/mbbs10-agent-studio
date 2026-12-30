@@ -1,0 +1,723 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "cs_context",
+    "fn_1": "cs_hascontext",
+    "fn_2": "cs_delalib",
+    "fn_3": "cs_findaxs",
+    "fn_4": "cs_fileinfo",
+    "fn_5": "cs_filibaxs",
+    "fn_6": "cs_fillist",
+    "fn_7": "cs_filunaps",
+    "fn_8": "cs_fildfts",
+    "fn_9": "cs_filjoins",
+    "fn_10": "respcdfile_in",
+    "fn_11": "cs_searcho",
+    "fn_12": "exfile_in",
+    "fn_13": "setmisc_in",
+    "fn_14": "undefl",
+    "fn_15": "readbits",
+    "fn_16": "readbyte",
+    "fn_17": "loadst",
+    "fn_18": "rvtree",
+    "fn_19": "unshrink",
+    "fn_20": "unimpl",
+    "fn_21": "inflate",
+    "fn_22": "huff_build",
+    "fn_23": "huft_free",
+    "fn_24": "dizftyp",
+    "fn_25": "outb",
+    "fn_26": "initfixd",
+    "fn_27": "revbits",
+    "fn_28": "outbyte",
+    "fn_29": "arpli_in",
+    "fn_30": "arprfr",
+    "fn_31": "icprfr",
+    "fn_32": "zoprfr",
+    "fn_33": "z2fend",
+    "fn_34": "zipmth",
+    "fn_35": "fmt_ldesc",
+    "fn_36": "iflstyp_in",
+    "fn_37": "iflslib_in",
+    "fn_38": "iaskword_in",
+    "fn_39": "iaskname_in",
+    "fn_40": "ifdesced_in",
+    "fn_41": "iprefers_in",
+    "fn_42": "imanmnu_in",
+    "fn_43": "iwarnmrk_in",
+    "fn_44": "idelfil_in",
+    "fn_45": "ioverw_in",
+    "fn_46": "ucanmod_in",
+    "fn_47": "iulmod_in",
+    "fn_48": "ifilistx_in",
+    "fn_49": "itranspr_in",
+    "fn_50": "ichain_in",
+    "fn_51": "ijoin_in",
+    "fn_52": "ucanovw_in",
+    "fn_53": "mopitup_one"
+  },
+  "globals": {
+    "g_0000": "cnclib_buf",
+    "g_0001": "srch_hdr_buf",
+    "g_0002": "cs_fndblk",
+    "g_0003": "cs_bytes_left",
+    "g_0004": "xli_buf",
+    "g_0005": "lli_buf",
+    "g_0006": "eli_buf",
+    "g_0007": "diz_buf",
+    "g_0008": "cslkey",
+    "g_0009": "maint_busy",
+    "g_000a": "lopcstg",
+    "g_000b": "cs_filrsp",
+    "g_000c": "rsv_whouse",
+    "g_000d": "galfil_strings",
+    "g_000e": "agent_procs",
+    "g_000f": "spinstr",
+    "g_0010": "wild_abspos",
+    "g_0011": "wild_key",
+    "g_0012": "kick_rejoin",
+    "g_0013": "spin_state",
+    "g_0014": "last_tick",
+    "g_0015": "sf_lit_tree",
+    "g_0016": "sf_len_tree",
+    "g_0017": "sf_dist_tree",
+    "g_0018": "zip_start_tick",
+    "g_0019": "zp",
+    "g_001a": "inf_slide_pos",
+    "g_001b": "inf_slide",
+    "g_001c": "zip_outcnt",
+    "g_001d": "zip_incnt",
+    "g_001e": "zip_inpos",
+    "g_001f": "zip_zipeof",
+    "g_0020": "zip_bitcnt",
+    "g_0021": "zip_prefix_of",
+    "g_0022": "zip_csize",
+    "g_0023": "zip_cpos",
+    "g_0024": "zip_ucount",
+    "g_0025": "zip_inbuf",
+    "g_0026": "zip_outbuf",
+    "g_0027": "zip_slide",
+    "g_0028": "zip_suffix_of",
+    "g_0029": "zip_meth_buf",
+    "g_002a": "vew_cur",
+    "g_002b": "tree",
+    "g_002c": "recbuf",
+    "g_002d": "fixpath_buf",
+    "g_002e": "fixpath_idx",
+    "g_002f": "compkey_buf",
+    "g_0030": "rcompkey_buf",
+    "g_0031": "srtdate_buf",
+    "g_0032": "srtdate_idx",
+    "g_0033": "dnlmin_buf",
+    "g_0034": "datidx",
+    "g_0035": "tv_comeff",
+    "g_0036": "tv_modech",
+    "g_0037": "tv_ldesc0",
+    "g_0038": "readin_cr_pending",
+    "g_0039": "tv_ldesc1",
+    "g_003a": "tv_ldesc2",
+    "g_003b": "tv_ldesc3",
+    "g_003c": "tv_buffers",
+    "g_003d": "sort_state",
+    "g_003e": "lrange_buf",
+    "g_003f": "spex_key"
+  },
+  "structs": {
+    "s0": "llistinf",
+    "s1": "zip_cd_hdr",
+    "s2": "zip_endcdr",
+    "s3": "arc_hdr",
+    "s4": "ice_hdr",
+    "s5": "zoo_hdr",
+    "s6": "sf_entry",
+    "s7": "sf_tree",
+    "s8": "huft",
+    "s9": "vew_state",
+    "s10": "inflate_ctx"
+  },
+  "fields": {
+    "f0": "fnamelen",
+    "f1": "extralen",
+    "f2": "cd_offset",
+    "f3": "comment",
+    "f4": "entries",
+    "f5": "bytebuf",
+    "f6": "huffs",
+    "f7": "wp",
+    "f8": "bb",
+    "f9": "bk",
+    "f10": "lbits",
+    "f11": "dbits",
+    "f12": "h2",
+    "f13": "t3",
+    "f14": "b3",
+    "f15": "k3",
+    "f16": "i4",
+    "f17": "j4",
+    "f18": "l4",
+    "f19": "m4",
+    "f20": "n4",
+    "f21": "tl4",
+    "f22": "td4",
+    "f23": "bl4",
+    "f24": "bd4",
+    "f25": "nb4",
+    "f26": "nl4",
+    "f27": "nd4",
+    "f28": "ll4",
+    "f29": "b4",
+    "f30": "k4",
+    "f31": "e5",
+    "f32": "n5",
+    "f33": "d5",
+    "f34": "w5",
+    "f35": "t5",
+    "f36": "ml5",
+    "f37": "md5",
+    "f38": "b5",
+    "f39": "k5",
+    "f40": "defstate",
+    "f41": "cur_zip_bs",
+    "f42": "inptr",
+    "f43": "capacity"
+  },
+  "locals": {
+    "addr:100018c0": {
+      "v0": "ep"
+    },
+    "addr:10001a10": {
+      "v1": "appstr"
+    },
+    "addr:10001f50": {
+      "v2": "ent"
+    },
+    "addr:10002070": {
+      "v3": "rp"
+    },
+    "addr:100020d0": {
+      "v4": "readsiz",
+      "v5": "csu",
+      "v6": "ffb"
+    },
+    "addr:10002770": {
+      "v0": "ep"
+    },
+    "addr:10002d00": {
+      "v7": "prevlen",
+      "v8": "tail"
+    },
+    "addr:10003100": {
+      "v9": "libstr",
+      "v1": "appstr"
+    },
+    "addr:100033d0": {
+      "v10": "tbuf"
+    },
+    "addr:10003760": {
+      "v11": "saved"
+    },
+    "addr:10003dd0": {
+      "v12": "chunk",
+      "v13": "blksz"
+    },
+    "addr:10004290": {
+      "v14": "rk",
+      "v15": "ck",
+      "v16": "tf",
+      "v17": "te"
+    },
+    "addr:10004e30": {
+      "v18": "dot"
+    },
+    "addr:10004fa0": {
+      "v19": "best",
+      "v20": "sentinel",
+      "v2": "ent",
+      "v21": "cmp"
+    },
+    "addr:10005530": {
+      "v22": "fb2",
+      "v23": "td",
+      "v24": "td2"
+    },
+    "addr:10005960": {
+      "v2": "ent"
+    },
+    "addr:10005c60": {
+      "v25": "olp"
+    },
+    "addr:10005ef0": {
+      "v25": "olp"
+    },
+    "addr:10006100": {
+      "v2": "ent"
+    },
+    "addr:100069c0": {
+      "v26": "flag1",
+      "v27": "flag2"
+    },
+    "addr:10006cd0": {
+      "v28": "wild_cd",
+      "v29": "lsrc",
+      "v30": "rsv_usr"
+    },
+    "addr:100073e0": {
+      "v31": "nvalid",
+      "v32": "lim",
+      "v33": "limit_hit",
+      "v34": "avail",
+      "v35": "hdr_printed",
+      "v36": "totcrd",
+      "v37": "tottime"
+    },
+    "addr:10007810": {
+      "v38": "norm_src",
+      "v39": "norm_dst"
+    },
+    "addr:100082d0": {
+      "v18": "dot",
+      "v40": "ret"
+    },
+    "addr:10008530": {
+      "v41": "diff"
+    },
+    "addr:100087e0": {
+      "v17": "te"
+    },
+    "addr:10008b80": {
+      "v42": "w2",
+      "v43": "alllibs",
+      "v44": "chkind",
+      "v45": "chmode",
+      "v46": "lname",
+      "v47": "lp1",
+      "v48": "lp2",
+      "v49": "ub",
+      "v50": "udir"
+    },
+    "preamble_4": {
+      "v51": "loop"
+    },
+    "preamble_5": {
+      "v52": "fsave"
+    },
+    "preamble_10": {
+      "v46": "lname",
+      "v162": "ih",
+      "v163": "mbf"
+    },
+    "addr:1000b1c0": {
+      "v2": "ent",
+      "v17": "te"
+    },
+    "addr:1000b890": {
+      "v53": "best_idx",
+      "v54": "best_val",
+      "v2": "ent"
+    },
+    "addr:1000c0c0": {
+      "v55": "srclib",
+      "v56": "dstlib",
+      "v57": "dstpath"
+    },
+    "preamble_11": {
+      "v58": "sent",
+      "v164": "zh"
+    },
+    "preamble_12": {
+      "v59": "cont",
+      "v60": "sname"
+    },
+    "addr:1000ee90": {
+      "v61": "lib1",
+      "v62": "lib2",
+      "v47": "lp1"
+    },
+    "addr:1000f3d0": {
+      "v63": "t0",
+      "v6": "ffb",
+      "v64": "appdat"
+    },
+    "addr:1000f8c0": {
+      "v60": "sname"
+    },
+    "addr:1000fad0": {
+      "v6": "ffb"
+    },
+    "addr:1000fcb0": {
+      "v11": "saved",
+      "v65": "c1"
+    },
+    "addr:100103a0": {
+      "v66": "cr"
+    },
+    "addr:100105c0": {
+      "v67": "sv_b8",
+      "v68": "sv_1d",
+      "v69": "sv_2ed",
+      "v70": "sv_69a",
+      "v71": "sv_90",
+      "v72": "sv_3f4",
+      "v73": "sv_flg"
+    },
+    "addr:10010830": {
+      "v74": "itm"
+    },
+    "addr:100109e0": {
+      "v75": "newname",
+      "v18": "dot",
+      "v76": "dotpos"
+    },
+    "addr:10010c50": {
+      "v47": "lp1",
+      "v48": "lp2",
+      "v77": "kwrec"
+    },
+    "addr:10010cf0": {
+      "v74": "itm"
+    },
+    "preamble_13": {
+      "v74": "itm",
+      "v78": "wildcard_all"
+    },
+    "preamble_14": {
+      "v74": "itm",
+      "v51": "loop"
+    },
+    "preamble_15": {
+      "v79": "w1"
+    },
+    "preamble_16": {
+      "v79": "w1"
+    },
+    "preamble_17": {
+      "v79": "w1"
+    },
+    "preamble_18": {
+      "v79": "w1"
+    },
+    "preamble_19": {
+      "v6": "ffb",
+      "v179": "saved_usr",
+      "v180": "tp2"
+    },
+    "preamble": {
+      "v80": "selectany",
+      "v120": "sig",
+      "v121": "ver",
+      "v122": "ver_made",
+      "v123": "ver_need",
+      "v124": "iattr",
+      "v125": "eattr",
+      "v126": "reloff",
+      "v127": "cd_disk",
+      "v128": "disk_entries",
+      "v129": "total_entries",
+      "v130": "cd_size",
+      "v131": "majver",
+      "v132": "minver",
+      "v133": "deleted",
+      "v84": "e2",
+      "v134": "bits"
+    },
+    "addr:100116d0": {
+      "v81": "scb"
+    },
+    "addr:10011fc0": {
+      "v82": "err"
+    },
+    "addr:10012630": {
+      "v83": "e1",
+      "v84": "e2"
+    },
+    "addr:100133f0": {
+      "v59": "cont"
+    },
+    "addr:100139b0": {
+      "v41": "diff",
+      "v85": "numuls"
+    },
+    "preamble_2": {
+      "v86": "del",
+      "v87": "upd"
+    },
+    "addr:10013a40": {
+      "v88": "countit",
+      "v89": "old_bytes",
+      "v90": "ff"
+    },
+    "addr:10013e20": {
+      "v91": "xname"
+    },
+    "addr:10014100": {
+      "v92": "sbuf",
+      "v93": "pext",
+      "v60": "sname",
+      "v94": "sext",
+      "v18": "dot"
+    },
+    "addr:10014250": {
+      "v59": "cont"
+    },
+    "addr:10014420": {
+      "v95": "gd",
+      "v96": "star",
+      "v97": "tfp"
+    },
+    "addr:10015320": {
+      "v98": "q"
+    },
+    "addr:10015580": {
+      "v16": "tf"
+    },
+    "addr:10016b60": {
+      "v99": "_mm_cvtsi128_si32",
+      "v100": "_mm_cvtsi32_si128"
+    },
+    "addr:10016f20": {
+      "v101": "is_new"
+    },
+    "addr:100175c0": {
+      "v102": "s_freeuls",
+      "v103": "s_aud_dl",
+      "v104": "s_aud_ul",
+      "v105": "s_desc_long",
+      "v106": "s_desc_short"
+    },
+    "addr:10017b30": {
+      "v107": "__time64_t",
+      "v108": "now_t",
+      "v109": "_time64",
+      "v110": "max_idx"
+    },
+    "addr:10017fc0": {
+      "v111": "rem_bytes",
+      "v112": "max_up"
+    },
+    "addr:10019540": {
+      "v113": "fl1",
+      "v114": "fl2"
+    },
+    "addr:10019c10": {
+      "v59": "cont"
+    },
+    "addr:10019d60": {
+      "v82": "err"
+    },
+    "addr:1001a240": {
+      "v11": "saved",
+      "v115": "buf_y",
+      "v116": "buf_b"
+    },
+    "addr:1001a4a0": {
+      "v117": "saved_clingo"
+    },
+    "addr:1001b200": {
+      "v101": "is_new"
+    },
+    "addr:1001b3d0": {
+      "v118": "tick"
+    },
+    "addr:1001c7b0": {
+      "v40": "ret"
+    },
+    "addr:1001c910": {
+      "v40": "ret"
+    },
+    "addr:1002b390": {
+      "v119": "stride"
+    },
+    "addr:1002b490": {
+      "v119": "stride"
+    },
+    "preamble_1": {
+      "v98": "q"
+    },
+    "addr:10028260": {
+      "v135": "dhdr",
+      "v136": "fhdr",
+      "v137": "go",
+      "v51": "loop",
+      "v138": "fin"
+    },
+    "addr:100286c0": {
+      "v139": "byts",
+      "v140": "ec"
+    },
+    "preamble_3": {
+      "v141": "intc"
+    },
+    "fn_22": {
+      "v98": "q",
+      "v142": "xp"
+    },
+    "fn_21": {
+      "v84": "e2"
+    },
+    "fn_17": {
+      "v143": "ctbs",
+      "v144": "codeinc",
+      "v145": "lbitlen",
+      "v146": "swapped",
+      "v147": "temp"
+    },
+    "fn_18": {
+      "v134": "bits"
+    },
+    "fn_20": {
+      "v148": "distance",
+      "v149": "ldb",
+      "v150": "ltreep",
+      "v151": "mml",
+      "v152": "back_index"
+    },
+    "fn_19": {
+      "v153": "code_bits",
+      "v154": "stack_index",
+      "v155": "final_char",
+      "v156": "last_code",
+      "v157": "this_code",
+      "v158": "first_free"
+    },
+    "preamble_8": {
+      "v159": "fnleng",
+      "v160": "cflag"
+    },
+    "preamble_9": {
+      "v161": "ah"
+    },
+    "addr:1002b190": {
+      "v165": "rval"
+    },
+    "addr:1001cc60": {
+      "v166": "newarg"
+    },
+    "addr:1001ce30": {
+      "v167": "colon",
+      "v168": "c2",
+      "v18": "dot"
+    },
+    "addr:1001cf80": {
+      "v169": "max_i"
+    },
+    "addr:1001da10": {
+      "v170": "dnl"
+    },
+    "addr:1001dce0": {
+      "v11": "saved"
+    },
+    "addr:1001e220": {
+      "v171": "maxt"
+    },
+    "addr:1001e2c0": {
+      "v50": "udir"
+    },
+    "addr:1001e600": {
+      "v167": "colon",
+      "v168": "c2"
+    },
+    "addr:1001e6f0": {
+      "v166": "newarg",
+      "v51": "loop",
+      "v172": "loop2"
+    },
+    "addr:1001f200": {
+      "v173": "shortname"
+    },
+    "addr:1001f840": {
+      "v40": "ret",
+      "v50": "udir"
+    },
+    "addr:1001fe00": {
+      "v174": "has_sdi"
+    },
+    "addr:1001fec0": {
+      "v11": "saved"
+    },
+    "addr:10020300": {
+      "v175": "switched"
+    },
+    "addr:10023e50": {
+      "v22": "fb2"
+    },
+    "addr:10024a60": {
+      "v51": "loop"
+    },
+    "addr:10024f70": {
+      "v176": "dlen",
+      "v177": "klen"
+    },
+    "addr:10025080": {
+      "v178": "skip_idx",
+      "v176": "dlen",
+      "v177": "klen"
+    },
+    "addr:10026140": {
+      "v19": "best"
+    },
+    "addr:100261d0": {
+      "v19": "best"
+    },
+    "addr:100263f0": {
+      "v181": "dots"
+    },
+    "addr:100264f0": {
+      "v11": "saved"
+    },
+    "addr:100268e0": {
+      "v182": "pending"
+    },
+    "addr:10026e30": {
+      "v183": "li",
+      "v184": "lj",
+      "v185": "n1",
+      "v186": "n2"
+    },
+    "addr:100273d0": {
+      "v19": "best"
+    },
+    "preamble_25": {
+      "v187": "fsz",
+      "v40": "ret"
+    },
+    "preamble_47": {
+      "v90": "ff"
+    },
+    "preamble_48": {
+      "v11": "saved"
+    },
+    "addr:10028100": {
+      "v188": "jlp"
+    },
+    "addr:100281f0": {
+      "v189": "pct"
+    }
+  },
+  "labels": {
+    "addr:10005ef0": {
+      "L0": "count_libs"
+    },
+    "addr:1000b1c0": {
+      "L1": "done_clean"
+    },
+    "addr:1000f3d0": {
+      "L2": "set_state",
+      "L3": "eof_copy"
+    },
+    "preamble_16": {
+      "L4": "sf_tail"
+    },
+    "addr:10010ed0": {
+      "L5": "fmt3"
+    },
+    "addr:100190b0": {
+      "L6": "resolve_done"
+    },
+    "addr:1001e600": {
+      "L7": "add_dot"
+    },
+    "addr:10025790": {
+      "L8": "do_lsinj"
+    }
+  }
+}

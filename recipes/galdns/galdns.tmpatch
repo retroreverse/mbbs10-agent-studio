@@ -1,0 +1,425 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 4f6b201156660306dd04a0d40b1f60b944bf1b80f68dcaaf354262940d4d4f7e
+min_engine_version byo-replay>=1.1.0
+unit galdns.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#define%20_WINSOCK_DEPRECATED_NO_WARNINGS
+pp:#define%20WINSOCK_API_LINKAGE pp:#include%20<stdlib.h> pp:#include%20<ctype.h>
+pp:#include%20<stdio.h> pp:#include%20<winsock2.h> pp:#include%20<string.h>
+pp:#define%20GALDNS_INTERNAL pp:#include%20"wgserver.h" pp:#include%20"galgsbl.h"
+pp:#include%20"galtcpip.h" pp:#include%20"galdns.h" g:struct st:0 g:{ g:struct abi:dns g:*
+abi:dnsptr g:; g:struct abi:dnshstex g:* abi:dnsexptr g:; g:short abi:type g:; g:unsigned g:short
+abi:id g:; g:} g:; g:short fn:0 g:( g:void g:) g:; g:void fn:1 g:( g:void g:) g:; g:void fn:2 g:(
+g:struct abi:dns g:* abi:dnsptr g:, g:int abi:msgnum g:) g:; g:void fn:3 g:( g:struct abi:dns g:*
+abi:dnsptr g:) g:; g:void fn:4 g:( g:int v:0 g:) g:; g:int fn:5 g:( g:char g:* glb:0000 g:, g:int
+abi:len g:, g:int abi:off g:, g:char g:* abi:dst g:) g:; g:static g:int fn:6 g:( g:char g:* abi:name
+g:, g:char g:* abi:buf g:) g:; g:static g:int fn:7 g:( g:char g:* abi:buf g:) g:; g:static g:void
+fn:8 g:( g:struct abi:dns g:* abi:dnsptr g:, g:struct abi:dnshstex g:* abi:dnsexptr g:) g:; g:void
+fn:9 g:( g:void g:) g:; g:void fn:10 g:( g:void g:) g:; g:void fn:11 g:( g:void g:) g:; g:void fn:12
+g:( g:void g:) g:; abi:GBOOL fn:13 g:( g:struct abi:dns g:* abi:dnsptr g:) g:; g:void fn:14 g:(
+g:void g:) g:; g:int fn:15 g:( g:void g:) g:; g:void fn:16 g:( g:char g:* glb:0000 g:, g:int abi:len
+g:, g:char g:* glb:0001 g:) g:; g:int fn:17 g:( g:struct abi:dns g:* abi:dnsptr g:) g:; g:void fn:18
+g:( g:struct abi:dns g:* abi:dnsptr g:) g:; g:int fn:19 g:( g:struct abi:dns g:* abi:dnsptr g:) g:;
+g:char g:* fn:20 g:( g:void g:) g:; g:char g:* fn:21 g:( g:void g:) g:; g:char g:* fn:22 g:( g:void
+g:) g:; g:static g:struct abi:module glb:0002 g:= g:{ str:3 g:, abi:NULL g:, fn:0 g:, abi:dfsthn g:,
+abi:NULL g:, abi:NULL g:, fn:1 g:, abi:NULL g:, abi:NULL g:, abi:NULL g:} g:; g:static g:int
+glb:0003 g:= g:- imm:3d:u8:dec g:; g:static g:int glb:0004 g:= imm:3c:u8:dec g:; g:static
+abi:HMCVFILE glb:0005 g:; g:static g:struct abi:in_addr g:* glb:0006 g:; g:static g:char glb:0007
+g:; g:static g:int glb:0008 g:; g:static g:struct abi:sockaddr_in glb:0009 g:; g:static g:unsigned
+g:int glb:000a g:; g:static g:unsigned g:char g:* abi:atmsec g:; g:static g:int glb:000b g:;
+g:static g:int glb:000c g:; g:static g:char g:* glb:000d g:; g:static abi:FILE g:* glb:000e g:;
+g:static g:short g:* abi:inuse g:; g:char abi:dnsemg g:[ imm:72:u8:dec g:] g:; g:char abi:svronl g:;
+g:int abi:isdns g:; g:char g:* abi:domain g:; g:char g:* abi:hostnam g:; g:char g:* abi:hdsufx g:;
+g:char g:* abi:hstdom g:; g:struct abi:sockaddr_in abi:dnsaddr g:; g:struct st:0 g:* st:0 g:; g:int
+glb:000f g:;
+endpreamble
+preamble
+g:static g:__inline g:void fn:23 g:( g:int abi:unum g:) g:{ g:if g:( abi:unum g:< abi:nterms g:) g:{
+abi:curusr g:( abi:unum g:) g:; g:} g:else g:{ abi:usrnum g:= abi:unum g:; g:} g:}
+endpreamble
+func addr:10001700 addr 10001700 ghidra_tokens_sha256 4240ebfa68ce9680
+c:0 r:2,5 abi:setmbk c:3 glb:0005 r:13,2 abi:prfmsg r:16,2 abi:isdns c:22 glb:000e c:19 abi:NULL c:5
+g:? abi:DNSHELP g:: abi:DNSIPHLP r:13,2 abi:rstmbk r:45,3 c:38
+endfunc
+func addr:10001ae0 addr 10001ae0 ghidra_tokens_sha256 9b183e767fb676af
+c:16 r:2,2 g:struct abi:dns c:5 abi:dnsptr c:7 g:short abi:type r:10,4 st:0 g:[ abi:usrnum g:] g:.
+abi:dnsptr c:31 abi:NULL r:10,2 st:0 g:[ abi:usrnum g:] g:. abi:type c:54 abi:type r:56,2 c:63
+r:58,2 abi:dnsptr c:10 r:56,2
+endfunc
+func fn_0 addr 10001260 ghidra_tokens_sha256 cfef9dbd2adc8417
+g:short fn:0 r:3,4 g:short v:1 g:= imm:3d:u8:dec c:10 g:struct abi:dns c:1 abi:dnsptr c:10 g:char
+c:1 abi:host c:10 abi:setmbk c:3 glb:0005 c:5 c:10 abi:dnsptr g:= c:3 g:struct abi:dns c:1 c:5
+abi:vdaptr c:10 g:if c:3 abi:margc g:== imm:3d:u8:dec g:&& abi:sameas c:3 abi:margv g:[ imm:3:u8:dec
+g:] g:, str:35e0 c:5 r:5,3 imm:3:u8:dec r:10,2 g:do c:6 abi:bgncnc c:3 c:5 c:10 g:switch c:3
+abi:usrptr g:-> abi:substt r:5,2 g:case imm:3:u8:dec g:: abi:cncchr c:3 c:5 c:10 abi:usrptr g:->
+abi:substt g:= abi:LOOKUP c:10 abi:prfmsg c:3 abi:LOOKUP c:5 c:10 g:break c:10 g:case abi:LOOKUP g::
+g:if c:3 abi:margc g:== imm:3:u8:dec r:5,2 abi:prfmsg c:3 abi:LOOKUP c:5 r:10,2 g:else g:if c:3
+abi:sameas c:3 abi:margv g:[ imm:3:u8:dec g:] g:, str:35e4 c:5 r:5,2 abi:dnshelp c:3 c:5 c:10
+abi:prfmsg c:3 abi:LOOKUP c:5 r:10,2 g:else c:6 abi:dnsptr g:-> abi:callbk g:= fn:18 c:10 abi:host
+g:= abi:cncall c:3 c:5 c:10 abi:stzcpy c:3 abi:dnsptr g:-> abi:name g:, abi:host g:, abi:DNSNSZ c:5
+c:10 abi:dnsptr g:-> abi:numaddr g:= imm:456:u8:dec c:10 g:if c:3 g:! abi:dnsn2at c:3 abi:dnsptr g:,
+abi:TYPEA c:5 r:5,2 abi:usrptr g:-> abi:substt g:= abi:LOOKING c:10 abi:prfmsg c:3 abi:LOOKING g:,
+abi:host c:5 r:10,2 c:11 g:break c:10 g:case abi:LOOKING g:: abi:cncall c:3 c:5 c:10 g:if c:3 c:3
+abi:usrptr g:-> abi:flags c:8 c:3 abi:INJOIP g:| abi:ABOIP c:5 c:5 g:!= abi:INJOIP r:5,2 abi:dnsabt
+c:3 c:5 r:10,2 g:break c:10 g:case abi:LUPDNS g:: abi:cncall c:3 c:5 c:10 v:1 g:= imm:3:u8:dec c:10
+g:break r:10,2 c:11 g:while c:3 g:! abi:endcnc c:3 c:5 c:5 c:10 abi:outprf c:3 abi:usrnum c:5 c:10
+c:7 v:1 r:10,2
+endfunc
+func fn_1 addr 10001270 ghidra_tokens_sha256 96b621a51618a80f
+c:0 fn:1 c:3 c:0 r:9,2 glb:0006 g:[ abi:usrnum g:] g:. abi:s_addr c:26 imm:3:u8:dec r:137,2
+endfunc
+func fn_9 addr 10001570 ghidra_tokens_sha256 56c45244e353c40b
+c:0 fn:9 r:2,4 st:0 g:[ abi:usrnum g:] g:. abi:dnsptr c:10 abi:NULL c:8 st:0 g:[ abi:usrnum g:] g:.
+abi:dnsexptr c:10 abi:NULL c:8 st:0 g:[ abi:usrnum g:] g:. abi:type c:10 abi:TYPENONE r:85,3 g:--
+glb:0008 r:19,2 c:91 glb:0003 r:94,4 c:5 abi:clsskt c:2 glb:0003 r:103,2 glb:0003 r:106,5 c:110
+endfunc
+func fn_4 addr 100013d0 ghidra_tokens_sha256 efb5eeb9e9416622
+c:0 fn:4 r:3,2 v:0 r:6,2 g:struct abi:dns c:13 abi:dnsptr c:12 st:0 g:[ abi:usrnum g:] g:.
+abi:dnsptr r:30,3 abi:dnsptr c:34 abi:NULL r:6,2 fn:9 r:39,5 v:0 g:>= r:35,3 glb:0006 g:[ abi:usrnum
+g:] c:12 abi:dnsptr g:-> abi:inaddr g:[ c:35 g:] r:78,2 abi:dnsptr g:-> abi:status c:12 v:0 r:30,3
+abi:dnsptr g:-> abi:callbk c:34 abi:NULL r:6,2 abi:clrprf r:110,5 abi:dnsptr g:-> abi:callbk r:17,2
+abi:dnsptr r:129,4 c:79
+endfunc
+func fn_10 addr 100015e0 ghidra_tokens_sha256 7c46c363c3048857
+c:0 fn:10 r:2,5 v:2 c:16 abi:usrnum r:8,2 abi:i c:8 g:for c:2 abi:i r:25,3 abi:i c:40 abi:nterms
+c:42 glb:0004 c:8 abi:i g:++ r:4,2 fn:23 c:2 abi:i r:58,2 fn:4 c:2 abi:DNSERR r:58,3 fn:23 c:2 v:2
+r:58,3
+endfunc
+func addr:10001310 addr 10001310 ghidra_tokens_sha256 b76e204bce98f9d7
+abi:GBOOL r:2,2 g:const g:char c:5 abi:Domain r:7,2 g:for c:3 c:11 c:5 abi:Domain c:11 abi:Domain
+g:++ r:23,4 g:! r:38,3 g:unsigned g:char r:63,2 abi:Domain r:54,2 g:! r:59,3 g:unsigned g:char
+r:63,2 abi:Domain r:54,2 c:5 abi:Domain c:77 f:78:char c:55 c:5 abi:Domain c:77 f:86:char r:30,3
+abi:FALSE r:34,2 r:104,2 abi:TRUE r:34,2
+endfunc
+preamble
+g:static g:__forceinline g:char g:* fn:24 g:( g:void g:) g:;
+endpreamble
+func addr:10002a00 addr 10002a00 ghidra_tokens_sha256 11855e89cea77016
+c:0 r:2,5 c:10 abi:i r:9,2 v:3 r:21,3 v:4 c:9 abi:init__tcpip r:37,3 glb:0005 c:41 abi:opnmsg r:43,4
+abi:hostnam c:41 abi:skpwht c:3 abi:unpad c:3 abi:stgopt c:3 abi:HOSTNAM r:311,3 c:9 abi:domain c:41
+abi:skpwht c:3 abi:unpad c:3 abi:stgopt c:3 abi:DOMAIN r:251,2 r:98,4 g:! r:95,2 abi:domain r:251,3
+abi:catastro c:3 fn:24 c:3 r:246,2 abi:domain r:115,3 glb:000d c:41 abi:stgopt c:3 abi:IPNSVR r:38,2
+abi:sprintf c:3 abi:prfbuf c:113 str:35f4 c:113 abi:domain r:38,2 abi:hdsufx c:41 abi:alcdup c:3
+abi:prfbuf r:38,2 abi:sprintf c:3 abi:prfbuf r:167,3 abi:hostnam c:113 abi:domain r:38,2 abi:hstdom
+c:41 abi:alcdup c:3 abi:prfbuf r:98,4 g:! r:95,2 abi:hstdom r:251,3 abi:catastro r:210,3 abi:hstdom
+r:115,3 abi:dnsaddr c:317 abi:sin_family c:41 abi:AF_INET c:9 abi:dnsaddr c:317 abi:sin_port r:222,3
+abi:DNSPORT r:98,4 c:23 glb:000d r:286,2 g:&& g:! abi:sameas c:3 glb:000d c:113 str:3634 r:251,3
+abi:isdns r:262,3 r:100,2 abi:strlen c:3 glb:000d c:5 g:> f:293:dec r:236,2 abi:dnsaddr c:317
+abi:sin_addr c:317 abi:s_addr r:319,3 glb:000d r:251,2 c:106 abi:INADDR_NONE r:5,2 abi:catastro
+r:334,3 glb:000d r:115,3 r:258,3 abi:isdns r:255,4 glb:000d c:41 abi:strdup c:3 r:344,2 abi:dnsaddr
+c:317 abi:sin_addr c:5 r:38,2 abi:memset c:3 abi:dnsaddr c:317 abi:sin_zero c:113 c:107 c:113
+g:sizeof c:3 abi:dnsaddr c:317 abi:sin_zero c:5 r:38,2 glb:0007 r:489,4 abi:ynopt c:3 abi:HOSTGO
+r:38,2 abi:svronl r:489,4 abi:ynopt c:3 abi:SVRONL r:38,2 glb:000c r:255,3 glb:000b r:255,3 g:for
+c:3 v:4 r:403,3 abi:getMsgBlk c:3 abi:RSCHED c:5 r:510,4 v:4 c:249 abi:NULL c:9 v:4 r:403,3 abi:NULL
+r:510,3 r:5,2 r:100,2 g:! abi:alldgs c:3 v:4 r:235,3 v:3 r:441,3 v:4 r:251,2 r:448,3 c:6
+abi:catastro r:461,3 abi:getMsgBlk c:3 abi:RSCHED c:5 r:115,3 glb:000c g:+= v:3 c:9 abi:prfbuf g:[
+glb:000b g:++ g:] r:489,4 v:3 r:116,2 abi:prfbuf g:[ glb:000b g:] c:41 c:234 c:9 abi:atmsec r:83,2
+g:unsigned r:121,3 abi:alcdup c:3 abi:prfbuf r:38,2 st:0 r:83,2 g:struct st:0 r:86,2 abi:alczer
+r:101,2 abi:nterms c:279 glb:0004 r:570,2 g:sizeof c:3 g:struct st:0 c:5 r:38,2 g:for c:3 abi:i
+r:255,3 abi:i c:294 abi:nterms c:279 glb:0004 c:9 abi:i g:++ r:5,2 st:0 g:[ abi:i g:] c:317 abi:id
+r:83,2 g:unsigned r:103,2 abi:i r:116,2 abi:inuse c:41 r:604,4 abi:alczer c:3 glb:0004 c:23 g:sizeof
+r:102,3 r:38,2 abi:rtkick r:659,3 fn:14 r:38,2 abi:dclvda c:3 f:668:dec r:38,2 abi:globalcmd c:3
+fn:15 r:38,2 abi:stzcpy c:3 glb:0002 c:317 abi:descrp c:113 abi:gmdnam r:680,2 r:246,2 abi:MNMSIZ
+r:38,2 glb:000f c:41 abi:register_module r:672,2 glb:0002 r:38,2 glb:0006 r:83,2 g:struct c:347
+r:86,2 abi:alczer r:101,2 abi:nterms c:279 glb:0004 r:570,2 g:sizeof c:3 g:struct r:347,2 r:38,2
+glb:000e r:736,3 abi:getMsgBlk c:3 abi:ETCHOST r:246,2 str:36d0 r:38,2 abi:register_textvar r:745,3
+fn:21 r:38,2 abi:register_textvar r:753,3 fn:20 r:38,2 abi:register_textvar r:761,3 fn:22 r:115,3
+endfunc
+func addr:10002da0 addr 10002da0 ghidra_tokens_sha256 f7892201e016a245
+c:0 r:2,5 abi:init__galdns c:3 r:115,3
+endfunc
+preamble
+g:int fn:15 g:( g:void g:) g:{ g:int v:5 g:; g:if g:( abi:margc g:>= imm:3d:u8:dec g:&& abi:sameas
+g:( abi:margv g:[ imm:3:u8:dec g:] g:, str:36f4 g:) g:&& glb:0007 g:) g:{ g:char g:* abi:p g:=
+abi:margv g:[ imm:3:u8:dec g:] g:; abi:rstrin g:( g:) g:; abi:memmove g:( abi:p g:+ imm:4:u8:dec g:,
+abi:p g:, g:( abi:size_t g:) g:( abi:input g:+ g:( abi:INPSIZ g:- imm:4:u8:dec g:) g:- abi:p g:) g:)
+g:; abi:input g:[ abi:INPSIZ g:- imm:3d:u8:dec g:] g:= imm:3:u8:char g:; abi:memcpy g:( abi:p g:,
+strn:151d:4 g:, imm:8:u8:dec g:) g:; abi:parsin g:( g:) g:; v:5 g:= abi:globalgo g:( g:) g:; g:if
+g:( abi:usrptr g:-> abi:state g:!= glb:000f g:&& g:( abi:usrptr g:-> abi:flags g:& abi:MASTER g:)
+g:) g:{ abi:setmbk g:( glb:0005 g:) g:; abi:prfmsg g:( abi:HSTNOPAG g:) g:; abi:outprf g:(
+abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:} g:return v:5 g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+func addr:100016c0 addr 100016c0 ghidra_tokens_sha256 3a160721d7dd8ae7
+c:0 r:2,6 abi:i c:9 g:for c:3 abi:i r:11,3 abi:i c:17 glb:0004 c:9 abi:i g:++ c:5 r:22,3 g:!
+abi:inuse g:[ abi:i g:] r:5,2 abi:inuse g:[ abi:i g:] r:53,4 abi:nterms c:32 abi:i r:65,2 r:81,6
+endfunc
+func addr:10001690 addr 10001690 ghidra_tokens_sha256 aa9784bf91e516bc
+c:0 r:2,3 abi:unum r:6,2 r:20,2 abi:unum g:>= abi:nterms c:27 abi:unum c:30 abi:nterms c:32 glb:0004
+r:6,2 abi:inuse g:[ abi:unum c:47 abi:nterms g:] r:53,4 c:56
+endfunc
+func addr:10001b10 addr 10001b10 ghidra_tokens_sha256 03a787eca02073ea
+c:11 r:2,2 g:struct abi:dns c:5 abi:dnsptr c:7 g:short abi:type c:7 g:struct abi:dnshstex c:5
+abi:dnsexptr r:13,4 st:0 g:[ abi:usrnum g:] g:. abi:dnsptr c:34 abi:NULL r:13,2 st:0 g:[ abi:usrnum
+g:] g:. abi:dnsexptr c:57 abi:dnsexptr c:59 abi:dnsexptr g:-> abi:numofhst r:70,5 abi:dnsexptr g:->
+abi:maxofhst g:> abi:MAXHSTS r:13,2 abi:dnsexptr g:-> abi:maxofhst c:57 abi:MAXHSTS r:101,3 c:155
+abi:dnsn2at c:3 abi:dnsptr c:7 abi:type c:13 r:101,2
+endfunc
+func addr:10001740 addr 10001740 ghidra_tokens_sha256 c0c27a83b14d3762
+c:33 r:2,2 g:struct abi:dns c:5 abi:dnsptr r:7,2 c:33 abi:rc c:12 g:unsigned g:long abi:addr c:12
+abi:dnsptr c:299 abi:dmnsfx c:43 abi:dnsptr c:299 abi:name c:55 abi:strlen c:3 abi:dnsptr c:299
+abi:name r:392,4 st:0 c:321 abi:usrnum c:338 g:. abi:dnsptr c:63 abi:NULL r:7,2 st:0 c:321
+abi:usrnum c:338 g:. abi:dnsptr c:43 abi:dnsptr c:12 abi:sprintf c:3 abi:dnsemg r:958,2 r:65,2 fn:4
+c:3 abi:DNSOVL r:392,4 st:0 c:321 abi:usrnum c:338 g:. abi:dnsptr c:63 abi:NULL r:7,2 abi:catastro
+r:1072,4 r:1080,5 st:0 c:321 abi:usrnum c:338 g:. abi:dnsptr c:43 abi:dnsptr c:12 st:0 c:321
+abi:usrnum c:338 g:. abi:id g:+= r:156,4 st:0 c:321 abi:usrnum c:338 g:. abi:type c:125 abi:TYPENONE
+r:7,2 st:0 c:321 abi:usrnum c:338 g:. abi:type c:43 abi:TYPEA r:57,2 glb:0008 g:++ r:121,3
+abi:sameas c:3 abi:dnsptr c:299 abi:name c:217 str:374c r:232,2 glb:0006 c:321 abi:usrnum c:338 g:.
+abi:s_addr r:525,4 abi:dnsptr c:299 abi:inaddr c:321 c:126 r:338,2 glb:0006 c:321 abi:usrnum c:338
+c:12 abi:strcpy c:3 abi:dnsptr c:299 abi:name c:217 r:276,2 glb:0006 c:321 abi:usrnum c:338 c:7
+r:65,2 abi:dnsptr c:299 abi:numaddr r:202,3 fn:4 c:3 abi:DNSLOK r:381,6 abi:addr r:388,3 abi:dnsptr
+c:299 abi:name r:392,4 abi:addr c:63 abi:INADDR_NONE r:7,2 abi:dnsptr c:299 abi:inaddr c:321 c:126
+c:338 g:. abi:s_addr c:43 abi:addr c:12 abi:dnsptr c:299 abi:numaddr r:202,3 fn:4 c:3 abi:DNSNOK
+r:573,8 abi:dnsptr c:299 abi:name c:321 c:126 c:338 c:125 c:64 g:|| abi:dnsptr c:299 abi:name c:321
+c:126 c:338 c:125 c:414 g:|| abi:dnsptr c:299 abi:name c:321 abi:strlen c:3 abi:dnsptr c:299
+abi:name c:7 r:448,3 c:125 c:414 g:|| r:458,2 abi:dnsptr c:299 abi:name r:461,3 c:63 abi:NULL r:7,2
+abi:sprintf c:3 abi:dnsemg r:733,3 abi:dnsptr c:299 abi:name r:65,2 fn:4 c:3 abi:DNSSTX r:573,8
+abi:isdns c:233 r:486,2 abi:dnsptr c:299 abi:name c:217 c:414 r:178,2 abi:NULL r:7,2 fn:13 c:3
+abi:dnsptr c:7 r:531,4 fn:17 c:3 abi:dnsptr c:7 r:527,8 g:! abi:isdns r:7,2 abi:sprintf c:3
+abi:dnsemg c:217 glb:000e g:? str:377c g:: str:37a4 c:217 abi:dnsptr c:299 abi:name r:65,2 fn:4 c:3
+abi:DNSUNK r:573,8 glb:0008 r:582,4 abi:rc c:43 abi:udpdial r:589,4 glb:0003 r:392,4 abi:rc r:599,4
+abi:setmbk c:3 abi:tcpmg r:392,4 r:615,3 c:125 abi:WSAEADDRNOTAVAIL r:7,2 abi:sprintf c:3 abi:dnsemg
+r:637,3 abi:getMsgBlk c:3 abi:IPADDR r:258,2 r:789,4 abi:sprintf c:3 abi:dnsemg r:674,3 abi:rc c:217
+r:615,3 c:217 abi:tcpErrStg c:3 r:615,3 c:7 r:509,3 abi:rstmbk r:616,3 fn:10 r:648,7 abi:sktnfy c:3
+abi:TNFRECV c:217 glb:0003 c:217 fn:11 c:217 abi:NULL c:217 r:329,2 r:509,3 abi:dnsptr c:299 abi:atm
+c:43 r:725,2 fn:3 c:3 abi:dnsptr r:722,6
+endfunc
+func fn_13 addr 10001f20 ghidra_tokens_sha256 947ac2f92e381278
+abi:GBOOL fn:13 c:3 g:struct abi:dns c:12 abi:dnsptr r:6,2 r:66,3 abi:dnsptr g:-> abi:dmnsfx c:83
+abi:dnsptr g:-> abi:name c:6 c:37 abi:strlen c:3 abi:hdsufx c:6 c:73 abi:DNSNSZ c:83 c:38 r:6,2
+abi:strcpy c:3 abi:dnsptr g:-> abi:dmnsfx g:, abi:hdsufx r:132,6 r:98,4
+endfunc
+func fn_17 addr 10002db0 ghidra_tokens_sha256 b2e76120c9663b7f
+c:4 fn:17 c:3 g:struct abi:dns c:18 abi:dnsptr r:6,3 abi:line r:26,5 v:6 r:32,4 r:17,2 v:7 r:51,3
+glb:000e c:55 abi:NULL r:57,4 glb:000e r:81,4 r:70,2 abi:line c:73 g:sizeof c:3 abi:line c:6 c:73
+glb:000e r:301,2 abi:NULL r:6,2 v:7 c:40 abi:firstwd c:3 abi:line c:6 r:289,4 v:7 r:150,3 c:18 v:7
+r:117,3 c:7 abi:stzcpy c:3 v:6 c:73 v:7 c:73 g:sizeof c:3 v:6 c:6 r:50,2 g:for c:3 v:7 c:40
+abi:nextwd r:245,4 v:7 r:150,3 c:18 v:7 r:117,2 c:10 v:7 c:40 abi:nextwd c:3 r:119,3 r:52,2
+abi:sameas c:3 v:7 c:73 abi:dnsptr g:-> abi:name r:119,3 abi:dnsptr g:-> abi:inaddr c:26 c:56 c:28
+g:. abi:s_addr r:178,3 v:6 r:50,4 abi:dnsptr g:-> abi:inaddr c:26 c:56 c:28 g:. abi:s_addr c:55
+abi:INADDR_NONE r:6,2 abi:dnsptr g:-> abi:numaddr r:214,3 fn:4 c:3 abi:DNSHOK r:50,2 r:330,5 r:328,2
+r:367,6
+endfunc
+preamble
+g:void fn:3 g:( g:struct abi:dns g:* abi:dnsptr g:) g:{ abi:dnsptr g:-> abi:status g:= abi:DNSQRY
+g:; abi:sktnfy g:( abi:TNFSEND g:, glb:0003 g:, fn:12 g:, abi:NULL g:, g:- imm:3d:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:static g:int fn:7 g:( g:char g:* abi:buf g:) g:{ g:char g:* abi:p g:; g:unsigned g:short g:*
+abi:sp g:; g:struct abi:dns g:* abi:dnsptr g:; abi:sp g:= g:( g:unsigned g:short g:* g:) abi:buf g:;
+abi:dnsptr g:= st:0 g:[ abi:usrnum g:] g:. abi:dnsptr g:; abi:shtset g:( abi:sp g:++ g:, abi:htons
+g:( st:0 g:[ abi:usrnum g:] g:. abi:id g:) g:) g:; abi:shtset g:( abi:sp g:++ g:, abi:htons g:(
+abi:DNSFRD g:) g:) g:; abi:shtset g:( abi:sp g:++ g:, abi:htons g:( imm:3d:u8:dec g:) g:) g:;
+abi:shtset g:( abi:sp g:++ g:, imm:3:u8:dec g:) g:; abi:shtset g:( abi:sp g:++ g:, imm:3:u8:dec g:)
+g:; abi:shtset g:( abi:sp g:++ g:, imm:3:u8:dec g:) g:; abi:p g:= g:( g:char g:* g:) abi:sp g:;
+abi:p g:+= fn:6 g:( abi:dnsptr g:-> abi:name g:, abi:p g:) g:; abi:sp g:= g:( g:unsigned g:short g:*
+g:) abi:p g:; abi:shtset g:( abi:sp g:++ g:, abi:htons g:( st:0 g:[ abi:usrnum g:] g:. abi:type g:)
+g:) g:; abi:shtset g:( abi:sp g:++ g:, abi:htons g:( abi:INCLASS g:) g:) g:; g:return g:( g:int g:)
+g:( g:( g:( g:char g:* g:) abi:sp g:) g:- abi:buf g:) g:; g:}
+endpreamble
+func fn_12 addr 10001c30 ghidra_tokens_sha256 22edb52bcea29285
+c:0 fn:12 r:2,4 c:9 abi:i r:8,2 abi:len r:8,2 v:8 c:8 g:struct abi:dns c:16 abi:dnsptr r:32,3
+glb:0008 r:36,4 abi:sktcnc c:2 abi:TNFSEND c:43 abi:nfyskt r:50,5 g:for c:2 abi:i r:56,3 abi:i c:73
+abi:nterms c:62 glb:0004 c:8 abi:i g:++ r:110,4 c:2 abi:dnsptr c:56 st:0 c:158 abi:i c:167 g:.
+abi:dnsptr c:4 c:92 abi:NULL c:95 abi:dnsptr g:-> abi:status c:36 abi:DNSQRY r:4,2 fn:23 c:2 abi:i
+r:50,2 abi:len c:56 fn:7 c:2 abi:vdatmp r:511,4 abi:i c:36 abi:whomon r:523,4 abi:ftscope r:101,2
+abi:FTSOUS c:43 abi:vdatmp c:43 abi:len r:854,5 c:2 v:8 c:56 r:555,2 glb:0003 c:43 abi:vdatmp c:43
+abi:len r:571,4 g:struct r:575,4 abi:dnsaddr c:43 g:sizeof c:2 abi:dnsaddr c:4 r:109,2 c:92 abi:len
+r:110,4 v:8 c:36 abi:SOCKET_ERROR r:110,4 r:661,3 c:36 abi:WSAENETUNREACH c:672 r:661,3 c:36
+abi:WSAEHOSTUNREACH r:4,2 abi:sprintf c:2 abi:dnsemg r:690,3 glb:000d r:127,5 abi:sprintf c:2
+abi:dnsemg c:43 str:3854 c:43 r:676,4 abi:tcpErrStg c:2 r:661,3 c:4 r:127,3 r:129,3 abi:sprintf c:2
+abi:dnsemg c:43 str:386c c:43 v:8 c:43 abi:len r:127,3 fn:4 c:2 abi:DNSERS r:127,5 abi:dnsptr g:->
+abi:status c:56 abi:DNSANS c:8 abi:dnsptr g:-> abi:atmsec c:56 abi:atmsec c:158 abi:dnsptr g:->
+abi:atm c:167 r:870,5 r:647,3 glb:0008 g:> r:37,3 abi:sktcnc c:2 abi:TNFSEND c:43 glb:0003 r:127,3
+c:54
+endfunc
+func fn_14 addr 10002180 ghidra_tokens_sha256 b5578a44d468a61a
+c:0 fn:14 c:3 c:0 r:13,2 c:4 abi:i c:17 g:struct st:0 c:11 v:9 c:17 g:struct abi:dns c:11 abi:dnsptr
+r:112,3 glb:0008 g:> r:494,3 v:9 c:110 st:0 c:17 g:for c:3 abi:i r:840,3 abi:i c:116 abi:nterms
+c:139 glb:0004 c:17 abi:i g:++ c:6 v:9 g:++ r:13,2 abi:dnsptr c:110 v:9 g:-> abi:dnsptr r:112,3
+abi:dnsptr c:281 abi:NULL c:284 abi:dnsptr g:-> abi:status c:249 abi:DNSANS c:284 abi:dnsptr g:->
+abi:atmsec g:> c:494 r:292,4 g:-- abi:dnsptr g:-> abi:atmsec r:813,4 r:113,2 g:++ abi:dnsptr g:->
+abi:atm c:249 glb:000b r:13,2 abi:sprintf c:3 abi:dnsemg c:6 str:389c c:6 glb:000b c:6 glb:000c
+r:125,2 fn:23 c:3 abi:i r:125,2 fn:4 c:3 abi:DNSTMO r:226,5 fn:3 c:3 abi:dnsptr r:1606,5 r:1211,2
+abi:rtkick r:268,3 fn:14 r:226,3
+endfunc
+func fn_11 addr 10001b80 ghidra_tokens_sha256 e0d6d1b8af4eddf4
+c:0 fn:11 r:2,5 abi:srclen r:8,2 abi:n r:11,3 glb:0008 r:15,4 abi:sktcnc c:2 abi:TNFRECV c:22
+abi:nfyskt r:29,5 abi:srclen c:35 g:sizeof c:2 glb:0009 r:29,2 abi:n r:39,3 glb:0003 c:22 abi:vdatmp
+c:22 abi:vdasiz r:58,4 g:struct r:62,4 glb:0009 r:67,2 abi:srclen r:70,4 abi:n r:75,4 r:12,2 r:81,3
+c:88 abi:WSAEWOULDBLOCK r:4,2 abi:sprintf c:2 abi:dnsemg r:113,3 r:81,3 c:22 abi:tcpErrStg c:2
+r:81,3 c:4 r:29,2 fn:10 r:153,7 fn:16 c:2 abi:vdatmp c:22 abi:n c:22 abi:prfbuf r:29,2 abi:clrprf
+r:153,4
+endfunc
+func fn_5 addr 10001430 ghidra_tokens_sha256 44db5623bb3038c4
+c:0 fn:5 r:293,3 glb:0000 r:6,2 abi:len r:6,2 abi:off r:12,3 abi:dst r:16,2 c:13 abi:c r:32,3 abi:p
+r:20,2 v:10 c:44 abi:DNSNSZ r:20,2 v:11 r:20,2 v:12 r:56,3 glb:000a r:56,5 abi:off g:>= abi:len
+r:16,2 glb:000a c:44 c:70 c:69 abi:off r:71,6 g:for c:3 abi:p c:44 abi:dst c:20 c:3 abi:c c:44
+glb:0000 c:318 abi:off c:320 r:227,3 c:20 abi:off g:+= r:256,2 abi:c r:16,2 r:124,3 abi:c r:128,7
+r:59,2 g:! v:12 r:16,2 v:11 c:44 abi:off r:138,3 c:76 v:12 c:44 r:74,2 abi:off r:152,2 c:3 abi:c
+r:155,3 g:<< imm:d0:u8:dec c:16 c:69 glb:0000 c:318 abi:off c:69 r:383,2 r:58,3 abi:off g:>= abi:len
+r:16,2 glb:000a c:44 c:186 c:69 abi:off r:71,6 abi:c c:44 glb:0000 c:318 abi:off c:320 r:219,5 abi:c
+r:225,5 g:|| abi:off r:255,3 abi:c g:>= abi:len g:|| c:3 v:10 g:-= r:256,2 abi:c c:16 c:283 r:98,3
+glb:000a c:44 c:238 c:69 abi:off r:71,6 r:59,2 abi:dst c:228 abi:NULL r:298,4 abi:p c:6 glb:0000
+c:69 abi:off r:171,2 c:6 abi:c r:88,2 abi:p g:+= abi:c c:20 c:14 abi:p g:++ r:321,3 c:76 r:220,3
+abi:dst c:228 abi:NULL r:16,2 abi:p c:318 c:57 r:384,4 r:59,2 abi:dst c:318 c:57 c:320 r:375,3 c:17
+abi:p r:381,8 r:220,3 g:! v:12 r:16,2 v:11 c:44 abi:off r:329,4 c:72 v:11 r:75,2
+endfunc
+func fn_19 addr 10002fb0 ghidra_tokens_sha256 9c00e2af08a9f529
+c:4 fn:19 c:3 g:struct abi:dns c:15 abi:dnsptr r:6,3 c:15 abi:p1 r:13,3 abi:p2 r:24,4 abi:dnsptr
+g:-> abi:dmnsfx r:39,4 r:25,2 g:! fn:13 c:3 abi:dnsptr c:6 r:58,6 c:63 g:else c:7 abi:p1 r:125,3
+abi:dnsptr g:-> abi:dmnsfx r:139,3 f:142:char r:48,4 abi:p1 c:39 abi:NULL g:|| c:3 abi:p2 r:125,3
+abi:p1 r:139,3 f:142:char c:6 r:38,2 abi:NULL r:78,3 abi:dnsptr g:-> abi:dmnsfx c:44 c:40 r:247,5
+abi:strcpy c:3 abi:dnsptr g:-> abi:dmnsfx r:139,3 abi:p1 r:139,2 r:117,3 r:25,2 g:! fn:17 c:3
+abi:dnsptr c:6 r:6,2 abi:dnsptr g:-> abi:atm r:90,3 abi:dnsptr g:-> abi:status c:44 abi:DNSQRY c:10
+abi:sktnfy c:3 abi:TNFSEND c:109 glb:0003 c:109 fn:12 c:109 abi:NULL c:109 g:- c:108 r:117,7
+endfunc
+preamble
+g:static g:void fn:8 g:( g:struct abi:dns g:* abi:dnsptr g:, g:struct abi:dnshstex g:* abi:dnsexptr
+g:) g:{ g:int abi:i g:; g:int abi:j g:; g:char g:* v:13 g:; g:unsigned g:int abi:tp g:; g:for g:(
+abi:i g:= imm:3:u8:dec g:; abi:i g:< g:( g:int g:) abi:dnsexptr g:-> abi:numofhst g:; abi:i g:++ g:)
+g:{ g:if g:( abi:sameas g:( abi:dnsexptr g:-> abi:host g:[ abi:i g:] g:. abi:hostname g:, abi:dnsptr
+g:-> abi:name g:) g:) g:{ g:if g:( abi:i g:< g:( g:int g:) g:-- abi:dnsexptr g:-> abi:numofhst g:)
+g:{ abi:memmove g:( g:& abi:dnsexptr g:-> abi:host g:[ abi:i g:] g:, g:& abi:dnsexptr g:-> abi:host
+g:[ abi:i g:+ imm:3d:u8:dec g:] g:, g:sizeof g:( abi:dnsexptr g:-> abi:host g:[ imm:3:u8:dec g:] g:)
+g:* g:( abi:dnsexptr g:-> abi:numofhst g:- abi:i g:) g:) g:; g:} g:break g:; g:} g:} g:for g:( abi:i
+g:= imm:3:u8:dec g:; abi:i g:< g:( g:int g:) abi:dnsexptr g:-> abi:numofhst g:; abi:i g:++ g:) g:{
+g:for g:( abi:j g:= abi:dnsexptr g:-> abi:numofhst g:- imm:3d:u8:dec g:; abi:j g:> abi:i g:; abi:j
+g:-- g:) g:{ g:if g:( abi:dnsexptr g:-> abi:host g:[ abi:j g:- imm:3d:u8:dec g:] g:. abi:prefval g:>
+abi:dnsexptr g:-> abi:host g:[ abi:j g:] g:. abi:prefval g:) g:{ v:13 g:= abi:dnsexptr g:-> abi:host
+g:[ abi:j g:] g:. abi:hostname g:; abi:tp g:= abi:dnsexptr g:-> abi:host g:[ abi:j g:] g:.
+abi:prefval g:; abi:dnsexptr g:-> abi:host g:[ abi:j g:] g:. abi:hostname g:= abi:dnsexptr g:->
+abi:host g:[ abi:j g:- imm:3d:u8:dec g:] g:. abi:hostname g:; abi:dnsexptr g:-> abi:host g:[ abi:j
+g:] g:. abi:prefval g:= abi:dnsexptr g:-> abi:host g:[ abi:j g:- imm:3d:u8:dec g:] g:. abi:prefval
+g:; abi:dnsexptr g:-> abi:host g:[ abi:j g:- imm:3d:u8:dec g:] g:. abi:hostname g:= v:13 g:;
+abi:dnsexptr g:-> abi:host g:[ abi:j g:- imm:3d:u8:dec g:] g:. abi:prefval g:= abi:tp g:; g:} g:}
+g:} g:}
+endpreamble
+preamble
+g:void fn:16 g:( g:char g:* glb:0000 g:, g:int abi:len g:, g:char g:* glb:0001 g:) g:{ g:char g:*
+v:14 g:; g:unsigned g:short abi:id g:; g:unsigned g:short abi:flags g:; g:unsigned g:short v:15 g:;
+g:unsigned g:short v:16 g:; g:int v:17 g:; g:int abi:off g:; g:struct abi:dns g:* abi:dnsptr g:;
+g:struct abi:dnshstex g:* abi:dnsexptr g:; g:unsigned g:short v:18 g:; g:int abi:naddr g:; g:int
+abi:i g:; g:unsigned g:short v:19 g:= imm:c:u16:hex g:; g:unsigned g:short v:20 g:; g:int v:21 g:;
+abi:GBOOL v:22 g:; g:int v:23 g:; g:int v:24 g:; g:char g:* abi:dst g:; g:if g:( abi:len g:<
+imm:c1:u8:dec g:) g:{ g:return g:; g:} v:14 g:= g:( g:char g:* g:) glb:0000 g:; abi:id g:= abi:ntohs
+g:( abi:shtval g:( v:14 g:) g:) g:; abi:flags g:= abi:ntohs g:( abi:shtval g:( v:14 g:+
+imm:126:u8:dec g:) g:) g:; v:16 g:= abi:ntohs g:( abi:shtval g:( v:14 g:+ imm:8:u8:dec g:) g:) g:;
+v:15 g:= abi:ntohs g:( abi:shtval g:( v:14 g:+ imm:150:u8:dec g:) g:) g:; g:if g:( g:( v:17 g:=
+abi:id g:& imm:dc6:u16:hex g:) g:>= abi:nterms g:+ glb:0004 g:) g:{ g:return g:; g:} fn:23 g:( v:17
+g:) g:; g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:* abi:ftscope g:) g:( abi:FTSINS g:,
+glb:0000 g:, abi:len g:) g:; g:} g:if g:( abi:svronl g:&& glb:0009 g:. abi:sin_addr g:. abi:s_addr
+g:!= abi:dnsaddr g:. abi:sin_addr g:. abi:s_addr g:) g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{
+g:( g:* abi:ftscope g:) g:( abi:FTSCMT g:, abi:spr g:( str:38f0 g:, abi:inet_ntoa g:( glb:0009 g:.
+abi:sin_addr g:) g:) g:) g:; g:} g:return g:; g:} g:if g:( g:( abi:dnsptr g:= st:0 g:[ abi:usrnum
+g:] g:. abi:dnsptr g:) g:== abi:NULL g:|| abi:id g:!= st:0 g:[ abi:usrnum g:] g:. abi:id g:) g:{
+g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:* abi:ftscope g:) g:( abi:FTSCMT g:, abi:spr g:(
+str:3918 g:, abi:id g:, st:0 g:[ abi:usrnum g:] g:. abi:id g:) g:) g:; g:} g:return g:; g:}
+abi:dnsexptr g:= st:0 g:[ abi:usrnum g:] g:. abi:dnsexptr g:; g:if g:( abi:flags g:& abi:DNSFTC g:)
+g:{ abi:sprintf g:( abi:dnsemg g:, str:3930 g:) g:; fn:4 g:( abi:DNSTNC g:) g:; g:return g:; g:}
+g:if g:( g:! g:( abi:flags g:& abi:DNSFRA g:) g:) g:{ abi:sprintf g:( abi:dnsemg g:, str:3950 g:)
+g:; fn:4 g:( abi:DNSRNA g:) g:; g:return g:; g:} g:if g:( g:( abi:flags g:& abi:DNSFQR g:) g:==
+imm:3:u8:dec g:|| v:16 g:!= imm:3d:u8:dec g:) g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:(
+g:* abi:ftscope g:) g:( abi:FTSCMT g:, str:3978 g:) g:; g:} g:return g:; g:} g:if g:( g:( abi:off
+g:= fn:5 g:( glb:0000 g:, abi:len g:, imm:c1:u8:dec g:, glb:0001 g:) g:) g:== g:- imm:3d:u8:dec g:||
+abi:off g:+ imm:8:u8:dec g:> abi:len g:) g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:*
+abi:ftscope g:) g:( abi:FTSCMT g:, abi:spr g:( str:3980 g:, glb:000a g:) g:) g:; g:} g:return g:;
+g:} v:14 g:= g:( g:char g:* g:) g:( glb:0000 g:+ abi:off g:) g:; g:if g:( g:! abi:sameas g:(
+glb:0001 g:, abi:dnsptr g:-> abi:name g:) g:|| abi:ntohs g:( abi:shtval g:( v:14 g:) g:) g:!= st:0
+g:[ abi:usrnum g:] g:. abi:type g:|| abi:ntohs g:( abi:shtval g:( v:14 g:+ imm:126:u8:dec g:) g:)
+g:!= abi:INCLASS g:) g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:* abi:ftscope g:) g:(
+abi:FTSCMT g:, abi:spr g:( str:3990 g:, glb:0001 g:, abi:dnsptr g:-> abi:name g:, abi:off g:) g:)
+g:; g:} g:return g:; g:} abi:off g:+= imm:8:u8:dec g:; g:if g:( g:( abi:flags g:& abi:DNSFRC g:)
+g:== abi:DNSFNE g:) g:{ g:if g:( g:! fn:19 g:( abi:dnsptr g:) g:) g:{ abi:sprintf g:( abi:dnsemg g:,
+str:39b4 g:) g:; fn:4 g:( abi:DNSNOX g:) g:; g:} g:return g:; g:} abi:naddr g:= imm:3:u8:dec g:;
+g:for g:( abi:i g:= imm:3:u8:dec g:, v:22 g:= imm:3:u8:dec g:; abi:i g:< v:15 g:; abi:i g:++ g:) g:{
+g:if g:( g:( abi:off g:= fn:5 g:( glb:0000 g:, abi:len g:, abi:off g:, abi:NULL g:) g:) g:== g:-
+imm:3d:u8:dec g:|| abi:off g:+ imm:77:u8:dec g:> abi:len g:) g:{ g:if g:( abi:usrnum g:== abi:whomon
+g:) g:{ g:( g:* abi:ftscope g:) g:( abi:FTSCMT g:, abi:spr g:( str:39d8 g:, glb:000a g:) g:) g:; g:}
+g:return g:; g:} v:14 g:= g:( g:char g:* g:) g:( glb:0000 g:+ abi:off g:) g:; v:18 g:= abi:ntohs g:(
+abi:shtval g:( v:14 g:+ imm:d0:u8:dec g:) g:) g:; g:if g:( abi:off g:+ imm:77:u8:dec g:+ v:18 g:>
+abi:len g:) g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:* abi:ftscope g:) g:( abi:FTSCMT
+g:, abi:spr g:( str:39e8 g:, abi:i g:, abi:off g:, v:18 g:) g:) g:; g:} g:return g:; g:} g:if g:(
+abi:ntohs g:( abi:shtval g:( v:14 g:) g:) g:== st:0 g:[ abi:usrnum g:] g:. abi:type g:&& abi:ntohs
+g:( abi:shtval g:( v:14 g:+ imm:126:u8:dec g:) g:) g:== abi:INCLASS g:) g:{ g:if g:( st:0 g:[
+abi:usrnum g:] g:. abi:type g:== abi:TYPEA g:) g:{ g:if g:( v:18 g:== imm:8:u8:dec g:) g:{
+abi:memmove g:( g:& abi:dnsptr g:-> abi:inaddr g:[ abi:naddr g:++ g:] g:, v:14 g:+ imm:77:u8:dec g:,
+imm:8:u8:dec g:) g:; g:if g:( abi:naddr g:>= abi:dnsptr g:-> abi:numaddr g:) g:{ g:break g:; g:} g:}
+g:} g:else g:if g:( st:0 g:[ abi:usrnum g:] g:. abi:type g:== abi:TYPEMX g:) g:{ v:20 g:= g:(
+g:unsigned g:short g:) g:( g:( g:( g:unsigned g:int g:) glb:0000 g:[ abi:off g:+ imm:77:u8:dec g:]
+g:) g:* imm:514:u16:hex g:+ g:( g:( g:unsigned g:int g:) glb:0000 g:[ abi:off g:+ imm:a1:u8:dec g:]
+g:) g:) g:; g:if g:( v:20 g:<= v:19 g:) g:{ v:22 g:= imm:3d:u8:dec g:; v:19 g:= v:20 g:; v:21 g:=
+abi:off g:; g:} g:if g:( abi:dnsexptr g:!= abi:NULL g:&& abi:dnsexptr g:-> abi:buf g:!= abi:NULL g:)
+g:{ v:23 g:= abi:dnsexptr g:-> abi:numofhst g:; g:if g:( v:23 g:< g:( g:int g:) abi:dnsexptr g:->
+abi:maxofhst g:) g:{ fn:5 g:( glb:0000 g:, abi:len g:, abi:off g:+ imm:c1:u8:dec g:, abi:dnsptr g:->
+abi:name g:) g:; g:if g:( v:23 g:== imm:3:u8:dec g:) g:{ abi:dst g:= abi:dnsexptr g:-> abi:buf g:;
+g:} g:else g:{ abi:dst g:= g:& abi:dnsexptr g:-> abi:host g:[ v:23 g:- imm:3d:u8:dec g:] g:.
+abi:hostname g:[ abi:strlen g:( abi:dnsexptr g:-> abi:host g:[ v:23 g:- imm:3d:u8:dec g:] g:.
+abi:hostname g:) g:+ imm:3d:u8:dec g:] g:; g:} v:24 g:= g:( g:int g:) g:( g:& abi:dnsexptr g:->
+abi:buf g:[ abi:dnsexptr g:-> abi:bufsiz g:- imm:3d:u8:dec g:] g:- abi:dst g:) g:; g:if g:( g:(
+g:int g:) abi:strlen g:( abi:dnsptr g:-> abi:name g:) g:< v:24 g:) g:{ abi:dnsexptr g:-> abi:host
+g:[ v:23 g:] g:. abi:hostname g:= abi:dst g:; abi:dnsexptr g:-> abi:host g:[ v:23 g:] g:.
+abi:prefval g:= v:20 g:; abi:strcpy g:( abi:dst g:, abi:dnsptr g:-> abi:name g:) g:; abi:dnsexptr
+g:-> abi:numofhst g:++ g:; g:} g:else g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:*
+abi:ftscope g:) g:( abi:FTSCMT g:, abi:spr g:( str:3a10 g:, abi:dnsptr g:-> abi:name g:) g:) g:; g:}
+g:} g:} g:else g:{ g:if g:( abi:usrnum g:== abi:whomon g:) g:{ g:( g:* abi:ftscope g:) g:(
+abi:FTSCMT g:, abi:spr g:( str:3a24 g:, abi:dnsptr g:-> abi:name g:) g:) g:; g:} g:} g:} g:} g:else
+g:if g:( st:0 g:[ abi:usrnum g:] g:. abi:type g:== abi:TYPECNAME g:) g:{ fn:5 g:( glb:0000 g:,
+abi:len g:, abi:off g:+ imm:77:u8:dec g:, abi:dnsptr g:-> abi:name g:) g:; v:22 g:= imm:3d:u8:dec
+g:; g:break g:; g:} g:} abi:off g:+= imm:77:u8:dec g:+ v:18 g:; g:} g:if g:( st:0 g:[ abi:usrnum g:]
+g:. abi:type g:== abi:TYPEMX g:) g:{ g:if g:( v:22 g:) g:{ fn:5 g:( glb:0000 g:, abi:len g:, v:21
+g:+ imm:c1:u8:dec g:, abi:dnsptr g:-> abi:name g:) g:; fn:8 g:( abi:dnsptr g:, abi:dnsexptr g:) g:;
+fn:9 g:( g:) g:; abi:dnsn2at g:( abi:dnsptr g:, abi:TYPEA g:) g:; g:} g:else g:if g:( g:! fn:19 g:(
+abi:dnsptr g:) g:) g:{ abi:sprintf g:( abi:dnsemg g:, str:3a38 g:) g:; fn:4 g:( abi:DNSUNK g:) g:;
+g:} g:} g:else g:if g:( st:0 g:[ abi:usrnum g:] g:. abi:type g:== abi:TYPEA g:) g:{ g:if g:( g:(
+abi:dnsptr g:-> abi:numaddr g:= abi:naddr g:) g:> imm:3:u8:dec g:) g:{ fn:4 g:( abi:DNSSOK g:) g:;
+g:} g:else g:if g:( g:! fn:19 g:( abi:dnsptr g:) g:) g:{ abi:sprintf g:( abi:dnsemg g:, str:3a64 g:)
+g:; fn:4 g:( abi:DNSUNK g:) g:; g:} g:} g:else g:if g:( st:0 g:[ abi:usrnum g:] g:. abi:type g:==
+abi:TYPECNAME g:) g:{ g:if g:( v:22 g:) g:{ fn:4 g:( abi:DNSSOK g:) g:; g:} g:else g:if g:( g:!
+fn:19 g:( abi:dnsptr g:) g:) g:{ abi:sprintf g:( abi:dnsemg g:, str:3a88 g:) g:; fn:4 g:( abi:DNSUNK
+g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:void fn:2 g:( g:struct abi:dns g:* abi:dnsptr g:, g:int abi:msgnum g:) g:{ g:int abi:i g:;
+abi:prfmsg g:( abi:msgnum g:, abi:dnsptr g:-> abi:name g:, abi:inet_ntoa g:( abi:dnsptr g:->
+abi:inaddr g:[ imm:3:u8:dec g:] g:) g:) g:; g:for g:( abi:i g:= imm:3d:u8:dec g:; abi:i g:<
+abi:dnsptr g:-> abi:numaddr g:; abi:i g:++ g:) g:{ abi:prfmsg g:( abi:LUPADDL g:, abi:inet_ntoa g:(
+abi:dnsptr g:-> abi:inaddr g:[ abi:i g:] g:) g:) g:; g:} g:if g:( abi:dnsptr g:-> abi:numaddr g:==
+imm:456:u8:dec g:) g:{ abi:prfmsg g:( abi:LUPBUST g:) g:; g:} g:}
+endpreamble
+func fn_18 addr 10002f10 ghidra_tokens_sha256 f2077c4ca85e7419
+c:0 fn:18 c:2 g:struct abi:dns c:11 abi:dnsptr r:5,2 abi:setmbk c:2 glb:0005 r:17,4 abi:dnsptr c:83
+abi:status r:31,3 abi:DNSNOK r:61,2 abi:DNSLOK c:35 abi:prfmsg c:2 abi:LUPNUM c:39 r:67,2 abi:dnsptr
+c:83 abi:inaddr g:[ c:34 g:] r:30,2 r:90,3 c:33 abi:DNSHOK c:35 fn:2 c:2 abi:dnsptr c:39
+abi:LUPHOSTS c:5 r:90,3 c:33 abi:DNSSOK c:35 fn:2 c:2 abi:dnsptr c:39 abi:LUPDNS c:5 r:90,5
+abi:prfmsg c:2 abi:LUPERR c:39 abi:dnsemg c:5 r:90,3 c:104 abi:usrptr c:83 abi:substt c:66
+abi:LUPDNS c:9 abi:btuinj c:2 abi:usrnum c:39 abi:STSCRSTG r:17,2 abi:outprf c:2 abi:usrnum r:17,2
+abi:clrprf r:155,3 c:104
+endfunc
+preamble
+g:char g:* fn:20 g:( g:void g:) g:{ g:return abi:domain g:; g:}
+endpreamble
+preamble
+g:char g:* fn:21 g:( g:void g:) g:{ g:return abi:hostnam g:; g:}
+endpreamble
+preamble
+g:char g:* fn:22 g:( g:void g:) g:{ g:return glb:000d g:; g:}
+endpreamble
+func addr:10001370 addr 10001370 ghidra_tokens_sha256 dd2f1cb81610cb15
+c:0 r:2,5 abi:sprintf c:3 abi:dnsemg r:17,2 r:21,2 fn:4 c:3 abi:DNSABT r:103,3
+endfunc
+preamble
+g:static g:int fn:6 g:( g:char g:* abi:name g:, g:char g:* abi:buf g:) g:{ g:char g:* v:4 g:;
+abi:buf g:[ imm:3:u8:dec g:] g:= imm:3:u8:dec g:; abi:strcpy g:( abi:buf g:+ imm:3d:u8:dec g:,
+abi:name g:) g:; g:for g:( v:4 g:= abi:strtok g:( abi:buf g:+ imm:3d:u8:dec g:, str:3684 g:) g:; v:4
+g:!= abi:NULL g:; v:4 g:= abi:strtok g:( abi:NULL g:, str:3684 g:) g:) g:{ v:4 g:[ g:- imm:3d:u8:dec
+g:] g:= g:( g:char g:) abi:strlen g:( v:4 g:) g:; g:} g:return g:( g:int g:) abi:strlen g:( abi:buf
+g:) g:+ imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:char g:* fn:24 g:( g:void g:) g:{ g:return str:3ac0 g:; g:}
+endpreamble
+endunit
+end

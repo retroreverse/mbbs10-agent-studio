@@ -1,0 +1,272 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 4d1a2b91e55fce71c9a8509acd17b385d6e0a3be2e51e6d42df9bcc8a3a1fd15
+min_engine_version byo-replay>=1.1.0
+unit galscr.c
+preamble
+pp:#define%20_CRT_NONSTDC_NO_DEPRECATE pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<stdlib.h>
+pp:#include%20<ctype.h> pp:#include%20<stdio.h> pp:#include%20<string.h> pp:#include%20<io.h>
+pp:#include%20"galscr.h" pp:#include%20"galgsbl.h" g:struct st:0 g:{ g:char abi:cmd g:[ abi:SCMSIZ
+g:] g:; g:int g:( g:* abi:cmdrou g:) g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:} g:; g:int
+fn:0 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:void fn:1 g:( g:struct abi:scrinf g:*
+abi:scrptr g:, g:char g:* abi:stg g:) g:; g:void fn:2 g:( g:struct abi:scrinf g:* abi:scrptr g:,
+g:unsigned g:int abi:len g:, g:char g:* abi:bytes g:) g:; g:void fn:3 g:( g:struct abi:scrinf g:*
+abi:scrptr g:, g:char g:* abi:stg g:) g:; g:int fn:4 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:;
+g:int fn:5 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:6 g:( g:struct abi:scrinf g:*
+abi:scrptr g:) g:; g:int fn:7 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:8 g:( g:struct
+abi:scrinf g:* abi:scrptr g:) g:; g:int fn:9 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int
+fn:10 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:11 g:( g:struct abi:scrinf g:*
+abi:scrptr g:) g:; g:int fn:12 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:13 g:(
+g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:14 g:( g:struct abi:scrinf g:* abi:scrptr g:)
+g:; g:int fn:15 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:16 g:( g:struct abi:scrinf
+g:* abi:scrptr g:) g:; g:int fn:17 g:( g:struct abi:scrinf g:* abi:scrptr g:) g:; g:int fn:18 g:(
+g:struct abi:scrinf g:* abi:scrptr g:) g:; g:__declspec g:( g:noinline g:) g:void fn:19 g:( g:struct
+abi:scrinf g:* abi:scrptr g:, g:char g:* abi:stg g:) g:; g:int g:( g:* abi:scrpvec g:) g:( g:struct
+abi:scrinf g:* abi:scrptr g:) g:= fn:0 g:; g:static g:int glb:0000 g:= g:- imm:3d:u8:dec g:;
+endpreamble
+func fn_0 addr 10001000 ghidra_tokens_sha256 5bde22fa4ae0f34b
+c:4 fn:0 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 c:4 abi:i r:14,2 abi:retval c:11 g:unsigned
+g:long v:0 c:11 g:struct st:0 c:5 v:1 r:27,3 abi:scrptr g:-> abi:scrfp c:32 abi:NULL r:34,3
+abi:KILCHAN r:106,4 abi:scrptr g:-> abi:tosecs r:135,4 v:0 c:41 abi:scrptr g:-> abi:tosecs c:5
+f:68:ulong r:46,4 abi:hrtval r:59,2 c:76 abi:scrptr g:-> abi:tostart c:7 g:>= v:0 r:400,4 abi:scrptr
+c:61 abi:spr r:88,3 abi:scrptr g:-> abi:tosecs c:7 r:102,3 abi:KILCHAN r:38,2 r:107,3 abi:scrptr
+g:-> abi:lfstgs c:43 abi:WFOIDX c:45 c:43 c:33 r:116,6 abi:CNTPSCR r:106,4 abi:scrptr g:->
+abi:pausecs r:135,4 v:0 c:41 abi:scrptr g:-> abi:pausecs c:5 f:68:ulong r:46,4 abi:hrtval r:59,2
+c:76 abi:scrptr g:-> abi:paustart r:157,2 v:0 r:34,3 abi:CNTPSCR r:38,2 abi:scrptr g:-> abi:pausecs
+r:177,4 abi:retval c:41 abi:CNTPSCR r:450,3 c:229 r:277,4 r:183,2 abi:input c:61 abi:INPSIZ c:61
+abi:scrptr g:-> abi:scrfp r:294,2 abi:NULL r:7,2 abi:depad c:3 abi:input r:95,2 abi:scrptr g:->
+abi:lin g:++ c:11 abi:stlcpy c:3 abi:scrptr g:-> abi:inplin c:61 abi:input c:61 abi:INPSIZ r:143,4
+abi:input c:43 c:33 r:116,3 c:54 abi:input c:43 c:33 r:116,2 f:265:char c:54 abi:input c:43 c:33
+r:116,2 f:275:char r:277,4 abi:scrptr g:-> abi:flags c:292 abi:SCFTRC r:7,2 fn:19 c:3 abi:scrptr
+c:61 abi:spr r:306,3 abi:scrptr g:-> abi:lin c:61 abi:scrptr g:-> abi:inplin c:7 r:327,3 abi:parsin
+r:142,3 g:for c:3 abi:i r:177,3 abi:i c:158 abi:ninarr c:3 glb:0000 r:95,2 abi:i g:++ r:7,2 v:1 c:41
+abi:arrelem c:3 glb:0000 c:61 abi:i r:143,4 abi:sameas c:3 abi:margv c:43 c:33 r:312,2 v:1 g:->
+abi:cmd r:82,3 abi:retval r:510,3 v:1 g:-> abi:cmdrou r:64,2 abi:scrptr r:95,2 c:475 r:38,2 r:107,3
+abi:i c:32 abi:ninarr c:3 glb:0000 r:399,5 abi:scrptr r:559,4 abi:retval c:41 abi:KILCHAN r:38,2
+c:475 r:38,2 g:else c:8 abi:parsin r:59,2 r:531,3 g:else c:8 r:443,2 abi:scrptr r:95,2 abi:retval
+c:41 abi:ENDPSCR c:11 c:475 r:106,4 abi:scrptr g:-> abi:logfp c:51 abi:NULL c:54 r:384,2 abi:scrptr
+g:-> abi:logfp r:399,5 abi:scrptr r:405,5 r:566,2 abi:retval r:38,2
+endfunc
+func fn_19 addr 10002470 ghidra_tokens_sha256 aaa0763a0feb4aa9
+c:0 fn:19 c:3 g:struct abi:scrinf c:8 abi:scrptr r:6,3 abi:stg r:10,2 abi:size_t abi:len c:20
+abi:strlen c:3 abi:stg r:42,4 abi:scrptr g:-> abi:clip r:51,2 abi:scrptr c:6 abi:len c:6 abi:stg
+r:76,4 abi:scrptr g:-> abi:logfp c:40 abi:NULL r:97,4 abi:stg r:102,3 abi:len c:6 abi:scrptr g:->
+abi:logfp r:130,4 abi:scrptr g:-> abi:logfp r:145,3 c:36
+endfunc
+func addr:10001460 addr 10001460 ghidra_tokens_sha256 ae50277cd0054bf7
+c:0 r:2,5 r:33,2 glb:0000 r:36,5 glb:0000 c:21 abi:newarr r:44,3 g:sizeof c:3 g:struct st:0 c:5
+r:31,2 abi:register_scrcmd c:3 str:2984 c:46 fn:18 r:31,2 abi:register_scrcmd c:3 str:298c c:46 fn:7
+r:31,2 abi:register_scrcmd c:3 r:96,2 fn:8 r:31,2 abi:register_scrcmd c:3 r:116,2 fn:10 r:31,2
+abi:register_scrcmd c:3 r:136,2 fn:11 r:31,2 abi:register_scrcmd c:3 str:29ac c:46 fn:12 r:31,2
+abi:register_scrcmd c:3 r:177,2 fn:13 r:31,2 abi:register_scrcmd c:3 r:197,2 fn:17 r:31,2
+abi:register_scrcmd c:3 r:217,2 fn:16 r:31,2 abi:register_scrcmd c:3 str:29cc c:46 fn:15 r:31,2
+abi:register_scrcmd c:3 r:258,2 fn:5 r:31,2 abi:register_scrcmd c:3 r:278,2 fn:14 r:31,2
+abi:register_scrcmd c:3 str:29e4 c:46 fn:4 r:31,2 abi:register_scrcmd c:3 str:29ec c:46 fn:9 r:31,2
+abi:register_scrcmd c:3 r:340,2 fn:6 r:354,3 c:356
+endfunc
+func addr:100016f0 addr 100016f0 ghidra_tokens_sha256 ab73bdad534286ce
+c:0 r:2,5 abi:init__galscr c:3 r:354,3
+endfunc
+preamble
+g:void fn:2 g:( g:struct abi:scrinf g:* abi:scrptr g:, g:unsigned g:int abi:len g:, g:char g:*
+abi:bytes g:) g:{ g:}
+endpreamble
+preamble
+g:void fn:3 g:( g:struct abi:scrinf g:* abi:scrptr g:, g:char g:* abi:stg g:) g:{ g:}
+endpreamble
+preamble
+g:void fn:1 g:( g:struct abi:scrinf g:* abi:scrptr g:, g:char g:* abi:stg g:) g:{ g:}
+endpreamble
+func addr:10001220 addr 10001220 ghidra_tokens_sha256 2c0b28e52f103f7b
+g:short r:2,2 g:struct abi:scrinf c:5 abi:scrptr r:7,3 abi:scrfil c:7 g:void c:3 c:5 abi:svrp c:26
+c:3 g:struct abi:scrinf c:5 abi:scrptr c:7 g:unsigned g:int abi:len r:7,3 abi:bytes c:26 c:7 g:void
+c:3 c:5 abi:clip c:26 c:3 g:struct abi:scrinf c:5 abi:scrptr c:7 g:unsigned g:int abi:len r:7,3
+abi:bytes c:26 c:7 g:void c:3 c:5 abi:devp c:26 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,3 abi:stg
+c:26 c:7 g:void c:3 c:5 abi:admp c:26 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,3 abi:stg c:26
+r:26,2 r:32,2 abi:scrptr r:35,3 g:sizeof c:3 g:struct abi:scrinf c:26 r:39,2 abi:scrptr g:->
+abi:scrfp r:42,3 abi:scrfil r:46,4 r:55,2 abi:scrptr g:-> abi:scrfp c:58 abi:NULL r:64,6 abi:scrptr
+g:-> abi:svrp c:42 abi:svrp c:31 abi:scrptr g:-> abi:flags c:42 abi:SCFUSR c:31 abi:scrptr g:->
+abi:clip c:42 c:3 abi:clip c:58 abi:NULL c:26 g:? fn:2 g:: abi:clip c:31 abi:scrptr g:-> abi:devp
+c:42 c:3 abi:devp c:58 abi:NULL c:26 g:? fn:3 g:: abi:devp c:31 abi:scrptr g:-> abi:admp c:42 c:3
+abi:admp c:58 abi:NULL c:26 g:? fn:1 g:: abi:admp r:155,5
+endfunc
+func addr:10001370 addr 10001370 ghidra_tokens_sha256 674945539d75df21
+c:12 r:2,2 g:struct abi:scrinf c:5 abi:scrptr c:7 r:15,2 abi:lbl r:10,2 c:15 abi:buf c:27 abi:INPSIZ
+c:29 r:46,3 abi:scrptr g:-> abi:scrfp r:45,2 abi:scrptr g:-> abi:lin r:61,3 abi:scrptr g:->
+abi:inplin c:27 c:62 r:60,2 f:62:char c:14 r:194,2 r:79,2 abi:buf c:7 abi:INPSIZ c:7 abi:scrptr g:->
+abi:scrfp c:10 c:167 abi:NULL r:10,2 abi:depad c:3 abi:buf r:45,2 abi:scrptr g:-> abi:lin g:++ c:14
+abi:stlcpy c:3 abi:scrptr g:-> abi:inplin c:7 abi:buf c:7 abi:INPSIZ r:139,4 abi:buf c:27 c:62 c:29
+r:144,2 g:&& abi:sameas c:3 abi:lbl c:7 abi:firstwd c:3 abi:buf r:126,2 c:10 c:10 r:169,7 r:107,4
+endfunc
+func addr:10001770 addr 10001770 ghidra_tokens_sha256 9655dc8ef57786c1
+g:int r:2,2 g:struct abi:scrinf c:8 abi:scrptr r:5,2 c:18 r:7,2 abi:scrpvec r:14,2 abi:scrptr c:5
+r:19,2
+endfunc
+func addr:10001a10 addr 10001a10 ghidra_tokens_sha256 8396d743fe691d97
+c:0 r:2,2 g:struct abi:scrinf c:5 abi:scrptr c:7 c:4 abi:len c:7 r:38,2 abi:inp r:14,3 v:2 r:22,2
+v:3 r:76,4 r:38,2 v:4 r:25,2 v:5 c:19 g:unsigned c:23 v:6 c:7 v:7 r:95,3 abi:scrptr g:-> abi:scrfp
+c:268 abi:NULL r:14,2 c:871 r:332,4 abi:scrptr g:-> abi:flags c:117 abi:SCFUSR r:122,4 abi:scrptr
+g:-> abi:clip r:89,2 abi:scrptr c:7 abi:len c:7 abi:inp r:94,4 abi:scrptr g:-> abi:logfp c:100
+abi:NULL r:159,4 abi:inp r:164,3 abi:len c:7 abi:scrptr g:-> abi:logfp r:177,4 abi:scrptr g:->
+abi:logfp r:189,6 abi:len g:> c:101 r:201,4 r:620,2 v:2 r:212,3 v:2 c:196 abi:NUMLFS c:19 v:2 g:++
+r:102,4 abi:scrptr g:-> abi:lfstgs c:76 v:2 c:78 r:732,3 c:268 r:229,3 g:continue r:190,2 v:6
+r:238,2 g:unsigned r:224,3 abi:inp c:19 v:7 r:238,2 g:unsigned r:224,2 abi:scrptr g:-> abi:lfstgs
+c:76 v:2 c:78 c:76 abi:scrptr g:-> abi:lfcnts c:76 v:2 c:78 c:78 r:95,3 abi:scrptr g:-> abi:flags
+c:117 abi:SCFCIG r:14,2 v:5 r:238,2 r:296,2 v:6 r:267,2 r:296,2 v:7 c:14 r:289,5 v:5 r:238,2 v:6
+c:268 v:7 c:14 r:332,4 v:5 r:14,2 abi:scrptr g:-> abi:lfcnts c:76 v:2 c:78 g:++ r:95,3 abi:scrptr
+g:-> abi:lfcnts c:76 v:2 c:78 r:402,4 abi:strlen c:3 abi:scrptr g:-> abi:lfstgs c:76 v:2 c:78
+r:418,3 abi:scrptr g:-> abi:lfcnts c:76 v:2 c:78 r:423,5 abi:scrptr g:-> abi:lfstgs c:76 abi:WFOIDX
+c:78 r:732,3 r:228,4 abi:scrptr g:-> abi:lfcnts c:76 abi:WFOIDX r:442,4 abi:scrptr g:-> abi:lfstgs
+c:76 abi:WFOIDX c:78 r:732,3 c:84 c:229 c:19 abi:scrptr g:-> abi:lflbls c:76 abi:WFOIDX c:78 r:732,3
+c:84 c:229 r:332,4 v:2 c:100 abi:WFOIDX c:480 g:! r:484,2 abi:scrptr c:7 abi:scrptr g:-> abi:lflbls
+c:76 v:2 c:78 r:499,5 abi:scrptr r:505,9 abi:stlcpy c:3 v:3 c:7 abi:scrptr g:-> abi:lfstgs c:76 v:2
+c:78 c:7 abi:scrptr g:-> abi:lfcnts c:76 v:2 c:78 r:384,4 abi:strcat c:3 v:3 c:7 abi:spr c:3
+str:2a10 r:168,2 g:unsigned r:224,3 abi:inp r:314,3 r:620,2 v:4 c:84 v:3 r:356,2 v:4 r:740,3 g:!
+abi:sameto c:3 v:4 c:7 abi:scrptr g:-> abi:lfstgs c:76 v:2 r:176,3 v:4 g:++ r:14,2 c:191 abi:scrptr
+g:-> abi:lfcnts c:76 v:2 c:78 r:682,4 abi:strlen c:3 v:4 r:189,4 abi:inp g:++ r:387,4 g:-- abi:len
+r:865,6
+endfunc
+func addr:100012c0 addr 100012c0 ghidra_tokens_sha256 4931cd01b20fbe55
+g:short r:2,2 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:17,2 abi:scrptr g:-> abi:logfp c:27
+abi:NULL r:33,4 abi:scrptr g:-> abi:logfp r:45,4 abi:scrptr g:-> abi:logtmp c:24 c:115 c:26 r:62,4
+abi:unlink c:3 abi:scrptr g:-> abi:logpth r:77,4 abi:scrptr g:-> abi:logtmp c:93 abi:scrptr g:->
+abi:logpth r:103,3 abi:scrptr g:-> abi:logfp c:14 abi:NULL r:116,4 abi:scrptr g:-> abi:scrfp c:27
+abi:NULL r:33,4 abi:scrptr g:-> abi:scrfp r:137,4 abi:scrptr r:142,3 g:sizeof c:3 g:struct
+abi:scrinf c:7 r:146,6 r:126,4
+endfunc
+func addr:10001780 addr 10001780 ghidra_tokens_sha256 ff82d5cf98363647
+c:0 r:2,2 g:char g:* abi:cmd c:6 g:int c:3 g:* abi:crou r:29,2 g:struct abi:scrinf g:* abi:scrptr
+c:9 r:9,2 g:struct st:0 v:8 c:16 abi:stlcpy c:3 v:8 g:. abi:cmd c:6 abi:cmd c:6 abi:SCMSIZ r:34,2
+v:8 g:. abi:cmdrou c:24 abi:crou c:16 abi:add2arr c:3 glb:0000 c:6 g:& v:8 c:9 r:57,2
+endfunc
+func addr:10001910 addr 10001910 ghidra_tokens_sha256 e56fdb6af2d98d17
+c:0 r:2,2 g:struct abi:scrinf c:5 abi:scrptr c:7 r:15,2 abi:errmsg r:10,3 c:5 v:9 c:14 abi:rstrin
+r:24,5 abi:scrptr g:-> abi:admp r:37,2 abi:scrptr c:7 abi:errmsg r:42,4 abi:scrptr g:-> abi:logfp
+c:50 abi:NULL r:10,2 v:9 c:55 abi:spr r:61,3 abi:errmsg c:7 abi:scrptr g:-> abi:lin c:7 abi:scrptr
+g:-> abi:inplin r:99,4 v:9 r:104,3 abi:strlen c:3 v:9 r:119,2 abi:scrptr g:-> abi:logfp r:129,4
+abi:scrptr g:-> abi:logfp r:141,5 abi:scrptr r:141,3
+endfunc
+func addr:10001700 addr 10001700 ghidra_tokens_sha256 54e8a6f10a8344de
+c:0 r:2,4 abi:stgptr r:7,3 c:5 abi:p c:11 g:for c:3 r:86,2 abi:stgptr r:34,2 c:11 abi:stgptr g:++
+r:7,2 abi:p c:27 abi:stgptr r:41,3 c:5 abi:stgptr r:46,2 c:49 c:5 c:3 abi:stgptr r:67,2 c:7 r:34,4
+abi:stgptr g:++ r:41,3 c:5 abi:stgptr c:34 f:74:char r:7,2 c:5 abi:stgptr r:89,4 c:3 r:79,3
+g:unsigned r:91,2 c:5 abi:stgptr c:7 c:95 f:74:char r:149,3 r:124,2 abi:p c:57 abi:stgptr c:57
+abi:strlen c:3 abi:stgptr c:7 r:67,2 r:149,3 c:98 c:98
+endfunc
+func fn_18 addr 10002450 ghidra_tokens_sha256 501cae8faa4b756b
+c:4 fn:18 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,4 abi:scrptr r:12,3 abi:ENDPSCR r:16,2
+endfunc
+func fn_7 addr 10001990 ghidra_tokens_sha256 47da36e04968ae91
+c:4 fn:7 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:12,2 abi:margc g:> imm:3d:u8:dec r:7,2
+r:12,2 g:! r:37,2 abi:scrptr c:27 abi:margv g:[ imm:3d:u8:dec g:] c:7 r:22,4 abi:scrptr r:66,5
+abi:KILCHAN r:72,3 abi:CNTPSCR r:33,2 r:24,2 abi:scrptr r:27,5 abi:KILCHAN r:33,2
+endfunc
+func fn_8 addr 100019f0 ghidra_tokens_sha256 d0e27bcd1e83cd96
+c:4 fn:8 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,4 abi:scrptr r:12,3 abi:KILCHAN r:16,2
+endfunc
+func fn_10 addr 10002020 ghidra_tokens_sha256 99330120c74b0e44
+c:4 fn:10 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,4 abi:margc r:17,6 abi:scrptr r:24,5
+abi:KILCHAN r:30,2 abi:rstrin r:33,5 abi:scrptr g:-> abi:devp r:46,2 abi:scrptr c:24 abi:margv c:43
+imm:3d:u8:dec c:45 r:26,3 abi:CNTPSCR r:30,2
+endfunc
+func fn_11 addr 10002070 ghidra_tokens_sha256 67eaeda37e92b76e
+c:4 fn:11 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:12,2 abi:margc g:> imm:3d:u8:dec r:7,2
+abi:scrptr g:-> abi:pausecs r:36,3 abi:margv c:53 imm:3d:u8:dec c:55 r:29,2 abi:scrptr g:->
+abi:paustart c:36 abi:hrtval c:3 r:29,3 abi:CNTPSCR r:33,2 r:24,2 abi:scrptr r:27,5 abi:KILCHAN
+r:33,2
+endfunc
+func fn_12 addr 100020c0 ghidra_tokens_sha256 b4b5eb58e16c2c2f
+c:4 fn:12 c:3 g:struct abi:scrinf c:12 abi:scrptr r:6,2 abi:rstrin r:20,5 abi:margv g:[ c:67 g:]
+r:75,4 abi:scrptr g:-> abi:svrp r:30,2 abi:scrptr c:93 abi:strlen c:3 abi:margv g:[ c:67 g:] r:106,2
+abi:margv g:[ c:67 g:] r:109,3 abi:CNTPSCR r:68,2
+endfunc
+func fn_13 addr 10002110 ghidra_tokens_sha256 84232649fe5e0979
+c:4 fn:13 c:3 g:struct abi:scrinf c:16 abi:scrptr r:6,2 r:14,2 abi:margc g:> imm:3d:u8:dec r:6,2
+abi:scrptr g:-> abi:tosecs r:44,3 abi:margv g:[ imm:3d:u8:dec g:] r:58,2 abi:scrptr g:-> abi:tostart
+c:36 abi:hrtval r:76,3 c:42 g:else c:7 abi:scrptr g:-> abi:tosecs c:36 r:40,3 c:39 abi:CNTPSCR
+r:41,2
+endfunc
+func fn_16 addr 10002260 ghidra_tokens_sha256 ea0c21f314f96040
+c:4 fn:16 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 c:4 v:10 r:25,3 abi:margc r:35,2 c:38
+abi:margc r:46,3 r:50,3 abi:scrptr r:54,5 abi:KILCHAN r:60,2 v:10 r:63,3 abi:margv c:104 c:83 c:108
+r:205,4 v:10 c:35 c:83 c:38 v:10 g:> abi:NUMWAT r:49,4 abi:scrptr r:95,5 abi:KILCHAN r:60,2 v:10
+g:-- c:11 abi:scrptr g:-> abi:lfcnts c:104 v:10 r:108,6 abi:margc g:> c:36 r:7,2 r:26,2 abi:strlen
+c:3 abi:margv c:104 c:36 c:108 c:7 g:>= abi:LFLSIZ r:49,4 abi:scrptr r:234,5 abi:KILCHAN r:60,2
+abi:strcpy c:3 abi:scrptr g:-> abi:lflbls c:104 v:10 c:108 c:54 abi:margv c:104 c:36 c:108 r:56,2
+abi:rstrin c:3 r:205,4 abi:strlen c:3 abi:margv c:104 c:47 c:108 c:7 g:>= abi:LFSSIZ r:49,4
+abi:scrptr r:363,5 abi:KILCHAN r:60,2 abi:strcpy c:3 abi:scrptr g:-> abi:lfstgs c:104 v:10 c:108
+c:54 abi:margv c:104 c:47 c:108 c:7 r:60,2 g:else c:8 abi:scrptr g:-> abi:lflbls c:104 v:10 c:108
+c:104 c:110 r:108,2 c:204 c:11 abi:scrptr g:-> abi:lfstgs c:104 v:10 c:108 c:104 c:110 r:108,2 c:204
+r:60,2 c:58 abi:CNTPSCR r:60,2
+endfunc
+func fn_17 addr 100023c0 ghidra_tokens_sha256 0505991542ef052d
+c:4 fn:17 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:24,2 abi:margc r:32,6 abi:scrptr r:39,5
+abi:KILCHAN r:45,2 r:24,2 abi:strlen c:3 abi:margv c:186 c:76 c:188 c:7 g:>= abi:LFSSIZ r:34,4
+abi:scrptr r:113,5 abi:KILCHAN r:45,2 abi:strcpy c:3 abi:scrptr g:-> abi:lfstgs c:186 abi:WFOIDX
+c:188 c:39 abi:margv c:186 c:76 c:188 r:41,2 abi:scrptr g:-> abi:lflbls c:186 abi:WFOIDX c:188 c:186
+c:183 r:188,2 c:83 c:11 abi:scrptr g:-> abi:lfcnts c:186 abi:WFOIDX r:188,5 abi:CNTPSCR r:45,2
+endfunc
+func fn_15 addr 100021e0 ghidra_tokens_sha256 e35f6033da732179
+c:4 fn:15 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:12,2 abi:margc r:20,2 g:&& abi:sameas c:3
+abi:margv c:51 c:60 c:53 c:38 str:2ab4 c:7 r:7,2 abi:scrptr g:-> abi:flags g:|= abi:SCFUSR r:61,2
+abi:CNTPSCR r:64,4 abi:margc r:20,2 g:&& abi:sameas c:3 abi:margv c:51 c:60 c:53 c:38 str:2ab8 c:7
+r:7,2 abi:scrptr g:-> abi:flags g:&= g:~ abi:SCFUSR r:61,2 abi:CNTPSCR c:11 r:121,3 abi:scrptr
+r:125,5 abi:KILCHAN r:64,2
+endfunc
+func fn_5 addr 10001850 ghidra_tokens_sha256 6ed9bb21b4108bb5
+c:4 fn:5 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,3 c:5 abi:s c:11 abi:size_t abi:len r:19,3
+abi:margc r:28,6 abi:scrptr r:35,5 abi:KILCHAN r:41,2 abi:rstrin r:44,5 abi:margv c:108 c:91 r:177,3
+abi:s c:63 abi:margv c:108 c:91 c:110 c:11 abi:len c:63 abi:strlen c:3 abi:s r:99,4 abi:scrptr g:->
+abi:clip r:54,2 abi:scrptr c:35 abi:len c:35 abi:s r:130,4 abi:scrptr g:-> abi:logfp c:97 abi:NULL
+r:148,4 abi:s r:153,3 abi:len c:35 abi:scrptr g:-> abi:logfp r:178,4 abi:scrptr g:-> abi:logfp
+r:190,4 abi:CNTPSCR r:41,2
+endfunc
+func fn_14 addr 10002160 ghidra_tokens_sha256 199f3e63e3295a7a
+c:4 fn:14 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:12,2 abi:margc r:20,2 g:&& abi:sameas c:3
+abi:margv c:51 imm:3d:u8:dec c:53 c:38 str:2ab4 c:7 r:7,2 abi:scrptr g:-> abi:flags g:|= abi:SCFTRC
+r:61,2 abi:CNTPSCR r:64,4 abi:margc r:20,2 g:&& abi:sameas c:3 abi:margv c:51 imm:3d:u8:dec c:53
+c:38 str:2ab8 c:7 r:7,2 abi:scrptr g:-> abi:flags g:&= g:~ abi:SCFTRC r:61,2 abi:CNTPSCR c:11
+r:121,3 abi:scrptr r:125,5 abi:KILCHAN r:64,2
+endfunc
+func fn_4 addr 100017d0 ghidra_tokens_sha256 6130fbec6d111a30
+c:4 fn:4 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 r:12,2 abi:margc r:20,2 g:&& abi:sameas c:3
+abi:margv c:50 imm:3d:u8:dec c:52 r:38,3 r:7,2 abi:scrptr g:-> abi:flags g:|= abi:SCFCIG r:60,2
+abi:CNTPSCR r:63,4 abi:margc r:20,2 g:&& abi:sameas c:3 abi:margv c:50 imm:3d:u8:dec c:52 r:91,3
+r:7,2 abi:scrptr g:-> abi:flags g:&= g:~ abi:SCFCIG r:60,2 abi:CNTPSCR c:11 r:119,3 abi:scrptr
+r:123,5 abi:KILCHAN r:63,2
+endfunc
+preamble
+g:static g:void fn:20 g:( g:struct abi:scrinf g:* abi:scrptr g:, g:int v:11 g:) g:{ g:if g:(
+abi:scrptr g:-> abi:logfp g:!= abi:NULL g:) g:{ abi:fclose g:( abi:scrptr g:-> abi:logfp g:) g:;
+g:if g:( abi:scrptr g:-> abi:logtmp g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:) g:{ g:if g:( v:11
+g:) g:{ abi:unlink g:( abi:scrptr g:-> abi:logpth g:) g:; abi:rename g:( abi:scrptr g:-> abi:logtmp
+g:, abi:scrptr g:-> abi:logpth g:) g:; g:} g:else g:{ abi:unlink g:( abi:scrptr g:-> abi:logtmp g:)
+g:; g:} g:} abi:scrptr g:-> abi:logfp g:= abi:NULL g:; g:} g:}
+endpreamble
+func fn_9 addr 10001c40 ghidra_tokens_sha256 07fe56af5cca123a
+c:22 fn:9 c:3 g:struct abi:scrinf c:5 abi:scrptr r:7,2 c:22 abi:retval r:63,3 abi:margc r:67,2 g:&&
+abi:sameas c:3 abi:margv c:104 c:456 r:434,2 str:2ab8 r:372,3 fn:20 c:3 abi:scrptr c:85 r:859,3
+abi:retval c:56 abi:CNTPSCR r:336,3 r:64,2 abi:margc r:67,2 g:&& abi:sameas c:3 abi:margv c:104
+c:456 c:106 r:230,3 r:7,2 fn:20 c:3 abi:scrptr r:1235,2 r:88,2 abi:retval c:56 abi:CNTPSCR r:336,3
+r:64,2 abi:margc r:67,2 r:349,2 abi:margc r:803,2 g:&& abi:sameas r:354,3 abi:margv c:104 c:456
+r:124,2 r:372,3 fn:20 c:3 abi:scrptr c:85 r:859,3 abi:stlcpy c:3 abi:scrptr g:-> abi:logpth c:85
+abi:margv c:104 abi:margc c:476 c:456 r:434,2 abi:GCMAXPTH r:88,4 abi:margc r:803,4 abi:scrptr g:->
+abi:logtmp c:104 c:94 c:106 r:809,3 abi:scrptr g:-> abi:logfp r:813,3 abi:scrptr g:-> abi:logpth
+r:817,7 abi:fileparts c:3 abi:GCPART_PATH c:85 abi:scrptr g:-> abi:logpth c:85 abi:scrptr g:->
+abi:logtmp c:85 abi:GCMAXPTH c:476 imm:1bc:u8:dec c:476 c:456 c:476 c:347 r:88,2 abi:strcat c:3
+abi:scrptr g:-> abi:logtmp c:85 strn:5d0:1 abi:LOGTFN r:88,2 abi:uniqfn c:3 abi:scrptr g:->
+abi:logtmp r:88,2 abi:scrptr g:-> abi:logfp r:813,3 abi:scrptr g:-> abi:logtmp r:940,5 abi:scrptr
+g:-> abi:inplin c:104 c:94 c:106 r:809,3 r:64,2 abi:scrptr g:-> abi:logfp c:67 abi:NULL r:7,2
+abi:screrr c:3 abi:scrptr c:85 str:2b08 r:88,2 abi:retval c:56 abi:KILCHAN r:336,4 abi:fprintf c:3
+abi:scrptr g:-> abi:logfp r:1007,3 abi:scrptr g:-> abi:logpth c:85 abi:ncdate c:3 abi:today c:3
+r:366,3 abi:nctime c:3 abi:now r:376,2 r:156,3 abi:retval c:56 abi:CNTPSCR r:184,2 r:337,3
+abi:screrr c:3 abi:scrptr r:392,4 abi:retval c:56 abi:KILCHAN r:192,3 abi:retval r:184,2
+endfunc
+func fn_6 addr 10001874 ghidra_tokens_sha256 9bd9de9aa0f12a77
+c:13 fn:6 c:2 g:struct abi:scrinf c:10 abi:scrptr r:4,2 abi:rstrin r:24,3 abi:screrr c:2 abi:scrptr
+c:110 str:2b4c r:25,2 c:198 abi:KILCHAN r:72,2
+endfunc
+endunit
+end

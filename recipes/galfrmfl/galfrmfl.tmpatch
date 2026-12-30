@@ -1,0 +1,56 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 f39824110fb8ba9d514309978f48571dbc932010766739fc73e0dae203cc3ca8
+min_engine_version byo-replay>=1.1.0
+unit galfrmfl.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<limits.h> pp:#include%20<stdio.h>
+pp:#include%20<string.h> pp:#include%20"galfrmfl.h" pp:#include%20"wgserver.h"
+pp:#include%20"galwebd.h" pp:#include%20"galmimeu.h" g:static g:void g:* glb:0000 g:; g:static
+g:void g:( g:* glb:0001 g:) g:( g:char g:* abi:uri g:) g:; g:static g:char g:* glb:0002 g:; g:static
+g:char g:* glb:0003 g:; g:static g:long glb:0004 g:; g:void fn:0 g:( g:char g:* abi:uri g:) g:;
+g:char g:* fn:1 g:( g:char g:* abi:filnam g:) g:;
+endpreamble
+func addr:10001330 addr 10001330 ghidra_tokens_sha256 23526644c227cd91
+c:0 r:2,5 abi:init__webd r:26,3 glb:0000 c:30 abi:opnmsg r:32,4 glb:0003 c:30 abi:stgopt c:3
+abi:FFLROOT r:55,4 abi:samend c:3 glb:0003 c:52 str:1928 c:5 g:|| abi:samend c:3 glb:0003 c:52
+str:192c c:5 r:5,2 glb:0003 c:120 abi:strlen c:3 glb:0003 c:5 r:121,6 c:88 abi:gmkdir c:3 glb:0003
+r:27,2 glb:0002 c:30 abi:getMsgBlk c:3 abi:FFLPFIX r:55,4 glb:0002 r:269,3 r:153,4 r:182,2 glb:0002
+r:185,3 glb:0002 c:52 abi:strlen c:3 glb:0002 c:5 r:204,3 c:9 glb:0002 r:269,6 c:88 r:57,2 g:!
+abi:samend c:3 glb:0002 c:52 str:192c c:5 r:5,2 abi:strcat c:3 glb:0002 c:52 str:192c c:5 r:87,2
+glb:0002 c:30 abi:strdup c:3 glb:0002 r:27,2 glb:0004 c:30 abi:lngopt c:3 abi:FFLMAX r:295,3 v:0
+r:27,2 glb:0001 c:30 abi:hdlwebreq c:9 abi:hdlwebreq c:30 fn:0 r:87,2
+endfunc
+func addr:10001450 addr 10001450 ghidra_tokens_sha256 826365e8a7687f11
+c:0 r:2,5 abi:init__galfrmfl r:26,3 c:88
+endfunc
+func fn_0 addr 10001300 ghidra_tokens_sha256 8b7e0eba24c18d4d
+c:0 fn:0 c:3 g:char c:15 abi:uri r:12,2 g:char c:15 v:1 c:17 g:char c:15 v:2 c:17 abi:FILE c:15
+abi:fp c:17 g:char c:15 v:3 c:17 g:struct abi:qrsinf v:4 c:17 g:if c:3 g:! abi:sameto c:3 glb:0002
+c:6 abi:uri c:12 r:12,2 r:45,2 glb:0001 c:12 c:3 abi:uri r:61,5 abi:setmbk c:3 glb:0000 r:42,2 g:if
+c:3 g:! abi:sameas c:3 abi:webdptr g:-> abi:method c:6 str:1930 c:12 r:12,2 abi:byeweb c:3
+abi:NOMETH c:6 abi:webdptr g:-> abi:method r:61,5 v:1 c:26 abi:uri g:+ abi:strlen c:3 glb:0002 c:12
+g:- c:51 c:17 v:2 c:26 abi:strchr c:3 v:1 c:6 imm:522:u8:char r:42,2 g:if c:3 v:2 g:== abi:NULL
+r:12,2 abi:byeweb c:3 abi:BADFMT c:6 glb:0002 r:61,5 c:15 v:2 g:++ c:26 f:32:char c:17 abi:cntdir
+c:3 fn:1 c:3 str:1934 c:12 r:42,2 g:if c:3 abi:numbytp g:+ c:3 g:long c:12 abi:strlen c:3 v:2 c:12
+g:>= glb:0004 r:12,2 abi:byeweb c:3 abi:TOOBIG r:61,5 g:if c:3 abi:badfspec c:3 v:1 c:12 r:12,2
+r:63,3 v:1 c:26 fn:1 c:3 v:1 r:42,2 g:if c:3 c:3 abi:fp c:26 abi:fopen c:3 v:1 c:6 str:1938 c:12
+c:12 g:== abi:NULL r:12,2 abi:byeweb c:3 abi:CANTOPEN r:61,5 abi:fprintf c:3 abi:fp c:6 abi:xlttxv
+c:3 abi:stpans c:3 abi:getasc c:3 abi:FILHDR c:12 c:12 c:6 abi:mxmssz c:12 c:6 abi:webdptr g:->
+abi:refer g:!= abi:NULL g:? abi:webdptr g:-> abi:refer g:: str:3 r:42,2 v:3 c:26 abi:xlttxv c:3
+abi:stpans c:3 abi:getasc c:3 abi:FILLIN c:12 c:12 c:6 abi:mxmssz r:42,2 g:if c:3 abi:qrs1st c:3
+c:27 v:4 c:6 v:2 c:12 r:12,2 g:do c:13 abi:fprintf c:3 abi:fp c:6 v:3 c:6 v:4 g:. abi:name c:6 v:4
+g:. abi:value c:12 r:64,2 g:while c:3 abi:qrsnxt c:3 c:27 v:4 c:12 c:12 r:64,2 abi:fprintf c:3
+abi:fp c:6 abi:xlttxv c:3 abi:stpans c:3 abi:getasc c:3 abi:FILFTR c:12 c:12 c:6 abi:mxmssz c:12
+r:42,2 abi:fclose c:3 abi:fp r:42,2 abi:byeweb c:3 abi:FILEDOK c:12 r:64,2
+endfunc
+func fn_1 addr 10001080 ghidra_tokens_sha256 d596f817fb606a0f
+r:17,2 fn:1 r:217,3 abi:filnam r:6,2 r:75,2 abi:strlen c:3 glb:0003 c:6 c:62 abi:strlen c:3
+abi:filnam c:6 r:368,2 g:> imm:20b:u8:dec r:6,2 c:90 str:3 r:643,3 abi:spr r:182,2 abi:filnam
+r:585,3 c:78 imm:452:u8:char g:|| abi:filnam r:585,3 c:78 imm:456:u8:char c:6 g:? str:193c g::
+r:296,2 glb:0003 c:71 abi:filnam r:302,3
+endfunc
+endunit
+end

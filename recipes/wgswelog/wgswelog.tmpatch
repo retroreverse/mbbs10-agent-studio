@@ -1,0 +1,93 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 6243ce6dcb46ed7f5d536b6977988b040e2dfe7a06983d13f3913545350bfeea
+min_engine_version byo-replay>=1.1.0
+unit welog_startup.cpp
+preamble
+pp:#include%20"welog_data.h" pp:#include%20<string.h> g:void fn:0 g:( g:void g:) g:; g:static
+glb:0000 glb:0001 g:;
+endpreamble
+func addr:00401120 addr 00401120 ghidra_tokens_sha256 fc355eea28b505aa
+g:extern strn:1f8:1 c:0 abi:WINAPI r:1,2 abi:LPCSTR abi:text r:4,2 g:char v:0 r:11,4 fn:0 c:2 r:31,4
+g:! v:1 c:2 abi:NULL c:27 v:0 c:27 g:sizeof c:2 v:0 c:4 c:4 c:4 v:0 r:41,6 v:2 abi:data c:2 v:0 c:27
+abi:text c:27 abi:NULL r:17,2 glb:0001 g:. abi:put c:2 abi:data c:27 imm:768:u16:dec c:4 r:46,2
+endfunc
+func fn_0 addr 00401000 ghidra_tokens_sha256 7cbb13595e16ce5e
+c:0 fn:0 r:2,4 abi:HANDLE v:3 c:9 v:4 v:5 c:9 v:6 v:7 r:12,2 abi:i c:9 v:3 c:30 v:8 c:2 v:9 c:113
+abi:FALSE c:113 str:12ec r:257,4 v:3 c:38 abi:NULL r:4,2 abi:memset c:2 c:71 v:5 c:113 c:59 c:113
+g:sizeof c:2 v:5 c:4 r:51,2 v:5 g:. fld:0 c:30 g:sizeof c:2 v:5 r:51,2 v:5 g:. fld:1 c:30 str:1309
+r:34,3 g:! v:10 c:2 abi:NULL c:113 str:1319 c:113 abi:NULL c:113 abi:NULL c:113 abi:FALSE c:113 v:11
+c:113 abi:NULL c:113 abi:NULL c:113 c:71 v:5 c:113 c:71 v:7 r:188,2 c:332 r:73,3 abi:i r:58,3 abi:i
+g:< imm:75:u8:dec c:169 v:3 c:38 abi:NULL c:9 abi:i g:++ r:4,2 abi:Sleep c:2 imm:7ef:u16:dec r:51,2
+v:3 c:30 v:8 c:2 v:9 c:113 abi:FALSE c:113 str:12ec r:159,3 r:161,3 v:3 c:45 abi:NULL r:4,2 v:12 c:2
+v:3 c:113 imm:81a:u16:dec r:51,2 abi:CloseHandle c:2 v:3 r:159,3 c:64
+endfunc
+endunit
+unit wgswelog.cpp
+preamble
+pp:#include%20"welog_data.h" pp:#include%20<string.h>
+endpreamble
+func addr:00401186 addr 00401186 ghidra_tokens_sha256 aa481981f6fe27e9
+v:2 g::: v:2 c:2 r:4,2 abi:memset c:2 g:this r:26,3 imm:8:u8:dec r:182,3
+endfunc
+func addr:00401186 addr 00401186 ghidra_tokens_sha256 aa481981f6fe27e9
+v:2 g::: v:2 c:2 g:const g:char g:* abi:src c:26 g:const g:char g:* abi:text c:26 g:const
+abi:SYSTEMTIME g:* glb:0002 r:4,2 c:12 abi:len r:11,2 abi:i r:11,2 abi:srclen c:8 v:13 c:2 abi:msg
+c:26 abi:text c:26 g:sizeof c:2 abi:msg c:4 r:30,2 abi:len c:22 v:14 c:2 abi:msg r:30,2 g:for c:2
+abi:i r:117,3 abi:i c:124 abi:len c:8 abi:i g:++ r:4,2 r:32,2 abi:msg g:[ abi:i g:] c:124
+imm:54:u8:hex g:|| abi:msg g:[ abi:i g:] g:> imm:901:u8:hex c:4 abi:msg g:[ abi:i g:] c:22
+imm:54:u8:char r:114,2 abi:srclen c:22 v:14 c:2 abi:src r:30,4 abi:srclen c:124 c:2 c:12 c:4
+g:sizeof c:2 abi:source r:135,3 v:15 c:2 abi:source c:26 abi:src r:182,3 g:else c:5 v:15 c:2
+abi:source c:26 str:1338 r:30,2 abi:srclen g:-= g:sizeof c:2 abi:source r:30,2 abi:srclen g:+=
+imm:8:u8:dec c:8 abi:src g:+= abi:srclen c:8 v:16 c:2 abi:source c:26 abi:src r:30,2 r:161,3
+glb:0002 c:165 abi:NULL c:4 abi:st c:22 g:* glb:0002 c:8 g:else abi:GetLocalTime r:43,2 abi:st
+r:182,3
+endfunc
+preamble
+g:void v:2 g::: fn:1 g:( g:char g:* abi:buf g:, g:int abi:bufsize g:) g:{ g:char abi:tmp g:[
+imm:98d:u16:dec g:] g:; g:int abi:len g:; v:17 g:( v:18 g:, imm:3:u8:dec g:, g:& abi:st g:, abi:NULL
+g:, abi:tmp g:, g:sizeof g:( abi:tmp g:) g:) g:; abi:len g:= v:14 g:( abi:tmp g:) g:; abi:tmp g:[
+abi:len g:++ g:] g:= imm:46:u8:char g:; v:19 g:( v:18 g:, imm:3:u8:dec g:, g:& abi:st g:, abi:NULL
+g:, abi:tmp g:+ abi:len g:, g:sizeof g:( abi:tmp g:) g:- abi:len g:) g:; v:16 g:( abi:tmp g:,
+str:63a g:) g:; v:16 g:( abi:tmp g:, abi:source g:) g:; v:16 g:( abi:tmp g:, str:133e g:) g:; v:16
+g:( abi:tmp g:, abi:msg g:) g:; v:13 g:( abi:buf g:, abi:tmp g:, abi:bufsize g:) g:; g:}
+endpreamble
+func addr:004012d5 addr 004012d5 ghidra_tokens_sha256 e98148ec5120d07a
+glb:0000 g::: glb:0000 c:2 r:4,2 v:20 v:21 c:8 v:21 c:91 fld:2 c:48 g:sizeof c:2 v:21 r:45,2 v:21
+c:91 fld:3 c:48 abi:FALSE c:8 v:22 c:48 v:23 c:2 v:24 c:41 v:25 r:168,4 v:22 c:259 abi:NULL g:&&
+v:26 c:2 v:22 c:41 v:27 c:4 g:&& v:28 c:2 v:22 c:41 abi:TRUE c:41 abi:NULL c:41 abi:FALSE r:122,3
+v:21 c:91 fld:4 c:48 v:22 r:190,4 v:21 c:91 fld:4 c:48 abi:NULL r:146,2 v:29 c:48 v:30 c:2 c:86 v:21
+c:41 abi:TRUE c:41 abi:FALSE c:41 str:1342 r:45,2 v:31 c:48 v:30 c:2 c:86 v:21 c:41 abi:TRUE c:41
+abi:TRUE c:41 str:135f r:45,2 v:32 c:48 v:33 c:2 c:86 v:21 c:41 abi:FALSE c:41 str:137d r:45,2 v:34
+c:48 v:35 c:2 abi:INVALID_HANDLE_VALUE r:204,2 v:21 c:41 v:36 c:41 c:63 c:41 f:44:dec c:41 str:139a
+r:160,3
+endfunc
+preamble
+glb:0000 g::: g:~ glb:0000 g:( g:) g:{ abi:CloseHandle g:( v:29 g:) g:; abi:CloseHandle g:( v:31 g:)
+g:; abi:CloseHandle g:( v:32 g:) g:; abi:CloseHandle g:( v:34 g:) g:; g:if g:( v:22 g:!= abi:NULL
+g:) v:37 g:( v:22 g:) g:; g:}
+endpreamble
+preamble
+g:unsigned g:char glb:0000 g::: abi:get g:( v:2 g:& abi:data g:, g:unsigned g:long v:38 g:) g:{
+abi:HANDLE v:39 g:[ imm:4:u8:dec g:] g:= g:{ abi:NULL g:, abi:NULL g:} g:; g:unsigned g:char abi:ok
+g:; abi:DWORD abi:rc g:; v:39 g:[ imm:3:u8:dec g:] g:= v:32 g:; v:39 g:[ imm:3d:u8:dec g:] g:= v:29
+g:; abi:ok g:= imm:3:u8:dec g:; abi:rc g:= v:40 g:( imm:4:u8:dec g:, v:39 g:, abi:TRUE g:, v:38 g:)
+g:; g:if g:( abi:rc g:!= v:41 g:&& abi:rc g:!= v:42 g:) g:{ abi:LPVOID abi:p g:= v:43 g:( v:34 g:,
+v:44 g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u16:dec g:) g:; g:if g:( abi:p g:!= abi:NULL g:)
+g:{ abi:data g:= g:* g:( v:2 g:* g:) abi:p g:; v:45 g:( abi:p g:) g:; v:46 g:( v:29 g:) g:; v:47 g:(
+v:31 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} v:48 g:( v:32 g:) g:; g:} g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:unsigned g:char glb:0000 g::: abi:put g:( v:2 g:& abi:data g:, g:unsigned g:long v:38 g:) g:{
+abi:HANDLE v:39 g:[ imm:4:u8:dec g:] g:= g:{ abi:NULL g:, abi:NULL g:} g:; g:unsigned g:char abi:ok
+g:; abi:DWORD abi:rc g:; v:39 g:[ imm:3:u8:dec g:] g:= v:32 g:; v:39 g:[ imm:3d:u8:dec g:] g:= v:31
+g:; abi:ok g:= imm:3:u8:dec g:; abi:rc g:= v:40 g:( imm:4:u8:dec g:, v:39 g:, abi:TRUE g:, v:38 g:)
+g:; g:if g:( abi:rc g:!= v:41 g:&& abi:rc g:!= v:42 g:) g:{ abi:LPVOID abi:p g:= v:43 g:( v:34 g:,
+v:49 g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u16:dec g:) g:; g:if g:( abi:p g:!= abi:NULL g:)
+g:{ g:* g:( v:2 g:* g:) abi:p g:= abi:data g:; v:45 g:( abi:p g:) g:; v:46 g:( v:31 g:) g:; v:47 g:(
+v:29 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} v:48 g:( v:32 g:) g:; g:} g:return abi:ok g:; g:}
+endpreamble
+endunit
+end

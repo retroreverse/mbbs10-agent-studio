@@ -1,0 +1,25 @@
+{
+  "format": "mbbs10-zpatch/1",
+  "name": "006-galrsy-clsstt-null-check",
+  "description": "Guard against NULL pointer dereference in GALRSY.DLL clsstt() when trailing classes are hidden.",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "modules/galrsy/csrsy.c",
+      "base_sha256": "1eb97f8d0698b469c04a380ef84b8cef318c5ccdb86eaa7c0592c32c608ac14b",
+      "eol": "crlf",
+      "hunks": [
+        {
+          "start_line": 1498,
+          "delete_count": 0,
+          "delete_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "insert": [
+            "      if (clsptr==NULL) {",
+            "        break;",
+            "      }"
+          ]
+        }
+      ]
+    }
+  ]
+}

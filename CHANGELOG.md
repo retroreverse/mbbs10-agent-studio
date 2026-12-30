@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
+This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
+
+## [1.0.0] - 2026-12-30
+
+### Added
+- **Complete 147-Module MajorBBS v10 (R34) Workspace Generator (159 Zero-IP BYO Recipes):**
+  - Covers every first-party MajorBBS v10 R34 binary: `WGSERVER.EXE` (`198` C files across all `14` subsystems, `1,354/1,354` exact exports + extracted `wgserver.res`), all `82` module DLLs (`52` MSVC + `30` Borland C++ 5.0), and all `64` console/GUI administration, conversion, and maintenance utilities.
+  - **100% Zero MajorBBS v10 IP:** All recipes use `byo-replay` token-matrix deltas + Stage-2 symbol/comment overlays, verified by automated Zero-IP, negative-control canary, and 1-token Ghidra drift checks.
+  - **67 Literal Whole-PE Byte-Exact DLLs (`cmp -s 0` / Exact Stock R34 SHA-256, Zero Post-Link PE Patching):** `43/43` MSVC `14.29.30133` DLLs, `3/4` MSVC `14.44.35217` DLLs (`galfil.dll`, `galdma.dll`, `galrlgn.dll`, plus `worlnk.dll` at `19 B` whole-PE diff), `1/1` MSVC `14.28.29915` DLL (`wgsmsgs.dll`), and `20/30` Borland C++ 5.00/5.01 DLLs (full per-module table in `byte_exact.md`).
+  - **Full Human-Readable Source & Comments Across All 622 C/C++ Files:** Clean human identifiers (`0` decompiler placeholders), `14,294` Zero-IP `.cmt` documentation entries (`19,025` comment lines / `6.63%` comment density) covering every C/C++ file banner, all `11,903` functions, and all `56/56` `__declspec(selectany)` string-pool tables.
+  - **Unified Click-and-Run Windows GUI & Headless CLI (`mbbs10-agent-studio.exe`):** Pre-generates all `.MSG` → `.H` headers, extracts PE `.res` resources and VGA screen tables locally from the user's own install, preserves existing local edits via `.studio_updates/`, and generates pure-CMD build scripts (`build_all.cmd`, `build_module.cmd`, `build_bc5_utils.cmd`, zero Python required to build).
+  - **Zero-IP Patch Engine (`.zpatch`) with 3-Way Merge + 7 Opt-In Security Patches (`patches/security/001`–`007`):** Stock R34 parity by default; opt-in hardening patches for `GALGSBL.DLL` (`001`), `WGSFSE.DLL` (`002`), `WGSMAINM.DLL` (`003`), `GALQWK.DLL` (`004`), `WGSERVER.EXE` (`005`), `GALRSY.DLL` (`006`), and `GALREG.DLL` (`007`) with automatic 3-way merge and local unified `.patch` export.
+  - **AI-First Agent Playbook:** Ships with `AGENTS.md`, `CLAUDE.md`, `MODULE_MAP.md`, `byte_exact.md`, and step-by-step `skills/` for workspace setup, MSVC installation, headless reconfiguration, module modding, and patch management.

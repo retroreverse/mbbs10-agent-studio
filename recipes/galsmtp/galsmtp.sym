@@ -1,0 +1,493 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "smtsnd",
+    "fn_1": "smthlp",
+    "fn_2": "smtasp",
+    "fn_3": "bgnsmt",
+    "fn_4": "cvtFrom",
+    "fn_5": "enc64",
+    "fn_6": "freprc",
+    "fn_7": "hdlbcmd",
+    "fn_8": "prclin",
+    "fn_9": "prshdr",
+    "fn_10": "prsrcp",
+    "fn_11": "ret2snd",
+    "fn_12": "smtcbk",
+    "fn_13": "smtpmim",
+    "fn_14": "smtrecv",
+    "fn_15": "fndfil",
+    "fn_16": "smtsend",
+    "fn_17": "sndsvr",
+    "fn_18": "smtcall",
+    "fn_19": "tskhdl",
+    "fn_20": "wrtrinf",
+    "fn_21": "addlf",
+    "fn_22": "freprc_inl",
+    "fn_23": "isipadr",
+    "fn_24": "smtdinp",
+    "fn_25": "smtdsts",
+    "fn_26": "anytime",
+    "fn_27": "clsfil",
+    "fn_28": "crushit",
+    "fn_29": "cvtfname",
+    "fn_30": "enatmo",
+    "fn_31": "filtsk",
+    "fn_32": "finfil",
+    "fn_33": "hdrval",
+    "fn_34": "isValidFileName",
+    "fn_35": "mimdeflt",
+    "fn_36": "mst_newfile",
+    "fn_37": "plaincpy",
+    "fn_38": "prcinp",
+    "fn_39": "prscdsp",
+    "fn_40": "prscte",
+    "fn_41": "prsctyp",
+    "fn_42": "prsmim",
+    "fn_43": "qprintdc",
+    "fn_44": "revCallback",
+    "fn_45": "revCancel",
+    "fn_46": "revContinue",
+    "fn_47": "revDone",
+    "fn_48": "smtdfin",
+    "fn_49": "smtdincall",
+    "fn_50": "smtdlin",
+    "fn_51": "smtdscn",
+    "fn_52": "smtdtsk",
+    "fn_53": "smtprf",
+    "fn_54": "renwrk",
+    "fn_55": "makwrk",
+    "fn_56": "valusr",
+    "fn_57": "isbndry_h",
+    "fn_58": "mst_bndr_h",
+    "fn_59": "mst_hdr_h",
+    "fn_60": "mst_bgn_h",
+    "fn_61": "mst_body_h",
+    "fn_62": "mst_err_h",
+    "fn_63": "mst_end_h",
+    "fn_64": "impSlice_h",
+    "fn_65": "isValidFileNameChar",
+    "fn_66": "nattfile_h",
+    "fn_67": "phookcmp",
+    "fn_68": "iprCheckIP",
+    "fn_69": "xltHooks",
+    "fn_70": "iprReadFile",
+    "fn_71": "compStamp",
+    "fn_72": "iprReadLine",
+    "fn_73": "iprDecodeIP",
+    "fn_74": "iprProcLine"
+  },
+  "globals": {
+    "g_0000": "smtp_recipient_limit",
+    "g_0001": "galsmtp_strings",
+    "g_0002": "mailer_daemon",
+    "g_0003": "tsk",
+    "g_0004": "errstg",
+    "g_0005": "smt_exporter",
+    "g_0006": "att_dir",
+    "g_0007": "att_fname",
+    "g_0008": "smtp_tasks",
+    "g_0009": "smt_tmo",
+    "g_000a": "max_smtp_tasks",
+    "g_000b": "smtp_tmo",
+    "g_000c": "smtp_retry_delay",
+    "g_000d": "smtaud",
+    "g_000e": "smtaude",
+    "g_000f": "smtsmrt",
+    "g_0010": "wrk_spec",
+    "g_0011": "txt_buf",
+    "g_0012": "snd_ff",
+    "g_0013": "smtp_inited",
+    "g_0014": "out_hdr",
+    "g_0015": "out_rcp",
+    "g_0016": "snd_linebuf",
+    "g_0017": "dns_domain",
+    "g_0018": "rx_linebuf",
+    "g_0019": "tx_linebuf",
+    "g_001a": "galsmtpd_strings",
+    "g_001b": "qp_hex_tbl",
+    "g_001c": "galsmtpd_more_strings",
+    "g_001d": "kv",
+    "g_001e": "smtd_mod",
+    "g_001f": "smtd_days",
+    "g_0020": "smtd_modno",
+    "g_0021": "smtd_mcv",
+    "g_0022": "smtd_uap",
+    "g_0023": "smtdaude",
+    "g_0024": "smtdrlya",
+    "g_0025": "smtdtmo",
+    "g_0026": "smtdmxs",
+    "g_0027": "smtdrly",
+    "g_0028": "smtd_wrkdir",
+    "g_0029": "smtdrlr",
+    "g_002a": "smtdmhp",
+    "g_002b": "smtd_pathbuf",
+    "g_002c": "smtd_next_tick",
+    "g_002d": "receive_options",
+    "g_002e": "smtd_hdrs",
+    "g_002f": "smtd_port",
+    "g_0030": "smtd_maxcon",
+    "g_0031": "smtd_aud",
+    "g_0032": "smtd_blkaud",
+    "g_0033": "smtd_mindsk",
+    "g_0034": "smtd_poll_sec",
+    "g_0035": "smtd_log_on",
+    "g_0036": "smtd_log_name",
+    "g_0037": "smtd_hdrbuf",
+    "g_0038": "smtd_rdyspec",
+    "g_0039": "smtd_hdrbufsz",
+    "g_003a": "smtd_appinf",
+    "g_003b": "smtd_gme",
+    "g_003c": "smtd_attout",
+    "g_003d": "smtd_ff",
+    "g_003e": "tmp_att_path",
+    "g_003f": "hdr_line",
+    "g_0040": "gme_addr",
+    "g_0041": "gme_msg",
+    "g_0042": "rx_logbuf",
+    "g_0043": "mime_buffers",
+    "g_0044": "mime_line",
+    "g_0045": "end_hdr",
+    "g_0046": "copy_hdr",
+    "g_0047": "wrkfil",
+    "g_0048": "rcpto",
+    "g_0049": "locadr",
+    "g_004a": "smtphook_strings",
+    "g_004b": "hooks",
+    "g_004c": "nhooks",
+    "g_004d": "msgseq",
+    "g_004e": "arr",
+    "g_004f": "smtplog_strings",
+    "g_0050": "relay_list",
+    "g_0051": "relay_count",
+    "g_0052": "relay_loaded",
+    "g_0053": "block_list",
+    "g_0054": "block_count",
+    "g_0055": "block_loaded",
+    "g_0056": "sendlog_buf",
+    "g_0057": "mime_b64",
+    "g_0058": "smtputil_strings",
+    "g_0059": "months",
+    "g_005a": "pip",
+    "g_005b": "ipstr",
+    "g_005c": "rbuf"
+  },
+  "structs": {
+    "s0": "smtd_work",
+    "s1": "smtphook_ent",
+    "s2": "__timeb64",
+    "s3": "ip_range"
+  },
+  "fields": {
+    "f0": "empty1",
+    "f1": "empty2",
+    "f2": "mime_state",
+    "f3": "from_adr",
+    "f4": "replyto_adr",
+    "f5": "date_str",
+    "f6": "subject",
+    "f7": "wrk_fname",
+    "f8": "rdy_fname",
+    "f9": "att_name",
+    "f10": "has_att",
+    "f11": "is_att_part",
+    "f12": "part_idx",
+    "f13": "chunk_max",
+    "f14": "body_pos",
+    "f15": "rem_rcp",
+    "f16": "mime_ctype",
+    "f17": "mime_enc",
+    "f18": "part_fname",
+    "f19": "charset",
+    "f20": "ctype_str",
+    "f21": "csub_str",
+    "f22": "ext_info",
+    "f23": "log_text",
+    "f24": "millitm"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "selectany",
+      "v1": "del",
+      "v32": "keep_file",
+      "v33": "is_body"
+    },
+    "addr:100065d0": {
+      "v2": "mgi"
+    },
+    "fn_0": {
+      "v3": "saved_pos",
+      "v4": "ltext",
+      "v5": "hook_res",
+      "v6": "pmsg",
+      "v7": "lmsg",
+      "v8": "_time64"
+    },
+    "preamble_3": {
+      "v1": "del",
+      "v35": "wrkbuf"
+    },
+    "preamble_4": {
+      "v1": "del"
+    },
+    "fn_15": {
+      "v9": "first_match",
+      "v10": "found_dup",
+      "v11": "tid"
+    },
+    "fn_9": {
+      "v12": "now64",
+      "v8": "_time64"
+    },
+    "preamble_6": {
+      "v13": "tok",
+      "v14": "ipbuf"
+    },
+    "fn_10": {
+      "v15": "saved_usrnum",
+      "v16": "dom"
+    },
+    "fn_18": {
+      "v17": "dialrc",
+      "v18": "ap",
+      "v19": "old_usrnum"
+    },
+    "fn_14": {
+      "v20": "rcv",
+      "v21": "tmpfn"
+    },
+    "fn_16": {
+      "v21": "tmpfn"
+    },
+    "fn_8": {
+      "v22": "iter",
+      "v23": "linelen"
+    },
+    "fn_17": {
+      "v18": "ap",
+      "v24": "va_start",
+      "v25": "va_end"
+    },
+    "preamble_7": {
+      "v21": "tmpfn",
+      "v100": "dot",
+      "v101": "SMTDAPL1"
+    },
+    "fn_11": {
+      "v26": "tail",
+      "v27": "nread",
+      "v18": "ap",
+      "v24": "va_start",
+      "v25": "va_end"
+    },
+    "fn_13": {
+      "v21": "tmpfn"
+    },
+    "preamble_8": {
+      "v28": "ceil",
+      "v29": "tbl",
+      "v102": "dec",
+      "v103": "dstfp"
+    },
+    "fn_19": {
+      "v30": "cur_tck",
+      "v31": "tt"
+    },
+    "fn_27": {
+      "v32": "keep_file"
+    },
+    "preamble_2": {
+      "v34": "tmpfil",
+      "v133": "s1",
+      "v134": "s2"
+    },
+    "fn_50": {
+      "v36": "uidflg",
+      "v37": "logbuf",
+      "v38": "ai",
+      "v39": "SMTDOK",
+      "v40": "SMTDBYE",
+      "v41": "SMTDLERR",
+      "v42": "SMTDARQ",
+      "v43": "SMTDOSQ",
+      "v44": "SMTDSYN",
+      "v45": "SMTDROVR",
+      "v8": "_time64",
+      "v46": "SMTDNON",
+      "v47": "SMTDNRLY",
+      "v48": "SMTDNKY",
+      "v49": "SMTDFULL",
+      "v50": "SMTDSML",
+      "v51": "SMTDHOP",
+      "v52": "SMTD2BIG"
+    },
+    "fn_25": {
+      "v53": "tk",
+      "v54": "SMTDTMOT"
+    },
+    "fn_26": {
+      "v39": "SMTDOK",
+      "v55": "SMTDHLP2",
+      "v42": "SMTDARQ",
+      "v56": "SMTDUNF",
+      "v57": "SMTDUSRH",
+      "v58": "SMTDUSR",
+      "v59": "SMTDNIMP"
+    },
+    "addr:10001f90": {
+      "v60": "SMTDCVTF",
+      "v61": "SMTDPUID",
+      "v62": "MAILAL1",
+      "v63": "SMTDONL",
+      "v64": "SMTDREJ",
+      "v65": "SMTDSHDR",
+      "v66": "SMTDKEY",
+      "v67": "SMTDPRT",
+      "v68": "MAXSMTD",
+      "v69": "AUDSMTD",
+      "v70": "AUDSMTDE",
+      "v71": "SMTDTMO",
+      "v72": "MINDSK",
+      "v73": "LIMSIZ",
+      "v74": "MAXMSG",
+      "v75": "SMTDREV",
+      "v76": "MAXHOPS",
+      "v77": "SMTDQSI",
+      "v78": "WRKDIR",
+      "v79": "IMAXTIM",
+      "v80": "IMINTIM",
+      "v81": "IZERTIM",
+      "v82": "IRSPTIM",
+      "v83": "INCHAN",
+      "v84": "SMTDHOST",
+      "v85": "SMTDLOCR",
+      "v86": "SMTDLOCF",
+      "v87": "AUDSMTDR",
+      "v88": "SMTDBLOK",
+      "v89": "AUDSMTDB",
+      "v90": "SMTDLOG",
+      "v91": "SMTDLNAM"
+    },
+    "fn_49": {
+      "v92": "SRVFULL",
+      "v93": "SRVSHUT",
+      "v94": "SRVDENY",
+      "v95": "SMTNOTON",
+      "v96": "SMTDMANY",
+      "v97": "SMTDTAL",
+      "v98": "banner",
+      "v99": "SMTDRDY"
+    },
+    "preamble_9": {
+      "v104": "SMTDMIER"
+    },
+    "preamble_10": {
+      "v105": "endpos",
+      "v100": "dot"
+    },
+    "preamble_11": {
+      "v106": "budget"
+    },
+    "fn_52": {
+      "v106": "budget",
+      "v107": "elapsed",
+      "v108": "msiz",
+      "v27": "nread",
+      "v109": "SMTDPTN",
+      "v110": "SMTDCNM",
+      "v100": "dot",
+      "v111": "chmod",
+      "v112": "SMTDEML"
+    },
+    "fn_51": {
+      "v11": "tid"
+    },
+    "fn_44": {
+      "v113": "SMTDRVNO",
+      "v114": "SMTDRVER"
+    },
+    "addr:10003660": {
+      "v18": "ap",
+      "v115": "combined",
+      "v24": "va_start",
+      "v25": "va_end"
+    },
+    "fn_41": {
+      "v116": "main_val",
+      "v117": "nm"
+    },
+    "fn_40": {
+      "v118": "enc"
+    },
+    "fn_29": {
+      "v100": "dot",
+      "v119": "q"
+    },
+    "fn_28": {
+      "v120": "inq"
+    },
+    "fn_42": {
+      "v121": "eq"
+    },
+    "fn_38": {
+      "v122": "lf",
+      "v123": "SMTDLTL"
+    },
+    "fn_46": {
+      "v39": "SMTDOK"
+    },
+    "preamble_13": {
+      "v100": "dot"
+    },
+    "fn_36": {
+      "v33": "is_body",
+      "v124": "chunk",
+      "v125": "skip",
+      "v3": "saved_pos",
+      "v126": "SMTDATTN"
+    },
+    "fn_32": {
+      "v100": "dot"
+    },
+    "fn_67": {
+      "v127": "target_pri"
+    },
+    "addr:100011c0": {
+      "v128": "tb",
+      "v129": "_ftime64"
+    },
+    "addr:10001150": {
+      "v130": "endp"
+    },
+    "addr:10008d40": {
+      "v131": "stop"
+    },
+    "addr:10009880": {
+      "v18": "ap",
+      "v24": "va_start",
+      "v25": "va_end"
+    },
+    "addr:10009c10": {
+      "v132": "als"
+    },
+    "addr:10009df0": {
+      "v38": "ai"
+    },
+    "addr:10008de0": {
+      "v135": "ff",
+      "v136": "fstamp"
+    },
+    "preamble_5": {
+      "v133": "s1",
+      "v134": "s2"
+    },
+    "addr:10008ba0": {
+      "v130": "endp"
+    }
+  },
+  "labels": {
+    "fn_15": {
+      "L0": "check_dup"
+    }
+  }
+}

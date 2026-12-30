@@ -1,0 +1,486 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 97fdf5b2598c80419371db054d146cda139854f1c80faf1694177539b7ef4f11
+min_engine_version byo-replay>=1.1.0
+unit galvdir.c
+preamble
+pp:#include%20"vdirpriv.h" g:struct abi:vdirsvc g:* abi:vdshead g:= g:& abi:vdirroot g:; g:struct
+abi:vdirsvc abi:vdirroot g:= g:{ abi:NULL g:, str:3620 g:, abi:roodir g:, abi:roo1st g:, abi:roonxt
+g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:,
+abi:NULL g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:;
+endpreamble
+func addr:10001020 addr 10001020 ghidra_tokens_sha256 a2e4760ed189240c
+g:int abi:roodir c:3 g:void r:7,2 c:52 abi:sameas c:3 abi:vdirscb g:-> abi:trgdir g:, str:3 c:7
+r:54,2
+endfunc
+preamble
+g:int abi:roo1st g:( g:char g:* abi:fspec g:) g:{ g:if g:( g:* abi:fspec g:== imm:3:u8:char g:|| g:(
+g:* abi:fspec g:== imm:42d:u8:char g:&& g:( abi:vdflags g:& abi:VDSWLD g:) g:) g:) g:{ abi:vdirscb
+g:-> abi:j g:. abi:ll g:= abi:vdshead g:; g:return imm:126:u8:dec g:; g:} g:return imm:3:u8:dec g:;
+g:}
+endpreamble
+preamble
+g:int abi:roonxt g:( g:void g:) g:{ g:struct abi:vdirsvc g:* abi:svc g:; abi:svc g:= abi:vdirscb
+g:-> abi:j g:. abi:ll g:; g:if g:( abi:svc g:== abi:NULL g:) g:{ g:return imm:3:u8:dec g:; g:}
+abi:vdirscb g:-> abi:j g:. abi:ll g:= abi:svc g:-> abi:next g:; g:if g:( abi:svc g:== g:&
+abi:vdirroot g:) g:{ g:return imm:126:u8:dec g:; g:} abi:vdirscb g:-> abi:fb g:. abi:ff_attrib g:=
+abi:FA_DIREC g:; abi:stzcpy g:( abi:vdirscb g:-> abi:fb g:. abi:ff_name g:, abi:svc g:-> abi:dirpfx
+g:+ imm:3d:u8:dec g:, abi:VDRFNAME g:+ imm:3d:u8:dec g:) g:; abi:vdirscb g:-> abi:fb g:.
+abi:ff_fdate g:= g:( g:unsigned g:short g:) abi:svc g:-> abi:credat g:; abi:vdirscb g:-> abi:fb g:.
+abi:ff_ftime g:= g:( g:unsigned g:short g:) abi:svc g:-> abi:cretim g:; g:if g:( abi:svc g:->
+abi:vdsdir g:( g:) g:) g:{ abi:vdirscb g:-> abi:flags g:|= g:( abi:VDPVSBL g:| abi:VDPREAD g:) g:;
+g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:vdircase g:= g:- imm:3d:u8:dec g:;
+endpreamble
+func addr:10001180 addr 10001180 ghidra_tokens_sha256 1ad4783ec40a9d3b
+r:0,2 r:3,4 abi:stg r:8,3 c:1 abi:p r:12,3 v:0 r:12,3 abi:r r:33,3 c:4 abi:p r:26,3 abi:stg r:30,3
+c:8 c:109 abi:NULL r:8,2 v:0 c:26 abi:p r:250,3 r:75,3 v:0 r:109,2 c:112 c:1 v:0 r:118,3 c:9 c:98
+abi:stg r:96,2 c:1 abi:p r:94,3 abi:r r:219,3 abi:stg c:30 c:88 r:225,4 abi:r c:42 abi:NULL r:236,3
+abi:p r:240,4 abi:stg r:96,2 abi:strcpy c:4 abi:r c:30 v:0 c:8 r:168,4 c:4 abi:p r:26,3 abi:stg
+r:55,3 c:8 c:109 abi:NULL r:8,2 v:0 c:26 abi:p r:127,3 r:75,3 v:0 r:109,2 c:112 c:1 v:0 r:118,3 c:9
+c:98 abi:stg r:96,2 abi:strcpy c:4 abi:p c:30 v:0 r:184,3 r:75,3 abi:stg r:79,4 abi:strcpy c:4
+abi:stg c:30 str:3620 r:184,4 abi:stg r:96,2
+endfunc
+preamble
+g:static g:char glb:0000 g:[ imm:f2:u8:dec g:] g:;
+endpreamble
+func addr:10001260 addr 10001260 ghidra_tokens_sha256 77f313baabdc9b5d
+c:31 abi:dirspec r:3,3 abi:dir r:7,2 g:struct abi:vdirsvc c:5 abi:svc r:49,4 abi:dir c:54 abi:DOSSL
+r:7,2 glb:0000 r:466,4 c:101 r:63,4 abi:strcpy c:3 glb:0000 c:110 abi:vdirscb g:-> abi:curdir
+r:113,4 g:! abi:samend c:3 glb:0000 c:110 str:3620 r:121,2 c:5 abi:dir r:100,3 c:8 abi:strcat c:3
+glb:0000 c:110 str:3620 c:7 r:192,3 abi:direduce c:3 abi:stzcat c:3 glb:0000 c:110 abi:dir c:110
+g:sizeof c:3 glb:0000 r:326,3 r:49,3 abi:strlen c:3 glb:0000 c:7 g:> abi:VDRPFIX r:7,2 r:682,4
+abi:svc c:47 abi:vdirscb g:-> abi:cursvc r:49,3 abi:svc c:100 abi:NULL c:122 abi:svchance c:3
+abi:svc c:110 glb:0000 r:128,3 abi:vdirscb g:-> abi:trgsvc c:47 abi:svc r:607,5 g:for c:3 abi:svc
+c:47 abi:vdshead c:11 abi:svc c:100 abi:NULL c:11 abi:svc c:47 abi:svc g:-> abi:next r:229,4 abi:svc
+c:100 abi:vdirscb g:-> abi:cursvc c:122 abi:svchance c:3 abi:svc c:110 glb:0000 r:128,3 abi:vdirscb
+g:-> abi:trgsvc c:47 abi:svc r:607,5 r:681,5
+endfunc
+func addr:10001100 addr 10001100 ghidra_tokens_sha256 f5040f6dfed466e4
+g:__declspec c:4 g:noinline c:8 r:0,2 r:3,4 abi:fspec r:8,2 r:14,2 abi:vdflags c:18 abi:VDSAWE r:8,4
+abi:p r:67,2 c:1 abi:fspec c:58 r:34,2 g:? str:9e1 g:: abi:fspec r:13,3 r:48,2 abi:p c:51 f:52:char
+c:8 c:58 abi:NULL r:8,2 c:80 abi:spr c:4 str:37b0 c:51 abi:p r:53,2 r:84,2 abi:p c:13 r:84,2
+abi:fspec r:40,2
+endfunc
+func addr:10001140 addr 10001140 ghidra_tokens_sha256 690d275b977537e2
+r:0,2 r:3,4 abi:pth r:8,4 abi:vdircase r:13,4 abi:strupr c:4 abi:pth r:20,3 abi:pth r:24,4
+abi:vdircase r:29,5 abi:strlwr c:4 abi:pth r:20,3 abi:pth r:41,3 abi:pth r:24,2
+endfunc
+func addr:10001420 addr 10001420 ghidra_tokens_sha256 0d5830c703c233a9
+g:__declspec c:3 g:noinline c:7 c:0 r:2,2 g:struct abi:vdirsvc c:5 abi:vds r:7,2 abi:vds g:->
+abi:next c:11 abi:vdshead c:13 abi:vdshead c:11 abi:vds r:23,2
+endfunc
+func addr:10001440 addr 10001440 ghidra_tokens_sha256 7efa371cfc3a621b
+r:0,2 r:3,4 abi:stg r:8,2 abi:slash r:11,3 abi:c r:19,3 abi:p c:16 g:for c:4 abi:p c:25 abi:stg c:16
+c:4 abi:c r:25,2 abi:p c:11 r:36,2 c:16 abi:p g:++ r:38,4 abi:c c:44 abi:UNIXSL c:47 abi:c c:44
+abi:DOSSL r:53,3 abi:p c:25 abi:slash r:59,2 r:78,2 abi:stg r:59,2
+endfunc
+func addr:10001470 addr 10001470 ghidra_tokens_sha256 64eac2fa57f0dd29
+g:__declspec c:3 g:noinline c:11 c:16 abi:subtrg r:3,3 abi:dir r:7,3 abi:pfx r:11,2 c:16 abi:pfxlen
+r:94,4 abi:pfxlen r:59,4 abi:strlen c:3 abi:pfx c:11 c:11 g:>= r:60,3 abi:strlen c:3 abi:dir c:11
+r:11,2 abi:vdirscb g:-> abi:trgdir c:134 c:125 c:136 c:32 c:55 r:126,5 g:else r:95,2 abi:dir c:134
+abi:pfxlen c:136 c:204 abi:DOSSL r:11,2 abi:caseset c:3 abi:strcpy c:3 abi:vdirscb g:-> abi:trgdir
+c:7 abi:dir c:34 abi:pfxlen r:107,3 r:211,6 r:141,4
+endfunc
+func addr:10001520 addr 10001520 ghidra_tokens_sha256 0170d515bd76e9d9
+c:4 abi:svchance c:3 g:struct abi:vdirsvc c:8 abi:svc r:6,3 abi:dir r:10,3 c:8 abi:pfx c:14
+abi:strcpy c:3 abi:vdirscb g:-> abi:trgdir c:6 abi:dir r:38,2 abi:pfx c:29 abi:svc g:-> abi:dirpfx
+r:96,3 abi:sameto c:3 abi:pfx c:6 abi:vdirscb g:-> abi:trgdir c:10 g:&& abi:subtrg c:3 abi:vdirscb
+g:-> abi:trgdir c:6 abi:pfx c:10 r:10,2 c:147 abi:svc g:-> abi:vdsdir r:144,3 r:151,5
+endfunc
+preamble
+g:static g:char glb:0001 g:[ imm:f2:u8:dec g:] g:;
+endpreamble
+func addr:10001590 addr 10001590 ghidra_tokens_sha256 667f253b69a98d9e
+c:0 r:2,4 abi:fspec c:7 c:0 abi:flags r:10,3 c:5 abi:slash r:14,3 v:1 r:18,2 v:2 r:14,2 abi:buf
+r:35,4 abi:vdflags c:43 abi:flags c:14 abi:vdirbad r:60,3 abi:vdirroom c:43 abi:MAXROOM c:14
+abi:vdirscb g:-> abi:flags r:60,3 r:74,2 c:87 abi:vdirscb g:-> abi:fb r:79,3 g:sizeof c:3
+abi:vdirscb g:-> abi:fb r:300,5 abi:fspec c:126 abi:NULL r:10,2 abi:fspec c:43 str:3 r:104,2
+abi:samsls c:3 abi:fspec c:7 abi:DOSSL r:301,5 abi:vdflags c:87 abi:VDSASD r:371,2 abi:dirspec c:3
+abi:fspec r:134,3 v:1 c:43 str:3 r:280,4 abi:slash r:188,3 abi:fspec c:7 abi:DOSSL r:194,4 abi:slash
+c:93 abi:NULL r:10,2 abi:stzcpy c:3 glb:0001 c:7 abi:fspec c:7 c:3 g:unsigned c:0 r:48,2 abi:slash
+c:295 abi:fspec r:146,2 r:300,5 glb:0001 c:35 c:61 r:425,5 abi:strcpy c:3 glb:0001 c:7 str:3620 c:10
+r:159,4 g:! abi:dirspec c:3 glb:0001 r:134,3 abi:vdirbad r:338,7 v:1 c:43 abi:slash r:146,3 r:281,3
+abi:subtrg c:3 abi:vdirscb g:-> abi:curdir c:7 abi:vdirscb g:-> abi:cursvc g:-> abi:dirpfx r:53,2
+abi:vdirscb g:-> abi:trgsvc c:43 abi:vdirscb g:-> abi:cursvc c:14 abi:vdirscb g:-> abi:trgnum c:43
+abi:vdirscb g:-> abi:curnum c:14 v:1 c:43 abi:fspec r:350,3 r:90,2 g:! c:3 abi:vdflags c:87
+abi:VDSWLD r:371,3 r:377,2 abi:fspec c:7 f:381:char r:560,2 abi:NULL c:129 r:377,2 abi:fspec c:7
+f:399:char r:560,2 abi:NULL r:134,3 v:2 r:60,3 r:281,3 v:2 c:43 abi:vdirscb g:-> abi:trgsvc g:->
+r:2,2 v:1 c:10 r:114,3 v:2 c:126 c:167 r:129,2 v:2 r:460,2 c:372 g:! c:3 abi:vdirscb g:-> abi:flags
+c:87 abi:VDPVSBL r:410,4 abi:vdirscb g:-> abi:flags r:60,3 v:2 c:43 abi:vdirscb g:-> abi:trgsvc g:->
+abi:vdsnxt r:600,4 r:160,3 v:2 r:169,2 c:372 abi:vdirscb g:-> abi:fb g:. abi:ff_name c:35 c:61
+r:425,5 abi:stzcpy c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_name c:7 abi:fileparts c:3 abi:GCPART_FNAM
+c:7 abi:fspec c:7 abi:buf c:7 g:sizeof c:3 abi:buf r:134,2 c:7 g:sizeof c:3 abi:vdirscb g:-> abi:fb
+g:. abi:ff_name c:10 r:452,3 abi:caseset c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_name c:10 r:340,2
+v:2 r:104,2
+endfunc
+func addr:100017d0 addr 100017d0 ghidra_tokens_sha256 f062cac814f43184
+c:25 r:2,5 r:37,2 abi:vdirscb g:-> abi:trgsvc g:-> c:2 c:64 abi:NULL g:&& c:3 abi:vdirscb g:->
+abi:flags c:61 c:3 abi:VDPEXIS g:| abi:VDPWRIT r:66,2 r:41,2 abi:VDPEXIS g:| abi:VDPWRIT r:66,4
+abi:vdirscb g:-> abi:trgsvc g:-> c:2 r:79,3 c:72 r:69,4
+endfunc
+func addr:10001800 addr 10001800 ghidra_tokens_sha256 f2a94df46148cf99
+c:0 r:2,4 abi:dir r:7,2 c:0 abi:len r:18,2 v:3 c:34 c:201 r:18,2 abi:ok r:41,3 abi:dir c:78 abi:NULL
+r:7,2 abi:dir c:34 str:3 r:56,2 abi:samsls c:3 abi:dir c:320 abi:DOSSL r:136,2 abi:len r:139,4
+abi:strlen c:3 abi:dir r:152,4 abi:len g:>= imm:126:u8:dec c:161 abi:dir c:164 abi:len r:167,4
+abi:DOSSL r:7,2 abi:dir c:164 abi:len r:179,6 v:3 c:34 r:128,3 abi:ok c:34 abi:dirspec c:3 abi:dir
+r:152,4 abi:ok r:7,2 abi:strcpy c:3 abi:vdirscb g:-> abi:curdir c:320 abi:vdirscb g:-> abi:trgsvc
+g:-> abi:dirpfx r:152,4 abi:vdirscb g:-> abi:trgdir r:304,3 r:70,4 abi:strcat c:3 abi:vdirscb g:->
+abi:curdir c:320 str:3620 r:136,2 abi:stzcat c:3 abi:vdirscb g:-> abi:curdir c:320 abi:vdirscb g:->
+abi:trgdir c:320 g:sizeof c:3 abi:vdirscb g:-> abi:curdir c:7 r:326,3 abi:vdirscb g:-> abi:curnum
+c:34 abi:vdirscb g:-> abi:trgnum c:11 abi:vdirscb g:-> abi:cursvc c:34 abi:vdirscb g:-> abi:trgsvc
+c:11 abi:caseset c:3 abi:vdirscb g:-> abi:curdir r:326,3 r:42,2 v:3 r:7,2 abi:dir c:164 abi:len
+r:179,4 abi:DOSSL r:416,3 abi:ok r:56,2
+endfunc
+func addr:10001930 addr 10001930 ghidra_tokens_sha256 d585fe852aec78bf
+g:char c:1 c:3 r:27,2 abi:type r:7,2 g:char c:1 v:2 r:39,3 abi:vdirscb g:-> abi:trgsvc g:-> c:3 g:!=
+abi:NULL g:&& c:4 v:2 c:18 abi:vdirscb g:-> abi:trgsvc g:-> r:3,2 abi:type r:74,2 g:!= abi:NULL
+r:75,3 v:2 r:80,3 str:3 r:80,2
+endfunc
+func addr:10001960 addr 10001960 ghidra_tokens_sha256 375551ac31bff912
+c:12 r:2,2 g:char c:9 abi:desc r:6,2 r:38,2 abi:vdirscb g:-> abi:trgsvc g:-> c:2 c:42 abi:NULL
+r:49,2 abi:vdirscb g:-> abi:flags c:62 abi:VDPWRIT r:48,2 abi:vdirscb g:-> abi:trgsvc g:-> r:2,2
+abi:desc c:6 r:85,6 r:92,4
+endfunc
+func addr:100019a0 addr 100019a0 ghidra_tokens_sha256 39a11dcdcd28506d
+c:11 r:2,5 r:37,2 abi:vdirscb g:-> abi:trgsvc g:-> c:2 c:41 abi:NULL r:48,2 abi:vdirscb g:->
+abi:flags c:61 c:3 abi:VDPEXIS g:| abi:VDPWRIT c:5 r:63,2 abi:VDPWRIT c:48 abi:vdirscb g:->
+abi:trgsvc g:-> r:2,2 c:5 r:83,6 r:90,4
+endfunc
+func addr:100019d0 addr 100019d0 ghidra_tokens_sha256 8c77dd0a49dd9daa
+c:0 r:2,6 v:2 c:9 abi:vdirscb g:-> abi:flags r:20,5 c:3 v:2 c:20 abi:vdirscb g:-> abi:trgsvc g:->
+r:2,2 r:51,2 c:110 c:61 r:69,2 v:2 r:110,2 c:63 g:! c:3 abi:vdirscb g:-> abi:flags c:82 abi:VDPVSBL
+r:87,3 c:6 abi:vdirscb g:-> abi:flags r:103,4 abi:caseset c:3 abi:vdirscb g:-> abi:fb g:.
+abi:ff_name r:125,3 v:2 r:105,2
+endfunc
+func addr:10001a50 addr 10001a50 ghidra_tokens_sha256 5606654bc260e7fc
+r:0,2 r:3,5 r:39,2 abi:vdirscb g:-> abi:trgsvc g:-> c:3 g:!= abi:NULL r:48,3 abi:caseset c:4
+abi:vdirscb g:-> abi:trgsvc g:-> r:3,2 c:6 r:95,4 str:3 r:53,2
+endfunc
+func addr:10001aa0 addr 10001aa0 ghidra_tokens_sha256 f4a4f01887e16ddc
+c:0 c:2 r:21,2 abi:nml g:, g:long abi:numbyt r:5,2 r:34,2 abi:vdirscb g:-> abi:trgsvc g:-> c:2 g:!=
+abi:NULL r:5,2 abi:vdirscb g:-> abi:trgsvc g:-> r:2,2 abi:nml g:, abi:numbyt c:5 r:46,2 c:47
+endfunc
+func addr:10001ac0 addr 10001ac0 ghidra_tokens_sha256 9c4ffea1aba5692f
+c:11 r:2,5 r:37,2 abi:vdirscb g:-> abi:trgsvc g:-> c:2 c:40 abi:NULL g:&& abi:vdirscb g:->
+abi:trgsvc g:-> r:2,2 c:5 r:62,6 r:69,4
+endfunc
+func addr:10001af0 addr 10001af0 ghidra_tokens_sha256 ce1d0bd7f74dd4af
+c:12 r:2,2 g:char c:9 abi:newnam r:6,2 r:38,2 abi:vdirscb g:-> abi:trgsvc g:-> c:2 c:42 abi:NULL
+r:49,2 abi:vdirscb g:-> abi:flags c:62 c:3 abi:VDPEXIS g:| abi:VDPWRIT c:6 r:64,2 c:3 abi:VDPEXIS
+g:| abi:VDPWRIT r:48,2 abi:vdirscb g:-> abi:trgsvc g:-> r:2,2 abi:newnam c:6 r:85,6 r:92,4
+endfunc
+endunit
+unit vdirlib.c
+preamble
+pp:#include%20"vdirpriv.h" g:char g:* abi:osvkey g:= str:37b8 g:; g:char g:* abi:osgkey g:= str:37b8
+g:; g:char g:* abi:ospkey g:= str:37b8 g:; g:char g:* abi:libkey g:= str:3 g:; g:struct abi:vdirsvc
+abi:vdirlib g:= g:{ abi:NULL g:, str:37c0 g:, abi:libdir g:, abi:lib1st g:, abi:libnxt g:,
+abi:libinf g:, abi:libpth g:, abi:librcd g:, abi:liblog g:, abi:libdel g:, abi:librnm g:, abi:NULL
+g:, abi:NULL g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:; g:struct abi:fllib g:* abi:curlib g:;
+g:unsigned g:long abi:vdirroom g:; g:int abi:vdirbad g:; g:int abi:vdflags g:; g:struct abi:vdirscb
+g:* abi:vdirscb g:; g:static g:long glb:0002 g:; g:static g:char glb:0003 g:[ abi:SDESCLN g:] g:;
+g:static g:char glb:0004 g:[ abi:GCMAXPTH g:] g:;
+endpreamble
+func addr:10001bb0 addr 10001bb0 ghidra_tokens_sha256 4f720059b67c6c20
+c:0 abi:libdir c:3 g:void r:7,2 r:29,2 g:! abi:haskey c:3 abi:libkey r:157,3 r:257,4 r:29,2
+abi:vdirscb g:-> abi:trgdir g:[ c:42 g:] r:216,3 c:8 abi:vdirscb g:-> abi:trgnum r:250,4 c:178
+r:209,5 abi:curlib c:46 abi:libfind c:3 abi:vdirscb g:-> abi:trgdir c:7 r:40,2 abi:NULL r:7,2
+abi:vdirscb g:-> abi:trgnum c:46 c:3 g:long c:7 abi:curlib r:28,3 abi:haslibkey c:3 abi:curlib c:93
+abi:curlib g:-> abi:keyreq r:147,2 g:! c:3 abi:curlib g:-> abi:flags c:142 c:3 abi:FLGCBD g:|
+abi:FLGHID r:236,4 c:207 c:178 r:116,2 r:256,5
+endfunc
+func addr:10001ca0 addr 10001ca0 ghidra_tokens_sha256 93b1bd188be88f8a
+c:0 abi:lib1st r:282,3 abi:fspec r:4,2 c:0 abi:found r:8,2 v:2 r:37,3 abi:vdirscb g:-> abi:trgnum
+r:50,4 r:38,3 abi:fspec c:50 c:292 g:|| r:39,2 abi:fspec c:50 imm:42d:u8:char r:119,2 abi:vdflags
+c:132 abi:VDSWLD c:4 r:137,3 abi:vdirscb g:-> abi:j g:. abi:misc c:28 c:51 r:399,2 c:162 r:420,6
+abi:curlib c:28 c:2 g:struct abi:fllib r:43,2 abi:vdirscb g:-> abi:trgnum c:8 abi:setrsv c:2
+abi:librsv r:65,2 abi:found c:28 abi:fnd1st c:2 c:132 abi:vdirscb g:-> abi:fb c:106 abi:libpthutl
+c:2 abi:autwex c:2 abi:fspec c:4 r:414,3 r:65,4 g:! abi:found r:4,2 abi:stlcpy c:2 abi:vdirscb g:->
+abi:fb g:. abi:ff_name c:106 abi:fspec c:106 g:sizeof c:2 abi:vdirscb g:-> abi:fb g:. abi:ff_name
+c:4 r:419,3 v:2 c:28 abi:libwrap c:2 abi:found r:110,5 abi:vdirscb g:-> abi:flags c:132 abi:VDPWRIT
+r:118,3 abi:vdflags c:132 abi:VDSITW r:137,3 r:38,2 abi:w2writ c:2 abi:curlib g:-> abi:libname c:106
+abi:vdirscb g:-> abi:fb g:. abi:ff_name r:415,2 r:290,2 abi:NOCONFLICT r:4,2 abi:vdirscb g:->
+abi:flags g:&= g:~ abi:VDPWRIT r:248,3 c:347 v:2 r:205,2
+endfunc
+func addr:10001e60 addr 10001e60 ghidra_tokens_sha256 ce61aeaa6c226985
+c:5 abi:libnxt c:4 g:void r:7,2 g:struct abi:ffblk abi:fb r:15,3 abi:vdirscb g:-> abi:trgnum r:28,6
+abi:vdirscb g:-> abi:j g:. abi:misc g:>= abi:numoflib r:37,3 c:29 r:41,2 abi:curlib c:58 abi:liboff
+c:4 abi:vdirscb g:-> abi:j g:. abi:misc g:++ r:135,4 abi:haslibkey c:4 abi:curlib c:106 abi:curlib
+g:-> abi:keyreq c:7 g:&& g:! c:4 abi:curlib g:-> abi:flags c:104 c:4 abi:FLGCBD g:| abi:FLGHID c:7
+c:7 r:7,2 abi:vdirscb g:-> abi:flags g:|= abi:VDPVSBL r:15,3 abi:haslibkey c:4 abi:curlib c:106
+abi:curlib g:-> abi:ulkey c:7 r:7,2 abi:vdirscb g:-> abi:flags g:|= abi:VDPWRIT r:41,4 abi:haslibkey
+c:4 abi:curlib c:106 abi:curlib g:-> abi:dlkey c:7 r:7,2 abi:vdirscb g:-> abi:flags g:|= abi:VDPREAD
+r:52,3 abi:vdirscb g:-> abi:fb g:. abi:ff_attrib c:58 abi:FA_DIREC c:12 abi:stlcpy c:4 abi:vdirscb
+g:-> abi:fb g:. abi:ff_name c:106 abi:curlib g:-> abi:libname c:106 g:sizeof c:4 abi:vdirscb g:->
+abi:fb g:. abi:ff_name c:7 r:135,4 abi:fndfile r:103,2 abi:fb c:106 abi:curlib g:-> abi:path g:[
+c:29 g:] g:? abi:curlib g:-> abi:path c:91 abi:curlib g:-> abi:libname c:106 abi:FA_DIREC c:7 r:7,2
+abi:vdirscb g:-> abi:fb g:. abi:ff_ftime c:58 abi:fb g:. abi:ff_ftime c:12 abi:vdirscb g:-> abi:fb
+g:. abi:ff_fdate c:58 abi:fb g:. abi:ff_fdate r:152,3 c:159 r:41,2 abi:curlib r:97,2 g:struct
+abi:fllib r:21,2 abi:vdirscb g:-> abi:trgnum c:12 abi:setrsv c:4 abi:librsv r:135,4 abi:fndnxt
+r:103,2 abi:vdirscb g:-> abi:fb c:7 r:37,3 abi:libwrap c:4 c:159 r:217,3 abi:memset r:103,2
+abi:vdirscb g:-> abi:fb c:106 c:29 c:106 g:sizeof c:4 abi:vdirscb g:-> abi:fb c:7 r:200,3 c:29
+r:41,2
+endfunc
+func addr:10001ff0 addr 10001ff0 ghidra_tokens_sha256 f3b5683ed4512244
+g:char c:22 abi:libinf r:3,2 abi:type r:9,2 g:char c:22 abi:p r:19,3 abi:vdirscb g:-> abi:trgnum
+c:141 r:33,3 g:switch c:3 abi:type r:9,2 g:case abi:VDDNAM g:: c:291 str:37cc c:13 g:case abi:VDDDSC
+g:: c:291 str:37e8 c:13 g:default g:: c:291 str:3 r:287,3 abi:curlib c:37 c:3 g:struct abi:fllib
+r:25,2 abi:vdirscb g:-> abi:trgnum c:13 abi:setrsv c:3 abi:librsv r:47,2 abi:libfile r:60,3 g:switch
+c:3 abi:type r:9,2 g:case abi:VDFDSC g:: abi:p c:37 abi:strchr c:3 abi:stzcpy c:3 glb:0003 c:6
+abi:flf g:-> abi:desc c:6 abi:SDESCLN r:120,2 imm:75:u8:char r:61,4 abi:p c:32 abi:NULL r:9,2 c:22
+abi:p c:37 f:33:char c:13 r:290,2 glb:0003 c:13 g:case abi:VDFWHO g:: c:291 abi:flf g:-> abi:ulby
+c:13 g:case abi:VDDNAM g:: c:291 abi:spr c:3 str:380c c:6 abi:curlib g:-> abi:libname r:47,2 g:case
+abi:VDDDSC g:: c:291 abi:curlib g:-> abi:libdesc c:13 g:default g:: c:291 str:3 r:287,3
+endfunc
+func addr:10002120 addr 10002120 ghidra_tokens_sha256 c9d428092ab522d3
+r:4,2 abi:libpth c:3 g:void r:190,4 abi:vdirscb g:-> abi:trgnum r:224,5 str:3 r:137,2 abi:curlib
+r:510,2 g:struct abi:fllib r:83,2 abi:vdirscb g:-> abi:trgnum c:11 abi:setrsv c:3 abi:librsv c:7
+r:1254,2 abi:libpthutl c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_name r:171,3
+endfunc
+func addr:10002640 addr 10002640 ghidra_tokens_sha256 029b12f9e121317e
+c:0 abi:librcd c:2 g:int abi:nml g:, g:long abi:numbyt r:4,2 g:long abi:amt c:10 g:if c:2
+abi:vdirscb g:-> abi:trgnum g:== imm:3:u8:dec r:4,2 r:11,3 abi:curlib g:= c:2 g:struct abi:fllib g:*
+c:4 abi:vdirscb g:-> abi:trgnum c:10 abi:setrsv c:2 abi:librsv r:9,2 abi:libfile c:2 r:9,2 g:if c:2
+g:! abi:nml g:&& g:! abi:chgabt r:4,2 r:11,3 abi:amt g:= abi:dnlprc c:2 abi:numbyt g:, abi:curlib
+r:9,2 g:if c:2 abi:amt g:!= imm:3:u8:dec r:4,2 abi:amt g:= abi:hdedcrd c:2 abi:usaptr g:, abi:amt
+g:, imm:3:u8:dec g:, imm:3d:u8:dec r:9,2 g:if c:2 abi:amt g:!= imm:3:u8:dec g:&& g:! c:2 abi:curlib
+g:-> abi:flags g:& abi:FLGDOS c:4 g:&& abi:curlib g:-> abi:royal g:> imm:3:u8:dec g:&& g:!
+abi:sameas c:2 abi:flf g:-> abi:ulby g:, str:3818 c:4 r:4,2 abi:crdusr c:2 abi:flf g:-> abi:ulby g:,
+abi:l2as c:2 c:2 abi:amt g:* abi:curlib g:-> abi:royal c:4 g:/ imm:72:u8:dec c:4 g:, imm:3:u8:dec
+g:, imm:3:u8:dec c:4 r:12,2 c:13 g:if c:2 abi:nml r:4,2 abi:dnlcount c:2 abi:curlib g:-> abi:libname
+g:, abi:vdirscb g:-> abi:fb g:. abi:ff_name g:, g:- imm:3d:u8:dec r:9,2 abi:sv g:. abi:dwnlds g:++
+r:12,2 c:13
+endfunc
+func addr:10002650 addr 10002650 ghidra_tokens_sha256 26fb7a3bf1677f9c
+g:int abi:liblog c:2 g:char g:* abi:desc r:4,2 g:int abi:app c:10 g:int v:4 c:10 g:struct abi:ffblk
+abi:fb c:10 g:char v:5 g:[ abi:FLKEYSIZ g:] c:10 g:char g:* abi:ext c:10 g:if c:2 abi:vdirscb g:->
+abi:trgnum g:== imm:3:u8:dec r:4,2 c:11 imm:3:u8:dec r:12,2 abi:curlib g:= c:2 g:struct abi:fllib
+g:* c:4 abi:vdirscb g:-> abi:trgnum c:10 abi:setrsv c:2 abi:librsv r:9,2 g:if c:2 g:! abi:fnd1st c:2
+g:& abi:fb g:, abi:libpth c:2 c:4 g:, imm:3:u8:dec c:4 r:4,2 c:11 imm:3:u8:dec r:12,2 g:if c:2 g:!
+c:2 abi:curlib g:-> abi:flags g:& abi:FLGDOS c:4 r:4,2 g:if c:2 g:! abi:okfname c:2 abi:vdirscb g:->
+abi:fb g:. abi:ff_name c:4 r:4,2 c:11 imm:3:u8:dec r:12,2 v:4 g:= abi:libfile c:2 r:9,2 abi:app g:=
+abi:haslibkey c:2 abi:curlib g:, abi:curlib g:-> abi:autoap r:9,2 g:if c:2 v:4 r:4,2 g:if c:2
+abi:notapped c:2 abi:flf g:-> abi:udate c:4 r:4,2 abi:curlib g:-> abi:appwait g:-- r:12,2
+abi:chuldate c:2 abi:curlib g:, abi:flf g:-> abi:udate g:, imm:3:u8:dec r:9,2 abi:curlib g:->
+abi:totbytes g:-= abi:clfit c:2 abi:flf g:-> abi:siz g:, abi:curlib g:-> abi:cluster r:9,2
+abi:curlib g:-> abi:numfiles g:-- r:12,2 g:else c:5 abi:stzcpy c:2 abi:flf g:-> abi:libname g:,
+abi:curlib g:-> abi:libname g:, abi:FLNAMESZ r:9,2 abi:stzcpy c:2 abi:flf g:-> abi:filname g:,
+abi:fb g:. abi:ff_name g:, abi:FLFILENM c:4 r:12,2 abi:stzcpy c:2 abi:flf g:-> abi:udate g:, abi:app
+g:? abi:ddat2srt c:2 abi:today c:2 c:4 c:4 g:: str:3820 g:, abi:DATESZ r:9,2 abi:flf g:-> abi:utime
+g:= abi:now c:2 r:9,2 abi:flf g:-> abi:siz g:= abi:fb g:. abi:ff_fsize c:10 abi:stzcpy c:2 abi:flf
+g:-> abi:fdate g:, abi:ddat2srt c:2 abi:fb g:. abi:ff_fdate c:4 g:, abi:DATESZ r:9,2 abi:flf g:->
+abi:tim g:= abi:fb g:. abi:ff_ftime c:10 abi:stzcpy c:2 abi:flf g:-> abi:numdls g:, abi:spr c:2
+str:3828 g:, imm:3:u8:long c:4 g:, abi:NUMSZ r:9,2 abi:stzcpy c:2 abi:flf g:-> abi:ulby g:,
+abi:usaptr g:-> abi:userid g:, abi:UIDSIZ r:9,2 g:if c:2 g:! v:4 g:|| g:* abi:desc g:!=
+imm:3:u8:char r:4,2 abi:stzcpy c:2 abi:flf g:-> abi:desc g:, abi:desc g:, abi:DESCSIZ c:4 r:12,2
+abi:dfaSetBlk c:2 abi:flfdat r:9,2 g:if c:2 v:4 r:4,2 abi:dfaUpdateV c:2 abi:NULL g:, c:2 g:unsigned
+g:short c:4 c:2 abi:offsetof c:2 g:struct abi:flfile g:, abi:desc c:4 g:+ abi:strlen c:2 abi:flf
+g:-> abi:desc c:4 g:+ imm:3d:u8:dec c:4 c:4 r:12,2 g:else c:5 abi:dfaInsertV c:2 abi:NULL g:, c:2
+g:unsigned g:short c:4 c:2 abi:offsetof c:2 g:struct abi:flfile g:, abi:desc c:4 g:+ abi:strlen c:2
+abi:flf g:-> abi:desc c:4 g:+ imm:3d:u8:dec c:4 c:4 r:12,2 g:if c:2 abi:notapped c:2 abi:flf g:->
+abi:udate c:4 r:4,2 abi:curlib g:-> abi:appwait g:++ r:12,2 abi:chuldate c:2 abi:curlib g:, abi:flf
+g:-> abi:udate g:, imm:3d:u8:dec r:9,2 abi:curlib g:-> abi:totbytes g:+= abi:clfit c:2 abi:fb g:.
+abi:ff_fsize g:, abi:curlib g:-> abi:cluster r:9,2 abi:curlib g:-> abi:numfiles g:++ c:10 abi:curlib
+g:-> abi:flags g:|= abi:LIBCHN c:10 g:if c:2 g:! abi:longsrch r:4,2 abi:addkw c:2 abi:fileparts c:2
+abi:GCPART_FILE g:, abi:flf g:-> abi:filname g:, v:5 g:, g:sizeof c:2 v:5 c:4 c:4 g:, abi:flf g:->
+abi:filname g:, abi:flf g:-> abi:libname r:9,2 abi:ext g:= abi:fileparts c:2 abi:GCPART_EXTN g:,
+abi:flf g:-> abi:filname g:, v:5 g:, g:sizeof c:2 v:5 c:4 r:9,2 g:if c:2 g:* abi:ext g:!=
+imm:3:u8:char r:4,2 abi:addkw c:2 abi:ext g:, abi:flf g:-> abi:filname g:, abi:flf g:-> abi:libname
+c:4 r:12,2 c:13 c:13 abi:sv g:. abi:uplds g:++ r:10,2 imm:3d:u8:dec r:12,2
+endfunc
+preamble
+g:static g:int fn:0 g:( g:void g:) g:{ g:int abi:done g:; abi:dfaSetBlk g:( abi:flkdat g:) g:; g:if
+g:( abi:dfaAcqEQ g:( abi:NULL g:, abi:rcompkey g:( abi:curlib g:-> abi:libname g:, abi:vdirscb g:->
+abi:fb g:. abi:ff_name g:) g:, abi:COMPFL_K g:) g:) g:{ abi:dfaDelete g:( g:) g:; abi:done g:=
+imm:3:u8:dec g:; g:} g:else g:{ abi:delfile g:( g:) g:; abi:done g:= imm:3d:u8:dec g:; g:} g:return
+abi:done g:; g:}
+endpreamble
+func addr:10002660 addr 10002660 ghidra_tokens_sha256 6f21a7ee2869cb57
+g:int abi:libdel r:2,4 g:int v:4 c:10 g:if c:2 abi:vdirscb g:-> abi:trgnum g:== imm:3:u8:dec r:4,2
+c:11 imm:3:u8:dec r:12,2 abi:curlib g:= c:2 g:struct abi:fllib g:* c:4 abi:vdirscb g:-> abi:trgnum
+c:10 abi:setrsv c:2 abi:librsv r:9,2 v:4 g:= abi:libfile c:2 r:9,2 g:if c:2 abi:isflop c:2
+abi:curlib c:4 g:|| c:2 v:4 g:&& abi:sameas c:2 abi:usaptr g:-> abi:userid g:, abi:flf g:-> abi:ulby
+c:4 c:4 r:4,2 g:if c:2 v:4 r:4,2 c:11 fn:0 c:2 c:4 g:? imm:3d:u8:dec g:: imm:126:u8:dec r:12,2
+g:else c:5 abi:delfile c:2 r:9,3 imm:3d:u8:dec r:12,2 c:13 c:11 imm:3:u8:dec r:12,2
+endfunc
+func addr:10002670 addr 10002670 ghidra_tokens_sha256 86dcb23d04b41ba3
+c:10 abi:librnm c:2 r:6,2 abi:newnam r:117,3 c:33 r:56,2
+endfunc
+preamble
+g:__declspec g:( g:noinline g:) g:void abi:delfile g:( g:void g:) g:{ g:if g:( g:! g:( abi:curlib
+g:-> abi:flags g:& abi:FLGCBD g:) g:) g:{ abi:unlink g:( abi:libpth g:( g:) g:) g:; g:} g:if g:( g:!
+g:( abi:curlib g:-> abi:flags g:& abi:FLGDOS g:) g:) g:{ abi:curlib g:-> abi:numfiles g:-- g:;
+abi:curlib g:-> abi:totbytes g:-= abi:clfit g:( abi:flf g:-> abi:siz g:, abi:curlib g:-> abi:cluster
+g:) g:; g:if g:( abi:notapped g:( abi:flf g:-> abi:udate g:) g:) g:{ abi:curlib g:-> abi:appwait
+g:-- g:; g:} abi:chuldate g:( abi:curlib g:, abi:flf g:-> abi:udate g:, imm:3:u8:dec g:) g:;
+abi:curlib g:-> abi:flags g:|= abi:LIBCHN g:; abi:dfaSetBlk g:( abi:flfdat g:) g:; abi:dfaDelete g:(
+g:) g:; g:} g:}
+endpreamble
+func addr:100028b0 addr 100028b0 ghidra_tokens_sha256 364eaa7b549159aa
+g:__declspec c:2 g:noinline c:4 c:91 abi:libfile r:2,4 abi:dfaSetBlk c:2 abi:flfdat r:20,4 g:! c:2
+abi:curlib g:-> abi:flags c:35 abi:FLGDOS c:4 g:&& abi:dfaAcqEQ c:2 abi:NULL c:47 abi:compkey c:2
+abi:curlib g:-> abi:libname c:47 abi:vdirscb g:-> abi:fb g:. abi:ff_name r:97,2 abi:COMPLF c:4
+r:73,6 r:80,2 abi:flf r:98,3 g:sizeof c:2 g:struct abi:flfile c:4 r:102,6
+endfunc
+func addr:10002920 addr 10002920 ghidra_tokens_sha256 d0beb194f4439a3e
+c:0 abi:libwrap r:3,2 abi:found r:6,2 c:0 v:4 c:10 g:long v:6 c:10 abi:curlib c:25 c:3 g:struct
+abi:fllib r:29,2 abi:vdirscb g:-> abi:trgnum c:10 abi:setrsv c:3 abi:librsv r:35,2 v:4 c:25
+abi:libfile c:3 r:123,5 abi:curlib g:-> abi:flags c:70 abi:FLGDOS c:6 g:? abi:found c:854 v:4 r:6,2
+abi:vdirscb g:-> abi:flags g:|= abi:VDPEXIS r:80,4 abi:haslibkey c:3 abi:curlib c:119 abi:curlib
+g:-> abi:keyreq r:131,2 g:! c:3 abi:curlib g:-> abi:flags c:70 c:3 abi:FLGCBD c:110 abi:FLGHID c:6
+r:150,5 abi:found r:132,3 abi:curlib g:-> abi:flags c:70 abi:FLGDOS r:546,3 v:4 r:132,2 g:!
+abi:notapped c:3 abi:flf g:-> abi:udate r:546,2 abi:isflop c:3 abi:curlib r:229,6 abi:vdirscb g:->
+abi:flags g:|= abi:VDPVSBL r:56,3 abi:haslibkey c:3 abi:curlib c:119 abi:curlib g:-> abi:dlkey
+r:131,2 abi:tstcrd c:3 abi:dnlprc c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_fsize c:119 abi:curlib c:6
+r:150,5 abi:w2read c:3 abi:curlib g:-> abi:libname c:119 abi:vdirscb g:-> abi:fb g:. abi:ff_name
+r:147,2 abi:NOCONFLICT r:6,2 abi:vdirscb g:-> abi:flags g:|= abi:VDPREAD r:352,6 g:! c:3 abi:curlib
+g:-> abi:flags c:70 abi:FLGRDO r:131,2 abi:haslibkey c:3 abi:curlib c:119 abi:curlib g:-> abi:ulkey
+r:150,5 abi:curlib g:-> abi:flags c:70 abi:FLGDOS r:6,2 abi:cntdir c:3 abi:libpthutl c:3 str:3830
+c:6 r:449,5 abi:numfils c:25 abi:curlib g:-> abi:numfiles c:10 abi:numbytp c:25 abi:curlib g:->
+abi:totbytes r:80,2 v:6 c:25 abi:curlib g:-> abi:maxbyt c:324 abi:numbytp c:10 glb:0002 c:25 c:3
+abi:curlib g:-> abi:maxbup c:544 v:6 c:6 g:? abi:curlib g:-> abi:maxbup c:854 v:6 r:56,4 abi:curlib
+g:-> abi:maxfil c:324 abi:numfils g:>= c:111 c:132 glb:0002 g:>= c:3 g:long c:6 abi:curlib g:->
+abi:cluster r:546,2 abi:found c:179 abi:haskey c:3 abi:flsysop r:150,6 abi:curlib g:-> abi:flags
+c:70 abi:FLGDOS r:546,2 g:! v:4 c:179 abi:haslibkey c:3 abi:curlib c:119 abi:curlib g:-> abi:overw
+r:546,3 abi:sameas c:3 abi:usaptr g:-> abi:userid c:119 abi:flf g:-> abi:ulby r:131,3 abi:notapped
+c:3 abi:flf g:-> abi:udate r:546,2 abi:haslibkey c:3 abi:curlib c:119 abi:curlib g:-> abi:autoap
+r:230,5 abi:vdirscb g:-> abi:flags g:|= abi:VDPWRIT r:56,3 abi:haskey c:3 abi:flsysop r:150,3
+abi:vdirroom c:25 abi:MAXROOM r:450,4 abi:vdirroom c:25 glb:0002 r:56,3 abi:found r:6,2 abi:vdirroom
+g:+= abi:clfit c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_fsize c:119 abi:curlib g:-> abi:cluster c:6
+r:352,4 r:353,5 abi:found c:132 g:! v:4 c:132 g:! c:3 abi:curlib g:-> abi:flags c:70 abi:FLGDOS
+r:880,8 abi:found r:80,2
+endfunc
+func addr:10002c10 addr 10002c10 ghidra_tokens_sha256 85cfc979e6d04e8b
+r:20,2 abi:libpthutl r:19,3 abi:fname r:7,2 abi:stlcpy c:4 glb:0004 c:43 abi:curlib g:-> abi:path
+g:[ f:29:dec g:] g:? abi:curlib g:-> abi:path g:: abi:curlib g:-> abi:libname c:43 g:sizeof c:4
+glb:0004 c:7 r:47,2 abi:stlcat c:4 glb:0004 c:43 str:3620 c:43 g:sizeof c:4 glb:0004 c:7 r:47,2
+abi:stlcat c:4 glb:0004 c:43 abi:fname c:43 g:sizeof c:4 glb:0004 c:7 r:68,3 glb:0004 r:37,2
+endfunc
+func addr:10002770 addr 10002770 ghidra_tokens_sha256 edd5123d0c8b4db9
+c:0 r:2,5 g:struct abi:ffblk abi:fb r:47,3 abi:fnd1st c:3 c:42 abi:fb c:41 str:3834 c:41
+abi:FA_DIREC c:5 r:5,2 abi:vdirlib g:. abi:credat c:26 abi:fb g:. abi:ff_fdate c:9 abi:vdirlib g:.
+abi:cretim c:26 abi:fb g:. abi:ff_ftime r:68,2 r:48,2 abi:fnd1st c:3 c:42 abi:fb c:41 str:37a8 c:41
+abi:FA_DIREC c:5 r:5,2 abi:vdiros g:. abi:credat c:26 abi:fb g:. abi:ff_fdate c:9 abi:vdiros g:.
+abi:cretim c:26 abi:fb g:. abi:ff_ftime r:102,4 c:42 abi:vdiros r:112,4 c:42 abi:vdirlib c:5 r:68,2
+endfunc
+func addr:10002810 addr 10002810 ghidra_tokens_sha256 50b02c418baabac7
+c:0 r:2,5 g:struct abi:ffblk abi:fb r:47,3 abi:fnd1st c:3 c:42 abi:fb c:41 str:3834 c:41
+abi:FA_DIREC c:5 r:5,2 abi:vdirlib g:. abi:credat c:26 abi:fb g:. abi:ff_fdate c:9 abi:vdirlib g:.
+abi:cretim c:26 abi:fb g:. abi:ff_ftime r:68,2 r:48,2 abi:fnd1st c:3 c:42 abi:fb c:41 str:37a8 c:41
+abi:FA_DIREC c:5 r:5,2 abi:vdiros g:. abi:credat c:26 abi:fb g:. abi:ff_fdate c:9 abi:vdiros g:.
+abi:cretim c:26 abi:fb g:. abi:ff_ftime r:102,4 c:42 abi:vdiros r:112,4 c:42 abi:vdirlib c:5 r:68,2
+endfunc
+endunit
+unit vdiros.c
+preamble
+pp:#include%20"vdirpriv.h" g:char g:* abi:ospath g:= str:383c g:; g:short abi:osdots g:=
+imm:3:u8:dec g:; g:struct abi:vdirsvc abi:vdiros g:= g:{ abi:NULL g:, str:3840 g:, abi:dosdir g:,
+abi:dos1st g:, abi:dosnxt g:, abi:dosinf g:, abi:dospth g:, abi:NULL g:, abi:doslog g:, abi:dosdel
+g:, abi:dosrnm g:, abi:dosmkd g:, abi:dosrmd g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:;
+endpreamble
+preamble
+g:__declspec g:( g:noinline g:) g:short abi:canosget g:( g:void g:) g:{ g:return g:( g:short g:)
+abi:haskey g:( abi:osgkey g:) g:; g:}
+endpreamble
+preamble
+g:__declspec g:( g:noinline g:) g:short abi:canosput g:( g:void g:) g:{ g:return g:( g:short g:)
+abi:haskey g:( abi:ospkey g:) g:; g:}
+endpreamble
+preamble
+g:__declspec g:( g:noinline g:) g:short abi:canosvis g:( g:void g:) g:{ g:return g:( g:short g:)
+abi:haskey g:( abi:osvkey g:) g:; g:}
+endpreamble
+func addr:10002c70 addr 10002c70 ghidra_tokens_sha256 d9545fea60b6fcd2
+c:6 abi:dosdir r:2,4 g:struct abi:ffblk abi:fb r:14,3 v:7 r:62,3 g:! abi:canosvis c:2 r:242,3
+r:294,4 v:7 c:43 abi:vdirscb g:-> abi:trgdir r:81,4 v:7 r:179,4 abi:vdirscb g:-> abi:trgnum r:108,7
+r:63,2 r:136,2 abi:ospath c:139 r:117,3 g:unsigned c:15 r:121,2 v:7 c:4 r:93,2 abi:NULL r:4,2
+r:294,4 abi:vdirscb g:-> abi:trgnum r:164,5 v:7 c:32 c:112 c:34 r:179,10 v:7 c:32 c:112 c:34 c:66
+abi:DOSSL r:4,2 r:294,4 r:63,2 r:136,2 v:7 c:139 f:212:char r:281,2 abi:NULL g:|| r:136,2 v:7 c:139
+f:232:char r:281,2 abi:NULL r:4,2 r:294,4 r:63,2 abi:fnd1st r:252,2 abi:fb c:139 abi:ospthutl c:2
+str:3 r:213,2 abi:FA_DIREC r:203,3 abi:fb g:. abi:ff_attrib c:253 abi:FA_DIREC r:284,7 r:294,4
+endfunc
+func addr:10002d60 addr 10002d60 ghidra_tokens_sha256 ddf015cdbdacc569
+c:0 abi:dos1st r:3,3 abi:fspec r:7,2 r:26,2 abi:vdirscb g:-> abi:trgnum c:92 r:39,3 r:26,3 abi:fspec
+r:92,2 r:95,2 c:5 abi:fspec r:100,4 abi:vdflags c:106 abi:VDSWLD r:112,4 abi:vdirscb g:-> abi:j g:.
+abi:misc r:126,11 c:83 abi:dpwrap c:3 abi:fnd1st c:3 c:106 abi:vdirscb g:-> abi:fb c:67 abi:ospthutl
+c:3 r:48,2 abi:fspec r:111,2 c:67 abi:FA_DIREC r:111,2 r:85,2
+endfunc
+func addr:10002dd0 addr 10002dd0 ghidra_tokens_sha256 c5537cf5738a598e
+c:0 abi:dosnxt r:2,4 g:struct abi:ffblk abi:fb r:14,2 abi:i r:14,2 abi:len r:47,3 abi:vdirscb g:->
+abi:trgnum g:== r:61,3 abi:len c:38 r:41,3 abi:strlen c:2 abi:ospath r:71,2 abi:i c:38 abi:vdirscb
+g:-> abi:j g:. abi:misc r:47,3 abi:i g:>= abi:len r:142,6 r:48,2 abi:fnd1st c:2 c:324 abi:fb c:153
+abi:spr r:151,3 c:2 g:unsigned c:6 c:4 abi:ospath c:24 abi:i r:330,2 c:153 abi:FA_DIREC c:4 r:4,2
+abi:vdirscb g:-> abi:fb g:. abi:ff_fdate c:38 abi:fb g:. abi:ff_fdate c:8 abi:vdirscb g:-> abi:fb
+g:. abi:ff_ftime c:38 abi:fb g:. abi:ff_ftime r:85,2 abi:vdirscb g:-> abi:fb g:. abi:ff_attrib c:38
+abi:FA_DIREC c:8 abi:vdirscb g:-> abi:flags g:|= c:2 abi:VDPEXIS c:239 abi:VDPVSBL r:123,4
+abi:canosget r:245,2 r:4,2 abi:vdirscb g:-> abi:flags g:|= abi:VDPREAD r:85,2 r:48,2 abi:canosput
+r:245,2 r:4,2 abi:vdirscb g:-> abi:flags g:|= abi:VDPWRIT r:85,2 abi:sprintf c:2 abi:vdirscb g:->
+abi:fb g:. abi:ff_name c:153 str:3850 c:153 c:2 g:unsigned c:6 c:4 abi:ospath c:24 abi:i r:330,3
+abi:vdirscb g:-> abi:j g:. abi:misc g:++ r:356,5 c:83 abi:dpwrap c:2 abi:fndnxt c:2 c:324
+abi:vdirscb g:-> abi:fb c:4 c:4 r:85,2
+endfunc
+preamble
+g:int abi:dpwrap g:( g:int abi:found g:) g:{ g:if g:( abi:found g:) g:{ g:if g:( g:! abi:osdots g:&&
+g:( abi:vdirscb g:-> abi:fb g:. abi:ff_attrib g:& abi:FA_DIREC g:) g:&& g:( abi:sameas g:(
+abi:vdirscb g:-> abi:fb g:. abi:ff_name g:, str:520 g:) g:|| abi:sameas g:( abi:vdirscb g:-> abi:fb
+g:. abi:ff_name g:, str:37a5 g:) g:) g:) g:{ g:return imm:126:u8:dec g:; g:} abi:vdirscb g:->
+abi:flags g:|= g:( abi:VDPEXIS g:| abi:VDPVSBL g:) g:; g:} g:if g:( abi:canosget g:( g:) g:) g:{
+abi:vdirscb g:-> abi:flags g:|= abi:VDPREAD g:; g:} g:if g:( abi:canosput g:( g:) g:) g:{
+abi:vdirscb g:-> abi:flags g:|= abi:VDPWRIT g:; g:} g:return abi:found g:; g:}
+endpreamble
+func addr:10002f30 addr 10002f30 ghidra_tokens_sha256 09359091b9e4c728
+r:0,2 abi:dosinf r:4,2 abi:type r:7,4 v:2 r:20,3 abi:vdirscb g:-> abi:trgnum r:33,4 g:switch c:4
+abi:type r:7,2 g:case abi:VDDNAM g:: r:44,3 g:case abi:VDDDSC g:: r:55,3 g:default g:: c:44 str:3
+r:57,3 g:switch c:4 abi:type r:7,2 g:case abi:VDDNAM g:: v:2 c:69 abi:spr r:75,3 abi:vdirscb g:->
+abi:trgdir r:141,3 c:77 abi:vdirscb g:-> abi:trgdir r:122,2 r:92,4 abi:vdirscb g:-> abi:trgdir
+r:148,3 r:106,4 abi:strcat c:4 v:2 c:77 str:3620 c:7 r:153,3 v:2 c:12 g:default g:: c:44 str:3
+r:57,3
+endfunc
+func addr:10003030 addr 10003030 ghidra_tokens_sha256 aa83ca6a6e7b5535
+r:4,2 abi:dospth c:3 g:void r:7,2 r:20,2 abi:vdirscb g:-> abi:trgnum r:70,5 str:3 c:12 r:78,2
+abi:ospthutl c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_name c:7 r:76,2
+endfunc
+func addr:10003120 addr 10003120 ghidra_tokens_sha256 15aa24843f57c93f
+g:int abi:doslog c:3 g:char c:1 abi:desc r:5,3 abi:vdirscb g:-> abi:trgnum g:!= imm:3:u8:dec r:10,2
+endfunc
+func addr:10003130 addr 10003130 ghidra_tokens_sha256 befb82b1349d2b02
+c:0 abi:dosdel c:3 g:void r:16,4 abi:vdirscb g:-> abi:trgnum r:14,2 c:26 abi:unlink c:3 abi:ospthutl
+c:3 abi:vdirscb g:-> abi:fb g:. abi:ff_name r:44,2 r:23,3 r:85,2 imm:3d:u8:dec r:189,3 c:15 r:88,2
+endfunc
+func addr:100031d0 addr 100031d0 ghidra_tokens_sha256 2b4d7c70943e65e1
+c:20 abi:dosrnm r:4,3 abi:newnam r:8,3 c:1 v:8 r:45,3 abi:vdirscb g:-> abi:trgnum c:99 r:59,3 v:8
+c:31 abi:ospthutl c:4 abi:vdirscb g:-> abi:fb g:. abi:ff_name r:168,4 abi:rename c:4 v:8 c:242
+abi:ospthutl c:4 abi:newnam c:8 r:57,6 c:38 r:251,4 c:59 r:65,2
+endfunc
+func addr:10003280 addr 10003280 ghidra_tokens_sha256 225d044a725e69a2
+c:0 abi:dosmkd c:3 g:void r:12,2 r:79,2 abi:vdirscb g:-> abi:trgnum g:!= c:38 g:&& abi:canosput
+r:51,2 g:&& abi:mkdir c:3 abi:dospth r:51,2 c:12 g:== r:83,3 c:92 r:89,4 c:38 r:90,2
+endfunc
+preamble
+g:int abi:dosrmd g:( g:void g:) g:{ g:if g:( abi:vdirscb g:-> abi:trgnum g:!= imm:3:u8:dec g:&&
+abi:canosput g:( g:) g:&& abi:rmdir g:( abi:ospthutl g:( str:3 g:) g:) g:== imm:3:u8:dec g:) g:{
+g:return imm:3d:u8:dec g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:char glb:0005 g:[ imm:126:u8:dec g:] g:[ abi:VDRFSPEC g:+ imm:3d:u8:dec g:] g:; g:static
+g:int glb:0006 g:;
+endpreamble
+preamble
+g:__declspec g:( g:noinline g:) g:char g:* abi:ospthutl g:( g:char g:* abi:fname g:) g:{ glb:0006
+g:= g:( glb:0006 g:- imm:3d:u8:dec g:) g:& imm:3d:u8:dec g:; g:if g:( abi:vdirscb g:-> abi:trgnum
+g:== imm:3:u8:dec g:) g:{ g:return str:3 g:; g:} glb:0005 g:[ glb:0006 g:] g:[ imm:3:u8:dec g:] g:=
+abi:vdirscb g:-> abi:trgdir g:[ imm:3:u8:dec g:] g:; g:if g:( glb:0005 g:[ glb:0006 g:] g:[
+imm:3:u8:dec g:] g:!= imm:3:u8:char g:) g:{ glb:0005 g:[ glb:0006 g:] g:[ imm:3d:u8:dec g:] g:=
+imm:b74:u8:char g:; abi:strcpy g:( glb:0005 g:[ glb:0006 g:] g:+ imm:126:u8:dec g:, g:& abi:vdirscb
+g:-> abi:trgdir g:[ imm:3d:u8:dec g:] g:) g:; g:if g:( g:* abi:fname g:!= imm:3:u8:char g:) g:{
+abi:strcat g:( glb:0005 g:[ glb:0006 g:] g:, str:3620 g:) g:; abi:stzcat g:( glb:0005 g:[ glb:0006
+g:] g:, abi:fname g:, g:sizeof g:( glb:0005 g:[ imm:3:u8:dec g:] g:) g:) g:; g:} g:} g:return
+glb:0005 g:[ glb:0006 g:] g:; g:}
+endpreamble
+endunit
+end

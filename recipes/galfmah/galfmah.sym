@@ -1,0 +1,517 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "setForumTvbs",
+    "fn_1": "setForumDskTvbs",
+    "fn_2": "clearForumTvbs",
+    "fn_3": "urlEncAlloc",
+    "fn_4": "urlEncLen",
+    "fn_5": "urlEnc",
+    "fn_6": "urlDec",
+    "fn_7": "isUrlUnsafe",
+    "fn_8": "htmlEncAlloc",
+    "fn_9": "htmlEncLen",
+    "fn_10": "htmlEnc",
+    "fn_11": "catPath",
+    "fn_12": "hasValidDatExt",
+    "fn_13": "ensureDatExt",
+    "fn_14": "joinPath",
+    "fn_15": "strShiftLeft",
+    "fn_16": "hexDigChar",
+    "fn_17": "hexValChar",
+    "fn_18": "fmahTimer",
+    "fn_19": "setSlice",
+    "fn_20": "reset",
+    "fn_21": "stop",
+    "fn_22": "setChecked",
+    "fn_23": "setSelected",
+    "fn_24": "fmahAccTvb",
+    "fn_25": "fmahPfnTvb",
+    "fn_26": "drawRootEmpty",
+    "fn_27": "drawRootWithFor",
+    "fn_28": "drawBlank",
+    "fn_29": "drawTrunk",
+    "fn_30": "drawBranch",
+    "fn_31": "drawLeaf",
+    "fn_32": "drawImg",
+    "fn_33": "makeUrl",
+    "fn_34": "fmahCflChk",
+    "fn_35": "timer",
+    "fn_36": "checkSysop",
+    "fn_37": "canStart",
+    "fn_38": "canContinue",
+    "fn_39": "isOnline",
+    "fn_40": "firstRow",
+    "fn_41": "nextGroup",
+    "fn_42": "pushGroup",
+    "fn_43": "popGroup",
+    "fn_44": "buildPath",
+    "fn_45": "drawTreeRow",
+    "fn_46": "parseGroupPath",
+    "fn_47": "readGroupParams",
+    "fn_48": "setGroupTvbs",
+    "fn_49": "clearGroupTvbs",
+    "fn_50": "prepare",
+    "fn_51": "execute",
+    "fn_52": "errMap",
+    "fn_53": "showOk",
+    "fn_54": "showErr",
+    "fn_55": "getErrMsg",
+    "fn_56": "nextForum",
+    "fn_57": "initList",
+    "fn_58": "stepList",
+    "fn_59": "fetchNext",
+    "fn_60": "readForumParam",
+    "fn_61": "okMap",
+    "fn_62": "parseShortParam",
+    "fn_63": "readForumName",
+    "fn_64": "readForumOp",
+    "fn_65": "readMsgLife",
+    "fn_66": "readCharges",
+    "fn_67": "readPfnLvl",
+    "fn_68": "readAccLvls",
+    "fn_69": "readForumKey",
+    "fn_70": "readDesc",
+    "fn_71": "readEchoes",
+    "fn_72": "finishGmeOp",
+    "fn_73": "runOkHandler",
+    "fn_74": "runErrHandler",
+    "fn_75": "urlDecLen"
+  },
+  "globals": {
+    "g_0000": "dsk",
+    "g_0001": "tvbTimeStamp",
+    "g_0002": "fmahMbk",
+    "g_0003": "rootGroupName",
+    "g_0004": "g_timslc",
+    "g_0005": "g_treeCfg",
+    "g_0006": "g_lockForums",
+    "g_0007": "g_lockWorks",
+    "g_0008": "g_dftForKeyTvb",
+    "g_0009": "stepsGrpLst",
+    "g_000a": "mapGrpLst",
+    "g_000b": "stepsCrtGrp",
+    "g_000c": "mapCrtGrp",
+    "g_000d": "stepsCrtGrpOk",
+    "g_000e": "mapCrtGrpOk",
+    "g_000f": "stepsCrtGrpErr",
+    "g_0010": "mapCrtGrpErr",
+    "g_0011": "stepsModGrp",
+    "g_0012": "mapModGrp",
+    "g_0013": "stepsModGrpOk",
+    "g_0014": "mapModGrpOk",
+    "g_0015": "stepsModGrpErr",
+    "g_0016": "mapModGrpErr",
+    "g_0017": "stepsDelGrp",
+    "g_0018": "mapDelGrp",
+    "g_0019": "stepsDelGrpOk",
+    "g_001a": "mapDelGrpOk",
+    "g_001b": "stepsDelGrpErr",
+    "g_001c": "mapDelGrpErr",
+    "g_001d": "stepsSelFrm",
+    "g_001e": "mapSelFrm",
+    "g_001f": "stepsSelHed",
+    "g_0020": "mapSelHed",
+    "g_0021": "stepsSelFor",
+    "g_0022": "mapSelFor",
+    "g_0023": "stepsSelGrp",
+    "g_0024": "mapSelGrp",
+    "g_0025": "stepsSelGrpErr",
+    "g_0026": "mapSelGrpErr",
+    "g_0027": "stepsForLst",
+    "g_0028": "mapForLst",
+    "g_0029": "stepsCrtFor",
+    "g_002a": "mapCrtFor",
+    "g_002b": "stepsCrtForOk",
+    "g_002c": "mapCrtForOk",
+    "g_002d": "stepsCrtForErr",
+    "g_002e": "mapCrtForErr",
+    "g_002f": "stepsModFor",
+    "g_0030": "mapModFor",
+    "g_0031": "stepsModForOk",
+    "g_0032": "mapModForOk",
+    "g_0033": "stepsModForErr",
+    "g_0034": "mapModForErr",
+    "g_0035": "stepsDelFor",
+    "g_0036": "mapDelFor",
+    "g_0037": "stepsDelForOk",
+    "g_0038": "mapDelForOk",
+    "g_0039": "stepsDelForErr",
+    "g_003a": "mapDelForErr",
+    "g_003b": "theAgent",
+    "g_003c": "g_numLocks",
+    "g_003d": "tvbForumId",
+    "g_003e": "tvbFornameUrl",
+    "g_003f": "tvbFornameDisp",
+    "g_0040": "tvbForumTopic",
+    "g_0041": "tvbForumOp",
+    "g_0042": "tvbDataFile",
+    "g_0043": "tvbAttPath",
+    "g_0044": "tvbNumThreads",
+    "g_0045": "tvbNumMsgs",
+    "g_0046": "tvbNumFiles",
+    "g_0047": "tvbNumW4App",
+    "g_0048": "tvbForumKey",
+    "g_0049": "tvbDftNon",
+    "g_004a": "tvbDftPrv",
+    "g_004b": "tvbMaxNon",
+    "g_004c": "tvbMsgLife",
+    "g_004d": "tvbChgWrtMsg",
+    "g_004e": "tvbChgRdMsg",
+    "g_004f": "tvbChgWrtAtt",
+    "g_0050": "tvbChgRdAtt",
+    "g_0051": "tvbChgWrtAttK",
+    "g_0052": "tvbChgRdAttK",
+    "g_0053": "tvbCreditRate",
+    "g_0054": "tvbPfnLvl",
+    "g_0055": "tvbForCrtDate",
+    "g_0056": "tvbForCrtTime",
+    "g_0057": "tvbEchoList",
+    "g_0058": "tvbGrpPathUrl",
+    "g_0059": "tvbGroupName",
+    "g_005a": "tvbGrpPathDisp",
+    "g_005b": "tvbGroupTopic",
+    "g_005c": "tvbGroupKey",
+    "g_005d": "img",
+    "g_005e": "alt",
+    "g_005f": "g_tsBuf",
+    "g_0060": "treeOs",
+    "g_0061": "depth",
+    "g_0062": "echoStr",
+    "g_0063": "errOrUnused",
+    "g_0064": "descHtml",
+    "g_0065": "accSuffixes",
+    "g_0066": "pfnSuffixes"
+  },
+  "structs": {
+    "s0": "grpStackEntry"
+  },
+  "fields": {
+    "f0": "flush",
+    "f1": "pcount",
+    "f2": "rdbuf",
+    "f3": "freeze"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "elapsed",
+      "v1": "ms"
+    },
+    "preamble_1": {
+      "v0": "elapsed"
+    },
+    "preamble_2": {
+      "v1": "ms",
+      "v0": "elapsed"
+    },
+    "preamble_3": {
+      "v1": "ms"
+    },
+    "preamble_4": {
+      "v0": "elapsed"
+    },
+    "preamble_5": {
+      "v0": "elapsed"
+    },
+    "preamble_6": {
+      "v0": "elapsed"
+    },
+    "preamble_7": {
+      "v2": "arr",
+      "v3": "imgpath",
+      "v4": "grpmt",
+      "v5": "grpfor",
+      "v6": "grpblank",
+      "v7": "grptrunk",
+      "v8": "grpbrnch",
+      "v9": "grpleaf",
+      "v10": "grpmtalt",
+      "v11": "grpfoalt",
+      "v12": "grpblalt",
+      "v13": "grptralt",
+      "v14": "grpbralt",
+      "v15": "grplealt",
+      "v16": "precode",
+      "v17": "midcode",
+      "v18": "postcode",
+      "v19": "urlbuf",
+      "v20": "sentBytes",
+      "v21": "grpPath",
+      "v22": "grpTopic",
+      "v23": "grpKey",
+      "v24": "grpName",
+      "v25": "getDnf",
+      "v26": "gmeWork",
+      "v27": "errCode",
+      "v28": "lastFor",
+      "v29": "forumId",
+      "v30": "forumName"
+    },
+    "preamble_17": {
+      "v21": "grpPath",
+      "v24": "grpName",
+      "v22": "grpTopic",
+      "v23": "grpKey",
+      "v31": "seg",
+      "v32": "gp"
+    },
+    "preamble_19": {
+      "v21": "grpPath",
+      "v24": "grpName",
+      "v22": "grpTopic",
+      "v23": "grpKey"
+    },
+    "preamble_24": {
+      "v21": "grpPath"
+    },
+    "preamble_25": {
+      "v21": "grpPath",
+      "v22": "grpTopic",
+      "v23": "grpKey",
+      "v32": "gp",
+      "v20": "sentBytes"
+    },
+    "preamble_26": {
+      "v32": "gp"
+    },
+    "preamble_36": {
+      "v26": "gmeWork"
+    },
+    "preamble_37": {
+      "v26": "gmeWork"
+    },
+    "preamble_39": {
+      "v27": "errCode"
+    },
+    "preamble_40": {
+      "v27": "errCode"
+    },
+    "preamble_41": {
+      "v26": "gmeWork"
+    },
+    "preamble_44": {
+      "v26": "gmeWork",
+      "v21": "grpPath",
+      "v24": "grpName",
+      "v22": "grpTopic",
+      "v23": "grpKey"
+    },
+    "preamble_46": {
+      "v32": "gp"
+    },
+    "preamble_47": {
+      "v26": "gmeWork",
+      "v21": "grpPath",
+      "v24": "grpName",
+      "v22": "grpTopic",
+      "v23": "grpKey"
+    },
+    "preamble_48": {
+      "v26": "gmeWork"
+    },
+    "preamble_49": {
+      "v26": "gmeWork",
+      "v27": "errCode"
+    },
+    "preamble_50": {
+      "v27": "errCode"
+    },
+    "preamble_51": {
+      "v26": "gmeWork"
+    },
+    "preamble_54": {
+      "v33": "cont"
+    },
+    "preamble_56": {
+      "v28": "lastFor"
+    },
+    "preamble_58": {
+      "v28": "lastFor"
+    },
+    "preamble_59": {
+      "v30": "forumName",
+      "v26": "gmeWork"
+    },
+    "preamble_60": {
+      "v26": "gmeWork",
+      "v27": "errCode",
+      "v29": "forumId",
+      "v30": "forumName"
+    },
+    "preamble_61": {
+      "v34": "sz",
+      "v30": "forumName",
+      "v29": "forumId"
+    },
+    "preamble_62": {
+      "v27": "errCode"
+    },
+    "preamble_63": {
+      "v30": "forumName"
+    },
+    "preamble_64": {
+      "v26": "gmeWork"
+    },
+    "preamble_65": {
+      "v26": "gmeWork"
+    },
+    "preamble_75": {
+      "v34": "sz"
+    },
+    "preamble_79": {
+      "v27": "errCode"
+    },
+    "preamble_80": {
+      "v27": "errCode"
+    },
+    "preamble_81": {
+      "v26": "gmeWork"
+    },
+    "preamble_82": {
+      "v26": "gmeWork"
+    },
+    "preamble_83": {
+      "v26": "gmeWork"
+    },
+    "preamble_84": {
+      "v26": "gmeWork"
+    },
+    "preamble_86": {
+      "v26": "gmeWork"
+    },
+    "preamble_90": {
+      "v35": "echoBuf",
+      "v36": "descBuf",
+      "v37": "totalLen",
+      "v38": "echoStart",
+      "v39": "cr",
+      "v40": "chunkLen"
+    },
+    "preamble_93": {
+      "v41": "dfn",
+      "v42": "mxn",
+      "v26": "gmeWork"
+    },
+    "preamble_99": {
+      "v26": "gmeWork"
+    },
+    "preamble_100": {
+      "v26": "gmeWork",
+      "v27": "errCode"
+    },
+    "preamble_101": {
+      "v27": "errCode"
+    },
+    "preamble_102": {
+      "v26": "gmeWork"
+    },
+    "preamble_119": {
+      "v2": "arr"
+    },
+    "preamble_120": {
+      "v2": "arr"
+    },
+    "preamble_121": {
+      "v2": "arr"
+    },
+    "preamble_123": {
+      "v2": "arr"
+    },
+    "preamble_124": {
+      "v2": "arr"
+    },
+    "preamble_125": {
+      "v2": "arr"
+    },
+    "preamble_126": {
+      "v3": "imgpath",
+      "v4": "grpmt",
+      "v5": "grpfor",
+      "v6": "grpblank",
+      "v7": "grptrunk",
+      "v8": "grpbrnch",
+      "v9": "grpleaf",
+      "v10": "grpmtalt",
+      "v11": "grpfoalt",
+      "v12": "grpblalt",
+      "v13": "grptralt",
+      "v14": "grpbralt",
+      "v15": "grplealt",
+      "v16": "precode",
+      "v17": "midcode",
+      "v18": "postcode"
+    },
+    "preamble_127": {
+      "v3": "imgpath",
+      "v4": "grpmt",
+      "v10": "grpmtalt"
+    },
+    "preamble_128": {
+      "v3": "imgpath",
+      "v5": "grpfor",
+      "v11": "grpfoalt"
+    },
+    "preamble_129": {
+      "v3": "imgpath",
+      "v6": "grpblank",
+      "v12": "grpblalt"
+    },
+    "preamble_130": {
+      "v3": "imgpath",
+      "v7": "grptrunk",
+      "v13": "grptralt"
+    },
+    "preamble_131": {
+      "v3": "imgpath",
+      "v8": "grpbrnch",
+      "v14": "grpbralt"
+    },
+    "preamble_132": {
+      "v3": "imgpath",
+      "v9": "grpleaf",
+      "v15": "grplealt"
+    },
+    "preamble_133": {
+      "v16": "precode",
+      "v17": "midcode",
+      "v18": "postcode"
+    },
+    "preamble_134": {
+      "v19": "urlbuf"
+    },
+    "preamble_135": {
+      "v3": "imgpath",
+      "v4": "grpmt",
+      "v5": "grpfor",
+      "v6": "grpblank",
+      "v7": "grptrunk",
+      "v8": "grpbrnch",
+      "v9": "grpleaf",
+      "v10": "grpmtalt",
+      "v11": "grpfoalt",
+      "v12": "grpblalt",
+      "v13": "grptralt",
+      "v14": "grpbralt",
+      "v15": "grplealt",
+      "v16": "precode",
+      "v17": "midcode",
+      "v18": "postcode"
+    },
+    "preamble_147": {
+      "v43": "ent",
+      "v44": "elen"
+    },
+    "preamble_150": {
+      "v45": "dot"
+    },
+    "preamble_151": {
+      "v45": "dot"
+    }
+  },
+  "labels": {
+    "preamble_30": {
+      "L0": "testDepth",
+      "L1": "drawLevel"
+    }
+  }
+}

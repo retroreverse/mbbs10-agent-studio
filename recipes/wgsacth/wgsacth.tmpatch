@@ -1,0 +1,144 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 fad6b86eaf79e9dc50d6c45f0aa16a1bfa365c1ebede1cb442bdcc7cc7d0545f
+min_engine_version byo-replay>=1.1.0
+unit bbs_text_variables.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20"wgserver.h" pp:#include%20"galacth.h" g:class abi:WgTvbDef
+g:: g:public abi:tvbDefinition g:{ g:public g:: abi:WgTvbDef g:( g:) g:; g:virtual g:short abi:claim
+g:( g:const g:char g:* abi:nm g:) g:; g:virtual g:const g:char g:* abi:getValue g:( g:const g:char
+g:* abi:nm g:) g:; g:} g:;
+endpreamble
+preamble
+abi:WgTvbDef g::: abi:WgTvbDef g:( g:) g:: abi:tvbDefinition g:( imm:3:u8:dec g:) g:{
+abi:registerDef g:( g:) g:; g:}
+endpreamble
+preamble
+g:short abi:WgTvbDef g::: abi:claim g:( g:const g:char g:* abi:nm g:) g:{ g:return abi:findtvar g:(
+abi:nm g:) g:!= g:- imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:WgTvbDef g::: abi:getValue g:( g:const g:char g:* abi:nm g:) g:{ g:int
+abi:idx g:= abi:findtvar g:( abi:nm g:) g:; g:if g:( abi:idx g:== g:- imm:3d:u8:dec g:) g:{ g:return
+str:3 g:; g:} g:return abi:txtvars g:[ abi:idx g:] g:. abi:fn g:( g:) g:; g:}
+endpreamble
+preamble
+g:static abi:WgTvbDef glb:0000 g:;
+endpreamble
+endunit
+unit wgsacth.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20"wgserver.h" pp:#include%20"galacth.h" g:static g:struct g:{
+g:char abi:reserved g:[ imm:610:u8:dec g:] g:; g:struct abi:useracc fld:0 g:; g:} glb:0001 g:;
+g:class abi:WgUserID g:: g:public abi:acthUserID g:{ g:public g:: g:char g:* abi:uid g:; g:char g:*
+v:0 g:; g:long v:1 g:; g:int abi:state g:; abi:WgUserID g:( g:const g:char g:* abi:s g:) g:;
+g:virtual g:~ abi:WgUserID g:( g:) g:; g:virtual g:const g:char g:* abi:name g:( g:) g:; g:virtual
+g:int abi:verify g:( g:const g:char g:* abi:pwd g:) g:; g:virtual g:int abi:vslotC g:( g:) g:;
+g:virtual g:void abi:vslot10 g:( g:) g:; g:virtual g:int abi:vslot14 g:( g:) g:; g:virtual g:short
+fn:0 g:( g:) g:; g:virtual g:int abi:status g:( g:) g:; g:virtual g:int abi:hasKey g:( g:const
+g:char g:* abi:key g:) g:; g:virtual g:int fn:1 g:( g:long abi:amt g:) g:; g:virtual g:int fn:2 g:(
+g:long abi:amt g:, g:short abi:type g:) g:; g:virtual g:const g:char g:* fn:3 g:( g:) g:; g:struct
+abi:useracc g:* fn:4 g:( g:) g:; g:void fn:5 g:( g:) g:; g:} g:;
+endpreamble
+preamble
+g:static abi:acthUserID g:* fn:6 g:( g:const g:char g:* abi:uid g:) g:{ g:return g:new abi:WgUserID
+g:( abi:uid g:) g:; g:}
+endpreamble
+preamble
+abi:WgUserID g::: abi:WgUserID g:( g:const g:char g:* abi:s g:) g:{ v:0 g:= imm:3:u8:dec g:; v:1 g:=
+imm:3:u8:dec g:; abi:state g:= imm:3:u8:dec g:; abi:uid g:= abi:strcpy g:( g:new g:char g:[
+abi:strlen g:( abi:s g:) g:+ imm:3d:u8:dec g:< imm:285:u8:dec g:? imm:285:u8:dec g:: abi:strlen g:(
+abi:s g:) g:+ imm:3d:u8:dec g:] g:, abi:s g:) g:; g:}
+endpreamble
+preamble
+abi:WgUserID g::: g:~ abi:WgUserID g:( g:) g:{ g:if g:( abi:status g:( g:) g:== imm:3d:u8:dec g:&&
+g:! abi:onbbs g:( fn:3 g:( g:) g:, imm:3d:u8:dec g:) g:) g:{ g:short v:2 g:= abi:today g:( g:) g:;
+g:struct abi:useracc abi:acc g:; abi:dfaSetBlk g:( abi:accbb g:) g:; g:if g:( abi:dfaAcqLock g:( g:(
+g:char g:* g:) g:& abi:acc g:, fn:3 g:( g:) g:, imm:3:u8:dec g:, imm:106:u8:dec g:, imm:3:u8:dec g:)
+g:&& v:2 g:!= abi:acc g:. abi:lastdate g:) g:{ abi:acc g:. abi:lastdate g:= v:2 g:; abi:dfaUpdate
+g:( g:( g:char g:* g:) g:& abi:acc g:) g:; g:} abi:dfaRstBlk g:( g:) g:; g:} fn:5 g:( g:) g:; g:if
+g:( abi:uid g:) g:{ g:delete g:[ g:] abi:uid g:; abi:uid g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:const g:char g:* abi:WgUserID g::: abi:name g:( g:) g:{ g:return g:! v:0 g:? abi:uid g:: v:0 g:;
+g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: abi:verify g:( g:const g:char g:* abi:pwd g:) g:{ g:if g:( g:! fn:0 g:( g:)
+g:) g:{ g:return abi:status g:( g:) g:; g:} g:struct abi:useracc g:* abi:u g:= fn:4 g:( g:) g:; g:if
+g:( abi:sameas g:( abi:u g:-> abi:passwd g:, abi:pwd g:) g:) g:{ g:if g:( abi:u g:-> abi:flags g:&
+imm:8:u8:dec g:) g:{ abi:state g:= g:- imm:4:u8:dec g:; g:} g:else g:{ abi:state g:= imm:3d:u8:dec
+g:; g:} g:} g:else g:{ abi:state g:= g:- imm:8:u8:dec g:; g:} g:if g:( abi:status g:( g:) g:==
+imm:3d:u8:dec g:) g:{ abi:strcpy g:( abi:usaptr g:, str:14f8 g:) g:; abi:stzcat g:( abi:usaptr g:,
+abi:name g:( g:) g:, imm:285:u8:dec g:) g:; g:if g:( abi:strlen g:( abi:usaptr g:) g:<
+imm:977:u8:dec g:) g:{ abi:strcat g:( abi:usaptr g:, str:14fa g:) g:; g:} g:else g:{ abi:strcpy g:(
+abi:usaptr g:+ imm:907:u8:dec g:, str:14fc g:) g:; g:} abi:shochl g:( abi:usaptr g:, imm:6f:u8:char
+g:, imm:44:u8:dec g:) g:; g:} g:return abi:status g:( g:) g:; g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: abi:vslotC g:( g:) g:{ g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:WgUserID g::: abi:vslot10 g:( g:) g:{ abi:state g:= imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: abi:vslot14 g:( g:) g:{ g:( g:* abi:setpfn g:) g:( abi:uid g:) g:; g:int
+abi:r g:= abi:valuid g:( abi:uid g:) g:; g:return g:( abi:r g:== imm:3:u8:dec g:|| abi:r g:==
+imm:72d:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:short abi:WgUserID g::: fn:0 g:( g:) g:{ g:struct abi:useracc g:* abi:u g:= fn:4 g:( g:) g:; g:if
+g:( g:! abi:u g:) g:{ fn:5 g:( g:) g:; g:return imm:3:u8:dec g:; g:} fn:5 g:( g:) g:; v:0 g:=
+abi:strcpy g:( g:new g:char g:[ abi:strlen g:( abi:u g:-> abi:userid g:) g:+ imm:3d:u8:dec g:<
+imm:285:u8:dec g:? imm:285:u8:dec g:: abi:strlen g:( abi:u g:-> abi:userid g:) g:+ imm:3d:u8:dec g:]
+g:, abi:u g:-> abi:userid g:) g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: abi:status g:( g:) g:{ g:return abi:state g:; g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: abi:hasKey g:( g:const g:char g:* abi:key g:) g:{ g:return g:( abi:status
+g:( g:) g:!= imm:3d:u8:dec g:|| g:! abi:uhskey g:( fn:3 g:( g:) g:, abi:key g:) g:) g:? imm:3:u8:dec
+g:: imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: fn:1 g:( g:long abi:amt g:) g:{ g:return g:( g:! fn:0 g:( g:) g:|| g:!
+abi:gtstcrd g:( fn:3 g:( g:) g:, abi:amt g:, imm:3:u8:dec g:) g:) g:? imm:3:u8:dec g:: imm:3d:u8:dec
+g:; g:}
+endpreamble
+preamble
+g:int abi:WgUserID g::: fn:2 g:( g:long abi:amt g:, g:short abi:type g:) g:{ g:return g:( g:! fn:0
+g:( g:) g:|| g:! abi:gdedcrd g:( fn:3 g:( g:) g:, abi:amt g:, imm:3:u8:dec g:, abi:type g:) g:) g:?
+imm:3:u8:dec g:: imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:struct abi:useracc g:* abi:WgUserID g::: fn:4 g:( g:) g:{ g:struct abi:useracc g:* v:3 g:=
+imm:3:u8:dec g:; abi:dfaSetBlk g:( abi:accbb g:) g:; g:if g:( v:1 g:!= imm:3:u8:dec g:) g:{ g:if g:(
+abi:dfaAcqAbsLock g:( g:( g:char g:* g:) g:& glb:0001 g:. fld:0 g:, v:1 g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:) g:&& v:0 g:!= imm:3:u8:dec g:&& abi:sameas g:( g:( g:char g:* g:) g:& glb:0001 g:.
+fld:0 g:, v:0 g:) g:&& g:! g:( glb:0001 g:. fld:0 g:. abi:flags g:& imm:610:u8:dec g:) g:) g:{ v:3
+g:= g:& glb:0001 g:. fld:0 g:; g:} g:else g:{ v:1 g:= imm:3:u8:dec g:; g:if g:( glb:0001 g:. fld:0
+g:. abi:flags g:& imm:610:u8:dec g:) g:{ abi:state g:= g:- imm:148:u8:dec g:; g:} g:else g:{
+abi:vslot10 g:( g:) g:; g:} g:} g:} g:if g:( g:! v:3 g:) g:{ g:if g:( abi:dfaAcqLock g:( g:( g:char
+g:* g:) g:& glb:0001 g:. fld:0 g:, abi:uid g:, imm:3:u8:dec g:, imm:106:u8:dec g:, imm:3:u8:dec g:)
+g:) g:{ g:if g:( glb:0001 g:. fld:0 g:. abi:flags g:& imm:610:u8:dec g:) g:{ abi:state g:= g:-
+imm:148:u8:dec g:; g:} g:else g:{ v:1 g:= abi:dfaAbs g:( g:) g:; v:3 g:= g:& glb:0001 g:. fld:0 g:;
+g:} g:} g:} abi:dfaRstBlk g:( g:) g:; g:return v:3 g:; g:}
+endpreamble
+preamble
+g:void abi:WgUserID g::: fn:5 g:( g:) g:{ g:if g:( v:0 g:) g:{ g:delete g:[ g:] v:0 g:; v:0 g:=
+imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:const g:char g:* abi:WgUserID g::: fn:3 g:( g:) g:{ g:return g:! v:0 g:? abi:uid g:: v:0 g:; g:}
+endpreamble
+func addr:0040117c addr 0040117c ghidra_tokens_sha256 791d8c5ebcdb9612
+g:static c:4 abi:initUIDfactory c:3 r:5,2 abi:acthUserID g::: abi:setUIDfactory c:3 fn:6 r:87,3
+endfunc
+preamble
+pp:#include%20"wgsacth_startup.h"
+endpreamble
+endunit
+end

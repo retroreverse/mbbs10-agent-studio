@@ -1,0 +1,563 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "rounded",
+    "fn_1": "webvSynthesis",
+    "fn_2": "webvAgent",
+    "fn_3": "exclList",
+    "fn_4": "ChatLines",
+    "fn_5": "ChatLine",
+    "fn_6": "LastChatTime",
+    "fn_7": "UpdateLastChatTime",
+    "fn_8": "AddChatLine",
+    "fn_9": "ClearChat",
+    "fn_10": "KillReceivers",
+    "fn_11": "VideoSource",
+    "fn_12": "setHandle",
+    "fn_13": "getHandle",
+    "fn_14": "updateViewer",
+    "fn_15": "RemoveViewer",
+    "fn_16": "BeginCritical",
+    "fn_17": "EndCritical",
+    "fn_18": "SetupCallback",
+    "fn_19": "BeginViewing",
+    "fn_20": "FindViewer",
+    "fn_21": "Excluded",
+    "fn_22": "AddExcludedIp",
+    "fn_23": "profanityAllowed",
+    "fn_24": "SetUid",
+    "fn_25": "SetBcastId",
+    "fn_26": "waitAudioImg",
+    "fn_27": "notImp",
+    "fn_28": "SendNext",
+    "fn_29": "GetNextFrameNumber",
+    "fn_30": "GetNextFrame",
+    "fn_31": "broadcaster",
+    "fn_32": "GetFallBackImage",
+    "fn_33": "noCreditsJpgName",
+    "fn_34": "noMoreFramesJpgName",
+    "fn_35": "waitForAudioJpgName",
+    "fn_36": "proceedIntro",
+    "fn_37": "proceedVid",
+    "fn_38": "proceedVidAud",
+    "fn_39": "proceedAudio",
+    "fn_40": "proceedFrame",
+    "fn_41": "proceedInput",
+    "fn_42": "proceedChat",
+    "fn_43": "proceedBegin",
+    "fn_44": "proceedList",
+    "fn_45": "proceedListLists",
+    "fn_46": "proceedVidStream",
+    "fn_47": "proceedNoCredit",
+    "fn_48": "proceedNoKey",
+    "fn_49": "proceedExit",
+    "fn_50": "proceedError",
+    "fn_51": "proceedNotAvail",
+    "fn_52": "proceedStopped",
+    "fn_53": "proceedMaxUsers",
+    "fn_54": "proceedCallCs",
+    "fn_55": "proceedStatus",
+    "fn_56": "proceedSuper",
+    "fn_57": "proceedVidNoAuth",
+    "fn_58": "proceedVidStreamNoAuth",
+    "fn_59": "proceedBlock",
+    "fn_60": "proceedInUse",
+    "fn_61": "proceedVod",
+    "fn_62": "proceedVodPage",
+    "fn_63": "proceedVodList",
+    "fn_64": "noPage",
+    "fn_65": "GetCreditsPerMinute",
+    "fn_66": "casterName",
+    "fn_67": "GetFrameNumber",
+    "fn_68": "iParam",
+    "fn_69": "sParam",
+    "fn_70": "getViewerId",
+    "fn_71": "showList",
+    "fn_72": "updateAni",
+    "fn_73": "setCookie",
+    "fn_74": "getCookie",
+    "fn_75": "createDnf",
+    "fn_76": "audioEnabled",
+    "fn_77": "broadcasterType",
+    "fn_78": "feedType",
+    "fn_79": "setHeaderField",
+    "fn_80": "userKey",
+    "fn_81": "handleRequired",
+    "fn_82": "deferToAudio",
+    "fn_83": "vodAuthorized",
+    "fn_84": "getVidMKey",
+    "fn_85": "getVodDir",
+    "fn_86": "vodPath",
+    "fn_87": "findCasterByName",
+    "fn_88": "lookupCaster",
+    "fn_89": "casterDisplayName",
+    "fn_90": "viewerExists",
+    "fn_91": "buildBroadcasterList",
+    "fn_92": "eraseKey",
+    "fn_93": "urlEncode",
+    "fn_94": "urlDecode",
+    "fn_95": "normalizeClientIp",
+    "fn_96": "strToLower",
+    "fn_97": "authRequired",
+    "fn_98": "vidLog",
+    "fn_99": "webvCallBack",
+    "fn_100": "stopViewer",
+    "fn_101": "findHtmlEntity"
+  },
+  "globals": {
+    "g_0000": "VodStringLayout",
+    "g_0001": "ipExcludeList",
+    "g_0002": "ip",
+    "g_0003": "opt_yn",
+    "g_0004": "opt_stg",
+    "g_0005": "opt_num",
+    "g_0006": "hasProfanity",
+    "g_0007": "htmlEscape",
+    "g_0008": "webvDispatchFn",
+    "g_0009": "value_type",
+    "g_000a": "ChatTimeEntry",
+    "g_000b": "dispatchTable",
+    "g_000c": "noPageInfo",
+    "g_000d": "errorUrl",
+    "g_000e": "sysopIdxUnused",
+    "g_000f": "outStr",
+    "g_0010": "outRem",
+    "g_0011": "viewerKeyStr",
+    "g_0012": "mapPtr",
+    "g_0013": "disp",
+    "g_0014": "streaming",
+    "g_0015": "streamActive",
+    "g_0016": "vodOpened",
+    "g_0017": "sendingFrame",
+    "g_0018": "noCreditsFlag",
+    "g_0019": "doneFlag",
+    "g_001a": "noMoreFramesFlag",
+    "g_001b": "destructing",
+    "g_001c": "sysopIdx",
+    "g_001d": "initialized",
+    "g_001e": "audioDeferGiveUp",
+    "g_001f": "isVod",
+    "g_0020": "vodHandle",
+    "g_0021": "waitAudioOpen",
+    "g_0022": "dispatchLookup",
+    "g_0023": "theAgent",
+    "g_0024": "introSteps",
+    "g_0025": "videoSteps",
+    "g_0026": "audioSteps",
+    "g_0027": "vidaudSteps",
+    "g_0028": "videonoSteps",
+    "g_0029": "frameSteps",
+    "g_002a": "superSteps",
+    "g_002b": "vodpageSteps",
+    "g_002c": "vodlistSteps",
+    "g_002d": "nopageSteps",
+    "g_002e": "notavailSteps",
+    "g_002f": "inputSteps",
+    "g_0030": "chatSteps",
+    "g_0031": "listsSteps",
+    "g_0032": "listSteps",
+    "g_0033": "exitSteps",
+    "g_0034": "errorSteps",
+    "g_0035": "nocreditSteps",
+    "g_0036": "nokeySteps",
+    "g_0037": "stoppedSteps",
+    "g_0038": "maxusersSteps",
+    "g_0039": "callcsSteps",
+    "g_003a": "statusSteps",
+    "g_003b": "blockSteps",
+    "g_003c": "inuseSteps",
+    "g_003d": "htmlEntities",
+    "g_003e": "ynCache",
+    "g_003f": "stgCache",
+    "g_0040": "numCache"
+  },
+  "structs": {
+    "s0": "chatLineInfo",
+    "s1": "chatTimestamp",
+    "s2": "viewerInfo",
+    "s3": "broadcasterEntry",
+    "s4": "pictureBuf",
+    "s5": "dispatchEntry",
+    "s6": "htmlEntity"
+  },
+  "fields": {
+    "f0": "sender",
+    "f1": "lastTime",
+    "f2": "excluded",
+    "f3": "flag2",
+    "f4": "bcastIdMap",
+    "f5": "uidMap",
+    "f6": "push_back",
+    "f7": "flush",
+    "f8": "rdbuf",
+    "f9": "freeze",
+    "f10": "ent"
+  },
+  "locals": {
+    "preamble_9": {
+      "v0": "replacement",
+      "v44": "res"
+    },
+    "preamble": {
+      "v1": "frameNum",
+      "v2": "pad08",
+      "v3": "ips",
+      "v4": "fileDate",
+      "v5": "fileTime",
+      "v6": "load",
+      "v7": "addLine",
+      "v8": "flag1",
+      "v9": "chatMap",
+      "v10": "handleMap",
+      "v11": "chatTimeMap",
+      "v12": "viewerMap",
+      "v13": "profAllowedCache",
+      "v14": "videoSrcInit",
+      "v15": "videoSrc",
+      "v16": "callbackSet",
+      "v17": "cs",
+      "v18": "startDate",
+      "v19": "startTime",
+      "v20": "bid",
+      "v21": "bcastList",
+      "v22": "pad2C",
+      "v23": "outLen",
+      "v24": "clientIpStr",
+      "v25": "frameSize",
+      "v26": "frameSent",
+      "v27": "m_picture",
+      "v28": "lastFrameNum",
+      "v29": "imgNameBuf",
+      "v30": "curCasterName",
+      "v31": "curCasterDesc",
+      "v32": "curCasterTime",
+      "v33": "curCasterInfo",
+      "v34": "pad1C66",
+      "v35": "audioDeferCount",
+      "v36": "vodNameStr",
+      "v37": "vodSeed",
+      "v38": "pad1C7C",
+      "v39": "vodListVec",
+      "v40": "noCookie"
+    },
+    "preamble_1": {
+      "v16": "callbackSet",
+      "v17": "cs",
+      "v18": "startDate",
+      "v19": "startTime",
+      "v4": "fileDate",
+      "v5": "fileTime"
+    },
+    "preamble_2": {
+      "v17": "cs"
+    },
+    "addr:004035cc": {
+      "v9": "chatMap"
+    },
+    "addr:0040372e": {
+      "v9": "chatMap"
+    },
+    "addr:00403895": {
+      "v11": "chatTimeMap",
+      "v41": "ts"
+    },
+    "addr:004039ac": {
+      "v41": "ts",
+      "v11": "chatTimeMap"
+    },
+    "addr:00403a42": {
+      "v41": "ts",
+      "v11": "chatTimeMap",
+      "v9": "chatMap"
+    },
+    "addr:00403d2a": {
+      "v9": "chatMap",
+      "v41": "ts",
+      "v11": "chatTimeMap"
+    },
+    "addr:00404131": {
+      "v42": "toKill",
+      "v12": "viewerMap"
+    },
+    "addr:0040426a": {
+      "v14": "videoSrcInit",
+      "v43": "tok",
+      "v15": "videoSrc"
+    },
+    "addr:004044a9": {
+      "v12": "viewerMap"
+    },
+    "addr:00404633": {
+      "v12": "viewerMap",
+      "v11": "chatTimeMap"
+    },
+    "addr:0040471d": {
+      "v17": "cs"
+    },
+    "addr:00404730": {
+      "v17": "cs"
+    },
+    "addr:00404743": {
+      "v16": "callbackSet"
+    },
+    "addr:00404779": {
+      "v13": "profAllowedCache"
+    },
+    "addr:004048e5": {
+      "v45": "ret",
+      "v44": "res",
+      "v12": "viewerMap"
+    },
+    "addr:00404f89": {
+      "v44": "res",
+      "v12": "viewerMap"
+    },
+    "addr:0040558b": {
+      "v46": "arg0",
+      "v40": "noCookie",
+      "v24": "clientIpStr",
+      "v47": "feed",
+      "v48": "redir",
+      "v49": "endl"
+    },
+    "addr:00409a59": {
+      "v50": "meth"
+    },
+    "addr:00409859": {
+      "v26": "frameSent",
+      "v28": "lastFrameNum",
+      "v51": "rem",
+      "v25": "frameSize",
+      "v52": "maxb",
+      "v53": "chunk",
+      "v54": "sent",
+      "v27": "m_picture"
+    },
+    "addr:00409adf": {
+      "v55": "bc"
+    },
+    "addr:00409b22": {
+      "v27": "m_picture",
+      "v56": "toRead",
+      "v55": "bc",
+      "v25": "frameSize",
+      "v26": "frameSent"
+    },
+    "addr:00409170": {
+      "v57": "defbc",
+      "v55": "bc"
+    },
+    "addr:00409d70": {
+      "v29": "imgNameBuf"
+    },
+    "addr:00409d9d": {
+      "v29": "imgNameBuf"
+    },
+    "addr:00409dcd": {
+      "v29": "imgNameBuf"
+    },
+    "addr:00405b46": {
+      "v45": "ret"
+    },
+    "addr:00407809": {
+      "v45": "ret"
+    },
+    "addr:00407900": {
+      "v45": "ret"
+    },
+    "addr:00407952": {
+      "v45": "ret"
+    },
+    "addr:00405b7e": {
+      "v45": "ret"
+    },
+    "addr:00406f66": {
+      "v45": "ret"
+    },
+    "addr:00406fd6": {
+      "v45": "ret",
+      "v55": "bc",
+      "v58": "clr",
+      "v59": "latest",
+      "v60": "modifiedDate",
+      "v61": "modifiedTime",
+      "v62": "li"
+    },
+    "addr:00406807": {
+      "v55": "bc",
+      "v63": "lowerNm",
+      "v64": "errUrl",
+      "v65": "bct",
+      "v66": "bv",
+      "v24": "clientIpStr"
+    },
+    "addr:00405f4a": {
+      "v45": "ret",
+      "v21": "bcastList"
+    },
+    "addr:00406288": {
+      "v45": "ret"
+    },
+    "addr:00407deb": {
+      "v55": "bc",
+      "v67": "label"
+    },
+    "addr:00407cd9": {
+      "v45": "ret"
+    },
+    "addr:00407d11": {
+      "v45": "ret"
+    },
+    "addr:00407b3b": {
+      "v45": "ret"
+    },
+    "addr:00407b73": {
+      "v45": "ret"
+    },
+    "addr:00407c42": {
+      "v45": "ret"
+    },
+    "addr:00407c0a": {
+      "v45": "ret"
+    },
+    "addr:00407db3": {
+      "v45": "ret"
+    },
+    "addr:00407d49": {
+      "v45": "ret"
+    },
+    "addr:004062c0": {
+      "v45": "ret",
+      "v54": "sent",
+      "v23": "outLen",
+      "v30": "curCasterName",
+      "v31": "curCasterDesc",
+      "v32": "curCasterTime",
+      "v33": "curCasterInfo",
+      "v55": "bc"
+    },
+    "addr:00405e17": {
+      "v45": "ret"
+    },
+    "addr:00407a44": {
+      "v45": "ret"
+    },
+    "addr:00408287": {
+      "v45": "ret"
+    },
+    "addr:00408449": {
+      "v45": "ret"
+    },
+    "addr:00408cc7": {
+      "v36": "vodNameStr",
+      "v37": "vodSeed",
+      "v67": "label"
+    },
+    "addr:004088aa": {
+      "v45": "ret",
+      "v36": "vodNameStr",
+      "v37": "vodSeed"
+    },
+    "addr:004084e0": {
+      "v45": "ret",
+      "v68": "ff",
+      "v39": "vodListVec"
+    },
+    "addr:00405ee3": {
+      "v45": "ret"
+    },
+    "addr:00409145": {
+      "v69": "cost"
+    },
+    "addr:00409608": {
+      "v44": "res"
+    },
+    "addr:004093e0": {
+      "v70": "frame"
+    },
+    "addr:004043e3": {
+      "v44": "res"
+    },
+    "addr:00409414": {
+      "v44": "res",
+      "v24": "clientIpStr"
+    },
+    "addr:0040a1c0": {
+      "v71": "enabled"
+    },
+    "addr:0040a2e8": {
+      "v44": "res",
+      "v72": "dot",
+      "v73": "dash",
+      "v74": "lo",
+      "v75": "hi",
+      "v76": "mid"
+    },
+    "addr:004097bb": {
+      "v44": "res",
+      "v77": "avail",
+      "v35": "audioDeferCount"
+    },
+    "preamble_6": {
+      "v78": "initDone",
+      "v79": "loaded",
+      "v6": "load",
+      "v4": "fileDate",
+      "v5": "fileTime",
+      "v3": "ips",
+      "v7": "addLine"
+    },
+    "preamble_7": {
+      "v78": "initDone",
+      "v79": "loaded",
+      "v7": "addLine",
+      "v3": "ips"
+    },
+    "preamble_8": {
+      "v44": "res"
+    },
+    "fn_87": {
+      "v44": "res",
+      "v80": "it2"
+    },
+    "preamble_10": {
+      "v44": "res"
+    },
+    "preamble_12": {
+      "v81": "nl"
+    },
+    "preamble_14": {
+      "v44": "res"
+    },
+    "preamble_15": {
+      "v44": "res",
+      "v82": "h1",
+      "v83": "h2",
+      "v84": "lengtherror"
+    },
+    "preamble_19": {
+      "v85": "ap",
+      "v86": "va_start",
+      "v87": "vfprintf",
+      "v88": "va_end"
+    },
+    "preamble_20": {
+      "v89": "viewer",
+      "v90": "separator"
+    },
+    "addr:0040b5c7": {
+      "v20": "bid"
+    },
+    "preamble_4": {
+      "v6": "load",
+      "v44": "res",
+      "v3": "ips",
+      "v91": "elen"
+    },
+    "preamble_5": {
+      "v5": "fileTime",
+      "v4": "fileDate"
+    }
+  },
+  "labels": {}
+}

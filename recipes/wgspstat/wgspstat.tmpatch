@@ -1,0 +1,237 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 a55e799642aa0b56c73c32a1a65b45aa49fce0f6eee4baac4091f27b9c7c4e6b
+min_engine_version byo-replay>=1.1.0
+unit wgspstat.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20"GCOMM.H"
+pp:#include%20"MAJORBBS.H" pp:#ifndef%20__BORLANDC__ pp:#include%20"OPRLOW.H" pp:#endif
+pp:#include%20"STATSCNS.H" pp:#include%20"EXCPHAND.H" g:static abi:DFAFILE g:* glb:0000 g:= abi:NULL
+g:; g:static abi:CHAR glb:0001 g:[ abi:GVIDSCNSIZ g:] g:; g:static abi:CHAR abi:scntbl g:[
+imm:3d:u8:dec g:] g:[ abi:GVIDSCNSIZ g:] g:; g:static abi:USHORT glb:0002 g:= imm:3d:u8:dec g:;
+g:static g:struct abi:sysvbl glb:0003 g:; g:static g:struct abi:sysvb2 glb:0004 g:; g:static
+g:struct abi:sysvb3 glb:0005 g:; g:static g:const abi:CHAR g:* g:const glb:0006 g:[ g:] g:= g:{
+str:3 g:, str:bcbd g:, str:bcc7 g:, str:bcd2 g:, str:bcda g:, str:bce2 g:, str:bce8 g:, str:bcef g:,
+str:bcf6 g:, str:bcff g:, str:bd0b g:, str:bd15 g:, str:bd20 g:} g:; g:static abi:VOID fn:0 g:(
+abi:VOID g:) g:; g:static abi:VOID fn:1 g:( abi:VOID g:) g:; g:static abi:VOID fn:2 g:( abi:VOID g:)
+g:; g:static abi:VOID fn:3 g:( abi:VOID g:) g:; g:static abi:VOID fn:4 g:( abi:VOID g:) g:; g:static
+abi:VOID fn:5 g:( abi:VOID g:) g:; g:static abi:VOID fn:6 g:( abi:VOID g:) g:; g:static abi:VOID
+fn:7 g:( abi:INT abi:upx g:, abi:INT abi:upy g:, abi:INT v:0 g:, g:const abi:CHAR g:* abi:title g:)
+g:; g:static abi:VOID fn:8 g:( abi:INT abi:upx g:, abi:INT abi:upy g:, abi:LONG v:1 g:, abi:INT
+abi:num g:, abi:INT abi:len g:) g:; g:static abi:VOID fn:9 g:( abi:INT v:2 g:, abi:INT v:3 g:,
+abi:INT v:4 g:, abi:INT abi:wid g:) g:; g:static abi:VOID fn:10 g:( abi:INT v:2 g:, abi:INT v:3 g:,
+abi:INT abi:width g:, abi:LONG v:1 g:, abi:LONG abi:size g:, abi:INT abi:num g:) g:; g:static
+abi:VOID fn:11 g:( g:const abi:CHAR g:* abi:filnam g:) g:; g:static abi:VOID fn:12 g:( abi:VOID g:)
+g:; g:static abi:VOID fn:13 g:( abi:VOID g:) g:; pp:#ifndef%20WGSPSTAT_TEST_LIB
+endpreamble
+func fn_14 addr 0040c150 ghidra_tokens_sha256 a6096d5ad910281d
+abi:INT abi:WINAPI fn:14 c:2 abi:HINSTANCE v:5 g:, abi:HINSTANCE v:6 g:, abi:LPSTR v:7 g:, abi:INT
+v:8 r:4,2 abi:HKEY v:9 c:9 abi:DWORD v:10 c:9 abi:DWORD v:11 c:9 abi:DWORD v:12 c:22 r:33,2 r:2,3
+v:5 c:9 r:2,3 v:6 c:9 r:2,3 v:7 c:9 r:2,3 v:8 c:9 abi:TRY c:5 r:10,2 v:13 c:2 v:14 g:,
+abi:REG_KEY_BASE g:, c:23 g:, v:15 g:, g:& v:9 c:4 c:14 v:16 r:4,2 v:11 c:22 g:sizeof c:2 v:12 c:4
+r:9,3 v:17 c:2 v:9 g:, str:bd61 g:, abi:NULL g:, g:& v:10 g:, c:2 abi:BYTE c:7 c:4 g:& v:12 g:, g:&
+v:11 c:4 c:14 v:16 r:4,2 r:10,2 v:11 g:!= g:sizeof c:2 v:12 c:4 g:|| v:10 g:!= v:18 r:4,2 v:12 c:22
+r:33,3 c:35 g:else c:5 v:12 c:22 r:33,3 v:19 c:2 v:9 c:4 r:34,4 v:12 g:!= c:23 r:4,2 v:20 c:2 c:4
+c:9 abi:initvid c:2 c:4 c:9 abi:cursiz c:2 abi:GVIDNOCURS c:4 c:9 abi:scn2mem c:2 glb:0001 g:, c:23
+g:, abi:GVIDSCNSIZ c:4 c:9 abi:monorcol c:2 c:4 c:9 abi:cvtscn c:2 abi:scntbl c:19 c:23 c:21 c:4 c:9
+abi:explode c:2 abi:scntbl c:19 c:23 c:21 g:, imm:73c:u8:dec g:, imm:46:u8:dec g:, imm:77:u8:dec g:,
+imm:74:u8:dec c:4 c:9 abi:setwin c:2 abi:scntbl c:19 c:23 c:21 g:, c:23 g:, c:23 g:, imm:1f9:u8:dec
+g:, imm:758:u8:dec g:, c:23 c:4 r:34,2 fn:0 c:2 c:4 r:9,3 v:12 g:!= c:23 r:4,2 abi:color c:22 r:33,2
+fn:1 c:2 c:4 c:9 fn:2 c:2 c:4 c:9 fn:3 c:2 c:4 c:9 fn:4 c:2 c:4 c:9 fn:5 c:2 c:4 c:9 fn:6 c:2 c:4
+r:34,2 fn:12 c:2 c:4 r:9,3 v:12 g:!= c:23 r:4,2 abi:setatr c:2 f:27:hex c:4 c:9 abi:printf c:2
+str:165 c:4 c:9 abi:locate c:2 c:23 g:, imm:758:u8:dec c:4 c:9 abi:mem2scn c:2 glb:0001 g:, c:23 g:,
+abi:GVIDSCNSIZ c:4 c:9 abi:cursiz c:2 c:33 c:4 c:9 v:21 c:2 c:4 r:46,6 abi:EXCEPT r:43,5 c:35
+endfunc
+preamble
+pp:#endif
+endpreamble
+preamble
+g:static abi:VOID fn:0 g:( abi:VOID g:) g:{ glb:0000 g:= abi:dfaOpen g:( str:bd74 g:, g:sizeof g:(
+g:struct abi:sysvb3 g:) g:, abi:NULL g:) g:; abi:dfaGetEQ g:( g:& glb:0003 g:, str:bd80 g:,
+imm:3:u8:dec g:) g:; abi:dfaGetEQ g:( g:& glb:0004 g:, str:bd84 g:, imm:3:u8:dec g:) g:;
+abi:dfaGetEQ g:( g:& glb:0005 g:, str:bd88 g:, imm:3:u8:dec g:) g:; g:if g:( glb:0004 g:. abi:lstzer
+g:== imm:3:u8:dec g:) g:{ glb:0004 g:. abi:lstzer g:= abi:today g:( g:) g:; glb:0002 g:=
+imm:3d:u8:dec g:; g:} g:else g:{ glb:0002 g:= g:( abi:USHORT g:) g:( abi:cofdat g:( abi:today g:(
+g:) g:) g:- abi:cofdat g:( glb:0004 g:. abi:lstzer g:) g:) g:; glb:0002 g:= g:( glb:0002 g:==
+imm:3:u8:dec g:) g:? imm:3d:u8:dec g:: glb:0002 g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:1 g:( abi:VOID g:) g:{ abi:INT abi:i g:; abi:LONG v:22 g:= imm:3:u8:long g:;
+abi:iniscn g:( str:bd8c g:, abi:scntbl g:[ imm:3:u8:dec g:] g:) g:; fn:7 g:( imm:62d:u8:dec g:,
+imm:3d:u8:dec g:, imm:927:u8:dec g:, abi:spr g:( str:bd98 g:, glb:0006 g:[ abi:ddmon g:( glb:0004
+g:. abi:lstzer g:) g:] g:) g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:947:u8:dec g:;
+abi:i g:++ g:) g:{ g:if g:( g:( abi:LONG g:) glb:0004 g:. abi:nliniu g:[ abi:i g:] g:>= v:22 g:) g:{
+v:22 g:= g:( abi:LONG g:) glb:0004 g:. abi:nliniu g:[ abi:i g:] g:; g:} g:} v:22 g:= g:( v:22 g:+
+glb:0002 g:/ imm:4:u8:dec g:) g:/ glb:0002 g:; fn:9 g:( imm:629:u8:dec g:, imm:a:u8:dec g:,
+imm:74:u8:dec g:, imm:947:u8:dec g:) g:; fn:8 g:( imm:980:u8:dec g:, imm:878:u8:dec g:, v:22 g:,
+imm:11b:u8:dec g:, imm:8:u8:dec g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:<
+imm:947:u8:dec g:; abi:i g:++ g:) g:{ fn:10 g:( imm:629:u8:dec g:+ abi:i g:, imm:a:u8:dec g:,
+imm:3d:u8:dec g:, v:22 g:, g:( abi:LONG g:) g:( glb:0004 g:. abi:nliniu g:[ abi:i g:] g:+ glb:0002
+g:/ imm:4:u8:dec g:) g:/ glb:0002 g:, imm:11b:u8:dec g:) g:; g:} fn:11 g:( str:bd8c g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:2 g:( abi:VOID g:) g:{ abi:INT abi:i g:; abi:LONG v:22 g:= imm:3:u8:long g:;
+abi:iniscn g:( str:bdb0 g:, abi:scntbl g:[ imm:3:u8:dec g:] g:) g:; fn:7 g:( imm:629:u8:dec g:,
+imm:878:u8:dec g:, imm:a12:u8:dec g:, abi:spr g:( str:bdbc g:, glb:0006 g:[ abi:ddmon g:( glb:0004
+g:. abi:lstzer g:) g:] g:) g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:69a:u8:dec g:;
+abi:i g:++ g:) g:{ g:if g:( glb:0003 g:. abi:calls g:[ abi:i g:] g:>= v:22 g:) g:{ v:22 g:= glb:0003
+g:. abi:calls g:[ abi:i g:] g:; g:} g:} fn:9 g:( imm:758:u8:dec g:, imm:74:u8:dec g:, imm:46:u8:dec
+g:, imm:7ac:u8:dec g:) g:; fn:8 g:( imm:980:u8:dec g:, imm:106:u8:dec g:, v:22 g:, imm:980:u8:dec
+g:, imm:106:u8:dec g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:69a:u8:dec g:; abi:i
+g:++ g:) g:{ fn:10 g:( imm:758:u8:dec g:+ g:( abi:i g:* imm:20d:u8:dec g:) g:, imm:74:u8:dec g:,
+imm:878:u8:dec g:, v:22 g:, glb:0003 g:. abi:calls g:[ abi:i g:] g:, imm:980:u8:dec g:) g:; g:}
+fn:11 g:( str:bdb0 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:3 g:( abi:VOID g:) g:{ abi:INT abi:i g:, abi:j g:; abi:LONG v:22 g:=
+imm:3:u8:long g:; abi:LONG v:23 g:[ imm:758:u8:dec g:] g:; abi:iniscn g:( str:bdd2 g:, abi:scntbl
+g:[ imm:3:u8:dec g:] g:) g:; fn:7 g:( imm:629:u8:dec g:, imm:3d:u8:dec g:, imm:927:u8:dec g:,
+abi:spr g:( str:bdde g:, glb:0006 g:[ abi:ddmon g:( glb:0004 g:. abi:lstzer g:) g:] g:) g:) g:;
+abi:memset g:( v:23 g:, imm:3:u8:dec g:, g:sizeof g:( v:23 g:) g:) g:; g:for g:( abi:i g:=
+imm:3:u8:dec g:; abi:i g:< imm:758:u8:dec g:; abi:i g:++ g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec
+g:; abi:j g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:j g:++ g:) g:{ v:23 g:[ abi:i g:] g:+= glb:0005
+g:. abi:secghr g:[ abi:j g:] g:[ abi:i g:] g:; g:} v:23 g:[ abi:i g:] g:= g:( g:( v:23 g:[ abi:i g:]
+g:+ imm:8ab:u8:long g:) g:/ imm:b0a:u8:long g:+ glb:0002 g:/ imm:4:u8:dec g:) g:/ glb:0002 g:; g:}
+g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:758:u8:dec g:; abi:i g:++ g:) g:{ g:if g:( v:23
+g:[ abi:i g:] g:>= v:22 g:) g:{ v:22 g:= v:23 g:[ abi:i g:] g:; g:} g:} fn:9 g:( imm:73c:u8:dec g:,
+imm:a:u8:dec g:, imm:74:u8:dec g:, imm:248:u8:dec g:) g:; fn:8 g:( imm:980:u8:dec g:, imm:878:u8:dec
+g:, v:22 g:, imm:11b:u8:dec g:, imm:106:u8:dec g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i
+g:< imm:758:u8:dec g:; abi:i g:++ g:) g:{ fn:10 g:( imm:73c:u8:dec g:+ g:( abi:i g:* imm:4:u8:dec
+g:) g:, imm:a:u8:dec g:, imm:3d:u8:dec g:, v:22 g:, v:23 g:[ abi:i g:] g:, imm:11b:u8:dec g:) g:;
+g:} fn:11 g:( str:bdd2 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:4 g:( abi:VOID g:) g:{ abi:INT abi:i g:, abi:j g:; abi:LONG v:22 g:=
+imm:3:u8:long g:; abi:LONG v:23 g:[ abi:NUMGRPS g:- imm:3d:u8:dec g:] g:; abi:LONG v:24 g:;
+abi:iniscn g:( str:bdf6 g:, abi:scntbl g:[ imm:3:u8:dec g:] g:) g:; fn:7 g:( imm:758:u8:dec g:,
+imm:3d:u8:dec g:, imm:927:u8:dec g:, abi:spr g:( str:be02 g:, glb:0006 g:[ abi:ddmon g:( glb:0004
+g:. abi:lstzer g:) g:] g:) g:) g:; abi:memset g:( v:23 g:, imm:3:u8:dec g:, g:sizeof g:( v:23 g:)
+g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++
+g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:< imm:758:u8:dec g:; abi:j g:++ g:) g:{ v:23
+g:[ abi:i g:] g:+= glb:0005 g:. abi:secghr g:[ abi:i g:] g:[ abi:j g:] g:; g:} v:23 g:[ abi:i g:]
+g:= g:( v:24 g:= g:( g:( v:23 g:[ abi:i g:] g:+ imm:c1a:u16:long g:) g:/ imm:c1f:u16:long g:+
+glb:0002 g:/ imm:4:u8:dec g:) g:/ glb:0002 g:) g:> imm:c43:u16:long g:? imm:c43:u16:long g:: v:24
+g:; g:} g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++
+g:) g:{ g:if g:( v:23 g:[ abi:i g:] g:>= v:22 g:) g:{ v:22 g:= v:23 g:[ abi:i g:] g:; g:} g:} fn:9
+g:( imm:73c:u8:dec g:, imm:a:u8:dec g:, imm:74:u8:dec g:, imm:c6f:u8:dec g:) g:; fn:8 g:(
+imm:c86:u8:dec g:, imm:878:u8:dec g:, v:22 g:, imm:11b:u8:dec g:, imm:8:u8:dec g:) g:; g:for g:(
+abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++ g:) g:{ fn:10 g:(
+imm:758:u8:dec g:+ g:( abi:i g:* imm:878:u8:dec g:) g:, imm:a:u8:dec g:, imm:3d:u8:dec g:, v:22 g:,
+v:23 g:[ abi:i g:] g:, imm:11b:u8:dec g:) g:; g:} fn:11 g:( str:bdf6 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:5 g:( abi:VOID g:) g:{ abi:INT abi:i g:, abi:j g:; abi:LONG v:22 g:=
+imm:3:u8:long g:; abi:LONG v:23 g:[ imm:758:u8:dec g:] g:; abi:iniscn g:( str:be18 g:, abi:scntbl
+g:[ imm:3:u8:dec g:] g:) g:; fn:7 g:( imm:629:u8:dec g:, imm:3d:u8:dec g:, imm:927:u8:dec g:,
+abi:spr g:( str:be24 g:, glb:0006 g:[ abi:ddmon g:( glb:0004 g:. abi:lstzer g:) g:] g:) g:) g:;
+abi:memset g:( v:23 g:, imm:3:u8:dec g:, g:sizeof g:( v:23 g:) g:) g:; g:for g:( abi:i g:=
+imm:3:u8:dec g:; abi:i g:< imm:758:u8:dec g:; abi:i g:++ g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec
+g:; abi:j g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:j g:++ g:) g:{ v:23 g:[ abi:i g:] g:+= glb:0005
+g:. abi:crdghr g:[ abi:j g:] g:[ abi:i g:] g:; g:} v:23 g:[ abi:i g:] g:= g:( g:( v:23 g:[ abi:i g:]
+g:+ imm:d42:u16:long g:) g:/ imm:d47:u16:long g:+ glb:0002 g:/ imm:4:u8:dec g:) g:/ glb:0002 g:; g:}
+g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:758:u8:dec g:; abi:i g:++ g:) g:{ g:if g:( v:23
+g:[ abi:i g:] g:>= v:22 g:) g:{ v:22 g:= v:23 g:[ abi:i g:] g:; g:} g:} fn:9 g:( imm:73c:u8:dec g:,
+imm:a:u8:dec g:, imm:74:u8:dec g:, imm:248:u8:dec g:) g:; fn:8 g:( imm:980:u8:dec g:, imm:878:u8:dec
+g:, v:22 g:, imm:11b:u8:dec g:, imm:106:u8:dec g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i
+g:< imm:758:u8:dec g:; abi:i g:++ g:) g:{ fn:10 g:( imm:73c:u8:dec g:+ g:( abi:i g:* imm:4:u8:dec
+g:) g:, imm:a:u8:dec g:, imm:3d:u8:dec g:, v:22 g:, v:23 g:[ abi:i g:] g:, imm:11b:u8:dec g:) g:;
+g:} fn:11 g:( str:be18 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:6 g:( abi:VOID g:) g:{ abi:INT abi:i g:, abi:j g:; abi:LONG v:22 g:=
+imm:3:u8:long g:; abi:LONG v:23 g:[ abi:NUMGRPS g:- imm:3d:u8:dec g:] g:; abi:LONG v:24 g:;
+abi:iniscn g:( str:be3c g:, abi:scntbl g:[ imm:3:u8:dec g:] g:) g:; fn:7 g:( imm:758:u8:dec g:,
+imm:3d:u8:dec g:, imm:927:u8:dec g:, abi:spr g:( str:be24 g:, glb:0006 g:[ abi:ddmon g:( glb:0004
+g:. abi:lstzer g:) g:] g:) g:) g:; abi:memset g:( v:23 g:, imm:3:u8:dec g:, g:sizeof g:( v:23 g:)
+g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++
+g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:< imm:758:u8:dec g:; abi:j g:++ g:) g:{ v:23
+g:[ abi:i g:] g:+= glb:0005 g:. abi:crdghr g:[ abi:i g:] g:[ abi:j g:] g:; g:} v:23 g:[ abi:i g:]
+g:= g:( v:24 g:= g:( g:( v:23 g:[ abi:i g:] g:+ imm:d42:u16:long g:) g:/ imm:d47:u16:long g:+
+glb:0002 g:/ imm:4:u8:dec g:) g:/ glb:0002 g:) g:> imm:c43:u16:long g:? imm:c43:u16:long g:: v:24
+g:; g:} g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++
+g:) g:{ g:if g:( v:23 g:[ abi:i g:] g:>= v:22 g:) g:{ v:22 g:= v:23 g:[ abi:i g:] g:; g:} g:} fn:9
+g:( imm:73c:u8:dec g:, imm:a:u8:dec g:, imm:74:u8:dec g:, imm:c6f:u8:dec g:) g:; fn:8 g:(
+imm:c86:u8:dec g:, imm:878:u8:dec g:, v:22 g:, imm:11b:u8:dec g:, imm:8:u8:dec g:) g:; g:for g:(
+abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++ g:) g:{ fn:10 g:(
+imm:758:u8:dec g:+ g:( abi:i g:* imm:878:u8:dec g:) g:, imm:a:u8:dec g:, imm:3d:u8:dec g:, v:22 g:,
+v:23 g:[ abi:i g:] g:, imm:11b:u8:dec g:) g:; g:} fn:11 g:( str:be3c g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:7 g:( abi:INT abi:upx g:, abi:INT abi:upy g:, abi:INT v:0 g:, g:const abi:CHAR
+g:* abi:title g:) g:{ abi:INT abi:i g:; abi:setatr g:( imm:8c3:u8:hex g:) g:; abi:locate g:( abi:upx
+g:, abi:upy g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< g:( v:0 g:- abi:upx g:) g:; abi:i
+g:++ g:) g:{ abi:printf g:( str:165 g:) g:; g:} abi:locate g:( abi:upx g:+ g:( v:0 g:- abi:upx g:)
+g:/ imm:4:u8:dec g:- abi:strlen g:( abi:title g:) g:/ imm:4:u8:dec g:, abi:upy g:) g:; abi:printf
+g:( str:be48 g:, abi:title g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:8 g:( abi:INT abi:upx g:, abi:INT abi:upy g:, abi:LONG v:1 g:, abi:INT abi:num
+g:, abi:INT abi:len g:) g:{ abi:INT abi:i g:; abi:LONG v:25 g:; abi:LONG abi:cur g:; abi:setatr g:(
+imm:1a:u8:hex g:) g:; v:25 g:= g:( v:1 g:< abi:num g:? imm:3d:u8:dec g:: g:( v:1 g:+ abi:num g:/
+imm:4:u8:dec g:) g:/ abi:num g:) g:; abi:cur g:= v:25 g:* imm:4:u8:long g:; g:for g:( abi:i g:= g:(
+abi:num g:/ imm:4:u8:dec g:) g:- imm:3d:u8:dec g:; abi:i g:>= imm:3:u8:dec g:; abi:i g:-- g:) g:{
+abi:printfat g:( abi:upx g:, abi:upy g:+ abi:i g:, str:be48 g:, abi:spr g:( str:be4b g:, abi:len g:,
+abi:cur g:) g:) g:; abi:cur g:+= g:( v:25 g:* imm:4:u8:dec g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:9 g:( abi:INT v:2 g:, abi:INT v:3 g:, abi:INT v:4 g:, abi:INT abi:wid g:) g:{
+abi:INT abi:x g:, abi:y g:; abi:setatr g:( imm:1a:u8:hex g:) g:; g:for g:( abi:y g:= v:3 g:; abi:y
+g:> v:3 g:- v:4 g:; abi:y g:-- g:) g:{ g:for g:( abi:x g:= v:2 g:; abi:x g:< v:2 g:+ abi:wid g:;
+abi:x g:++ g:) g:{ abi:locate g:( abi:x g:, abi:y g:) g:; abi:printf g:( abi:y g:== v:3 g:? str:10a4
+g:: str:165 g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:10 g:( abi:INT v:2 g:, abi:INT v:3 g:, abi:INT abi:width g:, abi:LONG v:1 g:,
+abi:LONG abi:size g:, abi:INT abi:num g:) g:{ abi:INT abi:i g:, abi:j g:, abi:chr g:; abi:LONG v:25
+g:; abi:setatr g:( imm:8ab:u8:hex g:) g:; v:25 g:= g:( v:1 g:< abi:num g:? imm:3d:u8:dec g:: g:( v:1
+g:+ abi:num g:/ imm:4:u8:dec g:) g:/ abi:num g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:<=
+abi:num g:; abi:i g:+= imm:4:u8:dec g:) g:{ g:if g:( abi:i g:== imm:3:u8:dec g:) g:{ abi:locate g:(
+v:2 g:, v:3 g:) g:; g:if g:( abi:size g:>= v:25 g:) g:{ abi:chr g:= g:( g:unsigned g:char g:)
+imm:70b:u8:char g:; abi:setatr g:( imm:8ab:u8:hex g:) g:; g:} g:else g:{ abi:chr g:= g:( g:unsigned
+g:char g:) imm:680:u8:char g:; abi:setatr g:( imm:1a:u8:hex g:) g:; g:} g:} g:else g:{ abi:locate
+g:( v:2 g:, v:3 g:- abi:i g:/ imm:4:u8:dec g:) g:; abi:setatr g:( imm:8ab:u8:hex g:) g:; abi:chr g:=
+g:( abi:size g:>= v:25 g:* g:( abi:i g:+ imm:3d:u8:dec g:) g:? g:( g:unsigned g:char g:)
+imm:935:u8:char g:: abi:size g:>= v:25 g:* abi:i g:? g:( g:unsigned g:char g:) imm:69e:u8:char g::
+imm:54:u8:char g:) g:; g:} g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:< abi:width g:; abi:j g:++
+g:) g:{ abi:printf g:( str:be52 g:, abi:chr g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:11 g:( g:const abi:CHAR g:* abi:filnam g:) g:{ abi:FILE g:* abi:fp g:; g:if g:(
+g:( abi:fp g:= abi:fopen g:( abi:filnam g:, abi:FOPWB g:) g:) g:== abi:NULL g:) g:{ abi:catastro g:(
+str:be58 g:, abi:filnam g:) g:; g:} abi:fwrite g:( abi:scntbl g:[ imm:3:u8:dec g:] g:,
+abi:GVIDSCNSIZ g:, imm:3d:u8:dec g:, abi:fp g:) g:; abi:fclose g:( abi:fp g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:12 g:( abi:VOID g:) g:{ abi:INT abi:i g:, abi:j g:; g:if g:( abi:ddmon g:(
+abi:today g:( g:) g:) g:!= abi:ddmon g:( glb:0004 g:. abi:lstzer g:) g:) g:{ fn:13 g:( g:) g:; g:for
+g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:69a:u8:dec g:; abi:i g:++ g:) g:{ glb:0003 g:.
+abi:calls g:[ abi:i g:] g:= imm:3:u8:long g:; g:} g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:<
+abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++ g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:<
+imm:758:u8:dec g:; abi:j g:++ g:) g:{ glb:0005 g:. abi:secghr g:[ abi:i g:] g:[ abi:j g:] g:=
+imm:3:u8:long g:; glb:0005 g:. abi:crdghr g:[ abi:i g:] g:[ abi:j g:] g:= imm:3:u8:long g:; g:} g:}
+g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:947:u8:dec g:; abi:i g:++ g:) g:{ glb:0004 g:.
+abi:nliniu g:[ abi:i g:] g:= imm:3:u8:dec g:; g:} glb:0004 g:. abi:lstzer g:= abi:today g:( g:) g:;
+g:} abi:dfaSetBlk g:( glb:0000 g:) g:; abi:dfaGetEQ g:( abi:NULL g:, str:bd80 g:, imm:3:u8:dec g:)
+g:; abi:dfaUpdateV g:( g:& glb:0003 g:, g:sizeof g:( g:struct abi:sysvbl g:) g:) g:; abi:dfaGetEQ
+g:( abi:NULL g:, str:bd84 g:, imm:3:u8:dec g:) g:; abi:dfaUpdateV g:( g:& glb:0004 g:, g:sizeof g:(
+g:struct abi:sysvb2 g:) g:) g:; abi:dfaGetEQ g:( abi:NULL g:, str:bd88 g:, imm:3:u8:dec g:) g:;
+abi:dfaUpdateV g:( g:& glb:0005 g:, g:sizeof g:( g:struct abi:sysvb3 g:) g:) g:; abi:dfaClose g:(
+glb:0000 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:13 g:( abi:VOID g:) g:{ abi:DFAFILE g:* abi:bbptr g:; g:struct abi:mdstats v:26
+g:; g:struct abi:acclass v:27 g:; abi:bbptr g:= abi:dfaOpen g:( str:be76 g:, g:sizeof g:( g:struct
+abi:mdstats g:) g:, abi:NULL g:) g:; g:if g:( abi:dfaQueryLO g:( imm:3:u8:dec g:) g:) g:{ g:do g:{
+abi:dfaAbsRec g:( g:& v:26 g:, imm:3:u8:dec g:) g:; v:26 g:. abi:creds g:= imm:3:u8:long g:; v:26
+g:. abi:seconds g:= imm:3:u8:long g:; abi:dfaUpdate g:( g:& v:26 g:) g:; g:} g:while g:(
+abi:dfaQueryNX g:( g:) g:) g:; g:} abi:dfaClose g:( abi:bbptr g:) g:; abi:bbptr g:= abi:dfaOpen g:(
+str:be83 g:, g:sizeof g:( g:struct abi:acclass g:) g:, abi:NULL g:) g:; g:if g:( abi:dfaQueryLO g:(
+imm:3:u8:dec g:) g:) g:{ g:do g:{ abi:dfaAbsRec g:( g:& v:27 g:, imm:3:u8:dec g:) g:; v:27 g:.
+abi:seconds g:= imm:3:u8:long g:; abi:dfaUpdate g:( g:& v:27 g:) g:; g:} g:while g:( abi:dfaQueryNX
+g:( g:) g:) g:; g:} abi:dfaClose g:( abi:bbptr g:) g:; g:}
+endpreamble
+endunit
+end

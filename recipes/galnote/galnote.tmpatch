@@ -1,0 +1,99 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 c727ea0eb8c86c27f5278bdad798d3319157c92a24e2a7b31d78a6e29ede0607
+min_engine_version byo-replay>=1.1.0
+unit galnote.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<stdio.h> pp:#include%20<string.h>
+pp:#include%20"galnote.h" pp:#include%20"wgserver.h" pp:#include%20"galgsbl.h" g:struct st:0 g:{
+g:char abi:userid g:[ abi:UIDSIZ g:] g:; g:char abi:modnam g:[ abi:MNMSIZ g:] g:; g:struct abi:ffblk
+fld:0 g:; g:} g:; g:int fn:0 g:( g:void g:) g:; g:int fn:1 g:( g:void g:) g:; g:void fn:2 g:( g:void
+g:) g:; g:void fn:3 g:( g:void g:) g:; g:void fn:4 g:( g:void g:) g:; g:void fn:5 g:( g:void g:) g:;
+g:static g:struct abi:module glb:0000 g:= g:{ str:3 g:, fn:0 g:, fn:1 g:, fn:2 g:, abi:NULL g:,
+abi:NULL g:, fn:3 g:, abi:NULL g:, abi:NULL g:, fn:4 g:} g:; g:static g:int glb:0001 g:; g:static
+g:struct abi:ffblk glb:0002 g:; g:static g:char abi:txtbuf g:[ imm:125:u16:dec g:] g:; abi:HMCVFILE
+glb:0003 g:; g:char g:* glb:0004 g:; g:char g:* glb:0005 g:; g:int glb:0006 g:; g:int glb:0007 g:;
+g:struct st:0 g:* glb:0008 g:;
+endpreamble
+func addr:10001550 addr 10001550 ghidra_tokens_sha256 c7eb417fbbcf8f12
+c:0 r:2,5 abi:stzcpy c:3 glb:0000 g:. abi:descrp c:18 abi:gmdnam r:16,2 c:5 c:18 abi:MNMSIZ r:20,2
+glb:0001 c:14 abi:register_module r:23,2 glb:0000 r:20,2 abi:dclvda c:3 g:sizeof c:3 abi:FILE g:*
+c:5 r:20,2 glb:0003 c:14 abi:opnmsg r:46,4 glb:0004 c:14 abi:stgopt c:3 abi:ANCFNM r:20,2 glb:0006
+c:14 abi:ynopt c:3 abi:UFPHDR r:20,2 glb:0005 c:14 abi:stgopt c:3 abi:TXTATR r:20,2 glb:0007 c:14
+abi:ynopt c:3 abi:SHWALW r:20,2 glb:0008 c:14 abi:alcmem c:3 g:sizeof c:3 g:struct st:0 c:5 c:5
+r:100,2
+endfunc
+func addr:100015e0 addr 100015e0 ghidra_tokens_sha256 921d5e1a748176c8
+c:0 r:2,5 abi:init__galnote c:3 c:5 r:100,2
+endfunc
+preamble
+g:static g:__forceinline g:int fn:6 g:( g:void g:) g:;
+endpreamble
+func fn_0 addr 10001400 ghidra_tokens_sha256 78737b31cae9ebf1
+c:12 fn:0 r:2,4 c:12 abi:found r:22,3 abi:usrptr g:-> abi:flags c:164 abi:WSGCSU r:174,3 r:92,3
+abi:setmbk c:2 glb:0003 r:81,2 g:switch c:2 abi:usrptr g:-> abi:substt r:4,2 g:case r:148,2 g::
+r:23,2 abi:usrptr g:-> abi:flags c:164 abi:ABOIP r:4,2 fn:5 r:297,4 r:92,3 g:break c:8 g:case c:92
+g:: r:23,3 r:25,3 c:47 r:54,3 abi:vdaptr c:4 c:91 abi:fopen c:2 glb:0004 c:103 str:1b68 c:4 r:40,2
+abi:NULL r:174,3 c:92 r:167,4 g:! glb:0007 c:44 fn:6 c:2 r:64,6 c:16 r:46,3 r:29,2 abi:vdaptr
+r:118,3 r:25,3 c:47 r:54,3 abi:vdaptr c:4 c:91 abi:NULL r:299,2 r:92,3 r:23,3 abi:usaptr g:->
+abi:ansifl c:164 abi:ANSON r:43,3 abi:samend c:2 glb:0004 c:103 str:1b6c c:4 g:|| abi:samend c:2
+glb:0004 c:103 str:1b74 c:4 r:64,3 abi:btutsw c:2 abi:usrnum r:278,4 abi:btuxnf c:2 abi:usrnum
+r:182,3 imm:5c9:u8:dec r:166,5 glb:0006 r:4,2 abi:setmbk c:2 abi:mjrmb r:81,2 abi:prfmsg c:2
+abi:MPGHDR r:81,2 abi:rstmbk c:2 r:166,3 g:else c:5 abi:prfmsg c:2 abi:ANCHDR r:166,3 abi:prf c:2
+str:1b7c c:103 glb:0005 r:81,2 abi:outprf c:2 abi:usrnum r:81,2 abi:usrptr g:-> abi:substt c:91
+r:148,2 c:8 abi:btuinj c:2 abi:usrnum c:103 abi:CYCLE r:81,2 g:break c:8 g:case abi:ANCTRL g::
+abi:prfmsg c:2 abi:ANCTRL r:81,2 abi:outprf c:2 abi:usrnum r:298,3 r:92,3 c:176 r:224,3
+endfunc
+preamble
+g:int fn:1 g:( g:void g:) g:{ g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:2 g:( g:void g:) g:{ g:int v:0 g:; g:if g:( abi:status g:!= abi:CYCLE g:) g:{ abi:dfsthn
+g:( g:) g:; g:return g:; g:} g:if g:( g:( g:* g:( abi:FILE g:* g:* g:) abi:vdaptr g:) g:== abi:NULL
+g:) g:{ g:return g:; g:} abi:clrprf g:( g:) g:; v:0 g:= g:( g:( g:( abi:btuoba g:( abi:usrnum g:)
+g:) g:< g:( imm:3b:u16:dec g:) g:) g:? g:( abi:btuoba g:( abi:usrnum g:) g:) g:: g:( imm:3b:u16:dec
+g:) g:) g:; g:while g:( v:0 g:> imm:7:u16:dec g:) g:{ g:if g:( abi:mdfgets g:( abi:txtbuf g:,
+g:sizeof g:( abi:txtbuf g:) g:, g:( g:* g:( abi:FILE g:* g:* g:) abi:vdaptr g:) g:) g:!= abi:NULL
+g:) g:{ abi:prf g:( str:1b80 g:, abi:txtbuf g:) g:; v:0 g:-= g:( g:int g:) abi:strlen g:( abi:txtbuf
+g:) g:; g:} g:else g:{ g:if g:( abi:btuoba g:( abi:usrnum g:) g:== abi:outbsz g:- imm:3d:u8:dec g:&&
+g:* abi:prfbuf g:== imm:3:u8:char g:) g:{ fn:5 g:( g:) g:; abi:usrptr g:-> abi:substt g:= abi:ANCTRL
+g:; abi:injacr g:( g:) g:; g:return g:; g:} g:break g:; g:} g:} g:if g:( g:* abi:prfbuf g:!=
+imm:3:u8:char g:) g:{ abi:xltctls g:( abi:prfbuf g:) g:; abi:outprf g:( abi:usrnum g:) g:; g:}
+abi:btuinj g:( abi:usrnum g:, abi:CYCLE g:) g:; g:}
+endpreamble
+preamble
+g:void fn:3 g:( g:void g:) g:{ g:if g:( abi:usrptr g:-> abi:state g:== glb:0001 g:&& g:( g:* g:(
+abi:FILE g:* g:* g:) abi:vdaptr g:) g:!= abi:NULL g:) g:{ abi:fclose g:( g:( g:* g:( abi:FILE g:*
+g:* g:) abi:vdaptr g:) g:) g:; g:( g:* g:( abi:FILE g:* g:* g:) abi:vdaptr g:) g:= abi:NULL g:; g:}
+g:}
+endpreamble
+preamble
+g:void fn:4 g:( g:void g:) g:{ abi:clsmsg g:( glb:0003 g:) g:; g:}
+endpreamble
+preamble
+g:void fn:5 g:( g:void g:) g:{ fn:3 g:( g:) g:; abi:btutsw g:( abi:usrnum g:, abi:usaptr g:->
+abi:scnwid g:) g:; abi:rstrxf g:( g:) g:; g:if g:( abi:btuoba g:( abi:usrnum g:) g:!= abi:outbsz g:-
+imm:3d:u8:dec g:) g:{ abi:btuclo g:( abi:usrnum g:) g:; abi:prf g:( str:c71 g:) g:; g:} g:if g:( g:!
+glb:0007 g:) g:{ abi:memset g:( glb:0008 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct st:0 g:) g:) g:;
+abi:strcpy g:( glb:0008 g:-> abi:userid g:, abi:usaptr g:-> abi:userid g:) g:; abi:strcpy g:(
+glb:0008 g:-> abi:modnam g:, str:1b8c g:) g:; abi:memmove g:( g:( g:& glb:0008 g:-> fld:0 g:) g:,
+g:( g:& glb:0002 g:) g:, g:( g:sizeof g:( g:struct abi:ffblk g:) g:) g:) g:; abi:dfaSetBlk g:(
+abi:genbb g:) g:; g:if g:( abi:dfaAcqEQ g:( abi:NULL g:, glb:0008 g:, imm:3:u8:dec g:) g:) g:{
+abi:dfaUpdateV g:( glb:0008 g:, g:sizeof g:( g:struct st:0 g:) g:) g:; g:} g:else g:{ abi:dfaInsertV
+g:( glb:0008 g:, g:sizeof g:( g:struct st:0 g:) g:) g:; g:} abi:dfaRstBlk g:( g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:int fn:6 g:( g:void g:) g:{ g:int abi:found g:; abi:fndfile g:( g:&
+glb:0002 g:, glb:0004 g:, imm:3:u8:dec g:) g:; abi:memset g:( glb:0008 g:, imm:3:u8:dec g:, g:sizeof
+g:( g:struct st:0 g:) g:) g:; abi:strcpy g:( glb:0008 g:-> abi:userid g:, abi:usaptr g:-> abi:userid
+g:) g:; abi:strcpy g:( glb:0008 g:-> abi:modnam g:, str:1b8c g:) g:; abi:dfaSetBlk g:( abi:genbb g:)
+g:; abi:found g:= abi:dfaAcqEQ g:( glb:0008 g:, glb:0008 g:, imm:3:u8:dec g:) g:; abi:dfaRstBlk g:(
+g:) g:; g:return g:( abi:found g:&& abi:sameas g:( glb:0002 g:. abi:ff_name g:, glb:0008 g:-> fld:0
+g:. abi:ff_name g:) g:&& glb:0002 g:. abi:ff_ftime g:== glb:0008 g:-> fld:0 g:. abi:ff_ftime g:&&
+glb:0002 g:. abi:ff_fdate g:== glb:0008 g:-> fld:0 g:. abi:ff_fdate g:&& glb:0002 g:. abi:ff_fsize
+g:== glb:0008 g:-> fld:0 g:. abi:ff_fsize g:) g:; g:}
+endpreamble
+endunit
+end

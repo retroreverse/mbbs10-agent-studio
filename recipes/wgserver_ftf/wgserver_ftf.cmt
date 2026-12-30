@@ -1,0 +1,706 @@
+{
+  "schema": "byo-cmt-v1",
+  "total_comments": 100,
+  "comments": [
+    {
+      "file": "ftf.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer file transfer framework\n * Dispatch input to protocols and maintain shared session counters and state. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:004156c0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Record the abort reason and restart state and byte timers in the abort state. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415700",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Write the cancellation byte sequence to the transfer channel. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415710",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Abort if received bytes exceed the configured maximum and return whether to continue. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415760",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Request that the current bytewise input loop stop. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415770",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Dispatch a block or feed individual characters and return the unconsumed byte count. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:004157d0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Call the character handler until interrupted and return the bytes left. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415820",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Pass one character as a one-byte block to the protocol. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415840",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Enter a new protocol state and restart its state and byte timers. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415880",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Count a completed packet and accumulate time since the last one. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:004158b0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Clear both channel queues and close an open receive file unsuccessfully. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:004158e0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Mark the file open and reset transfer counters and timers. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415970",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reset packet, byte, retry and timing statistics without changing open state. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:004159f0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Clear channel queues and close an active send file as incomplete. */"
+    },
+    {
+      "file": "ftf.c",
+      "fn": "addr:00415a20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Prepend a protocol, call its initializer and track the largest control block required. */"
+    },
+    {
+      "file": "ftfarc.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer ASCII reception\n * Collect text lines and finish the receive file on the terminator. */"
+    },
+    {
+      "file": "ftfarc.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* No global setup is required for line-oriented reception. */"
+    },
+    {
+      "file": "ftfarc.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Clear session state, open the destination and start timing or enter abort. */"
+    },
+    {
+      "file": "ftfarc.c",
+      "fn": "preamble_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Count the line, recognize the OK terminator or write text with a\n * newline and check limits. */"
+    },
+    {
+      "file": "ftfarc.c",
+      "fn": "preamble_4",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Send an idle reminder or close the file and return pending, done or aborted status. */"
+    },
+    {
+      "file": "ftfatx.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer ASCII transmission\n * Stream text files to the terminal under output and time limits. */"
+    },
+    {
+      "file": "ftfatx.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Leave ASCII send setup to each new transfer. */"
+    },
+    {
+      "file": "ftfatx.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Clear the shared transfer block and enter the initial send state. */"
+    },
+    {
+      "file": "ftfatx.c",
+      "fn": "preamble_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open and stream lines as space permits and return one while\n * busy, zero on completion or -1 on abort. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer Kermit transfers\n * Negotiate packet parameters and manage send and receive windows, retries and checks. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Enter the common abort state with an optional operator reason. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Size the sender control block for the configured number of packet slots. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Initialize packet and window sizes and open the first send file. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_4",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Drive negotiation, retries and window output and return pending,\n * complete or abort status. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_5",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Include all configured receive slots in the protocol workspace size. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_6",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reset receive counters and set the initial packet length, window and line ending. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_7",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Handle receive timeouts, retries and final cleanup and return the transfer status. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "preamble_8",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Accumulate packet bytes and dispatch complete frames or recognize cancellation. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_7",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Temporarily step back in sequence to retry the preceding acknowledgement. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_8",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Quote a data byte according to negotiated control and high-bit settings. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_9",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Append an attribute type, printable length and value and advance the write pointer. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Classify received sequence numbers, acknowledge duplicates and buffer window data. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_11",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Verify and dispatch incoming packets according to the current negotiation or data state. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_12",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Drain outstanding receive slots, close the file and acknowledge or reject end-of-file. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_13",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Decode peer capabilities and negotiate quoting, checks, packet length and window size. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_14",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Send a protocol error packet and abort with the same diagnostic. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_15",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Transmit the filename and reset retries before waiting for its acknowledgement. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_16",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Send the batch terminator and allow two retries. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_17",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Mark every negotiated transmit slot unused. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_18",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Choose available window slots and send data while channel capacity permits. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_19",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Seek to a saved file offset and rebuild a missing packet or signal retry failure. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Combine the negotiated folded sum, two-byte sum or CRC with the packet trailer. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_21",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Check packet integrity, sequence and type and record unexpected types on failure. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_22",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Quote and compress repeated input bytes into a packet and return\n * original bytes consumed. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_23",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Recompute the packet check and return whether all check bytes cancel. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_24",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Expand repetition and quoting, write decoded data and report\n * whether transfer limits hold. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_25",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Frame the payload with padding, sequence, type, check bytes and line ending for output. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_26",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Save a received packet and its sequence in the selected window slot. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_27",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Encode a data packet and record retry metadata, file offset and sequence for its slot. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_28",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open and announce the next batch file or send the final break. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_29",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Resend a pending packet and refresh its timer or signal exhausted retries. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_30",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return a free or drained receive slot or -1 if buffered data cannot be committed. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_31",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Compare the received six-bit sequence and flag a mismatch for retry. */"
+    },
+    {
+      "file": "ftfkm.c",
+      "fn": "fn_32",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Test packet and interbyte deadlines and return whether timeout handling is due. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer archive viewer\n * Recognize archive headers and stream formatted directory entries to the terminal. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reserve at least 2048 bytes for archive parsing. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Clear the viewer workspace and enter its open-file state. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "preamble_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Set abort state with an optional operator cancellation reason. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "preamble_4",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Read archive headers and list entries as output permits,\n * returning active, done or error status. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "fn_41",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Print one member's sizes, compression ratio, timestamp and method. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "addr:00418f10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Identify an archive format by signature and return zero for unrecognized data. */"
+    },
+    {
+      "file": "ftfvew.c",
+      "fn": "fn_42",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Advance past ZIP headers and print directory entries, returning\n * one at end or -1 on invalid data. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer XMODEM and YMODEM\n * Frame file blocks, negotiate variants and handle acknowledgements, timeouts and batches. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Defer receive setup until a protocol variant is selected. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Start a single-file XMODEM receiver using additive checksums. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Prepare a single-file XMODEM receiver with CRC checking. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_4",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Enable large XMODEM blocks and CRC before starting reception. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_5",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Prepare a CRC batch receiver for YMODEM file headers. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_6",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Enable streaming batch reception for YMODEM-G. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_7",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Drive receive handshakes and timeout recovery and return pending, done or abort status. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_8",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Parse block headers and payload, check integrity and write\n * accepted data or handle errors. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_9",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Defer sender setup until a transfer variant is selected. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open the first XMODEM source with checksum framing. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_11",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open the XMODEM source with CRC framing enabled. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_12",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open an XMODEM source allowing 1K blocks with CRC. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_13",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open the first YMODEM batch file with large blocks and CRC enabled. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_14",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Start a streaming YMODEM-G batch from the first source file. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_15",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Advance queued blocks, timeouts and file completion and return current send status. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "preamble_16",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Interpret peer handshake, acknowledgement, retry and cancel\n * bytes in the current send state. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_47",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Advance block numbering and charge payload bytes outside the header state. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_48",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open another batch file or enter the single-file completion state. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_49",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the modulo-256 sum of the block bytes. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_50",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open and initialize the receive file and return false after an open failure. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_51",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Initialize block size and numbering for an opened file or enter\n * the supplied failure state. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_52",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Acknowledge end-of-file, close the destination and choose batch or terminal completion. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_53",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Read and pad the next data block, transmitting it or advancing to end-of-file. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_54",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Output the block header and payload with a CRC or additive checksum trailer. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_55",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Format filename and metadata in a 128-byte batch header and send it. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_56",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Send an empty 128-byte header to terminate the batch. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_57",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Count receive errors and return one when streaming mode requires immediate abort. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_58",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Initialize retry and block state and report readiness for a header or open destination. */"
+    },
+    {
+      "file": "ftfxy.c",
+      "fn": "fn_59",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Retry the receive handshake or abort once its retry budget is exhausted. */"
+    },
+    {
+      "file": "infsd.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - WGServer full-screen data entry\n * Register the editor module and identify sessions by their completion callback. */"
+    },
+    {
+      "file": "infsd.c",
+      "fn": "addr:004155b0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Select the terminal's editor state and test both module identity and exit callback. */"
+    },
+    {
+      "file": "infsd.c",
+      "fn": "addr:00415600",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Load editing options, register the module and allocate shared and per-user buffers. */"
+    }
+  ]
+}

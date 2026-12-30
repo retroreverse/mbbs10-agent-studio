@@ -1,0 +1,61 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 9bca7a04b1ece543e442c472251ab972b58318d0492720c1d970e9199b1c59f8
+min_engine_version byo-replay>=1.1.0
+unit galchdir.c
+preamble
+pp:#include%20<direct.h> pp:#include%20<limits.h> pp:#include%20<stddef.h>
+pp:#include%20"galchdir.h" pp:#include%20"wgserver.h" g:char g:* abi:chdpfx g:= abi:NULL g:; g:long
+abi:chdsiz g:= imm:3:u8:dec g:; g:static g:void g:* glb:0000 g:; g:static g:void g:( g:* glb:0001
+g:) g:( g:void g:) g:; g:char g:* glb:0002 g:; g:void abi:chdmak g:( g:void g:) g:; g:void
+abi:chdrem g:( g:void g:) g:; g:char g:* abi:chdpath g:( g:char g:* abi:filespec g:) g:; g:char g:*
+abi:uchdpath g:( g:int abi:unum g:, g:char g:* abi:filespec g:) g:;
+endpreamble
+preamble
+g:void fn:0 g:( g:void g:) g:{ g:int v:0 g:= abi:usrnum g:; g:for g:( abi:usrnum g:= imm:3:u8:dec
+g:; abi:usrnum g:< abi:nterms g:; abi:usrnum g:++ g:) g:{ abi:deldir g:( abi:chdpath g:( abi:NULL
+g:) g:) g:; g:} abi:usrnum g:= v:0 g:; g:( g:* glb:0001 g:) g:( g:) g:; g:}
+endpreamble
+func addr:10001260 addr 10001260 ghidra_tokens_sha256 afaa2e46fb515c93
+c:0 r:2,5 c:17 v:0 c:9 glb:0000 c:36 abi:opnmsg r:49,4 abi:chdpfx c:36 abi:stgopt c:3 abi:CHDPFX
+r:51,2 abi:chdsiz c:36 abi:lngopt c:3 abi:CHDSIZ r:65,3 v:1 r:51,2 glb:0002 c:36 abi:stgopt c:3
+abi:SYSROOM r:51,2 abi:clsmsg c:3 glb:0000 r:51,2 v:0 c:36 abi:usrnum c:9 abi:usrnum c:36 abi:nterms
+r:106,3 abi:chdmak c:3 r:51,2 abi:chdrem c:3 r:51,2 g:for c:3 abi:usrnum r:245,3 abi:usrnum c:260
+abi:nterms c:9 abi:usrnum g:++ r:5,2 r:152,2 abi:isdir c:3 abi:chdpath c:3 abi:NULL r:142,2 g:&& g:!
+abi:deldir c:3 abi:chdpath c:3 abi:NULL c:5 r:186,3 abi:catastro r:391,3 abi:chdpath c:3 abi:NULL
+c:5 c:65 abi:deldirerr r:194,4 abi:usrnum c:36 v:0 c:9 glb:0001 c:36 abi:module c:25 c:66 c:27 g:->
+abi:finrou c:9 abi:module c:25 c:66 c:27 g:-> abi:finrou c:36 fn:0 r:195,2
+endfunc
+func addr:10001450 addr 10001450 ghidra_tokens_sha256 d6cb46e1c90d1467
+c:0 r:2,5 abi:init__galchdir c:3 r:194,3
+endfunc
+func addr:10001070 addr 10001070 ghidra_tokens_sha256 bbced80698d15604
+c:0 r:2,5 g:struct abi:fndfil abi:fb r:9,3 abi:cp c:9 abi:cp c:30 abi:chdpath c:3 abi:NULL r:81,4
+abi:mkdir c:3 abi:cp c:5 r:86,4 r:83,2 g:! abi:fndfile c:3 c:112 abi:fb c:49 abi:cp c:49
+abi:FA_DIREC r:107,2 g:! c:3 abi:fb g:. abi:ff_attrib c:112 abi:FA_DIREC r:117,3 abi:catastro c:3
+str:192c c:49 abi:cp r:125,4 c:127
+endfunc
+func addr:10001150 addr 10001150 ghidra_tokens_sha256 907f9bac889ff82f
+c:0 r:2,5 abi:rmdir c:3 abi:chdpath c:3 abi:NULL r:44,3 c:54
+endfunc
+func addr:10001100 addr 10001100 ghidra_tokens_sha256 72558339dd3a9b81
+g:char c:21 r:2,2 g:char c:21 abi:filespec r:6,2 c:45 abi:uchdpath c:3 abi:usrnum c:18 abi:filespec
+c:6 r:46,2
+endfunc
+func addr:10001640 addr 10001640 ghidra_tokens_sha256 e1500ed21549a67c
+g:char c:24 r:2,3 abi:unum c:6 g:char c:24 abi:filespec r:9,4 abi:filespec c:14 abi:NULL r:9,2 c:43
+abi:spr r:19,3 abi:chdpfx c:6 abi:channel g:[ abi:unum g:] c:9 r:44,2 c:43 abi:spr r:47,3 abi:chdpfx
+c:6 abi:channel g:[ abi:unum g:] c:6 abi:filespec c:9 r:44,2
+endfunc
+func addr:10001180 addr 10001180 ghidra_tokens_sha256 119dac8dba8cb87b
+g:long r:2,5 g:long v:2 c:9 v:2 c:20 abi:dskfre c:3 abi:chdpath c:3 abi:NULL c:5 r:56,4 abi:chdsiz
+r:61,2 g:&& g:! abi:haskey c:3 glb:0002 c:5 r:5,2 abi:cntdirs c:3 abi:chdpath c:3 str:1978 r:48,3
+c:155 c:3 c:3 c:3 c:3 v:2 c:5 g:> c:3 v:1 g:>> c:123 r:48,2 g:? v:1 g:: c:3 c:3 v:2 c:5 r:122,2
+r:48,2 c:132 c:3 abi:chdsiz c:144 abi:numbytp r:48,2 g:? c:3 c:3 c:3 v:2 c:5 g:> c:3 v:1 g:>> c:123
+r:48,2 g:? v:1 g:: c:3 c:3 v:2 c:5 r:122,2 r:48,2 g:: c:3 abi:chdsiz c:144 abi:numbytp c:5 r:176,3
+c:3 c:3 c:3 v:2 c:5 g:> c:3 v:1 g:>> c:123 r:48,2 g:? v:1 g:: c:3 c:3 v:2 c:5 r:122,2 r:48,3 c:140
+endfunc
+endunit
+end

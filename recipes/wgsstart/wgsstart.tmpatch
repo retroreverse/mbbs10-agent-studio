@@ -1,0 +1,40 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 90a4d5d406cf35dd71899bd07bbf3d21f4a542d903b895ba2d6069a7e060733f
+min_engine_version byo-replay>=1.1.0
+unit wgsstart.c
+preamble
+pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h> pp:#include%20<stdio.h>
+pp:#include%20<string.h> pp:#ifdef%20__BORLANDC__ pp:#include%20<dir.h> pp:#endif
+pp:#ifndef%20__BORLANDC__ pp:#include%20<direct.h> pp:#endif pp:#include%20<io.h>
+pp:#include%20"excphand.h" g:static abi:WORD fn:0 g:( abi:LPCSTR v:0 g:, abi:LPSTR v:1 g:, abi:WORD
+fld:0 g:, abi:LPDWORD v:2 g:) g:;
+endpreamble
+func fn_1 addr 00409d58 ghidra_tokens_sha256 84c0e1d93cf2911d
+c:6 abi:WINAPI fn:1 c:2 abi:HINSTANCE v:3 g:, abi:HINSTANCE v:4 g:, abi:LPSTR v:0 g:, c:6 v:5 r:4,2
+g:char v:6 c:19 imm:69e:u16:dec c:21 c:9 g:char c:7 v:7 c:9 abi:DWORD v:8 c:9 r:2,3 v:4 c:9 r:2,3
+v:0 c:9 r:2,3 v:5 c:9 abi:TRY c:5 v:9 c:2 v:3 g:, v:6 g:, g:sizeof c:2 v:6 c:4 c:4 r:9,3 c:2 v:7
+c:22 abi:strrchr c:2 v:6 g:, imm:6b2:u8:char c:4 c:4 g:!= abi:NULL g:|| c:2 v:7 c:22 abi:strrchr c:2
+v:6 g:, imm:6c9:u8:char c:4 c:4 g:!= abi:NULL r:4,2 c:7 v:7 c:22 f:23:char c:9 abi:_chdir c:2 v:6
+c:4 c:9 c:7 v:7 c:22 imm:6b2:u8:char r:34,2 abi:rename c:2 str:9888 g:, str:9895 c:4 c:9 abi:_unlink
+c:2 str:9888 c:4 r:9,3 g:! fn:0 c:2 str:98a2 g:, c:23 g:, v:10 g:, g:& v:8 c:4 r:4,2 v:11 c:2
+abi:NULL g:, str:98aa g:, v:6 g:, v:12 g:| v:13 g:| v:14 g:| v:15 c:4 r:34,4 v:11 c:2 abi:NULL g:,
+str:98ce g:, str:9a2c g:, v:16 g:| v:17 g:| v:14 g:| v:15 c:4 c:14 v:18 r:4,2 r:10,2 g:! fn:0 c:2
+str:9a42 g:, c:23 g:, v:10 g:, g:& v:8 c:4 r:4,2 v:11 c:2 abi:NULL g:, str:9a4b g:, v:6 g:, v:12 g:|
+v:13 g:| v:14 g:| v:15 c:4 r:34,2 c:35 c:35 abi:EXCEPT r:48,4
+endfunc
+preamble
+g:static abi:WORD fn:0 g:( abi:LPCSTR v:0 g:, abi:LPSTR v:1 g:, abi:WORD fld:0 g:, abi:LPDWORD v:2
+g:) g:{ v:19 v:20 g:; v:21 v:22 g:; abi:DWORD v:8 g:; g:* v:2 g:= imm:3:u8:dec g:; abi:memset g:(
+g:& v:20 g:, imm:3:u8:dec g:, g:sizeof g:( v:20 g:) g:) g:; v:20 g:. fld:1 g:= g:sizeof g:( v:20 g:)
+g:; v:20 g:. fld:2 g:= v:1 g:; v:20 g:. fld:3 g:= v:23 g:; v:20 g:. fld:0 g:= fld:0 g:; g:if g:( g:!
+v:24 g:( abi:NULL g:, g:( abi:LPSTR g:) v:0 g:, abi:NULL g:, abi:NULL g:, abi:TRUE g:, v:25 g:,
+abi:NULL g:, abi:NULL g:, g:& v:20 g:, g:& v:22 g:) g:) g:{ g:return imm:3:u8:dec g:; g:} v:26 g:(
+v:22 g:. fld:4 g:, v:27 g:) g:; v:28 g:( v:22 g:. fld:4 g:, g:& v:8 g:) g:; abi:CloseHandle g:( v:22
+g:. fld:4 g:) g:; abi:CloseHandle g:( v:22 g:. fld:5 g:) g:; g:* v:2 g:= v:8 g:; g:return
+imm:3d:u8:dec g:; g:}
+endpreamble
+endunit
+end

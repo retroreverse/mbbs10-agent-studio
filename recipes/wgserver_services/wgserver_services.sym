@@ -1,0 +1,510 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "svc_dl_recv_byte",
+    "fn_1": "svc_dl_send_frame",
+    "fn_2": "svc_dl_dump_pkt",
+    "fn_3": "svc_dl_log",
+    "fn_4": "svc_dl_reset_rx_pkt",
+    "fn_5": "svc_dl_handle_pkt",
+    "fn_6": "svc_dl_send_nak",
+    "fn_7": "svc_dl_open_log",
+    "fn_8": "availablePayload",
+    "fn_9": "windowPayload",
+    "fn_10": "svc_trns_dispatch_buf",
+    "fn_11": "svc_trns_resize_buf",
+    "fn_12": "svc_trns_write_buf",
+    "fn_13": "svc_trns_set_prio",
+    "fn_14": "svc_trns_send_prio",
+    "fn_15": "svc_trns_set_key",
+    "fn_16": "svc_trns_flush_out",
+    "fn_17": "svc_ap_close_fp",
+    "fn_18": "svc_ap_find_agent",
+    "fn_19": "svc_ap_noop_abort",
+    "fn_20": "svc_ap_reject_read",
+    "fn_21": "svc_ap_reject_write",
+    "fn_22": "svc_ap_noop_xferdone",
+    "fn_23": "svc_ap_finish_xfer",
+    "fn_24": "svc_ap_dispatch_read",
+    "fn_25": "svc_ap_stat_resp_file",
+    "fn_26": "svc_ap_clear_req",
+    "fn_27": "svc_ap_requeue_req",
+    "fn_28": "svc_ap_match_crc",
+    "fn_29": "svc_ap_step_req",
+    "fn_30": "svc_ap_remove_sup4open",
+    "fn_31": "svc_appl_is_ready",
+    "fn_32": "svc_appl_handle_state",
+    "fn_33": "svc_appl_finish_state",
+    "fn_34": "svc_appl_set_length",
+    "fn_35": "svc_appl_reset_state",
+    "fn_36": "svc_ap_abort_req",
+    "fn_37": "requestError",
+    "fn_38": "sendReadyResponse",
+    "fn_39": "queueFileOpen",
+    "fn_40": "clearTail",
+    "fn_41": "svc_parse_dpk_field",
+    "fn_42": "svc_gcsp_send_clr",
+    "fn_43": "svc_gcsp_enter_raw",
+    "fn_44": "svc_gcsp_idle",
+    "fn_45": "svc_gcsp_status",
+    "fn_46": "svc_gcsp_injoth",
+    "fn_47": "svc_gcsp_shutdown",
+    "fn_48": "svc_gcsp_autosense",
+    "fn_49": "svc_gcsp_start_chan",
+    "fn_50": "svc_gcsp_ret2cs_cmd",
+    "fn_51": "begphs",
+    "fn_52": "endphs",
+    "fn_53": "wgs_noop_catrpt",
+    "fn_54": "wgs_noop_beg_phase",
+    "fn_55": "wgs_noop_end_phase"
+  },
+  "globals": {
+    "g_0000": "svc_dlink_req_flds",
+    "g_0001": "svc_dlink_rsp_flds",
+    "g_0002": "svc_dlink_ack_byte",
+    "g_0003": "svc_dlink_max_retries",
+    "g_0004": "svc_dl_raw_in_buf",
+    "g_0005": "svc_dl_is_client",
+    "g_0006": "svc_dl_tx_frame_buf",
+    "g_0007": "svc_dl_tx_frame_ptr",
+    "g_0008": "svc_dl_pkt_crc",
+    "g_0009": "svc_dl_cur_dld",
+    "g_000a": "svc_dl_rtx_pool",
+    "g_000b": "svc_dl_server_id",
+    "g_000c": "svc_dl_init_pkt_buf",
+    "g_000d": "svc_dl_log_fp",
+    "g_000e": "svc_dl_in_pump",
+    "g_000f": "svc_dl_log_buf",
+    "g_0010": "svc_dl_neg_pkt_buf",
+    "g_0011": "svc_ds_req_flds",
+    "g_0012": "svc_ds_rsp_flds",
+    "g_0013": "svc_ds_modules",
+    "g_0014": "svc_ds_sorted_head",
+    "g_0015": "svc_ds_mod_count",
+    "g_0016": "svc_ds_mod_cap",
+    "g_0017": "svc_ds_initialized",
+    "g_0018": "svc_ds_chan_states",
+    "g_0019": "svc_ds_state_table",
+    "g_001a": "svc_ds_neg_buf",
+    "g_001b": "svc_ds_neg_buf_sz",
+    "g_001c": "svc_trns_pkt_flds",
+    "g_001d": "svc_tr_rx_asm_buf",
+    "g_001e": "svc_tr_swap_fp",
+    "g_001f": "svc_tr_mem_cache",
+    "g_0020": "svc_tr_mem_count",
+    "g_0021": "svc_tr_swap_path",
+    "g_0022": "svc_tr_dfa_blks",
+    "g_0023": "svc_tr_cur_trd",
+    "g_0024": "svc_tr_rec_tmp_buf",
+    "g_0025": "svc_tr_cur_rec_len",
+    "g_0026": "tb",
+    "g_0027": "maxagents",
+    "g_0028": "apinited",
+    "g_0029": "sup4open_tbl",
+    "g_002a": "nsup4open",
+    "g_002b": "maxsup4open",
+    "g_002c": "reqdats",
+    "g_002d": "rsplen",
+    "g_002e": "savmrqsiz",
+    "g_002f": "fnbuf",
+    "g_0030": "csuFDA",
+    "g_0031": "reqFDA",
+    "g_0032": "rglFDA",
+    "g_0033": "wrtFDA",
+    "g_0034": "wrfFDA",
+    "g_0035": "stsFDA",
+    "g_0036": "aboFDA",
+    "g_0037": "dnrFDA",
+    "g_0038": "resFDA",
+    "g_0039": "rokFDA",
+    "g_003a": "rdiFDA",
+    "g_003b": "xokFDA",
+    "g_003c": "rdxFDA",
+    "g_003d": "slnFDA",
+    "g_003e": "rdfFDA",
+    "g_003f": "rdnFDA",
+    "g_0040": "wrrFDA",
+    "g_0041": "evtFDA",
+    "g_0042": "lenFDA",
+    "g_0043": "dncFDA",
+    "g_0044": "abcFDA",
+    "g_0045": "svc_appl_client_name",
+    "g_0046": "svc_gautl_vtm_chan",
+    "g_0047": "svc_gautl_vtm_times",
+    "g_0048": "svc_gautl_vtm_now",
+    "g_0049": "svc_gautl_vtm_ready",
+    "g_004a": "svc_gautl_saunam_str",
+    "g_004b": "svc_gautl_saunam_tmp",
+    "g_004c": "svc_gautl_vtm_suffix",
+    "g_004d": "svc_csp_active_chan",
+    "g_004e": "svc_csp_field_types_a",
+    "g_004f": "svc_csp_field_types_b",
+    "g_0050": "svc_gcsp_nak_counts",
+    "g_0051": "svc_gcsp_dl_table",
+    "g_0052": "svc_gcsp_grp_thresh",
+    "g_0053": "svc_gcsp_grp_winsize",
+    "g_0054": "svc_gcsp_tr_table",
+    "g_0055": "svc_gcsp_sysid_bin",
+    "g_0056": "svc_gcsp_mod_state",
+    "g_0057": "gcspmod",
+    "g_0058": "wgs_help_key_handler",
+    "g_0059": "wgs_monitor_key_handler",
+    "g_005a": "wgs_stat_key_handler",
+    "g_005b": "wgs_stat_cycle",
+    "g_005c": "wgs_stat_repaint",
+    "g_005d": "wgs_stat_finish",
+    "g_005e": "wgs_stat_occasional",
+    "g_005f": "wgs_users_key_handler",
+    "g_0060": "wgs_users_repaint"
+  },
+  "structs": {
+    "s0": "dsModEntry",
+    "s1": "trmem",
+    "s2": "sup4open"
+  },
+  "fields": {
+    "f0": "keysiz",
+    "f1": "nkeys",
+    "f2": "pagesiz",
+    "f3": "keytyp",
+    "f4": "keyflg",
+    "f5": "keypos",
+    "f6": "keylen",
+    "f7": "res1",
+    "f8": "res4",
+    "f9": "res5",
+    "f10": "res6"
+  },
+  "locals": {
+    "addr:004518e0": {
+      "v0": "lo",
+      "v1": "md",
+      "v2": "hi",
+      "v3": "comp"
+    },
+    "addr:00451940": {
+      "v0": "lo",
+      "v2": "hi",
+      "v1": "md",
+      "v3": "comp"
+    },
+    "addr:00451a60": {
+      "v4": "coffset",
+      "v5": "chpatr"
+    },
+    "preamble_2": {
+      "v6": "sz",
+      "v13": "err"
+    },
+    "addr:00453c80": {
+      "v6": "sz"
+    },
+    "addr:00453de0": {
+      "v7": "thr",
+      "v8": "bufavai",
+      "v9": "lslen",
+      "v10": "pktlen"
+    },
+    "addr:00453f90": {
+      "v11": "dld"
+    },
+    "addr:00454000": {
+      "v12": "rtx",
+      "v11": "dld"
+    },
+    "addr:004540a0": {
+      "v11": "dld",
+      "v12": "rtx",
+      "v13": "err",
+      "v14": "outlen"
+    },
+    "fn_0": {
+      "v11": "dld",
+      "v15": "pktcrc"
+    },
+    "addr:00454570": {
+      "v16": "plen"
+    },
+    "addr:004545e0": {
+      "v17": "areas"
+    },
+    "fn_1": {
+      "v11": "dld",
+      "v18": "c0",
+      "v19": "c1",
+      "v20": "c2",
+      "v21": "c3",
+      "v22": "_b"
+    },
+    "fn_3": {
+      "v23": "ap",
+      "v24": "va_start",
+      "v25": "vfprintf",
+      "v26": "va_end"
+    },
+    "fn_4": {
+      "v11": "dld"
+    },
+    "fn_5": {
+      "v11": "dld",
+      "v27": "ackno",
+      "v28": "nxtseq",
+      "v29": "datlen",
+      "v30": "datptr",
+      "v31": "ctl",
+      "v32": "lnk"
+    },
+    "fn_6": {
+      "v11": "dld",
+      "v14": "outlen",
+      "v12": "rtx"
+    },
+    "preamble_1": {
+      "v33": "maxoh",
+      "v34": "oh"
+    },
+    "preamble_4": {
+      "v35": "mods",
+      "v36": "lastch",
+      "v37": "modidx",
+      "v38": "ret"
+    },
+    "preamble_5": {
+      "v39": "aligned",
+      "v40": "rem",
+      "v35": "mods",
+      "v41": "modlen",
+      "v42": "addlen"
+    },
+    "addr:004592d0": {
+      "v43": "states",
+      "v44": "anyneg",
+      "v45": "anyup"
+    },
+    "preamble_6": {
+      "v46": "namlen"
+    },
+    "addr:00459440": {
+      "v47": "avai",
+      "v48": "totlen"
+    },
+    "preamble_10": {
+      "v49": "act"
+    },
+    "preamble_11": {
+      "v50": "best",
+      "v51": "cmp",
+      "v52": "inv",
+      "v53": "cmp2",
+      "v54": "inv2"
+    },
+    "preamble": {
+      "v55": "newlen",
+      "v56": "prio"
+    },
+    "fn_10": {
+      "v50": "best",
+      "v57": "maxage",
+      "v6": "sz"
+    },
+    "fn_11": {
+      "v55": "newlen",
+      "v58": "old_dlen",
+      "v59": "new_dlen",
+      "v60": "diff",
+      "v61": "__max",
+      "v62": "__min",
+      "v16": "plen"
+    },
+    "fn_13": {
+      "v56": "prio",
+      "v63": "trd"
+    },
+    "fn_14": {
+      "v56": "prio"
+    },
+    "addr:004582e0": {
+      "v63": "trd"
+    },
+    "addr:00458480": {
+      "v63": "trd"
+    },
+    "fn_16": {
+      "v63": "trd",
+      "v47": "avai",
+      "v64": "dlen",
+      "v65": "chunk"
+    },
+    "addr:00458630": {
+      "v63": "trd"
+    },
+    "addr:00458770": {
+      "v63": "trd",
+      "v13": "err"
+    },
+    "addr:004587b0": {
+      "v63": "trd",
+      "v56": "prio",
+      "v64": "dlen",
+      "v66": "prevlen",
+      "v48": "totlen"
+    },
+    "addr:00458960": {
+      "v6": "sz",
+      "v67": "memcnt",
+      "v68": "nrecs"
+    },
+    "fn_15": {
+      "v16": "plen"
+    },
+    "fn_36": {
+      "v69": "saved"
+    },
+    "addr:00455550": {
+      "v70": "chnk"
+    },
+    "addr:004555e0": {
+      "v71": "saved_reqid",
+      "v72": "t0",
+      "v13": "err",
+      "v73": "pending",
+      "v74": "rdf",
+      "v75": "nread",
+      "v76": "rfn"
+    },
+    "addr:00455a00": {
+      "v77": "dpklen",
+      "v71": "saved_reqid",
+      "v78": "valptr",
+      "v79": "csu",
+      "v80": "rgl",
+      "v81": "ncrcs",
+      "v82": "wrt",
+      "v83": "vallen",
+      "v84": "wfn",
+      "v85": "flen",
+      "v86": "abc",
+      "v87": "dnr",
+      "v88": "dnc",
+      "v89": "res",
+      "v90": "wrf",
+      "v91": "datalen"
+    },
+    "addr:004564b0": {
+      "v92": "fps"
+    },
+    "addr:00456650": {
+      "v93": "slot"
+    },
+    "fn_23": {
+      "v94": "ag",
+      "v69": "saved"
+    },
+    "fn_24": {
+      "v69": "saved",
+      "v76": "rfn"
+    },
+    "addr:00456b60": {
+      "v95": "rd"
+    },
+    "addr:00457020": {
+      "v51": "cmp",
+      "v96": "rdn",
+      "v97": "tlen"
+    },
+    "addr:00457440": {
+      "v98": "close_on_done"
+    },
+    "addr:004576a0": {
+      "v99": "saved_usrnum"
+    },
+    "fn_31": {
+      "v100": "rok",
+      "v101": "xok"
+    },
+    "fn_32": {
+      "v102": "rdi",
+      "v46": "namlen",
+      "v103": "rdx"
+    },
+    "fn_33": {
+      "v104": "fsize"
+    },
+    "fn_34": {
+      "v46": "namlen"
+    },
+    "fn_35": {
+      "v69": "saved"
+    },
+    "addr:00454f20": {
+      "v105": "appidx",
+      "v106": "applen",
+      "v107": "firstc"
+    },
+    "addr:00455020": {
+      "v108": "q"
+    },
+    "addr:00455150": {
+      "v109": "raw"
+    },
+    "addr:00455250": {
+      "v105": "appidx"
+    },
+    "fn_41": {
+      "v110": "semi"
+    },
+    "addr:004534f0": {
+      "v111": "myaid",
+      "v112": "myuid"
+    },
+    "addr:004537c0": {
+      "v113": "prev_cr"
+    },
+    "addr:004528a0": {
+      "v114": "clr"
+    },
+    "addr:00452ae0": {
+      "v115": "mincon",
+      "v116": "counts"
+    },
+    "fn_50": {
+      "v114": "clr"
+    },
+    "addr:00452ec0": {
+      "v117": "mout",
+      "v118": "win",
+      "v119": "fscanf"
+    },
+    "fn_42": {
+      "v114": "clr"
+    },
+    "addr:00451ec0": {
+      "v120": "bsince",
+      "v121": "lastc",
+      "v122": "valoff",
+      "v123": "ni",
+      "v124": "mnmlcl"
+    },
+    "addr:00452120": {
+      "v125": "needcomma",
+      "v126": "eschar"
+    },
+    "addr:00451d80": {
+      "v23": "ap"
+    },
+    "addr:00451b80": {
+      "v126": "eschar"
+    },
+    "addr:00451e30": {
+      "v127": "vp"
+    }
+  },
+  "labels": {
+    "addr:00452120": {
+      "L0": "addch"
+    },
+    "addr:00451b80": {
+      "L0": "addch"
+    }
+  }
+}

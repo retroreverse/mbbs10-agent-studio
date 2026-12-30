@@ -1,0 +1,1042 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "chan_reset_idle_sweep",
+    "fn_1": "chan_logoff_countdown_tick",
+    "fn_2": "chan_zap_quiet_sweep",
+    "fn_3": "chan_can_enter_module_state",
+    "fn_4": "chan_broadcast_online_users",
+    "fn_5": "chan_match_lang_pseudokey",
+    "fn_6": "chan_match_prot_pseudokey",
+    "fn_7": "chan_match_port_pseudokey",
+    "fn_8": "enter_menus",
+    "fn_9": "chan_continue_logon",
+    "fn_10": "leave_menus",
+    "fn_11": "chan_run_module_logoffs",
+    "fn_12": "chan_resume_after_relogon",
+    "fn_13": "chan_console_exit_handler",
+    "fn_14": "chan_finish_shutdown",
+    "fn_15": "resetidle",
+    "fn_16": "chan_tick_zap_timers",
+    "fn_17": "chan_wipe_user_data",
+    "fn_18": "chan_setup_nonhw_channel",
+    "fn_19": "chan_parse_modem_connect",
+    "fn_20": "chan_lookup_userid_xref",
+    "fn_21": "chan_update_userid_xref",
+    "fn_22": "addrecent",
+    "fn_23": "chan_noop_hdlnrg",
+    "fn_24": "chan_noop_stub",
+    "fn_25": "keys_update_user_key",
+    "fn_26": "keys_validate_name",
+    "fn_27": "keys_normalize_keylist",
+    "fn_28": "locses_map_scancode",
+    "fn_29": "locses_emit_key",
+    "fn_30": "bbs_main_module_logon",
+    "fn_31": "bbs_main_menu_handler",
+    "fn_32": "bbs_default_status_handler",
+    "fn_33": "bbs_run_midnight_cleanup",
+    "fn_34": "bbs_run_delete_acct_hooks",
+    "fn_35": "bbs_shutdown_system",
+    "fn_36": "bbs_show_users_online",
+    "fn_37": "bbs_default_check_userid",
+    "fn_38": "bbs_default_check_password",
+    "fn_39": "bbs_default_check_account",
+    "fn_40": "bbs_default_validate_logon",
+    "fn_41": "bbs_shutdown_gsbl",
+    "fn_42": "WinMain",
+    "fn_43": "bbs_autosense_ansi",
+    "fn_44": "bbs_prompt_ansi_mode",
+    "fn_45": "bbs_realtime_tick",
+    "fn_46": "bbs_depad_prfbuf",
+    "fn_47": "bbs_return_zero",
+    "fn_48": "bbs_check_midnight_cleanup",
+    "fn_49": "bbs_ignore_ctrl_break",
+    "fn_50": "bbs_is_error_free_chan",
+    "fn_51": "bbs_default_greet",
+    "fn_52": "bbs_allow_signup_stub",
+    "fn_53": "bbs_default_check_stub",
+    "fn_54": "bbs_reset_channel",
+    "fn_55": "bbs_default_userid_prompt",
+    "fn_56": "bbs_audit_user_logon",
+    "fn_57": "bbs_run_user_poll",
+    "fn_58": "bbs_begin_autosense",
+    "fn_59": "bbs_check_gcsu_pseudokey",
+    "fn_60": "bbs_get_parsed_input",
+    "fn_61": "bbs_global_recent_cmd",
+    "fn_62": "bbs_check_group_pseudokey",
+    "fn_63": "bbs_set_perm_ansi_mode",
+    "fn_64": "bbs_handle_logon",
+    "fn_65": "bbs_handle_pause_key",
+    "fn_66": "bbs_stdcall_noop",
+    "fn_67": "mjr_default_hdlc25",
+    "fn_68": "mjr_rti_timer_callback",
+    "fn_69": "mjr_is_signup_allowed",
+    "fn_70": "mjr_return_true_stub",
+    "fn_71": "mjr_post_main_wm_close",
+    "fn_72": "mjr_dispatch_module_event",
+    "fn_73": "mjr_channel_state_handler",
+    "fn_74": "mbbs_init_subsystems",
+    "fn_75": "mbbs_init_channel_handlers",
+    "fn_76": "svc_worker_thread",
+    "fn_77": "svc_ctrl_handler",
+    "fn_78": "wgsgui_main_wndproc",
+    "fn_79": "wgsgui_load_window_rect",
+    "fn_80": "wgsgui_confirm_shutdown",
+    "fn_81": "wgsgui_console_ctrl_handler",
+    "fn_82": "wgsgui_create_main_window",
+    "fn_83": "wgsgui_begin_menu_shutdown",
+    "fn_84": "wgsgui_ui_thread_proc",
+    "fn_85": "wgsgui_log_module_event",
+    "fn_86": "wgsgui_update_line_count",
+    "fn_87": "wgsgui_post_status_text"
+  },
+  "globals": {
+    "g_0000": "xrf",
+    "g_0001": "kyarysiz",
+    "g_0002": "lckarysiz",
+    "g_0003": "pskarysiz",
+    "g_0004": "npkeys2",
+    "g_0005": "psk2arysiz",
+    "g_0006": "pkeys2",
+    "g_0007": "lsechn",
+    "g_0008": "lsefp",
+    "g_0009": "lselog",
+    "g_000a": "lsebuf",
+    "g_000b": "lseatr",
+    "g_000c": "savatr",
+    "g_000d": "bbs_ansi_probe_min_len",
+    "g_000e": "bbs_ansi_probe_seq",
+    "g_000f": "bbs_lan_type_tags",
+    "g_0010": "bbs_byenow_notice_flag",
+    "g_0011": "chan_activity_msgs",
+    "g_0012": "chan_activity_attrs",
+    "g_0013": "bbs_btu_poll_pending",
+    "g_0014": "bbs_last_raw_tick",
+    "g_0015": "bbs_grp_time_rates",
+    "g_0016": "bbs_grp_tx_rates",
+    "g_0017": "bbs_btu_drv_buf",
+    "g_0018": "bbs_grp_rx_rates",
+    "g_0019": "bbs_lang_select_mode",
+    "g_001a": "bbs_ansi_detect_opt",
+    "g_001b": "bbs_local_idle_chk",
+    "g_001c": "bbs_chan_idle_opt",
+    "g_001d": "bbs_spx_idle_chk",
+    "g_001e": "bbs_client_idle_chk",
+    "g_001f": "bbs_shut_total_min",
+    "g_0020": "bbs_shut_warn_min",
+    "g_0021": "bbs_audit_menu_sel",
+    "g_0022": "bbs_btu_chan_opt",
+    "g_0023": "bbs_periodic_tick_ena",
+    "g_0024": "bbs_alt_status_hue",
+    "g_0025": "bbs_vda_base_ptr",
+    "g_0026": "bbs_vda_blk_pool",
+    "g_0027": "bbs_lan_handler_cb",
+    "g_0028": "svc_main_thread_id",
+    "g_0029": "mbbs_idle_counter",
+    "g_002a": "mbbs_idle_callback",
+    "g_002b": "mbbs_sys_banner_buf",
+    "g_002c": "mbbs_status_line_buf",
+    "g_002d": "mbbs_prompt_scratch_buf",
+    "g_002e": "mbbs_active_channel_flag",
+    "g_002f": "svc_started_logged",
+    "g_0030": "mbbs_shutdown_phase",
+    "g_0031": "mbbs_startup_flags",
+    "g_0032": "mbbs_service_mode_flag",
+    "g_0033": "mbbs_poll_cycle_count",
+    "g_0034": "bbs_reserved_slot_a",
+    "g_0035": "bbs_reserved_slot_b",
+    "g_0036": "bbs_reserved_slot_c",
+    "g_0037": "bbs_reserved_slot_d",
+    "g_0038": "bbs_lingo_names",
+    "g_0039": "bbs_grp_start_chan",
+    "g_003a": "bbs_last_mcu_slot",
+    "g_003b": "bbs_server_active",
+    "g_003c": "bbs_exit_hooks",
+    "g_003d": "bbs_num_exit_hooks",
+    "g_003e": "bbs_stat_dfa_file",
+    "g_003f": "bbs_btu_num_chans",
+    "g_0040": "bbs_unused_pad_a",
+    "g_0041": "bbs_unused_buf_b",
+    "g_0042": "bbs_unused_buf_c",
+    "g_0043": "bbs_unused_buf_d",
+    "g_0044": "bbs_unused_buf_e",
+    "g_0045": "bbs_unused_buf_f",
+    "g_0046": "bbs_unused_buf_g",
+    "g_0047": "bbs_unused_buf_h",
+    "g_0048": "bbs_unused_buf_i",
+    "g_0049": "bbs_unused_buf_j",
+    "g_004a": "bbs_unused_buf_k",
+    "g_004b": "bbs_unused_buf_l",
+    "g_004c": "bbs_unused_buf_m",
+    "g_004d": "bbs_unused_buf_n",
+    "g_004e": "bbs_unused_pad_b",
+    "g_004f": "bbs_unused_byte_a",
+    "g_0050": "bbs_unused_buf_o",
+    "g_0051": "grpstr",
+    "g_0052": "rou",
+    "g_0053": "sig",
+    "g_0054": "lpszArgv",
+    "g_0055": "dwCurrentStateSave",
+    "g_0056": "bServiceExiting",
+    "g_0057": "bServiceStopped",
+    "g_0058": "SERVICE_STATUS_HANDLE",
+    "g_0059": "sshStatusHandle",
+    "g_005a": "hServerStopEvent",
+    "g_005b": "csService",
+    "g_005c": "stThreadParam",
+    "g_005d": "phThread",
+    "g_005e": "INT_PTR",
+    "g_005f": "winui_about_dlgproc",
+    "g_0060": "winui_logwnd_dlgproc",
+    "g_0061": "bUseConsoleWindow",
+    "g_0062": "hwndMain",
+    "g_0063": "gui_app_hinstance",
+    "g_0064": "bConsoleShutdown",
+    "g_0065": "px",
+    "g_0066": "py",
+    "g_0067": "pw",
+    "g_0068": "ph",
+    "g_0069": "pszModule",
+    "g_006a": "pszDesc",
+    "g_006b": "pszResp",
+    "g_006c": "pszStatus"
+  },
+  "structs": {
+    "s0": "wgs_wnd_data"
+  },
+  "fields": {
+    "f0": "lpServiceName",
+    "f1": "lpServiceProc",
+    "f2": "ver",
+    "f3": "usrs",
+    "f4": "rno",
+    "f5": "comp",
+    "f6": "wPeriodMin",
+    "f7": "dwCheckPoint",
+    "f8": "hEvent",
+    "f9": "bRunning",
+    "f10": "dwCurrentState",
+    "f11": "dwWin32ExitCode",
+    "f12": "dwWaitHint",
+    "f13": "dwServiceType",
+    "f14": "dwServiceSpecificExitCode",
+    "f15": "dwControlsAccepted",
+    "f16": "hwndDlg",
+    "f17": "hwndStatus",
+    "f18": "statusHeight",
+    "f19": "dwHours",
+    "f20": "dwMinutes",
+    "f21": "dwSeconds",
+    "f22": "chTimeSep",
+    "f23": "dwLinesInUse",
+    "f24": "dwVal20",
+    "f25": "dwVal24",
+    "f26": "szText28",
+    "f27": "szText38",
+    "f28": "pszInitTitle",
+    "f29": "pszRunTitle",
+    "f30": "lpfnWndProc",
+    "f31": "lpszClassName",
+    "f32": "hCursor",
+    "f33": "hIcon",
+    "f34": "hbrBackground",
+    "f35": "style",
+    "f36": "cbClsExtra",
+    "f37": "cbWndExtra",
+    "f38": "lpszMenuName",
+    "f39": "bottom",
+    "f40": "top",
+    "f41": "rcNormalPosition"
+  },
+  "locals": {
+    "fn_0": {
+      "v0": "bbs_user_blk_pool",
+      "v1": "chan_idle_chk_secs"
+    },
+    "fn_1": {
+      "v2": "mjr_module"
+    },
+    "fn_2": {
+      "v3": "chan_idle_logoff_secs"
+    },
+    "fn_3": {
+      "v4": "bbs_needed4_deps"
+    },
+    "fn_4": {
+      "v5": "minutes",
+      "v6": "mbk",
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_5": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_6": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "preamble_1": {
+      "v2": "mjr_module",
+      "v28": "islock",
+      "v75": "mjr_setup_lan_channel",
+      "v51": "mbbs_service_main",
+      "v112": "dwArgc",
+      "v113": "LPTSTR",
+      "v114": "TIMECAPS",
+      "v115": "tc",
+      "v116": "SetUnhandledExceptionFilter",
+      "v117": "LPTOP_LEVEL_EXCEPTION_FILTER",
+      "v22": "svc_run_as_service",
+      "v118": "svc_init_control_handler",
+      "v13": "svc_status_handle",
+      "v12": "svc_write_exit_code_map",
+      "v119": "wgsgui_init_from_registry",
+      "v43": "wgsgui_post_banner_msg",
+      "v120": "SetProcessShutdownParameters",
+      "v121": "PeekMessageA",
+      "v122": "PM_NOREMOVE",
+      "v123": "FlushConsoleInputBuffer",
+      "v124": "GetStdHandle",
+      "v125": "STD_INPUT_HANDLE",
+      "v126": "svc_stop_and_join_thread",
+      "v127": "aboutos_dump_vm_regions",
+      "v128": "aud_show_trail_end",
+      "v129": "actchk_schedule_checker",
+      "v130": "evt",
+      "v24": "svc_report_status",
+      "v131": "elogStatus",
+      "v132": "wgsgui_post_reg_info",
+      "v133": "wgsgui_notify_update",
+      "v134": "timeGetDevCaps",
+      "v135": "timeBeginPeriod",
+      "v136": "timeSetEvent",
+      "v137": "TIME_PERIODIC",
+      "v138": "PM_REMOVE",
+      "v91": "WM_CLOSE",
+      "v9": "bbs_switch_user_language",
+      "v139": "signup_process_state",
+      "v140": "SERVICE_STATUS",
+      "v141": "ssStatus",
+      "v142": "fResult",
+      "v143": "SERVICE_WIN32_OWN_PROCESS",
+      "v144": "SERVICE_START_PENDING",
+      "v145": "SERVICE_STOP_PENDING",
+      "v146": "SERVICE_ACCEPT_STOP",
+      "v147": "SERVICE_RUNNING",
+      "v148": "SERVICE_STOPPED",
+      "v149": "SetServiceStatus",
+      "v56": "elogAPIError",
+      "v11": "wgsgui_shutdown_ui",
+      "v194": "FreeConsole",
+      "v195": "SendMessageA"
+    },
+    "addr:0042c000": {
+      "v7": "bbs_cycle_logon_modules"
+    },
+    "fn_9": {
+      "v0": "bbs_user_blk_pool",
+      "v7": "bbs_cycle_logon_modules"
+    },
+    "preamble_2": {
+      "v2": "mjr_module",
+      "v74": "mjr_setup_x25_channel",
+      "v44": "svc_start_stop_wait_thread",
+      "v155": "dwThreadId",
+      "v156": "hThread",
+      "v157": "ResetEvent",
+      "v158": "SetThreadPriority",
+      "v159": "THREAD_PRIORITY_LOWEST",
+      "v23": "wgsgui_is_console_shutdown"
+    },
+    "fn_11": {
+      "v8": "lof"
+    },
+    "fn_12": {
+      "v9": "bbs_switch_user_language"
+    },
+    "preamble_3": {
+      "v10": "ctrl",
+      "v11": "wgsgui_shutdown_ui",
+      "v12": "svc_write_exit_code_map",
+      "v13": "svc_status_handle",
+      "v84": "uTimerID",
+      "v85": "uMsg",
+      "v86": "DWORD_PTR",
+      "v87": "dwUser",
+      "v88": "dw1",
+      "v89": "dw2",
+      "v118": "svc_init_control_handler",
+      "v155": "dwThreadId",
+      "v156": "hThread",
+      "v162": "SC_HANDLE",
+      "v163": "hSCManager",
+      "v164": "hService",
+      "v140": "SERVICE_STATUS",
+      "v141": "ssStatus",
+      "v165": "bOk",
+      "v166": "RegisterServiceCtrlHandlerA",
+      "v56": "elogAPIError",
+      "v24": "svc_report_status",
+      "v144": "SERVICE_START_PENDING",
+      "v167": "CreateEventA",
+      "v157": "ResetEvent",
+      "v158": "SetThreadPriority",
+      "v159": "THREAD_PRIORITY_LOWEST",
+      "v168": "OpenSCManagerA",
+      "v169": "GENERIC_READ",
+      "v170": "OpenServiceA",
+      "v171": "SERVICE_QUERY_STATUS",
+      "v172": "QueryServiceStatus",
+      "v147": "SERVICE_RUNNING",
+      "v173": "CloseServiceHandle",
+      "v174": "MessageBoxA",
+      "v175": "MB_OK",
+      "v176": "MB_ICONHAND",
+      "v177": "MB_DEFAULT_DESKTOP_ONLY",
+      "v150": "lpParam",
+      "v315": "HACCEL",
+      "v316": "hAccel",
+      "v317": "InitCommonControls",
+      "v188": "SetEvent",
+      "v318": "LoadAcceleratorsA",
+      "v226": "MAKEINTRESOURCEA",
+      "v319": "GetMessageA",
+      "v320": "TranslateAcceleratorA",
+      "v321": "TranslateMessage",
+      "v322": "DispatchMessageA"
+    },
+    "addr:0042b7b0": {
+      "v14": "bbs_handle_cr_input"
+    },
+    "addr:0042b940": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:0042bc30": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:0042bc80": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:0042d050": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:0042d310": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:0042d3c0": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "preamble_4": {
+      "v0": "bbs_user_blk_pool",
+      "v2": "mjr_module",
+      "v12": "svc_write_exit_code_map",
+      "v156": "hThread",
+      "v178": "hMapFile",
+      "v179": "pMap",
+      "v180": "dwExitCode",
+      "v181": "lpszStrings",
+      "v182": "OpenFileMappingA",
+      "v183": "FILE_MAP_WRITE",
+      "v56": "elogAPIError",
+      "v184": "MapViewOfFile",
+      "v185": "UnmapViewOfFile",
+      "v186": "GetExitCodeThread",
+      "v187": "STILL_ACTIVE",
+      "v188": "SetEvent",
+      "v158": "SetThreadPriority",
+      "v189": "THREAD_PRIORITY_HIGHEST",
+      "v153": "WaitForSingleObject",
+      "v131": "elogStatus",
+      "v24": "svc_report_status",
+      "v148": "SERVICE_STOPPED",
+      "v119": "wgsgui_init_from_registry",
+      "v262": "szKey",
+      "v263": "hKey",
+      "v264": "dwDisp",
+      "v265": "dwType",
+      "v266": "dwSize",
+      "v267": "dwVal",
+      "v323": "bConsole",
+      "v155": "dwThreadId",
+      "v253": "lstrcpyA",
+      "v270": "lstrcatA",
+      "v271": "RegCreateKeyExA",
+      "v272": "HKEY_LOCAL_MACHINE",
+      "v287": "KEY_ALL_ACCESS",
+      "v274": "ERROR_SUCCESS",
+      "v275": "RegQueryValueExA",
+      "v276": "REG_DWORD",
+      "v289": "RegSetValueExA",
+      "v279": "RegCloseKey",
+      "v324": "AllocConsole",
+      "v325": "SetConsoleCtrlHandler",
+      "v167": "CreateEventA"
+    },
+    "addr:0042d610": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_20": {
+      "v15": "bbs_xrf_max_matches",
+      "v16": "bbs_xrf_match_addrs"
+    },
+    "preamble_8": {
+      "v17": "bbs_chan_logon_time",
+      "v7": "bbs_cycle_logon_modules",
+      "v69": "modstart",
+      "v70": "t0",
+      "v71": "sv_usrnum",
+      "v0": "bbs_user_blk_pool",
+      "v195": "SendMessageA"
+    },
+    "addr:00426480": {
+      "v18": "savexi",
+      "v17": "bbs_chan_logon_time",
+      "v19": "chan_hup_reentry_usr",
+      "v20": "chan_hup_mod_idx",
+      "v21": "bbs_logoff_audit_flag"
+    },
+    "preamble_9": {
+      "v22": "svc_run_as_service",
+      "v23": "wgsgui_is_console_shutdown",
+      "v24": "svc_report_status",
+      "v25": "bbs_shutdown_elapsed_min",
+      "v2": "mjr_module",
+      "v195": "SendMessageA"
+    },
+    "addr:0042bdb0": {
+      "v22": "svc_run_as_service",
+      "v23": "wgsgui_is_console_shutdown",
+      "v24": "svc_report_status"
+    },
+    "addr:0042b820": {
+      "v6": "mbk",
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_25": {
+      "v26": "rmv"
+    },
+    "addr:00424820": {
+      "v27": "prevop"
+    },
+    "addr:00424ba0": {
+      "v29": "rngbuf"
+    },
+    "addr:00424d80": {
+      "v30": "lo",
+      "v31": "hi",
+      "v32": "mid",
+      "v33": "cmp",
+      "v34": "newkyarysiz",
+      "v35": "_rotl16",
+      "v36": "_rotr16"
+    },
+    "addr:00425010": {
+      "v37": "psk2"
+    },
+    "addr:004255d0": {
+      "v29": "rngbuf",
+      "v37": "psk2"
+    },
+    "fn_26": {
+      "v28": "islock"
+    },
+    "preamble": {
+      "v2": "mjr_module",
+      "v25": "bbs_shutdown_elapsed_min",
+      "v19": "chan_hup_reentry_usr",
+      "v1": "chan_idle_chk_secs",
+      "v3": "chan_idle_logoff_secs",
+      "v21": "bbs_logoff_audit_flag",
+      "v4": "bbs_needed4_deps",
+      "v0": "bbs_user_blk_pool",
+      "v13": "svc_status_handle",
+      "v22": "svc_run_as_service",
+      "v20": "chan_hup_mod_idx",
+      "v17": "bbs_chan_logon_time",
+      "v16": "bbs_xrf_match_addrs",
+      "v15": "bbs_xrf_max_matches",
+      "v190": "pad19",
+      "v191": "hWnd",
+      "v192": "wParam",
+      "v193": "lParam"
+    },
+    "fn_36": {
+      "v38": "u0",
+      "v0": "bbs_user_blk_pool",
+      "v39": "u1"
+    },
+    "fn_37": {
+      "v40": "sys_hdlsmp_flag"
+    },
+    "fn_31": {
+      "v41": "sv_eximod",
+      "v42": "sv_valexi",
+      "v2": "mjr_module",
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_35": {
+      "v43": "wgsgui_post_banner_msg",
+      "v23": "wgsgui_is_console_shutdown",
+      "v44": "svc_start_stop_wait_thread",
+      "v11": "wgsgui_shutdown_ui",
+      "v12": "svc_write_exit_code_map"
+    },
+    "fn_42": {
+      "v45": "hInstance",
+      "v46": "hPrevInstance",
+      "v47": "lpCmdLine",
+      "v48": "nCmdShow",
+      "v49": "SERVICE_TABLE_ENTRYA",
+      "v50": "ste",
+      "v51": "mbbs_service_main",
+      "v52": "GetModuleFileNameA",
+      "v53": "elogSetServName",
+      "v54": "elogSetServDispName",
+      "v22": "svc_run_as_service",
+      "v55": "StartServiceCtrlDispatcherA",
+      "v56": "elogAPIError"
+    },
+    "fn_43": {
+      "v57": "buflen"
+    },
+    "addr:00426c40": {
+      "v19": "chan_hup_reentry_usr",
+      "v20": "chan_hup_mod_idx"
+    },
+    "addr:00426dc0": {
+      "v17": "bbs_chan_logon_time"
+    },
+    "addr:00426eb0": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:00426f10": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:00426f60": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:00427120": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:004271f0": {
+      "v58": "ap",
+      "v59": "UINT_PTR",
+      "v60": "a1",
+      "v61": "a3",
+      "v62": "va_start",
+      "v63": "va_arg",
+      "v64": "va_end"
+    },
+    "addr:00427220": {
+      "v58": "ap",
+      "v59": "UINT_PTR",
+      "v60": "a1",
+      "v61": "a3",
+      "v62": "va_start",
+      "v63": "va_arg",
+      "v64": "va_end",
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:004273e0": {
+      "v0": "bbs_user_blk_pool",
+      "v65": "uac",
+      "v38": "u0",
+      "v39": "u1"
+    },
+    "preamble_6": {
+      "v66": "tbl",
+      "v67": "bbs_mcu_sched_tbl",
+      "v25": "bbs_shutdown_elapsed_min",
+      "v0": "bbs_user_blk_pool",
+      "v132": "wgsgui_post_reg_info",
+      "v193": "lParam",
+      "v195": "SendMessageA"
+    },
+    "addr:00427670": {
+      "v15": "bbs_xrf_max_matches",
+      "v16": "bbs_xrf_match_addrs"
+    },
+    "addr:004276a0": {
+      "v68": "longjmp"
+    },
+    "addr:00427700": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:00427a20": {
+      "v2": "mjr_module"
+    },
+    "addr:00427ca0": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "preamble_12": {
+      "v0": "bbs_user_blk_pool",
+      "v72": "rx",
+      "v73": "tx",
+      "v74": "mjr_setup_x25_channel",
+      "v75": "mjr_setup_lan_channel"
+    },
+    "preamble_14": {
+      "v3": "chan_idle_logoff_secs"
+    },
+    "addr:004283d0": {
+      "v76": "mjr_echo_edit_char"
+    },
+    "preamble_16": {
+      "v9": "bbs_switch_user_language",
+      "v77": "lng"
+    },
+    "addr:00428770": {
+      "v1": "chan_idle_chk_secs"
+    },
+    "preamble_17": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:004288a0": {
+      "v78": "ret",
+      "v79": "lwd"
+    },
+    "preamble_18": {
+      "v80": "gt"
+    },
+    "preamble_19": {
+      "v14": "bbs_handle_cr_input",
+      "v78": "ret",
+      "v2": "mjr_module"
+    },
+    "addr:004290c0": {
+      "v14": "bbs_handle_cr_input"
+    },
+    "fn_64": {
+      "v77": "lng",
+      "v81": "yn",
+      "v76": "mjr_echo_edit_char",
+      "v82": "hm",
+      "v83": "ip"
+    },
+    "addr:00429740": {
+      "v78": "ret",
+      "v16": "bbs_xrf_match_addrs",
+      "v15": "bbs_xrf_max_matches"
+    },
+    "fn_65": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:00429b50": {
+      "v22": "svc_run_as_service",
+      "v23": "wgsgui_is_console_shutdown",
+      "v24": "svc_report_status",
+      "v2": "mjr_module"
+    },
+    "addr:00429cb0": {
+      "v2": "mjr_module"
+    },
+    "addr:00429ce0": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "addr:0042db50": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "preamble_5": {
+      "v76": "mjr_echo_edit_char",
+      "v0": "bbs_user_blk_pool",
+      "v126": "svc_stop_and_join_thread",
+      "v156": "hThread",
+      "v180": "dwExitCode",
+      "v186": "GetExitCodeThread",
+      "v187": "STILL_ACTIVE",
+      "v188": "SetEvent",
+      "v158": "SetThreadPriority",
+      "v189": "THREAD_PRIORITY_HIGHEST",
+      "v153": "WaitForSingleObject",
+      "v220": "szBuf",
+      "v326": "GetDateFormatA",
+      "v327": "LOCALE_SYSTEM_DEFAULT",
+      "v252": "lstrlenA",
+      "v328": "GetTimeFormatA",
+      "v270": "lstrcatA",
+      "v195": "SendMessageA"
+    },
+    "addr:0042e110": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_71": {
+      "v90": "PostThreadMessageA",
+      "v91": "WM_CLOSE"
+    },
+    "addr:0042e1a0": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_72": {
+      "v2": "mjr_module",
+      "v14": "bbs_handle_cr_input"
+    },
+    "addr:0042f2e0": {
+      "v92": "bauds"
+    },
+    "addr:0042f450": {
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_74": {
+      "v2": "mjr_module",
+      "v93": "inipag"
+    },
+    "fn_75": {
+      "v94": "msgbase",
+      "v95": "bbs_is_uid_allowed",
+      "v96": "sysagt_check_cs_user",
+      "v97": "sysagt_check_cs_password",
+      "v98": "tok",
+      "v99": "mcuh",
+      "v67": "bbs_mcu_sched_tbl",
+      "v1": "chan_idle_chk_secs",
+      "v3": "chan_idle_logoff_secs",
+      "v21": "bbs_logoff_audit_flag",
+      "v17": "bbs_chan_logon_time",
+      "v100": "sz",
+      "v101": "insdbz",
+      "v102": "actchk_get_licensed_users",
+      "v103": "com",
+      "v104": "s2",
+      "v15": "bbs_xrf_max_matches",
+      "v16": "bbs_xrf_match_addrs",
+      "v4": "bbs_needed4_deps",
+      "v0": "bbs_user_blk_pool",
+      "v105": "chbase",
+      "v106": "err",
+      "v107": "incr",
+      "v108": "q",
+      "v109": "actchk_show_demo_banner",
+      "v110": "prot_init_serial_groups"
+    },
+    "addr:0042b9d0": {
+      "v22": "svc_run_as_service"
+    },
+    "addr:0042be20": {
+      "v72": "rx",
+      "v73": "tx",
+      "v111": "chg",
+      "v0": "bbs_user_blk_pool"
+    },
+    "fn_76": {
+      "v150": "lpParam",
+      "v151": "hEv",
+      "v152": "bRun",
+      "v140": "SERVICE_STATUS",
+      "v141": "ssStatus",
+      "v153": "WaitForSingleObject",
+      "v154": "WAIT_TIMEOUT",
+      "v143": "SERVICE_WIN32_OWN_PROCESS",
+      "v144": "SERVICE_START_PENDING",
+      "v145": "SERVICE_STOP_PENDING",
+      "v149": "SetServiceStatus",
+      "v56": "elogAPIError",
+      "v24": "svc_report_status",
+      "v148": "SERVICE_STOPPED"
+    },
+    "fn_77": {
+      "v160": "dwCtrlCode",
+      "v161": "SERVICE_CONTROL_STOP",
+      "v24": "svc_report_status",
+      "v145": "SERVICE_STOP_PENDING"
+    },
+    "fn_80": {
+      "v191": "hWnd",
+      "v196": "LONG_PTR",
+      "v197": "GetWindowLongA",
+      "v198": "GWL_USERDATA",
+      "v174": "MessageBoxA",
+      "v199": "MB_OKCANCEL",
+      "v200": "MB_ICONEXCLAMATION",
+      "v201": "IDOK"
+    },
+    "fn_81": {
+      "v202": "dwCtrlType",
+      "v203": "CTRL_BREAK_EVENT",
+      "v174": "MessageBoxA",
+      "v175": "MB_OK",
+      "v176": "MB_ICONHAND",
+      "v204": "MB_TASKMODAL",
+      "v205": "MB_SETFOREGROUND",
+      "v206": "CTRL_LOGOFF_EVENT",
+      "v207": "CTRL_CLOSE_EVENT",
+      "v208": "CTRL_C_EVENT",
+      "v209": "CTRL_SHUTDOWN_EVENT"
+    },
+    "fn_82": {
+      "v210": "WNDCLASSA",
+      "v211": "wc",
+      "v212": "HMENU",
+      "v213": "hMenu",
+      "v214": "szSep",
+      "v215": "hStatus",
+      "v216": "HFONT",
+      "v217": "hFont",
+      "v218": "hdc",
+      "v219": "hOldFont",
+      "v220": "szBuf",
+      "v100": "sz",
+      "v221": "parts",
+      "v222": "RECT",
+      "v45": "hInstance",
+      "v223": "LoadCursorA",
+      "v224": "IDC_ARROW",
+      "v225": "LoadIconA",
+      "v226": "MAKEINTRESOURCEA",
+      "v227": "HBRUSH",
+      "v228": "COLOR_WINDOW",
+      "v229": "CS_NOCLOSE",
+      "v230": "RegisterClassA",
+      "v231": "CreateWindowExA",
+      "v232": "WS_OVERLAPPEDWINDOW",
+      "v233": "GetMenu",
+      "v234": "EnableMenuItem",
+      "v235": "MF_BYPOSITION",
+      "v236": "MF_GRAYED",
+      "v237": "DrawMenuBar",
+      "v238": "LocalAlloc",
+      "v239": "LPTR",
+      "v240": "SetWindowLongA",
+      "v198": "GWL_USERDATA",
+      "v196": "LONG_PTR",
+      "v241": "CreateStatusWindowA",
+      "v242": "WS_CHILD",
+      "v243": "WS_VISIBLE",
+      "v244": "GetLocaleInfoA",
+      "v245": "LOCALE_USER_DEFAULT",
+      "v246": "LOCALE_STIME",
+      "v195": "SendMessageA",
+      "v247": "WM_GETFONT",
+      "v248": "GetDC",
+      "v249": "SelectObject",
+      "v250": "wsprintfA",
+      "v251": "GetTextExtentPoint32A",
+      "v252": "lstrlenA",
+      "v253": "lstrcpyA",
+      "v254": "ReleaseDC",
+      "v255": "SB_SETPARTS",
+      "v256": "GetWindowRect",
+      "v257": "CreateDialogParamA",
+      "v258": "DLGPROC",
+      "v259": "ShowWindow",
+      "v260": "SW_SHOW",
+      "v261": "SW_SHOWMINNOACTIVE"
+    },
+    "fn_83": {
+      "v191": "hWnd",
+      "v212": "HMENU",
+      "v213": "hMenu",
+      "v233": "GetMenu",
+      "v234": "EnableMenuItem",
+      "v235": "MF_BYPOSITION",
+      "v236": "MF_GRAYED",
+      "v237": "DrawMenuBar"
+    },
+    "fn_79": {
+      "v262": "szKey",
+      "v263": "hKey",
+      "v264": "dwDisp",
+      "v265": "dwType",
+      "v266": "dwSize",
+      "v267": "dwVal",
+      "v268": "cxScreen",
+      "v269": "cyScreen",
+      "v253": "lstrcpyA",
+      "v270": "lstrcatA",
+      "v271": "RegCreateKeyExA",
+      "v272": "HKEY_LOCAL_MACHINE",
+      "v273": "KEY_QUERY_VALUE",
+      "v274": "ERROR_SUCCESS",
+      "v275": "RegQueryValueExA",
+      "v276": "REG_DWORD",
+      "v277": "LOWORD",
+      "v278": "HIWORD",
+      "v279": "RegCloseKey",
+      "v280": "GetSystemMetrics",
+      "v281": "SM_CXSCREEN",
+      "v282": "SM_CYSCREEN"
+    },
+    "fn_78": {
+      "v191": "hWnd",
+      "v192": "wParam",
+      "v193": "lParam",
+      "v220": "szBuf",
+      "v283": "WM_DESTROY",
+      "v284": "WINDOWPLACEMENT",
+      "v285": "wp",
+      "v262": "szKey",
+      "v263": "hKey",
+      "v264": "dwDisp",
+      "v267": "dwVal",
+      "v286": "GetWindowPlacement",
+      "v253": "lstrcpyA",
+      "v270": "lstrcatA",
+      "v271": "RegCreateKeyExA",
+      "v272": "HKEY_LOCAL_MACHINE",
+      "v287": "KEY_ALL_ACCESS",
+      "v274": "ERROR_SUCCESS",
+      "v288": "MAKELONG",
+      "v289": "RegSetValueExA",
+      "v276": "REG_DWORD",
+      "v279": "RegCloseKey",
+      "v290": "PostQuitMessage",
+      "v291": "DefWindowProcA",
+      "v292": "WM_SIZE",
+      "v277": "LOWORD",
+      "v278": "HIWORD",
+      "v196": "LONG_PTR",
+      "v197": "GetWindowLongA",
+      "v198": "GWL_USERDATA",
+      "v195": "SendMessageA",
+      "v293": "SetWindowPos",
+      "v294": "SWP_NOZORDER",
+      "v295": "SWP_NOMOVE",
+      "v296": "SWP_NOACTIVATE",
+      "v297": "SIZE_MINIMIZED",
+      "v298": "SetWindowTextA",
+      "v299": "SIZE_MAXIMIZED",
+      "v300": "SIZE_RESTORED",
+      "v91": "WM_CLOSE",
+      "v301": "WM_QUERYENDSESSION",
+      "v174": "MessageBoxA",
+      "v175": "MB_OK",
+      "v200": "MB_ICONEXCLAMATION",
+      "v302": "WM_SYSCOLORCHANGE",
+      "v303": "InvalidateRect",
+      "v304": "WM_COMMAND",
+      "v305": "DialogBoxParamA",
+      "v226": "MAKEINTRESOURCEA",
+      "v258": "DLGPROC",
+      "v306": "WinHelpA",
+      "v307": "HELP_FINDER",
+      "v308": "HELP_CONTEXT",
+      "v309": "WM_TIMER",
+      "v250": "wsprintfA",
+      "v310": "SB_SETTEXTA",
+      "v311": "pInfo",
+      "v212": "HMENU",
+      "v213": "hMenu",
+      "v233": "GetMenu",
+      "v234": "EnableMenuItem",
+      "v235": "MF_BYPOSITION",
+      "v312": "MF_ENABLED",
+      "v237": "DrawMenuBar",
+      "v313": "SetTimer",
+      "v314": "DestroyWindow"
+    },
+    "preamble_7": {
+      "v43": "wgsgui_post_banner_msg",
+      "v193": "lParam",
+      "v195": "SendMessageA"
+    },
+    "preamble_10": {
+      "v133": "wgsgui_notify_update",
+      "v195": "SendMessageA"
+    }
+  },
+  "labels": {
+    "fn_73": {
+      "L0": "x25_done"
+    },
+    "preamble_1": {
+      "L1": "next_loop"
+    }
+  }
+}

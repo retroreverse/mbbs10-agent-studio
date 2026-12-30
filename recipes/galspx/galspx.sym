@@ -1,0 +1,249 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "spxcfg",
+    "fn_1": "spxlisten",
+    "fn_2": "spx_syscyc",
+    "fn_3": "spxaccept",
+    "fn_4": "spxinput",
+    "fn_5": "spxmit",
+    "fn_6": "spx_hdlrst",
+    "fn_7": "spxfree",
+    "fn_8": "spxreset",
+    "fn_9": "spxclsall",
+    "fn_10": "closkt",
+    "fn_11": "spxrecv",
+    "fn_12": "spxsend",
+    "fn_13": "nonblk",
+    "fn_14": "spx_finrou",
+    "fn_15": "getIPXAddr",
+    "fn_16": "spxerr",
+    "fn_17": "sapinit",
+    "fn_18": "saphdl",
+    "fn_19": "sapchg",
+    "fn_20": "sapbld",
+    "fn_21": "sapdown",
+    "fn_22": "sapbcast",
+    "fn_23": "sapans",
+    "fn_24": "sapsnd",
+    "fn_25": "wsaerrstg",
+    "fn_26": "spxwininit",
+    "fn_27": "spx_wndproc",
+    "fn_28": "spx_loncdi",
+    "fn_29": "DllEntryPoint"
+  },
+  "globals": {
+    "g_0000": "psock",
+    "g_0001": "nsent",
+    "g_0002": "npkts",
+    "g_0003": "nlast",
+    "g_0004": "spx_hwnd",
+    "g_0005": "spx_hinst",
+    "g_0006": "bst_init",
+    "g_0007": "wsainit",
+    "g_0008": "spxname",
+    "g_0009": "spxsock",
+    "g_000a": "sapsock",
+    "g_000b": "msgmax",
+    "g_000c": "last_sap_tick",
+    "g_000d": "oldlon",
+    "g_000e": "WNDCLASS",
+    "g_000f": "wc",
+    "g_0010": "spxgrps",
+    "g_0011": "nspxgrps",
+    "g_0012": "oldrst",
+    "g_0013": "oldsys",
+    "g_0014": "oldfin",
+    "g_0015": "logerrs",
+    "g_0016": "ipx_net",
+    "g_0017": "ipx_node",
+    "g_0018": "sappkts",
+    "g_0019": "prev_busy"
+  },
+  "structs": {
+    "s0": "spxchan",
+    "s1": "spxgrp",
+    "s2": "sap_entry",
+    "s3": "sap_pkt",
+    "s4": "sockaddr_ipx"
+  },
+  "fields": {
+    "f0": "bst",
+    "f1": "sock",
+    "f2": "lsock",
+    "f3": "busy",
+    "f4": "chans",
+    "f5": "svctype",
+    "f6": "svcname",
+    "f7": "entries",
+    "f8": "sa_family",
+    "f9": "sa_netnum",
+    "f10": "sa_nodenum",
+    "f11": "sa_socket",
+    "f12": "adapternum",
+    "f13": "netnum",
+    "f14": "nodenum",
+    "f15": "lpfnWndProc",
+    "f16": "hInstance",
+    "f17": "lpszClassName"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "grpidx",
+      "v1": "chidx",
+      "v2": "mark_down",
+      "v3": "err",
+      "v4": "hwnd",
+      "v5": "wp"
+    },
+    "preamble_2": {
+      "v6": "chnbase",
+      "v7": "is_spx",
+      "v8": "msgbase"
+    },
+    "preamble_3": {
+      "v9": "SOCKADDR_IPX",
+      "v10": "AF_IPX",
+      "v11": "NSPROTO_SPX",
+      "v12": "WSAAsyncSelect",
+      "v13": "WM_USER",
+      "v14": "FD_ACCEPT",
+      "v15": "FD_CLOSE"
+    },
+    "preamble_4": {
+      "v16": "PeekMessage",
+      "v17": "PM_REMOVE",
+      "v18": "DispatchMessage"
+    },
+    "preamble_5": {
+      "v0": "grpidx",
+      "v9": "SOCKADDR_IPX",
+      "v1": "chidx",
+      "v19": "busymsg",
+      "v12": "WSAAsyncSelect",
+      "v13": "WM_USER",
+      "v20": "FD_READ",
+      "v15": "FD_CLOSE"
+    },
+    "preamble_6": {
+      "v0": "grpidx",
+      "v1": "chidx"
+    },
+    "preamble_11": {
+      "v0": "grpidx"
+    },
+    "preamble_12": {
+      "v0": "grpidx",
+      "v1": "chidx"
+    },
+    "preamble_18": {
+      "v21": "chunk"
+    },
+    "preamble_23": {
+      "v9": "SOCKADDR_IPX",
+      "v22": "IPX_ADDRESS_DATA",
+      "v10": "AF_IPX",
+      "v23": "NSPROTO_IPX",
+      "v24": "IPX_ADDRESS"
+    },
+    "preamble_24": {
+      "v3": "err",
+      "v25": "saved"
+    },
+    "preamble_25": {
+      "v9": "SOCKADDR_IPX",
+      "v10": "AF_IPX",
+      "v23": "NSPROTO_IPX",
+      "v26": "SO_BROADCAST",
+      "v12": "WSAAsyncSelect",
+      "v13": "WM_USER",
+      "v20": "FD_READ",
+      "v14": "FD_ACCEPT",
+      "v15": "FD_CLOSE"
+    },
+    "preamble_26": {
+      "v27": "tick"
+    },
+    "preamble_28": {
+      "v28": "changed"
+    },
+    "preamble_30": {
+      "v2": "mark_down",
+      "v29": "pkt",
+      "v30": "ent"
+    },
+    "preamble_32": {
+      "v9": "SOCKADDR_IPX",
+      "v31": "bcast",
+      "v10": "AF_IPX"
+    },
+    "preamble_33": {
+      "v9": "SOCKADDR_IPX",
+      "v32": "WSAEMSGSIZE"
+    },
+    "preamble_34": {
+      "v33": "nent"
+    },
+    "preamble_35": {
+      "v3": "err",
+      "v34": "WSAEINTR",
+      "v35": "WSAEBADF",
+      "v36": "WSAEACCES",
+      "v37": "WSAEINVAL",
+      "v38": "WSAEMFILE",
+      "v39": "WSAEALREADY",
+      "v40": "WSAENOTSOCK",
+      "v41": "WSAEDESTADDRREQ",
+      "v32": "WSAEMSGSIZE",
+      "v42": "WSAENOPROTOOPT",
+      "v43": "WSAEPROTONOSUPPORT",
+      "v44": "WSAESOCKTNOSUPPORT",
+      "v45": "WSAEOPNOTSUPP",
+      "v46": "WSAEPFNOSUPPORT",
+      "v47": "WSAEAFNOSUPPORT",
+      "v48": "WSAENETDOWN",
+      "v49": "WSAENETRESET",
+      "v50": "WSAECONNABORTED",
+      "v51": "WSAENOBUFS",
+      "v52": "WSAEISCONN",
+      "v53": "WSAESHUTDOWN",
+      "v54": "WSAETOOMANYREFS",
+      "v55": "WSAETIMEDOUT",
+      "v56": "WSAECONNREFUSED",
+      "v57": "WSAELOOP",
+      "v58": "WSAENAMETOOLONG",
+      "v59": "WSAEHOSTDOWN",
+      "v60": "WSAENOTEMPTY",
+      "v61": "WSAEPROCLIM",
+      "v62": "WSAEUSERS",
+      "v63": "WSAEDQUOT",
+      "v64": "WSAESTALE",
+      "v65": "WSAEREMOTE",
+      "v66": "WSASYSNOTREADY",
+      "v67": "WSAVERNOTSUPPORTED",
+      "v68": "WSANOTINITIALISED",
+      "v69": "WSAHOST_NOT_FOUND",
+      "v70": "WSATRY_AGAIN",
+      "v71": "WSANO_RECOVERY",
+      "v72": "WSANO_DATA"
+    },
+    "preamble_36": {
+      "v73": "hinst",
+      "v74": "WSADATA",
+      "v75": "wsadata",
+      "v76": "MAKEWORD"
+    },
+    "preamble_38": {
+      "v77": "GetModuleHandle",
+      "v78": "RegisterClass",
+      "v79": "CreateWindowEx"
+    },
+    "preamble_40": {
+      "v4": "hwnd",
+      "v5": "wp",
+      "v13": "WM_USER",
+      "v80": "DefWindowProc"
+    }
+  },
+  "labels": {}
+}

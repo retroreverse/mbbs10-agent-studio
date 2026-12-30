@@ -1,0 +1,251 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "read_wgserv2_rec",
+    "fn_1": "add_bat_line",
+    "fn_2": "close_bat_file",
+    "fn_3": "append_type_line",
+    "fn_4": "parse_list_tokens",
+    "fn_5": "interp",
+    "fn_6": "bldmda",
+    "fn_7": "dsamdf",
+    "fn_8": "renmod",
+    "fn_9": "resolv",
+    "fn_10": "dupsok",
+    "fn_11": "dwreps",
+    "fn_12": "tagreq",
+    "fn_13": "chk_reqs",
+    "fn_14": "wrtmdfref",
+    "fn_15": "wrtutlref",
+    "fn_16": "process_cs_support",
+    "fn_17": "add_menu_ref",
+    "fn_18": "copy_vir_file",
+    "fn_19": "fndmod",
+    "fn_20": "append_doc_file",
+    "fn_21": "log_welog",
+    "fn_22": "runUtil",
+    "fn_23": "check_df_convert",
+    "fn_24": "ConflictDlgProc",
+    "fn_25": "RequiresDlgProc",
+    "fn_26": "run_wgsint_sequence",
+    "fn_27": "WorkerThread",
+    "fn_28": "MainDlgProc",
+    "fn_29": "WinMain"
+  },
+  "globals": {
+    "g_0000": "cur_wgserv2",
+    "g_0001": "wgserv2_buf",
+    "g_0002": "wgserv2_bufsz",
+    "g_0003": "g_nmods",
+    "g_0004": "g_refstf",
+    "g_0005": "g_btrtfl",
+    "g_0006": "g_nlingo",
+    "g_0007": "g_nmiss",
+    "g_0008": "g_anyUtils",
+    "g_0009": "g_bbsup",
+    "g_000a": "g_bbsdn",
+    "g_000b": "g_cnfup",
+    "g_000c": "g_cnfdn",
+    "g_000d": "g_chantyps",
+    "g_000e": "g_hdwrtyps",
+    "g_000f": "g_mmappid",
+    "g_0010": "err_msg",
+    "g_0011": "infirst",
+    "g_0012": "CDialog",
+    "g_0013": "CStatic",
+    "g_0014": "CProgressCtrl",
+    "g_0015": "wgsmsx",
+    "g_0016": "pDlg",
+    "g_0017": "pSt1",
+    "g_0018": "pSt2",
+    "g_0019": "pProg1",
+    "g_001a": "pProg2",
+    "g_001b": "pFn",
+    "g_001c": "g_hInst",
+    "g_001d": "g_argc",
+    "g_001e": "g_argv",
+    "g_001f": "pCmdLine",
+    "g_0020": "INT_PTR"
+  },
+  "structs": {
+    "s0": "iconew",
+    "s1": "conflict_ctx"
+  },
+  "fields": {
+    "f0": "dwCurrentState",
+    "f1": "cb",
+    "f2": "hProcess",
+    "f3": "hThread"
+  },
+  "locals": {
+    "preamble_2": {
+      "v0": "rlen",
+      "v20": "SC_HANDLE",
+      "v21": "hSCM",
+      "v22": "OpenSCManagerA",
+      "v23": "SC_MANAGER_CONNECT",
+      "v24": "hSvc",
+      "v25": "SERVICE_STATUS",
+      "v26": "ss",
+      "v27": "OpenServiceA",
+      "v28": "SERVICE_QUERY_STATUS",
+      "v29": "QueryServiceStatus",
+      "v30": "SERVICE_RUNNING",
+      "v31": "SERVICE_START_PENDING",
+      "v32": "CloseServiceHandle",
+      "v43": "SetWindowTextA",
+      "v44": "UpdateWindow"
+    },
+    "preamble_3": {
+      "v0": "rlen",
+      "v33": "check_doc",
+      "v34": "ref_fb",
+      "v45": "SendMessageA",
+      "v46": "PBM_SETRANGE",
+      "v47": "MAKELPARAM",
+      "v48": "PBM_SETSTEP"
+    },
+    "preamble_4": {
+      "v0": "rlen",
+      "v1": "arr",
+      "v2": "tok",
+      "v45": "SendMessageA",
+      "v49": "PBM_STEPIT"
+    },
+    "preamble_5": {
+      "v3": "imod",
+      "v4": "t1",
+      "v5": "t2",
+      "v6": "t3",
+      "v50": "STARTUPINFOA",
+      "v51": "si",
+      "v52": "PROCESS_INFORMATION",
+      "v53": "pi",
+      "v54": "exitCode",
+      "v55": "CreateProcessA",
+      "v56": "WaitForSingleObject",
+      "v57": "INFINITE",
+      "v58": "GetExitCodeProcess"
+    },
+    "preamble_6": {
+      "v7": "dot",
+      "v59": "MessageBoxA",
+      "v60": "MB_ICONERROR",
+      "v61": "MB_OK"
+    },
+    "preamble_7": {
+      "v8": "oldnam"
+    },
+    "preamble_8": {
+      "v9": "bak",
+      "v10": "replaced",
+      "v35": "mname",
+      "v62": "hDlg",
+      "v63": "wp",
+      "v64": "ctx",
+      "v65": "WM_INITDIALOG",
+      "v66": "SetDlgItemTextA",
+      "v67": "CheckRadioButton",
+      "v68": "WM_COMMAND",
+      "v69": "LOWORD",
+      "v70": "IDOK",
+      "v71": "IsDlgButtonChecked",
+      "v72": "EndDialog"
+    },
+    "preamble_9": {
+      "v11": "newname",
+      "v36": "ip",
+      "v7": "dot",
+      "v37": "sz",
+      "v64": "ctx",
+      "v73": "DialogBoxParamA",
+      "v74": "MAKEINTRESOURCEA"
+    },
+    "preamble_15": {
+      "v12": "active_cnt",
+      "v90": "hEv",
+      "v91": "OpenEventA",
+      "v92": "SYNCHRONIZE"
+    },
+    "preamble_16": {
+      "v13": "yn_yes",
+      "v14": "yn_no",
+      "v15": "ylen",
+      "v2": "tok"
+    },
+    "preamble_19": {
+      "v16": "in_opt",
+      "v17": "brace"
+    },
+    "preamble_20": {
+      "v18": "CopyFileA"
+    },
+    "preamble_1": {
+      "v19": "nxt",
+      "v41": "welogAdd_t",
+      "v42": "hMod"
+    },
+    "preamble_10": {
+      "v36": "ip",
+      "v38": "any_changed",
+      "v62": "hDlg",
+      "v63": "wp",
+      "v65": "WM_INITDIALOG",
+      "v75": "missing",
+      "v2": "tok",
+      "v76": "SendDlgItemMessageA",
+      "v77": "LB_ADDSTRING",
+      "v68": "WM_COMMAND",
+      "v69": "LOWORD",
+      "v78": "IDCANCEL",
+      "v72": "EndDialog"
+    },
+    "preamble_12": {
+      "v39": "pat",
+      "v40": "dstdir",
+      "v7": "dot",
+      "v79": "stest",
+      "v80": "ShowWindow",
+      "v81": "SW_HIDE"
+    },
+    "preamble_13": {
+      "v7": "dot",
+      "v82": "lpParam",
+      "v83": "dlg_w",
+      "v84": "st_w",
+      "v85": "prog_w",
+      "v86": "PostMessageA",
+      "v87": "WM_CLOSE"
+    },
+    "preamble_11": {
+      "v73": "DialogBoxParamA",
+      "v74": "MAKEINTRESOURCEA"
+    },
+    "preamble_14": {
+      "v62": "hDlg",
+      "v63": "wp",
+      "v65": "WM_INITDIALOG",
+      "v88": "tid",
+      "v89": "GetDlgItem",
+      "v87": "WM_CLOSE",
+      "v72": "EndDialog"
+    },
+    "fn_29": {
+      "v93": "hInstance",
+      "v94": "hPrevInstance",
+      "v95": "lpCmdLine",
+      "v96": "nCmdShow",
+      "v97": "hRunEvent",
+      "v98": "__argc",
+      "v99": "__argv",
+      "v100": "InitCommonControls",
+      "v59": "MessageBoxA",
+      "v60": "MB_ICONERROR",
+      "v61": "MB_OK",
+      "v101": "CreateEventA",
+      "v73": "DialogBoxParamA",
+      "v74": "MAKEINTRESOURCEA"
+    }
+  },
+  "labels": {}
+}

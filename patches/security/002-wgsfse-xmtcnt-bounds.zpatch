@@ -1,0 +1,33 @@
+{
+  "format": "mbbs10-zpatch/1",
+  "name": "002-wgsfse-xmtcnt-bounds",
+  "description": "Bounds-check and chunk oversized transmits in WGSFSE.DLL xmtcnt() to prevent a 4096-byte stack buffer overflow.",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "modules/wgsfse/wgsfse.c",
+      "base_sha256": "7f357cd2f060d73091b15b5f1002b450fb41c8c7850e8542b3622d4bc3e46d72",
+      "eol": "crlf",
+      "hunks": [
+        {
+          "start_line": 2817,
+          "delete_count": 3,
+          "delete_sha256": "b5f37f9fa46a8e09a620408999e9490cff59edbd63608b4635acb2ff4f45f944",
+          "insert": [
+            "  if (len<=0||buf==NULL) {",
+            "    return;",
+            "  }",
+            "  while (len>0) {",
+            "    size_t chunk=((size_t)len>=sizeof(tmp))?(sizeof(tmp)-1):(size_t)len;",
+            "    memcpy(tmp, buf, chunk);",
+            "    tmp[chunk]='\\0';",
+            "    btuxmt(chn, tmp);",
+            "    buf+=chunk;",
+            "    len-=(int)chunk;",
+            "  }"
+          ]
+        }
+      ]
+    }
+  ]
+}

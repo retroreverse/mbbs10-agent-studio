@@ -1,0 +1,271 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "core_fsd_restore_user_term",
+    "fn_1": "core_fsd_is_session_active",
+    "fn_2": "core_fsd_handle_bbs_event",
+    "fn_3": "core_fsd_noop_bbs_handler",
+    "fn_4": "core_fsd_cleanup_user_session",
+    "fn_5": "core_fsd_shutdown_bbs_bufs",
+    "fn_6": "fsd_filter_chan_char",
+    "fn_7": "fsd_find_answer_option",
+    "fn_8": "fsd_select_and_draw_field",
+    "fn_9": "fsd_load_field_answer",
+    "fn_10": "fsd_sync_answer_cursor",
+    "fn_11": "fsd_draw_justified_text",
+    "fn_12": "fsd_clear_answer_buf",
+    "fn_13": "fsd_get_field_name",
+    "fn_14": "fsd_lookup_field_option",
+    "fn_15": "fsd_match_alt_char",
+    "fn_16": "fsd_backspace_char",
+    "fn_17": "fsd_validate_field_char",
+    "fn_18": "fsd_move_to_field",
+    "fn_19": "fsd_find_next_field",
+    "fn_20": "fsd_match_option_token",
+    "fn_21": "fsd_print_field_prefix",
+    "fn_22": "fsd_set_error_msg",
+    "fn_23": "fsd_emit_secret_chars",
+    "fn_24": "fsd_draw_answer_buf",
+    "fn_25": "fsd_advance_mask_cursor",
+    "fn_26": "fsd_emit_mask_prefix",
+    "fn_27": "fsd_emit_blanks",
+    "fn_28": "fsd_resize_field_answer",
+    "fn_29": "fsd_record_field_coords",
+    "fn_30": "fsd_parse_form_template",
+    "fn_31": "fsd_erase_field_display",
+    "fn_32": "fsd_process_output_seq",
+    "fn_33": "fsd_step_field_focus",
+    "fn_34": "fsd_finish_state",
+    "fn_35": "fsd_restore_user_term",
+    "fn_36": "fsd_is_session_active",
+    "fn_37": "fsd_handle_bbs_event",
+    "fn_38": "fsd_noop_bbs_handler",
+    "fn_39": "fsd_cleanup_user_session",
+    "fn_40": "fsd_shutdown_bbs_bufs"
+  },
+  "globals": {
+    "g_0000": "fsd_in_async_cb",
+    "g_0001": "fsd_async_chan",
+    "g_0002": "fsd_prompt_seq",
+    "g_0003": "str_fntlong",
+    "g_0004": "str_missrp",
+    "g_0005": "str_min",
+    "g_0006": "str_max",
+    "g_0007": "str_mch",
+    "g_0008": "str_alt",
+    "g_0009": "str_nsp",
+    "g_000a": "str_sec",
+    "g_000b": "str_ynopt",
+    "g_000c": "str_crlf",
+    "g_000d": "str_2crlf",
+    "g_000e": "str_csi",
+    "g_000f": "str_spbs",
+    "g_0010": "str_right",
+    "g_0011": "str_left",
+    "g_0012": "str_bssp",
+    "g_0013": "mainbuf",
+    "g_0014": "irqbuf",
+    "g_0015": "curtpl",
+    "g_0016": "altcur",
+    "g_0017": "altord",
+    "g_0018": "just_end",
+    "g_0019": "just_beg",
+    "g_001a": "curascn",
+    "g_001b": "bldptr",
+    "g_001c": "nambuf",
+    "g_001d": "tmperr",
+    "g_001e": "fsd_user_table",
+    "g_001f": "fsd_msg_block",
+    "g_0020": "fsd_mod_state"
+  },
+  "structs": {},
+  "fields": {},
+  "locals": {
+    "preamble": {
+      "v0": "genhlp",
+      "v1": "whole",
+      "v2": "fld",
+      "v3": "fallback",
+      "v4": "newstate"
+    },
+    "preamble_2": {
+      "v5": "q"
+    },
+    "preamble_3": {
+      "v6": "gtobuf"
+    },
+    "preamble_5": {
+      "v6": "gtobuf"
+    },
+    "fn_6": {
+      "v0": "genhlp",
+      "v7": "alt",
+      "v8": "saved",
+      "v9": "first_uc",
+      "v10": "hlp",
+      "v11": "matches",
+      "v12": "ord",
+      "v13": "hlp_len",
+      "v14": "max_hlp",
+      "v15": "truncated",
+      "v57": "old_usr",
+      "v58": "old_scb",
+      "v59": "old_ain"
+    },
+    "fn_7": {
+      "v1": "whole",
+      "v16": "ret"
+    },
+    "fn_8": {
+      "v2": "fld",
+      "v6": "gtobuf"
+    },
+    "fn_11": {
+      "v17": "xwid",
+      "v18": "mbp"
+    },
+    "fn_13": {
+      "v5": "q"
+    },
+    "fn_14": {
+      "v1": "whole"
+    },
+    "addr:00411630": {
+      "v19": "nlen",
+      "v20": "vlen"
+    },
+    "addr:00411850": {
+      "v5": "q",
+      "v21": "rem"
+    },
+    "addr:004118b0": {
+      "v8": "saved"
+    },
+    "addr:004119a0": {
+      "v2": "fld"
+    },
+    "addr:00411a70": {
+      "v22": "old_fldptr",
+      "v23": "old_state",
+      "v24": "wiped",
+      "v6": "gtobuf"
+    },
+    "addr:004127c0": {
+      "v2": "fld"
+    },
+    "addr:00412870": {
+      "v5": "q"
+    },
+    "addr:00412a30": {
+      "v25": "oldlen",
+      "v26": "newlen",
+      "v21": "rem",
+      "v5": "q"
+    },
+    "addr:00412b00": {
+      "v27": "errs",
+      "v5": "q",
+      "v28": "xw"
+    },
+    "addr:00412e10": {
+      "v29": "vfy",
+      "v30": "ent",
+      "v31": "state_was_buf",
+      "v32": "fld_changed",
+      "v33": "chg",
+      "v8": "saved",
+      "v34": "lmin",
+      "v35": "lmax",
+      "v36": "lval",
+      "v37": "lim"
+    },
+    "addr:004135a0": {
+      "v22": "old_fldptr",
+      "v6": "gtobuf"
+    },
+    "fn_15": {
+      "v8": "saved"
+    },
+    "fn_18": {
+      "v2": "fld",
+      "v38": "nfld",
+      "v6": "gtobuf"
+    },
+    "fn_19": {
+      "v2": "fld",
+      "v3": "fallback"
+    },
+    "fn_20": {
+      "v1": "whole",
+      "v39": "olen"
+    },
+    "fn_21": {
+      "v40": "tpl",
+      "v8": "saved"
+    },
+    "fn_22": {
+      "v41": "ap",
+      "v42": "va_start",
+      "v43": "va_end"
+    },
+    "addr:00413e90": {
+      "v6": "gtobuf"
+    },
+    "fn_28": {
+      "v26": "newlen",
+      "v25": "oldlen",
+      "v44": "tail",
+      "v33": "chg",
+      "v45": "diff"
+    },
+    "fn_30": {
+      "v46": "ansave",
+      "v47": "seg",
+      "v48": "ystart",
+      "v27": "errs",
+      "v49": "prev_c",
+      "v50": "in_fld"
+    },
+    "addr:00414700": {
+      "v51": "prev_end",
+      "v52": "next_start",
+      "v53": "end_off"
+    },
+    "fn_33": {
+      "v38": "nfld"
+    },
+    "fn_34": {
+      "v4": "newstate"
+    },
+    "fn_37": {
+      "v54": "av"
+    },
+    "addr:00414d40": {
+      "v55": "scb",
+      "v45": "diff",
+      "v56": "mbl"
+    },
+    "addr:004151f0": {
+      "v16": "ret"
+    },
+    "addr:004152b0": {
+      "v60": "old_usrnum",
+      "v27": "errs",
+      "v40": "tpl"
+    },
+    "fn_35": {
+      "v61": "clr",
+      "v62": "rst"
+    }
+  },
+  "labels": {
+    "addr:00412870": {
+      "L0": "next_fld"
+    },
+    "addr:00412e10": {
+      "L0": "next_fld",
+      "L1": "chk_alt",
+      "L2": "accept_ok"
+    }
+  }
+}

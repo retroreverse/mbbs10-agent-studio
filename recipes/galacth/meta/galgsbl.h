@@ -1,0 +1,14 @@
+#ifndef GALGSBL_H
+#define GALGSBL_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+unsigned long hrtval(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

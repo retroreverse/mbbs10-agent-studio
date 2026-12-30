@@ -1,0 +1,471 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "sys_query_vm_basic",
+    "fn_1": "sys_query_vm_region",
+    "fn_2": "aboutos_dump_vm_regions",
+    "fn_3": "wgs_stat_draw_menu",
+    "fn_4": "wgs_stat_load_screen",
+    "fn_5": "wgs_main_occasional",
+    "fn_6": "wgs_main_key_handler",
+    "fn_7": "wgs_main_repaint",
+    "fn_8": "wgs_update_rsptime",
+    "fn_9": "wgs_get_help_filename",
+    "fn_10": "wgs_prompt_msg_input",
+    "fn_11": "wgs_prompt_push_state",
+    "fn_12": "vid_draw_load_graph",
+    "fn_13": "vid_draw_fkey_labels",
+    "fn_14": "wgs_prompt_reset",
+    "fn_15": "wgs_prompt_execute",
+    "fn_16": "wgs_format_rsptime",
+    "fn_17": "aud_scroll_trail",
+    "fn_18": "wgs_prompt_handle_key",
+    "fn_19": "wgs_cycle_measure_rsp",
+    "fn_20": "wgs_users_key_handler",
+    "fn_21": "wgs_users_repaint",
+    "fn_22": "wgs_users_draw_col",
+    "fn_23": "wgs_users_draw_chan",
+    "fn_24": "wgs_stat_key_handler",
+    "fn_25": "wgs_stat_cycle",
+    "fn_26": "wgs_stat_repaint",
+    "fn_27": "wgs_stat_finish",
+    "fn_28": "wgs_stat_occasional",
+    "fn_29": "prep4r",
+    "fn_30": "doansi",
+    "fn_31": "donewl",
+    "fn_32": "dorevl",
+    "fn_33": "ffeed",
+    "fn_34": "outbyt",
+    "fn_35": "outlit",
+    "fn_36": "pinhvp",
+    "fn_37": "ceolut",
+    "fn_38": "rdcurp",
+    "fn_39": "wrcurp",
+    "fn_40": "scrbuf2video",
+    "fn_41": "updatevideo",
+    "fn_42": "hndl_rout"
+  },
+  "globals": {
+    "g_0000": "SIZE_T",
+    "g_0001": "VMREGION",
+    "g_0002": "aud_top_rec",
+    "g_0003": "shosys_attr_normal",
+    "g_0004": "shosys_attr_dim",
+    "g_0005": "shosys_attr_bright",
+    "g_0006": "shosys_attr_accent",
+    "g_0007": "shosys_interval_mins",
+    "g_0008": "shosys_min_ruler",
+    "g_0009": "shosys_graph_rows",
+    "g_000a": "fkey_labels",
+    "g_000b": "shosys_stat_top_idx",
+    "g_000c": "shosys_stat_sel_idx",
+    "g_000d": "shosys_stat_scn_buf",
+    "g_000e": "shosys_stat_menu_y",
+    "g_000f": "shosys_stat_count",
+    "g_0010": "shosys_stat_screens",
+    "g_0011": "shosys_key_handled",
+    "g_0012": "shosys_active_sum",
+    "g_0013": "shosys_load_tick",
+    "g_0014": "shosys_cyc_count",
+    "g_0015": "shosys_cyc_first_ms",
+    "g_0016": "shosys_cyc_last_ms",
+    "g_0017": "shosys_cyc_prev_ms",
+    "g_0018": "shosys_shut_now",
+    "g_0019": "shosys_rsp_ready",
+    "g_001a": "shosys_key_char_buf",
+    "g_001b": "shosys_chan_col",
+    "g_001c": "shosys_chan_row",
+    "g_001d": "shosys_prev_syscyc",
+    "g_001e": "shosys_msg_cursor",
+    "g_001f": "shosys_msg_buf",
+    "g_0020": "shosys_msg_target",
+    "g_0021": "shosys_cur_scan",
+    "g_0022": "shosys_msg_cur_y",
+    "g_0023": "shosys_msg_cur_x",
+    "g_0024": "shosys_cmd_arg_buf",
+    "g_0025": "shosys_need_nl",
+    "g_0026": "shosys_arg_mark",
+    "g_0027": "shosys_key_stack_ptr",
+    "g_0028": "shosys_key_stack",
+    "g_0029": "shosys_prompt_buf",
+    "g_002a": "edsave",
+    "g_002b": "mainscn",
+    "g_002c": "fBeepOn",
+    "g_002d": "canscro",
+    "g_002e": "iscstt",
+    "g_002f": "prtbuf",
+    "g_0030": "hbstk",
+    "g_0031": "hconsole_in",
+    "g_0032": "hconsole_out",
+    "g_0033": "con_default",
+    "g_0034": "row2update",
+    "g_0035": "scrbuffer",
+    "g_0036": "scrbuf_chr",
+    "g_0037": "scrbuf_col",
+    "g_0038": "fVideoEnabled",
+    "g_0039": "TimesInited",
+    "g_003a": "pxoff",
+    "g_003b": "pyoff"
+  },
+  "structs": {
+    "s0": "edit_node"
+  },
+  "fields": {
+    "f0": "allocProtect",
+    "f1": "blocks",
+    "f2": "guardCount",
+    "f3": "isStack",
+    "f4": "AllocationBase",
+    "f5": "RegionSize",
+    "f6": "State",
+    "f7": "AllocationProtect",
+    "f8": "BaseAddress",
+    "f9": "Protect",
+    "f10": "ftLastWriteTime",
+    "f11": "wYear",
+    "f12": "wMonth",
+    "f13": "wDay",
+    "f14": "wHour",
+    "f15": "wMinute",
+    "f16": "wSecond",
+    "f17": "nFileSizeLow",
+    "f18": "dwOSVersionInfoSize",
+    "f19": "dwPlatformId",
+    "f20": "dwMajorVersion",
+    "f21": "dwMinorVersion",
+    "f22": "dwBuildNumber",
+    "f23": "wProcessorArchitecture",
+    "f24": "dwProcessorType",
+    "f25": "dwNumberOfProcessors",
+    "f26": "curinfo",
+    "f27": "ansi",
+    "f28": "dwCursorPosition",
+    "f29": "dwSize",
+    "f30": "wAttributes",
+    "f31": "Top",
+    "f32": "Bottom",
+    "f33": "bVisible"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "PVOID",
+      "v46": "dx",
+      "v47": "dy",
+      "v48": "row",
+      "v49": "clear_cursor",
+      "v50": "delta",
+      "v32": "si",
+      "v87": "COORD",
+      "v88": "CONSOLE_CURSOR_INFO",
+      "v89": "dwCtrlType"
+    },
+    "fn_0": {
+      "v1": "PMEMORY_BASIC_INFORMATION",
+      "v2": "mbi",
+      "v3": "ret",
+      "v4": "VirtualQuery",
+      "v0": "PVOID",
+      "v5": "MEM_FREE",
+      "v6": "PAGE_READONLY"
+    },
+    "fn_1": {
+      "v7": "MEMORY_BASIC_INFORMATION",
+      "v2": "mbi",
+      "v8": "mbi2",
+      "v9": "ring",
+      "v5": "MEM_FREE",
+      "v10": "MEM_PRIVATE",
+      "v11": "MEM_RESERVE",
+      "v12": "PAGE_GUARD",
+      "v13": "PAGE_READWRITE",
+      "v14": "PAGE_NOACCESS"
+    },
+    "preamble_1": {
+      "v15": "GetCurrentDirectoryA",
+      "v0": "PVOID",
+      "v16": "GetProcessHeap",
+      "v17": "modpath",
+      "v18": "GetModuleFileNameA",
+      "v19": "WIN32_FIND_DATAA",
+      "v20": "ffd",
+      "v21": "hFind",
+      "v22": "FindFirstFileA",
+      "v23": "FindClose",
+      "v24": "lstrlenA",
+      "v25": "FILETIME",
+      "v26": "lft",
+      "v27": "FileTimeToLocalFileTime",
+      "v28": "FileTimeToSystemTime",
+      "v90": "CONSOLE_SCREEN_BUFFER_INFO",
+      "v91": "csbi",
+      "v92": "GetConsoleScreenBufferInfo",
+      "v46": "dx"
+    },
+    "addr:0043f340": {
+      "v29": "OSVERSIONINFOA",
+      "v30": "osvi",
+      "v31": "SYSTEM_INFO",
+      "v32": "si",
+      "v33": "cpu",
+      "v34": "GetVersionExA",
+      "v35": "GetSystemInfo",
+      "v36": "VER_PLATFORM_WIN32_NT",
+      "v37": "PROCESSOR_ARCHITECTURE_INTEL",
+      "v38": "PROCESSOR_INTEL_386",
+      "v39": "PROCESSOR_INTEL_486",
+      "v40": "PROCESSOR_INTEL_PENTIUM",
+      "v41": "PROCESSOR_ARCHITECTURE_MIPS",
+      "v42": "PROCESSOR_ARCHITECTURE_ALPHA",
+      "v43": "PROCESSOR_ARCHITECTURE_PPC",
+      "v44": "PROCESSOR_ARCHITECTURE_UNKNOWN",
+      "v45": "LOWORD"
+    },
+    "preamble_4": {
+      "v51": "occ"
+    },
+    "preamble_5": {
+      "v52": "slot",
+      "v53": "avg"
+    },
+    "fn_6": {
+      "v54": "maxrec",
+      "v55": "aud_last_entry_num",
+      "v56": "top"
+    },
+    "preamble_7": {
+      "v57": "diff",
+      "v58": "wgsgui_update_line_count",
+      "v46": "dx",
+      "v32": "si"
+    },
+    "addr:0043c160": {
+      "v59": "sys_get_mem_avail",
+      "v60": "sys_format_bytes",
+      "v61": "sys_get_disk_free"
+    },
+    "addr:0043c410": {
+      "v62": "_kbhit"
+    },
+    "addr:0043c720": {
+      "v63": "was_kilipg",
+      "v64": "saved_usr"
+    },
+    "addr:0043c880": {
+      "v65": "aud_read_entry"
+    },
+    "addr:0043c950": {
+      "v66": "aud_bottom_pos",
+      "v55": "aud_last_entry_num"
+    },
+    "fn_12": {
+      "v67": "rem",
+      "v68": "s0",
+      "v69": "s1",
+      "v70": "s2",
+      "v48": "row"
+    },
+    "fn_13": {
+      "v48": "row"
+    },
+    "addr:0043d040": {
+      "v71": "wgsgui_post_status_text"
+    },
+    "addr:0043d180": {
+      "v71": "wgsgui_post_status_text"
+    },
+    "fn_14": {
+      "v49": "clear_cursor"
+    },
+    "fn_15": {
+      "v72": "kp",
+      "v73": "is_paid"
+    },
+    "fn_16": {
+      "v74": "ms"
+    },
+    "fn_17": {
+      "v50": "delta",
+      "v54": "maxrec",
+      "v55": "aud_last_entry_num",
+      "v75": "newtop"
+    },
+    "addr:0043db90": {
+      "v71": "wgsgui_post_status_text"
+    },
+    "addr:0043dda0": {
+      "v76": "ap",
+      "v77": "chnstr",
+      "v78": "oldrec",
+      "v79": "va_start",
+      "v80": "va_end",
+      "v81": "ENOSPC",
+      "v82": "wgsgui_log_module_event"
+    },
+    "fn_22": {
+      "v83": "cell",
+      "v84": "colbyte",
+      "v85": "chbyte"
+    },
+    "fn_23": {
+      "v83": "cell",
+      "v84": "colbyte",
+      "v85": "chbyte"
+    },
+    "addr:0043b560": {
+      "v86": "prev_space"
+    },
+    "preamble_2": {
+      "v87": "COORD",
+      "v93": "SetConsoleCursorPosition"
+    },
+    "preamble_3": {
+      "v94": "written",
+      "v87": "COORD",
+      "v95": "coord",
+      "v96": "cells",
+      "v97": "WriteConsoleOutputCharacterA",
+      "v98": "WriteConsoleOutputAttribute"
+    },
+    "preamble_6": {
+      "v46": "dx",
+      "v32": "si"
+    },
+    "preamble_8": {
+      "v46": "dx",
+      "v32": "si"
+    },
+    "preamble_9": {
+      "v48": "row",
+      "v99": "q",
+      "v46": "dx",
+      "v32": "si"
+    },
+    "preamble_10": {
+      "v46": "dx",
+      "v32": "si"
+    },
+    "preamble_11": {
+      "v32": "si",
+      "v46": "dx"
+    },
+    "preamble_12": {
+      "v100": "andmsk",
+      "v101": "orbits",
+      "v102": "uc",
+      "v46": "dx",
+      "v103": "saved_dx",
+      "v104": "w_full",
+      "v105": "w_rem",
+      "v48": "row",
+      "v99": "q",
+      "v32": "si",
+      "v56": "top",
+      "v106": "bot"
+    },
+    "preamble_13": {
+      "v107": "MessageBeep",
+      "v46": "dx",
+      "v32": "si"
+    },
+    "preamble_14": {
+      "v89": "dwCtrlType",
+      "v108": "CTRL_C_EVENT",
+      "v109": "CTRL_BREAK_EVENT",
+      "v110": "CTRL_SHUTDOWN_EVENT",
+      "v111": "CTRL_CLOSE_EVENT",
+      "v112": "CTRL_LOGOFF_EVENT",
+      "v113": "MessageBoxA",
+      "v114": "MB_OK",
+      "v115": "MB_ICONERROR",
+      "v116": "MB_TASKMODAL",
+      "v117": "MB_SETFOREGROUND"
+    },
+    "addr:004408f0": {
+      "v90": "CONSOLE_SCREEN_BUFFER_INFO",
+      "v91": "csbi",
+      "v87": "COORD",
+      "v118": "SMALL_RECT",
+      "v119": "sr",
+      "v120": "CreateFileA",
+      "v121": "GENERIC_READ",
+      "v122": "GENERIC_WRITE",
+      "v123": "FILE_SHARE_READ",
+      "v124": "FILE_SHARE_WRITE",
+      "v125": "OPEN_EXISTING",
+      "v126": "FILE_ATTRIBUTE_NORMAL",
+      "v127": "GetConsoleMode",
+      "v128": "ENABLE_ECHO_INPUT",
+      "v129": "ENABLE_PROCESSED_INPUT",
+      "v130": "SetConsoleMode",
+      "v131": "SetConsoleCtrlHandler",
+      "v92": "GetConsoleScreenBufferInfo",
+      "v132": "GetConsoleCursorInfo",
+      "v133": "SetConsoleScreenBufferSize",
+      "v134": "SetConsoleWindowInfo",
+      "v135": "SetConsoleTextAttribute",
+      "v136": "AreFileApisANSI",
+      "v137": "SetFileApisToOEM",
+      "v138": "origin",
+      "v139": "ReadConsoleOutputCharacterA",
+      "v140": "ReadConsoleOutputAttribute"
+    },
+    "addr:0043fbe0": {
+      "v130": "SetConsoleMode",
+      "v131": "SetConsoleCtrlHandler",
+      "v133": "SetConsoleScreenBufferSize",
+      "v141": "SetConsoleCursorInfo",
+      "v135": "SetConsoleTextAttribute",
+      "v142": "SetFileApisToANSI",
+      "v137": "SetFileApisToOEM"
+    },
+    "addr:00441680": {
+      "v94": "written",
+      "v87": "COORD",
+      "v95": "coord",
+      "v96": "cells",
+      "v97": "WriteConsoleOutputCharacterA",
+      "v98": "WriteConsoleOutputAttribute"
+    },
+    "addr:0043fe60": {
+      "v88": "CONSOLE_CURSOR_INFO",
+      "v143": "cci",
+      "v141": "SetConsoleCursorInfo"
+    },
+    "preamble_16": {
+      "v46": "dx",
+      "v32": "si"
+    },
+    "addr:00441310": {
+      "v76": "ap",
+      "v79": "va_start",
+      "v80": "va_end",
+      "v32": "si",
+      "v46": "dx"
+    },
+    "addr:00441140": {
+      "v76": "ap",
+      "v79": "va_start",
+      "v80": "va_end",
+      "v32": "si",
+      "v46": "dx"
+    },
+    "addr:00440730": {
+      "v76": "ap",
+      "v79": "va_start",
+      "v80": "va_end",
+      "v32": "si",
+      "v46": "dx"
+    },
+    "addr:0043fa10": {
+      "v144": "sysinf_check_active_events"
+    }
+  },
+  "labels": {
+    "fn_18": {
+      "L0": "case_6_13_enter"
+    },
+    "addr:0043b560": {
+      "L1": "check_end"
+    }
+  }
+}

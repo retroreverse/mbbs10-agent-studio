@@ -1,0 +1,650 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 c32cbfb0a289c17b83faeea6012d03ca3dbc670aff3fc310eb174604f357030c
+min_engine_version byo-replay>=1.1.0
+unit dfcapi2.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<stdio.h>
+pp:#include%20<stdlib.h> pp:#include%20<stdarg.h> pp:#include%20<string.h> pp:#include%20<conio.h>
+pp:#include%20<direct.h> pp:#include%20"gcomm.h" pp:#include%20"majorbbs.h" pp:#include%20"vidapi.h"
+pp:#include%20"fioapi.h" pp:#include%20"dfaapi.h" pp:#include%20"dntapi.h" pp:#include%20"cvtapi.h"
+pp:#include%20"dfcapi2.h" pp:#include%20"dfcscn.h" g:static abi:DFAFILE g:* glb:0000 g:= abi:NULL
+g:; g:static abi:DFAFILE g:* glb:0001 g:= abi:NULL g:; g:static g:const abi:CHAR g:* abi:Name g:=
+abi:NULL g:; g:static g:const abi:DFCLIST g:* glb:0002 g:= abi:NULL g:; g:static g:const
+abi:DFCPFCONVERT g:* glb:0003 g:= abi:NULL g:; g:static abi:pDFCFILE glb:0004 g:= abi:NULL g:;
+g:static abi:pDFCFILE abi:FileTo g:= abi:NULL g:; g:static abi:DFCFILE g:* g:* glb:0005 g:= abi:NULL
+g:; g:static abi:UINT glb:0006 g:= imm:3:u8:dec g:; g:static abi:GBOOL glb:0007 g:= abi:FALSE g:;
+g:static abi:CHAR glb:0008 g:[ abi:GCMAXPTH g:] g:; g:static abi:INT glb:0009 g:= abi:DFC_END g:;
+g:static abi:GBOOL glb:000a g:= abi:FALSE g:; g:static g:const abi:CHAR g:* glb:000b g:= abi:NULL
+g:; g:static abi:INT glb:000c g:= imm:3:u8:dec g:; g:static abi:INT glb:000d g:= abi:DFC_FORWARD g:;
+g:static abi:GBOOL glb:000e g:= abi:FALSE g:; g:static abi:ULONG glb:000f g:= imm:3:u8:dec g:;
+g:static abi:ULONG glb:0010 g:= imm:3:u8:dec g:; g:static abi:ULONG glb:0011 g:= imm:6b:u8:dec g:;
+g:static abi:GBOOL glb:0012 g:= abi:FALSE g:; g:static abi:GBOOL glb:0013 g:= abi:FALSE g:; g:static
+abi:CHAR glb:0014 g:[ imm:68dc:u16:dec g:] g:; g:static abi:CHAR glb:0015 g:[ abi:GCMAXPTH g:] g:;
+g:static abi:CHAR glb:0016 g:[ abi:GCMAXPTH g:] g:; g:static abi:CHAR glb:0017 g:[ abi:GCMAXPTH g:]
+g:; g:static abi:DFCDATAFIELDS g:* glb:0018 g:= abi:NULL g:; g:static abi:UINT glb:0019 g:=
+imm:3:u8:dec g:; g:static g:struct abi:flddef g:* g:* glb:001a g:= abi:NULL g:; g:static abi:UINT
+glb:001b g:= imm:3:u8:dec g:; abi:GBOOL abi:dfcAskForBackup g:= abi:FALSE g:; g:static abi:INT
+glb:001c g:[ g:] g:= g:{ abi:CVTPACKED g:, imm:3:u8:dec g:} g:; g:static abi:INT glb:001d g:[ g:]
+g:= g:{ abi:CVTFLD_END g:, abi:CVTFLD_CHAR g:, abi:CVTFLD_SHORT g:, abi:CVTFLD_LONG g:,
+abi:CVTFLD_FLOAT g:, abi:CVTFLD_DOUBLE g:, abi:CVTFLD_OPAQUE g:, abi:CVTFLD_STRUCT g:,
+abi:CVTFLD_CHAR g:, abi:CVTFLD_SHORT g:, abi:CVTFLD_LONG g:, abi:CVTFLD_FLOAT g:, abi:CVTFLD_DOUBLE
+g:, abi:CVTFLD_OPAQUE g:, abi:CVTFLD_STRUCT g:} g:; g:static abi:GBOOL fn:0 g:( g:const abi:CHAR g:*
+abi:descrp g:, g:const abi:DFCLIST g:* abi:dfc g:, g:const abi:DFCPFCONVERT g:* abi:pfconv g:,
+g:const abi:CHAR g:* abi:ModuleName g:, abi:INT abi:Key g:, abi:INT abi:Direction g:) g:; g:static
+abi:VOID fn:1 g:( abi:VOID g:) g:; g:static abi:VOID fn:2 g:( abi:VOID g:) g:; g:static abi:VOID
+fn:3 g:( abi:VOID g:) g:; g:static abi:INT fn:4 g:( abi:VOID g:) g:; g:static abi:pDFCFILE fn:5 g:(
+abi:INT abi:Platform g:) g:; g:static abi:pDFCFILE fn:6 g:( abi:INT abi:Platform g:) g:; g:static
+abi:UINT fn:7 g:( abi:VOID g:) g:; g:static abi:CHAR g:* fn:8 g:( g:const abi:CHAR g:* abi:file g:,
+abi:GBOOL v:0 g:) g:; g:static abi:CHAR g:* fn:9 g:( g:const abi:CHAR g:* abi:file g:) g:; g:static
+abi:CHAR g:* fn:10 g:( g:const abi:CHAR g:* abi:file g:) g:; g:static abi:VOID fn:11 g:(
+abi:pDFCFILE glb:001e g:, abi:pDFCFILE abi:ft g:) g:; g:static abi:VOID fn:12 g:( g:const
+abi:DFCFILE g:* glb:001e g:, g:const abi:DFCFILE g:* abi:ft g:) g:; g:static abi:VOID fn:13 g:(
+abi:VOID g:) g:; g:static abi:VOID fn:14 g:( abi:pDFCFILEINFO v:1 g:) g:; g:static abi:VOID fn:15
+g:( abi:pDFCFILE glb:001e g:, abi:pDFCFILEINFO v:1 g:, abi:INT abi:Platform g:) g:; g:static
+abi:VOID fn:16 g:( abi:VOID g:) g:; g:static abi:VOID fn:17 g:( abi:UINT abi:idx g:, abi:UINT g:*
+abi:count g:) g:; g:static abi:INT fn:18 g:( abi:UINT g:* abi:len g:, g:const abi:DFCDATAFIELDS g:*
+abi:fields g:, abi:INT v:2 g:, abi:UINT g:* glb:001f g:, abi:GBOOL v:3 g:) g:; g:static abi:VOID
+fn:19 g:( abi:VOID g:) g:; g:static abi:INT fn:20 g:( abi:UINT g:* abi:len g:, g:const
+abi:DFCDATAFIELDS g:* abi:field g:, abi:INT v:2 g:, abi:UINT g:* glb:001f g:, abi:GBOOL v:4 g:,
+abi:UINT v:5 g:) g:; g:static abi:UINT fn:21 g:( g:const abi:DFCDATAFIELDS g:* abi:fields g:) g:;
+g:static abi:VOID fn:22 g:( abi:UINT g:* abi:offset g:, abi:UINT v:6 g:) g:; g:static
+abi:DFCFUNCTION fn:23 g:( abi:pDFCFILEINFO v:7 g:, abi:pDFCFILEINFO v:8 g:) g:; g:static
+abi:DFCFUNCTION fn:24 g:( abi:pDFCFILEINFO v:7 g:, abi:pDFCFILEINFO v:8 g:, abi:pDFCFUNCTION v:9 g:)
+g:; g:static abi:VOID fn:25 g:( abi:VOID g:) g:; g:static abi:VOID fn:26 g:( abi:VOID g:) g:;
+g:static abi:VOID fn:27 g:( abi:VOID g:) g:; g:static abi:INT fn:28 g:( abi:CHAR abi:ch g:, abi:CHAR
+g:* abi:buf g:) g:; g:static abi:VOID fn:29 g:( abi:VOID g:) g:; g:static abi:GBOOL fn:30 g:(
+abi:VOID g:) g:; g:static abi:GBOOL fn:31 g:( abi:VOID g:* abi:data g:) g:; g:static abi:GBOOL fn:32
+g:( abi:VOID g:* abi:data g:) g:; g:static abi:GBOOL fn:33 g:( g:const abi:CHAR g:* abi:name g:) g:;
+g:static abi:GBOOL fn:34 g:( abi:UINT abi:Type g:) g:;
+endpreamble
+preamble
+abi:GBOOL abi:dfcRegisterGDB g:( g:const abi:CHAR g:* abi:descrp g:, g:const abi:DFCLIST g:* abi:dfc
+g:, g:const abi:DFCPFCONVERT g:* abi:pfconv g:, g:const abi:CHAR g:* abi:ModuleName g:) g:{ g:return
+fn:0 g:( abi:descrp g:, abi:dfc g:, abi:pfconv g:, abi:ModuleName g:, imm:3d:u8:dec g:,
+abi:DFC_FORWARD g:) g:; g:}
+endpreamble
+preamble
+abi:GBOOL abi:dfcRegister g:( g:const abi:CHAR g:* abi:descrp g:, g:const abi:DFCLIST g:* abi:dfc
+g:, g:const abi:DFCPFCONVERT g:* abi:pfconv g:, abi:INT abi:Key g:, abi:INT abi:Direction g:) g:{
+g:return fn:0 g:( abi:descrp g:, abi:dfc g:, abi:pfconv g:, abi:NULL g:, abi:Key g:, abi:Direction
+g:) g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:0 g:( g:const abi:CHAR g:* abi:descrp g:, g:const abi:DFCLIST g:* abi:dfc g:,
+g:const abi:DFCPFCONVERT g:* abi:pfconv g:, g:const abi:CHAR g:* abi:ModuleName g:, abi:INT abi:Key
+g:, abi:INT abi:Direction g:) g:{ abi:initvid g:( g:) g:; g:if g:( glb:000e g:== abi:TRUE g:) g:{
+abi:catastro g:( str:fa46 g:) g:; g:} glb:0007 g:= abi:FALSE g:; glb:000e g:= abi:TRUE g:; glb:000a
+g:= g:( abi:ModuleName g:!= abi:NULL g:) g:; abi:dfcAskBackup g:( g:) g:; glb:000b g:=
+abi:ModuleName g:; abi:Name g:= abi:descrp g:; glb:0002 g:= abi:dfc g:; glb:0003 g:= abi:pfconv g:;
+glb:000c g:= abi:Key g:; glb:000d g:= abi:Direction g:; glb:0006 g:= imm:3:u8:dec g:; glb:0005 g:=
+abi:NULL g:; fn:1 g:( g:) g:; glb:000e g:= abi:FALSE g:; abi:clsvid g:( g:) g:; g:return glb:0007
+g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:26 g:( abi:VOID g:) g:{ abi:mem2scn g:( glb:0014 g:, imm:3:u8:dec g:,
+imm:68dc:u16:dec g:) g:; abi:cursiz g:( imm:3d:u8:dec g:) g:; g:if g:( glb:0001 g:!= abi:NULL g:)
+g:{ abi:dfaClose g:( glb:0001 g:) g:; glb:0001 g:= abi:NULL g:; g:} g:if g:( glb:0000 g:!= abi:NULL
+g:) g:{ abi:dfaClose g:( glb:0000 g:) g:; glb:0000 g:= abi:NULL g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:25 g:( abi:VOID g:) g:{ abi:scn2mem g:( glb:0014 g:, imm:3:u8:dec g:,
+imm:68dc:u16:dec g:) g:; abi:cursiz g:( imm:3:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:1 g:( abi:VOID g:) g:{ g:struct abi:ffblk abi:fb g:; g:if g:( g:( glb:0009 g:=
+fn:4 g:( g:) g:) g:== abi:DFC_END g:|| g:( glb:0004 g:= fn:5 g:( glb:0009 g:) g:) g:== abi:NULL g:)
+g:{ abi:dfcError g:( str:fa75 g:) g:; g:return g:; g:} abi:FileTo g:= fn:6 g:( glb:0009 g:) g:; g:if
+g:( abi:FileTo g:== abi:NULL g:) g:{ g:return g:; g:} g:if g:( g:! abi:fndfile g:( g:& abi:fb g:,
+fn:10 g:( abi:FileTo g:-> abi:Name g:) g:, imm:3:u8:dec g:) g:) g:{ g:return g:; g:} fn:7 g:( g:)
+g:; g:if g:( glb:0006 g:== imm:3:u8:dec g:) g:{ g:return g:; g:} g:if g:( g:! glb:000a g:&& glb:0006
+g:> imm:3:u8:dec g:) g:{ abi:dfcDisplayBackup g:( g:) g:; g:} g:if g:( glb:0006 g:!= imm:3d:u8:dec
+g:) g:{ fn:3 g:( g:) g:; g:} fn:11 g:( glb:0005 g:[ imm:3:u8:dec g:] g:, abi:FileTo g:) g:; fn:2 g:(
+g:) g:; glb:0007 g:= abi:TRUE g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:2 g:( abi:VOID g:) g:{ abi:CHAR v:10 g:[ abi:GCMAXPTH g:] g:; g:struct
+abi:ffblk abi:found g:; abi:UINT abi:i g:; abi:dfcDisplayShutdown g:( g:) g:; g:if g:( fn:30 g:( g:)
+g:) g:{ abi:_mkdir g:( glb:0008 g:) g:; g:} g:if g:( g:! glb:000a g:) g:{ g:for g:( abi:i g:=
+imm:3:u8:dec g:; abi:i g:< glb:0006 g:; abi:i g:++ g:) g:{ g:if g:( g:! abi:sameas g:( glb:0005 g:[
+abi:i g:] g:-> abi:Name g:, abi:FileTo g:-> abi:Name g:) g:) g:{ g:if g:( fn:30 g:( g:) g:) g:{
+abi:memset g:( v:10 g:, imm:3:u8:dec g:, g:sizeof g:( v:10 g:) g:) g:; abi:stlcpy g:( v:10 g:,
+glb:0008 g:, g:sizeof g:( v:10 g:) g:) g:; abi:stlcat g:( v:10 g:, str:e1b7 g:, g:sizeof g:( v:10
+g:) g:) g:; abi:stlcat g:( v:10 g:, glb:0005 g:[ abi:i g:] g:-> abi:Name g:, g:sizeof g:( v:10 g:)
+g:) g:; abi:stlcat g:( v:10 g:, str:faa1 g:, g:sizeof g:( v:10 g:) g:) g:; abi:memset g:( g:&
+abi:found g:, imm:3:u8:dec g:, g:sizeof g:( abi:found g:) g:) g:; g:if g:( abi:fndfile g:( g:&
+abi:found g:, fn:10 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name g:) g:, imm:3:u8:dec g:) g:) g:{
+abi:copyfile g:( fn:10 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name g:) g:, v:10 g:) g:; g:} g:} g:else
+g:{ abi:_unlink g:( fn:10 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name g:) g:) g:; g:} abi:memset g:(
+v:10 g:, imm:3:u8:dec g:, g:sizeof g:( v:10 g:) g:) g:; abi:stlcpy g:( v:10 g:, glb:0008 g:,
+g:sizeof g:( v:10 g:) g:) g:; abi:stlcat g:( v:10 g:, str:e1b7 g:, g:sizeof g:( v:10 g:) g:) g:;
+abi:stlcat g:( v:10 g:, glb:0005 g:[ abi:i g:] g:-> abi:Name g:, g:sizeof g:( v:10 g:) g:) g:;
+abi:stlcat g:( v:10 g:, str:faa6 g:, g:sizeof g:( v:10 g:) g:) g:; g:if g:( fn:30 g:( g:) g:) g:{
+abi:memset g:( g:& abi:found g:, imm:3:u8:dec g:, g:sizeof g:( abi:found g:) g:) g:; g:if g:(
+abi:fndfile g:( g:& abi:found g:, fn:8 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name g:, abi:FALSE g:)
+g:, imm:3:u8:dec g:) g:&& g:! abi:movefile g:( fn:8 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name g:,
+abi:FALSE g:) g:, v:10 g:) g:) g:{ abi:dfcError g:( str:faab g:, fn:8 g:( glb:0005 g:[ abi:i g:]
+g:-> abi:Name g:, abi:FALSE g:) g:, str:fac6 g:) g:; g:} g:} g:else g:{ abi:_unlink g:( fn:8 g:(
+glb:0005 g:[ abi:i g:] g:-> abi:Name g:, abi:FALSE g:) g:) g:; g:} g:} g:} abi:memset g:( g:&
+abi:found g:, imm:3:u8:dec g:, g:sizeof g:( abi:found g:) g:) g:; g:if g:( abi:fndfile g:( g:&
+abi:found g:, fn:8 g:( abi:DFC_TEMPFILE g:, abi:FALSE g:) g:, imm:3:u8:dec g:) g:&& g:! abi:movefile
+g:( fn:8 g:( abi:DFC_TEMPFILE g:, abi:FALSE g:) g:, fn:8 g:( abi:FileTo g:-> abi:Name g:, abi:FALSE
+g:) g:) g:) g:{ abi:dfcError g:( str:fad8 g:, fn:8 g:( abi:FileTo g:-> abi:Name g:, abi:FALSE g:)
+g:) g:; g:} g:} abi:dfcDisplayShutdown g:( g:) g:; g:if g:( glb:0006 g:> imm:3:u8:dec g:) g:{
+abi:free g:( glb:0005 g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:3 g:( abi:VOID g:) g:{ g:struct abi:ffblk abi:fb g:; abi:UINT v:11 g:=
+imm:3:u8:dec g:; abi:UINT v:12 g:= imm:3:u8:dec g:; abi:UINT abi:i g:; abi:DFCFILE g:* abi:tmp g:;
+g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0006 g:; abi:i g:++ g:) g:{ g:if g:( g:!
+abi:fndfile g:( g:& abi:fb g:, fn:8 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name g:, abi:TRUE g:) g:,
+imm:3:u8:dec g:) g:) g:{ abi:dfcError g:( str:fb01 g:, fn:8 g:( glb:0005 g:[ abi:i g:] g:-> abi:Name
+g:, abi:TRUE g:) g:) g:; g:} g:if g:( v:11 g:< g:( abi:UINT g:) abi:fb g:. abi:ff_fdate g:) g:{ v:12
+g:= abi:i g:; v:11 g:= g:( abi:UINT g:) abi:fb g:. abi:ff_fdate g:; g:} g:} g:if g:( v:12 g:!=
+imm:3:u8:dec g:) g:{ abi:tmp g:= glb:0005 g:[ imm:3:u8:dec g:] g:; glb:0005 g:[ imm:3:u8:dec g:] g:=
+glb:0005 g:[ v:12 g:] g:; glb:0005 g:[ v:12 g:] g:= abi:tmp g:; g:} g:}
+endpreamble
+preamble
+g:static abi:INT fn:4 g:( abi:VOID g:) g:{ g:return abi:DFC_WNT g:; g:}
+endpreamble
+preamble
+g:static abi:pDFCFILE fn:5 g:( abi:INT abi:Platform g:) g:{ g:const abi:DFCLIST g:* abi:p g:=
+glb:0002 g:; g:while g:( abi:p g:-> abi:Platform g:!= abi:DFC_END g:) g:{ g:if g:( abi:p g:->
+abi:Platform g:== abi:Platform g:) g:{ g:return abi:p g:-> abi:file g:; g:} abi:p g:++ g:; g:}
+g:return abi:NULL g:; g:}
+endpreamble
+preamble
+g:static abi:pDFCFILE fn:6 g:( abi:INT abi:Platform g:) g:{ abi:pDFCFILE abi:p g:= fn:5 g:(
+abi:Platform g:) g:; g:while g:( abi:strlen g:( abi:p g:-> abi:Name g:) g:!= imm:3:u8:dec g:) g:{
+abi:p g:++ g:; g:} g:if g:( abi:p g:!= glb:0004 g:) g:{ g:return g:-- abi:p g:; g:} g:return
+abi:NULL g:; g:}
+endpreamble
+preamble
+g:static abi:UINT fn:7 g:( abi:VOID g:) g:{ g:struct abi:ffblk abi:fb g:; abi:CHAR abi:fname g:[
+abi:GCMAXPTH g:] g:; g:const abi:DFCLIST g:* v:13 g:; abi:pDFCFILE abi:f g:; glb:0006 g:=
+imm:3:u8:dec g:; glb:0005 g:= abi:NULL g:; g:for g:( v:13 g:= glb:0002 g:; v:13 g:-> abi:Platform
+g:!= abi:DFC_END g:; v:13 g:++ g:) g:{ g:for g:( abi:f g:= v:13 g:-> abi:file g:; abi:strlen g:(
+abi:f g:-> abi:Name g:) g:!= imm:3:u8:dec g:; abi:f g:++ g:) g:{ g:if g:( abi:f g:== abi:FileTo g:)
+g:{ g:continue g:; g:} abi:strcpy g:( abi:fname g:, fn:8 g:( abi:f g:-> abi:Name g:, abi:TRUE g:)
+g:) g:; g:if g:( abi:fndfile g:( g:& abi:fb g:, abi:fname g:, imm:3:u8:dec g:) g:&&
+abi:dfcFilePlatform g:( abi:fname g:) g:== v:13 g:-> abi:Platform g:) g:{ g:if g:( g:! glb:000a g:||
+fn:33 g:( glb:000b g:) g:) g:{ glb:0005 g:= g:( abi:DFCFILE g:* g:* g:) abi:alcrsz g:( glb:0005 g:,
+glb:0006 g:* g:sizeof g:( abi:DFCFILE g:* g:) g:, g:( glb:0006 g:+ imm:3d:u8:dec g:) g:* g:sizeof
+g:( abi:DFCFILE g:* g:) g:) g:; glb:0005 g:[ glb:0006 g:] g:= abi:f g:; glb:0006 g:++ g:; g:} g:}
+g:} g:} g:return glb:0006 g:; g:}
+endpreamble
+preamble
+abi:INT abi:dfcFilePlatform g:( g:const abi:CHAR g:* abi:file g:) g:{ abi:DFAFILE g:* abi:h g:;
+abi:UINT v:14 g:; abi:h g:= abi:dfaOpen g:( abi:file g:, imm:128:u16:hex g:, abi:NULL g:) g:;
+abi:dfaStat g:( imm:128:u16:hex g:) g:; v:14 g:= g:( abi:UCHAR g:) abi:h g:-> abi:data g:[
+imm:106:u8:dec g:] g:; abi:dfaClose g:( abi:h g:) g:; g:if g:( v:14 g:== imm:18:u8:hex g:) g:{
+g:return abi:DFC_DOS g:; g:} g:return v:14 g:== imm:21f:u8:hex g:? abi:DFC_WNT g:: abi:DFC_END g:;
+g:}
+endpreamble
+preamble
+g:static abi:CHAR g:* fn:8 g:( g:const abi:CHAR g:* abi:file g:, abi:GBOOL v:0 g:) g:{ abi:memset
+g:( glb:0015 g:, imm:3:u8:dec g:, g:sizeof g:( glb:0015 g:) g:) g:; abi:stlcpy g:( glb:0015 g:,
+abi:file g:, g:sizeof g:( glb:0015 g:) g:) g:; g:if g:( v:0 g:&& glb:000a g:) g:{ abi:stlcat g:(
+glb:0015 g:, str:fb17 g:, g:sizeof g:( glb:0015 g:) g:) g:; g:} g:else g:{ abi:stlcat g:( glb:0015
+g:, str:faa6 g:, g:sizeof g:( glb:0015 g:) g:) g:; g:} g:return glb:0015 g:; g:}
+endpreamble
+preamble
+g:static abi:CHAR g:* fn:9 g:( g:const abi:CHAR g:* abi:file g:) g:{ abi:memset g:( glb:0016 g:,
+imm:3:u8:dec g:, g:sizeof g:( glb:0016 g:) g:) g:; abi:stlcpy g:( glb:0016 g:, str:fb1c g:, g:sizeof
+g:( glb:0016 g:) g:) g:; abi:stlcat g:( glb:0016 g:, str:e1b7 g:, g:sizeof g:( glb:0016 g:) g:) g:;
+abi:stlcat g:( glb:0016 g:, abi:file g:, g:sizeof g:( glb:0016 g:) g:) g:; g:return glb:0016 g:; g:}
+endpreamble
+preamble
+g:static abi:CHAR g:* fn:10 g:( g:const abi:CHAR g:* abi:file g:) g:{ abi:memset g:( glb:0017 g:,
+imm:3:u8:dec g:, g:sizeof g:( glb:0017 g:) g:) g:; abi:stlcpy g:( glb:0017 g:, str:fb25 g:, g:sizeof
+g:( glb:0017 g:) g:) g:; abi:stlcat g:( glb:0017 g:, str:e1b7 g:, g:sizeof g:( glb:0017 g:) g:) g:;
+abi:stlcat g:( glb:0017 g:, abi:file g:, g:sizeof g:( glb:0017 g:) g:) g:; abi:stlcat g:( glb:0017
+g:, str:faa1 g:, g:sizeof g:( glb:0017 g:) g:) g:; g:return glb:0017 g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:11 g:( abi:pDFCFILE glb:001e g:, abi:pDFCFILE abi:ft g:) g:{ abi:DFCFILEINFO
+v:15 g:; abi:DFCFILEINFO v:16 g:; abi:DFCFILEINFO v:17 g:; abi:DFCFILEINFO v:18 g:; abi:INT v:19 g:;
+abi:INT v:20 g:; abi:GBOOL v:21 g:= abi:FALSE g:; g:struct abi:ffblk abi:fb g:; abi:pDFCFILE v:22
+g:; abi:VOID g:* v:23 g:; abi:CHAR g:* v:24 g:[ imm:3d:u8:dec g:] g:; g:( abi:VOID g:) v:24 g:; v:20
+g:= abi:dfcFilePlatform g:( fn:10 g:( abi:ft g:-> abi:Name g:) g:) g:; v:19 g:= abi:dfcFilePlatform
+g:( fn:8 g:( glb:001e g:-> abi:Name g:, abi:TRUE g:) g:) g:; g:if g:( v:19 g:!= v:20 g:) g:{ v:21
+g:= abi:TRUE g:; g:if g:( v:20 g:== abi:DFC_DOS g:&& v:19 g:== abi:DFC_WNT g:) g:{ abi:dfcError g:(
+strn:fb2e:63 g:, glb:001e g:-> abi:Name g:, abi:ft g:-> abi:Name g:) g:; g:return g:; g:} g:} fn:15
+g:( glb:001e g:, g:& v:15 g:, v:19 g:) g:; fn:15 g:( abi:ft g:, g:& v:16 g:, v:20 g:) g:; g:if g:(
+glb:000a g:) g:{ g:if g:( g:! abi:fndfile g:( g:& abi:fb g:, fn:8 g:( abi:ft g:-> abi:Name g:,
+abi:FALSE g:) g:, imm:3:u8:dec g:) g:) g:{ g:if g:( g:! abi:copyfile g:( fn:10 g:( abi:ft g:->
+abi:Name g:) g:, fn:8 g:( abi:ft g:-> abi:Name g:, abi:FALSE g:) g:) g:) g:{ abi:dfcError g:(
+str:fb75 g:, fn:10 g:( abi:ft g:-> abi:Name g:) g:) g:; g:return g:; g:} g:} g:} g:else g:{ g:if g:(
+g:! abi:copyfile g:( fn:10 g:( abi:ft g:-> abi:Name g:) g:, fn:8 g:( abi:DFC_TEMPFILE g:, abi:FALSE
+g:) g:) g:) g:{ abi:dfcError g:( str:fb75 g:, fn:10 g:( abi:ft g:-> abi:Name g:) g:) g:; g:return
+g:; g:} g:} glb:0000 g:= abi:dfaOpen g:( fn:8 g:( glb:001e g:-> abi:Name g:, abi:TRUE g:) g:,
+glb:000a g:? imm:164:u16:hex g:: g:( abi:USHORT g:) v:16 g:. abi:DataLength g:, abi:NULL g:) g:;
+glb:000f g:= abi:dfaCountRec g:( g:) g:; glb:0010 g:= imm:3:u8:dec g:; glb:0011 g:= imm:6b:u8:dec
+g:; glb:0001 g:= abi:dfaOpen g:( glb:000a g:? fn:8 g:( abi:ft g:-> abi:Name g:, abi:FALSE g:) g::
+abi:DFC_TEMPFILE g:, g:( abi:USHORT g:) v:16 g:. abi:DataLength g:, abi:NULL g:) g:; fn:12 g:(
+glb:001e g:, abi:ft g:) g:; g:if g:( g:! glb:000a g:) g:{ g:while g:( abi:dfaStepLO g:( v:16 g:.
+abi:Data g:) g:) g:{ abi:dfaDelete g:( g:) g:; g:} g:} abi:memset g:( g:& v:17 g:, imm:3:u8:dec g:,
+g:sizeof g:( abi:DFCFILEINFO g:) g:) g:; abi:memset g:( g:& v:18 g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:DFCFILEINFO g:) g:) g:; abi:dfaSetBlk g:( glb:0000 g:) g:; g:if g:( fn:31 g:( v:15 g:. abi:Data
+g:) g:) g:{ g:do g:{ fn:14 g:( g:& v:17 g:) g:; fn:14 g:( g:& v:18 g:) g:; fn:15 g:( glb:001e g:,
+g:& v:17 g:, v:19 g:) g:; abi:memcpy g:( v:17 g:. abi:Data g:, v:15 g:. abi:Data g:, v:15 g:.
+abi:DataLength g:) g:; v:17 g:. abi:DataLength g:= g:( abi:size_t g:) abi:dfaRecLen g:( g:) g:; v:22
+g:= glb:001e g:+ imm:3d:u8:dec g:; g:while g:( abi:strlen g:( v:22 g:-> abi:Name g:) g:>
+imm:3:u8:dec g:) g:{ fn:15 g:( v:22 g:, g:& v:18 g:, v:19 g:) g:; v:23 g:= fn:24 g:( g:& v:17 g:,
+g:& v:18 g:, v:22 g:-> abi:cnvfunc g:) g:; g:if g:( v:23 g:== abi:NULL g:) g:{ v:23 g:= v:17 g:.
+abi:Data g:; g:} g:if g:( v:23 g:!= v:17 g:. abi:Data g:) g:{ abi:memcpy g:( v:17 g:. abi:Data g:,
+v:23 g:, v:17 g:. abi:DataLength g:) g:; g:} fn:14 g:( g:& v:17 g:) g:; abi:memcpy g:( g:& v:17 g:,
+g:& v:18 g:, g:sizeof g:( abi:DFCFILEINFO g:) g:) g:; abi:memset g:( g:& v:18 g:, imm:3:u8:dec g:,
+g:sizeof g:( abi:DFCFILEINFO g:) g:) g:; v:22 g:++ g:; g:} g:if g:( v:21 g:) g:{ v:18 g:= v:16 g:;
+v:23 g:= fn:23 g:( g:& v:17 g:, g:& v:18 g:) g:; g:} g:else g:{ v:23 g:= v:17 g:. abi:Data g:; g:}
+abi:dfaSetBlk g:( glb:0001 g:) g:; g:if g:( glb:000a g:&& v:23 g:!= abi:NULL g:&& abi:dfaQueryEQ g:(
+v:23 g:, imm:3:u8:dec g:) g:) g:{ v:23 g:= abi:NULL g:; g:} g:if g:( v:23 g:!= abi:NULL g:) g:{
+abi:dfaInsertV g:( v:23 g:, g:( abi:USHORT g:) v:16 g:. abi:DataLength g:) g:; g:} g:if g:( v:21 g:)
+g:{ v:16 g:= v:18 g:; abi:memset g:( g:& v:18 g:, imm:3:u8:dec g:, g:sizeof g:( abi:DFCFILEINFO g:)
+g:) g:; g:} glb:0010 g:++ g:; fn:13 g:( g:) g:; g:if g:( v:25 g:( g:) g:&& v:26 g:( g:) g:==
+imm:e91:u8:dec g:) g:{ abi:dfcError g:( str:fb87 g:) g:; g:} abi:dfaSetBlk g:( glb:0000 g:) g:; g:if
+g:( glb:000a g:) g:{ abi:dfaDelete g:( g:) g:; g:} g:} g:while g:( fn:32 g:( v:15 g:. abi:Data g:)
+g:) g:; g:} abi:dfaClose g:( glb:0001 g:) g:; abi:dfaClose g:( glb:0000 g:) g:; glb:0001 g:=
+abi:NULL g:; glb:0000 g:= abi:NULL g:; fn:14 g:( g:& v:17 g:) g:; fn:14 g:( g:& v:18 g:) g:; fn:14
+g:( g:& v:15 g:) g:; fn:14 g:( g:& v:16 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:12 g:( g:const abi:DFCFILE g:* glb:001e g:, g:const abi:DFCFILE g:* abi:ft g:)
+g:{ abi:dfcDisplayInfo g:( abi:Name g:, glb:001e g:-> abi:Name g:, abi:ft g:-> abi:Name g:, glb:000f
+g:) g:; fn:13 g:( g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:13 g:( abi:VOID g:) g:{ abi:dfcDisplayStats g:( glb:000f g:, glb:0010 g:) g:;
+g:}
+endpreamble
+preamble
+g:static abi:VOID fn:14 g:( abi:pDFCFILEINFO v:1 g:) g:{ abi:UINT abi:i g:; g:if g:( v:1 g:->
+abi:Data g:!= abi:NULL g:) g:{ abi:free g:( v:1 g:-> abi:Data g:) g:; g:} g:if g:( v:1 g:->
+abi:fdefs g:!= abi:NULL g:) g:{ g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< v:1 g:-> abi:fdefsn
+g:; abi:i g:++ g:) g:{ g:if g:( v:1 g:-> abi:fdefs g:[ abi:i g:] g:!= abi:NULL g:) g:{ abi:free g:(
+v:1 g:-> abi:fdefs g:[ abi:i g:] g:) g:; g:} g:} abi:free g:( v:1 g:-> abi:fdefs g:) g:; g:} g:if
+g:( v:1 g:-> abi:Offsets g:!= abi:NULL g:) g:{ abi:free g:( v:1 g:-> abi:Offsets g:) g:; g:}
+abi:memset g:( v:1 g:, imm:3:u8:dec g:, g:sizeof g:( abi:DFCFILEINFO g:) g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:15 g:( abi:pDFCFILE glb:001e g:, abi:pDFCFILEINFO v:1 g:, abi:INT abi:Platform
+g:) g:{ abi:UINT abi:len g:= imm:3:u8:dec g:; abi:UINT glb:001f g:= imm:3:u8:dec g:; abi:memset g:(
+v:1 g:, imm:3:u8:dec g:, g:sizeof g:( abi:DFCFILEINFO g:) g:) g:; v:1 g:-> abi:Platform g:=
+abi:Platform g:; v:1 g:-> abi:Type g:= glb:001c g:[ v:1 g:-> abi:Platform g:] g:; v:1 g:->
+abi:Fields g:= glb:001e g:-> abi:cnvfields g:; abi:stlcpy g:( v:1 g:-> abi:Name g:, glb:001e g:->
+abi:Name g:, g:sizeof g:( v:1 g:-> abi:Name g:) g:) g:; glb:001b g:= imm:3:u8:dec g:; glb:001a g:=
+abi:NULL g:; glb:0018 g:= abi:NULL g:; glb:0019 g:= imm:3:u8:dec g:; fn:16 g:( g:) g:; fn:18 g:( g:&
+abi:len g:, glb:001e g:-> abi:cnvfields g:, v:1 g:-> abi:Type g:, g:& glb:001f g:, abi:TRUE g:) g:;
+fn:19 g:( g:) g:; abi:memset g:( g:& glb:0018 g:[ glb:0019 g:- imm:3d:u8:dec g:] g:, imm:3:u8:dec
+g:, g:sizeof g:( abi:DFCDATAFIELDS g:) g:) g:; glb:0018 g:[ glb:0019 g:- imm:3d:u8:dec g:] g:.
+abi:Type g:= abi:DFCFLD_END g:; v:1 g:-> abi:Offsets g:= g:( abi:pDFCOFFSETS g:) glb:0018 g:; v:1
+g:-> abi:Offsetsn g:= glb:0019 g:; v:1 g:-> abi:fdefs g:= glb:001a g:; v:1 g:-> abi:fdefsn g:=
+glb:001b g:; v:1 g:-> abi:Data g:= abi:NULL g:; v:1 g:-> abi:fdef g:= glb:001a g:[ imm:3:u8:dec g:]
+g:; v:1 g:-> abi:Data g:= g:( abi:CHAR g:* g:) abi:alcmem g:( abi:len g:) g:; v:1 g:->
+abi:DataLength g:= abi:len g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:16 g:( abi:VOID g:) g:{ glb:001a g:= g:( g:struct abi:flddef g:* g:* g:)
+abi:alcrsz g:( glb:001a g:, glb:001b g:* g:sizeof g:( g:struct abi:flddef g:* g:) g:, g:( glb:001b
+g:+ imm:3d:u8:dec g:) g:* g:sizeof g:( g:struct abi:flddef g:* g:) g:) g:; glb:001a g:[ glb:001b g:]
+g:= abi:NULL g:; glb:001b g:++ g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:17 g:( abi:UINT abi:idx g:, abi:UINT g:* abi:count g:) g:{ glb:001a g:[ abi:idx
+g:] g:= g:( g:struct abi:flddef g:* g:) abi:alcrsz g:( glb:001a g:[ abi:idx g:] g:, g:( g:*
+abi:count g:) g:* g:sizeof g:( g:struct abi:flddef g:) g:, g:( g:* abi:count g:) g:* g:sizeof g:(
+g:struct abi:flddef g:) g:+ g:sizeof g:( g:struct abi:flddef g:) g:) g:; g:( g:* abi:count g:) g:++
+g:; g:}
+endpreamble
+preamble
+g:static abi:INT fn:18 g:( abi:UINT g:* abi:len g:, g:const abi:DFCDATAFIELDS g:* abi:fields g:,
+abi:INT v:2 g:, abi:UINT g:* glb:001f g:, abi:GBOOL v:3 g:) g:{ abi:UINT v:27 g:= g:* abi:len g:;
+abi:UINT v:28 g:; g:const abi:DFCDATAFIELDS g:* abi:f g:; g:if g:( v:3 g:) g:{ v:28 g:= glb:001b g:-
+imm:3d:u8:dec g:; g:} g:for g:( abi:f g:= abi:fields g:; abi:f g:-> abi:Type g:!= abi:DFCFLD_END g:;
+abi:f g:++ g:) g:{ fn:20 g:( abi:len g:, abi:f g:, v:2 g:, glb:001f g:, v:3 g:, v:28 g:) g:; g:}
+g:if g:( g:! g:( v:2 g:& abi:CVTPACKED g:) g:) g:{ fn:22 g:( abi:len g:, fn:21 g:( abi:fields g:)
+g:) g:; g:} g:if g:( v:3 g:) g:{ fn:17 g:( v:28 g:, glb:001f g:) g:; abi:memset g:( g:& glb:001a g:[
+v:28 g:] g:[ g:* glb:001f g:- imm:3d:u8:dec g:] g:, imm:3:u8:dec g:, g:sizeof g:( g:struct
+abi:flddef g:) g:) g:; glb:001a g:[ v:28 g:] g:[ g:* glb:001f g:- imm:3d:u8:dec g:] g:. abi:type g:=
+abi:CVTFLD_END g:; g:} g:return g:( abi:INT g:) g:( g:* abi:len g:- v:27 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:19 g:( abi:VOID g:) g:{ glb:0018 g:= g:( abi:DFCDATAFIELDS g:* g:) abi:alcrsz
+g:( glb:0018 g:, glb:0019 g:* g:sizeof g:( abi:DFCDATAFIELDS g:) g:, g:( glb:0019 g:+ imm:3d:u8:dec
+g:) g:* g:sizeof g:( abi:DFCDATAFIELDS g:) g:) g:; glb:0019 g:++ g:; g:}
+endpreamble
+preamble
+g:static abi:INT fn:20 g:( abi:UINT g:* abi:len g:, g:const abi:DFCDATAFIELDS g:* abi:field g:,
+abi:INT v:2 g:, abi:UINT g:* glb:001f g:, abi:GBOOL v:4 g:, abi:UINT v:5 g:) g:{ abi:UINT v:29 g:=
+imm:3:u8:dec g:; abi:UINT v:30 g:= g:* glb:001f g:; abi:UINT v:31 g:= glb:0019 g:; abi:GBOOL v:32
+g:= abi:FALSE g:; abi:UINT v:33 g:; abi:INT abi:i g:; g:if g:( v:4 g:|| abi:field g:-> abi:Type g:==
+abi:DFCFLD_STRUCT g:|| abi:field g:-> abi:Type g:== abi:DFCFLD_VSTRUCT g:) g:{ fn:17 g:( v:5 g:,
+glb:001f g:) g:; glb:001a g:[ v:5 g:] g:[ v:30 g:] g:. abi:type g:= glb:001d g:[ abi:field g:->
+abi:Type g:] g:; v:32 g:= fn:34 g:( abi:field g:-> abi:Type g:) g:; g:} v:33 g:= abi:dfcFieldSize
+g:( abi:field g:-> abi:Type g:) g:; g:if g:( abi:field g:-> abi:Type g:== abi:DFCFLD_STRUCT g:||
+abi:field g:-> abi:Type g:== abi:DFCFLD_VSTRUCT g:) g:{ fn:19 g:( g:) g:; abi:stlcpy g:( glb:0018
+g:[ v:31 g:] g:. abi:Name g:, abi:field g:-> abi:Name g:, abi:DFC_NAMSIZ g:) g:; glb:0018 g:[ v:31
+g:] g:. abi:Type g:= abi:field g:-> abi:Type g:; glb:0018 g:[ v:31 g:] g:. abi:nelems g:= abi:field
+g:-> abi:nelems g:; g:( g:( abi:pDFCOFFSETS g:) glb:0018 g:) g:[ v:31 g:] g:. abi:Offset g:= g:*
+abi:len g:; glb:001a g:[ v:5 g:] g:[ v:30 g:] g:. abi:nelem g:= abi:field g:-> abi:nelems g:; fn:16
+g:( g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:field g:-> abi:nelems g:; abi:i g:++
+g:) g:{ g:if g:( g:! g:( v:2 g:& abi:CVTPACKED g:) g:) g:{ fn:22 g:( abi:len g:, fn:21 g:( abi:field
+g:-> abi:substruct g:) g:) g:; g:} g:if g:( abi:i g:== imm:3:u8:dec g:) g:{ glb:001a g:[ v:5 g:] g:[
+v:30 g:] g:. abi:substruct g:= g:( g:struct abi:flddef g:* g:) g:* abi:len g:; g:} fn:18 g:( abi:len
+g:, abi:field g:-> abi:substruct g:, v:2 g:, g:& v:29 g:, abi:i g:== imm:3:u8:dec g:) g:; g:} g:if
+g:( v:32 g:) g:{ glb:001a g:[ v:5 g:] g:[ v:30 g:] g:. abi:nelem g:= imm:3:u8:dec g:; g:} glb:001a
+g:[ v:5 g:] g:[ v:30 g:] g:. abi:substruct g:= glb:001a g:[ v:5 g:+ imm:3d:u8:dec g:] g:; g:} g:else
+g:{ g:if g:( g:! g:( v:2 g:& abi:CVTPACKED g:) g:) g:{ fn:22 g:( abi:len g:, v:33 g:) g:; g:} fn:19
+g:( g:) g:; abi:stlcpy g:( glb:0018 g:[ v:31 g:] g:. abi:Name g:, abi:field g:-> abi:Name g:,
+abi:DFC_NAMSIZ g:) g:; glb:0018 g:[ v:31 g:] g:. abi:Type g:= abi:field g:-> abi:Type g:; glb:0018
+g:[ v:31 g:] g:. abi:nelems g:= abi:field g:-> abi:nelems g:; g:( g:( abi:pDFCOFFSETS g:) glb:0018
+g:) g:[ v:31 g:] g:. abi:Offset g:= g:* abi:len g:; g:if g:( v:4 g:) g:{ glb:001a g:[ v:5 g:] g:[
+v:30 g:] g:. abi:substruct g:= abi:NULL g:; g:if g:( v:32 g:) g:{ glb:001a g:[ v:5 g:] g:[ v:30 g:]
+g:. abi:nelem g:= imm:3:u8:dec g:; g:} g:else g:{ glb:001a g:[ v:5 g:] g:[ v:30 g:] g:. abi:nelem
+g:= abi:field g:-> abi:nelems g:; g:} g:} g:* abi:len g:+= v:33 g:* abi:field g:-> abi:nelems g:;
+g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static abi:UINT fn:21 g:( g:const abi:DFCDATAFIELDS g:* abi:fields g:) g:{ abi:UINT v:34 g:=
+imm:3:u8:dec g:; g:const abi:DFCDATAFIELDS g:* abi:f g:; g:for g:( abi:f g:= abi:fields g:; abi:f
+g:-> abi:Type g:!= abi:DFCFLD_END g:; abi:f g:++ g:) g:{ g:if g:( abi:f g:-> abi:Type g:==
+abi:DFCFLD_STRUCT g:|| abi:f g:-> abi:Type g:== abi:DFCFLD_VSTRUCT g:) g:{ v:34 g:= abi:max g:( v:34
+g:, fn:21 g:( abi:f g:-> abi:substruct g:) g:) g:; g:} g:else g:{ v:34 g:= abi:max g:( v:34 g:,
+abi:dfcFieldSize g:( abi:f g:-> abi:Type g:) g:) g:; g:} g:} g:return v:34 g:; g:}
+endpreamble
+preamble
+abi:UINT abi:dfcFieldSize g:( abi:UINT abi:Type g:) g:{ g:switch g:( abi:Type g:) g:{ g:case
+abi:DFCFLD_CHAR g:: g:case abi:DFCFLD_VCHAR g:: g:case abi:DFCFLD_OPAQUE g:: g:case
+abi:DFCFLD_VOPAQUE g:: g:return imm:3d:u8:dec g:; g:case abi:DFCFLD_SHORT g:: g:case
+abi:DFCFLD_VSHORT g:: g:return imm:4:u8:dec g:; g:case abi:DFCFLD_LONG g:: g:case abi:DFCFLD_VLONG
+g:: g:case abi:DFCFLD_FLOAT g:: g:case abi:DFCFLD_VFLOAT g:: g:return imm:8:u8:dec g:; g:case
+abi:DFCFLD_DOUBLE g:: g:case abi:DFCFLD_VDOUBLE g:: g:return imm:694:u8:dec g:; g:default g::
+g:return imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:22 g:( abi:UINT g:* abi:offset g:, abi:UINT v:6 g:) g:{ g:if g:( v:6 g:>
+imm:694:u8:dec g:) g:{ v:6 g:= imm:694:u8:dec g:; g:} g:while g:( g:( g:* abi:offset g:% v:6 g:)
+g:!= imm:3:u8:dec g:) g:{ g:( g:* abi:offset g:) g:++ g:; g:} g:}
+endpreamble
+preamble
+g:static abi:DFCFUNCTION fn:24 g:( abi:pDFCFILEINFO v:7 g:, abi:pDFCFILEINFO v:8 g:,
+abi:pDFCFUNCTION v:9 g:) g:{ g:if g:( v:9 g:== abi:NULL g:) g:{ v:9 g:= abi:dfcConvertDefault g:;
+g:} g:return v:9 g:( v:7 g:, v:8 g:) g:; g:}
+endpreamble
+preamble
+g:static abi:DFCFUNCTION fn:23 g:( abi:pDFCFILEINFO v:7 g:, abi:pDFCFILEINFO v:8 g:) g:{ g:const
+abi:DFCPFCONVERT g:* abi:p g:; abi:pDFCFUNCTION v:9 g:= abi:NULL g:; g:if g:( glb:0003 g:!= abi:NULL
+g:) g:{ g:for g:( abi:p g:= glb:0003 g:; abi:p g:-> abi:cnvfunc g:!= abi:NULL g:; abi:p g:++ g:) g:{
+g:if g:( abi:p g:-> abi:PlatformFrom g:== v:7 g:-> abi:Platform g:&& abi:p g:-> abi:PlatformTo g:==
+v:8 g:-> abi:Platform g:) g:{ v:9 g:= abi:p g:-> abi:cnvfunc g:; g:break g:; g:} g:} g:} g:if g:(
+v:9 g:== abi:NULL g:) g:{ v:9 g:= abi:dfcConvertDefault g:; g:} g:return v:9 g:( v:7 g:, v:8 g:) g:;
+g:}
+endpreamble
+preamble
+g:struct abi:flddef g:* abi:dfcGetFDA g:( abi:UINT abi:Type g:) g:{ g:switch g:( abi:Type g:) g:{
+g:case abi:DFCFLD_CHAR g:: g:case abi:DFCFLD_VCHAR g:: g:return abi:charFDA g:; g:case
+abi:DFCFLD_SHORT g:: g:case abi:DFCFLD_VSHORT g:: g:return abi:shortFDA g:; g:case abi:DFCFLD_LONG
+g:: g:case abi:DFCFLD_VLONG g:: g:case abi:DFCFLD_FLOAT g:: g:case abi:DFCFLD_VFLOAT g:: g:return
+abi:longFDA g:; g:case abi:DFCFLD_DOUBLE g:: g:case abi:DFCFLD_VDOUBLE g:: g:return abi:doubleFDA
+g:; g:case abi:DFCFLD_OPAQUE g:: g:case abi:DFCFLD_VOPAQUE g:: g:return abi:charFDA g:; g:default
+g:: g:return abi:charFDA g:; g:} g:}
+endpreamble
+preamble
+abi:VOID abi:dfcError g:( g:const abi:CHAR g:* abi:stg g:, g:... g:) g:{ abi:CHAR abi:buf g:[
+imm:1ab9:u16:dec g:] g:; abi:va_list v:35 g:; v:36 g:( v:35 g:, abi:stg g:) g:; abi:vsprintf g:(
+abi:buf g:, abi:stg g:, v:35 g:) g:; v:37 g:( v:35 g:) g:; abi:clsvid g:( g:) g:; fn:26 g:( g:) g:;
+abi:catastro g:( str:fb97 g:, abi:buf g:) g:; g:}
+endpreamble
+preamble
+abi:VOID abi:dfcDisplayInfo g:( g:const abi:CHAR g:* abi:Description g:, g:const abi:CHAR g:*
+abi:FileFrom g:, g:const abi:CHAR g:* abi:FileTo g:, abi:ULONG abi:Records g:) g:{ g:if g:( g:!
+glb:0012 g:) g:{ fn:25 g:( g:) g:; abi:explodeto g:( v:38 g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:dc6:u8:dec g:, imm:185:u8:dec g:, imm:a:u8:dec g:, imm:148:u8:dec g:) g:; glb:0012 g:= abi:TRUE
+g:; g:} abi:setatr g:( imm:160a:u8:dec g:) g:; abi:locate g:( imm:a:u8:dec g:, imm:148:u8:dec g:)
+g:; g:if g:( abi:Description g:!= abi:NULL g:) g:{ abi:printfat g:( imm:629:u8:dec g:, imm:3d:u8:dec
+g:, str:fbaa g:, abi:Description g:) g:; g:} abi:setatr g:( imm:e91:u8:dec g:) g:; g:if g:(
+abi:FileFrom g:!= abi:NULL g:) g:{ abi:printfat g:( imm:629:u8:dec g:, imm:148:u8:dec g:, str:fbb3
+g:, abi:FileFrom g:) g:; g:} g:if g:( abi:FileTo g:!= abi:NULL g:) g:{ abi:printfat g:(
+imm:629:u8:dec g:, imm:8:u8:dec g:, str:fbb3 g:, abi:FileTo g:) g:; g:} abi:printfat g:(
+imm:629:u8:dec g:, imm:20d:u8:dec g:, str:fbb9 g:, abi:Records g:) g:; g:}
+endpreamble
+preamble
+abi:VOID abi:dfcDisplayStats g:( abi:ULONG abi:TotalRecords g:, abi:ULONG abi:DoneRecords g:) g:{
+abi:ULONG v:39 g:= imm:3:u8:dec g:; abi:CHAR v:40 g:[ imm:11c6:u8:dec g:] g:; abi:ULONG v:41 g:;
+abi:setatr g:( imm:e91:u8:dec g:) g:; abi:locate g:( imm:a:u8:dec g:, imm:148:u8:dec g:) g:;
+abi:printfat g:( imm:629:u8:dec g:, imm:20d:u8:dec g:, str:fbb9 g:, abi:TotalRecords g:) g:;
+abi:printfat g:( imm:629:u8:dec g:, imm:d4d:u8:dec g:, str:fbb9 g:, abi:DoneRecords g:) g:; g:if g:(
+abi:TotalRecords g:!= imm:3:u8:dec g:) g:{ v:39 g:= g:( abi:DoneRecords g:* imm:6b:u8:dec g:) g:/
+abi:TotalRecords g:; g:} g:if g:( v:39 g:!= glb:0011 g:) g:{ abi:memset g:( v:40 g:, imm:54:u8:char
+g:, imm:73:u8:dec g:) g:; v:40 g:[ imm:73:u8:dec g:] g:= imm:3:u8:char g:; glb:0011 g:= v:39 g:;
+v:41 g:= g:( glb:0011 g:* imm:73:u8:dec g:) g:/ imm:6b:u8:dec g:; abi:setatr g:( imm:618:u8:dec g:)
+g:; abi:memset g:( v:40 g:, imm:ce3:u8:hex g:, v:41 g:) g:; abi:printfat g:( imm:4:u8:dec g:,
+imm:46:u8:dec g:, v:40 g:) g:; g:} g:}
+endpreamble
+preamble
+abi:VOID abi:dfcDisplayBackup g:( abi:VOID g:) g:{ g:struct abi:ffblk abi:fb g:; abi:memset g:(
+glb:0008 g:, imm:3:u8:dec g:, g:sizeof g:( glb:0008 g:) g:) g:; abi:stlcpy g:( glb:0008 g:, str:fac6
+g:, g:sizeof g:( glb:0008 g:) g:) g:; fn:29 g:( g:) g:; g:if g:( abi:dfcAskForBackup g:|| g:!
+abi:fndfile g:( g:& abi:fb g:, fn:9 g:( str:fbc0 g:) g:, imm:3:u8:dec g:) g:) g:{
+abi:dfcAskForBackup g:= abi:FALSE g:; fn:27 g:( g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:27 g:( abi:VOID g:) g:{ abi:FILE g:* abi:fptr g:; abi:explodeto g:( v:38 g:,
+imm:3:u8:dec g:, imm:74:u8:dec g:, imm:18:u8:dec g:, imm:6b0:u8:dec g:, imm:d4d:u8:dec g:,
+imm:694:u8:dec g:) g:; g:if g:( g:! abi:edtval g:( imm:46:u8:dec g:, imm:43:u8:dec g:,
+imm:1725:u8:dec g:, glb:0008 g:, g:( abi:GBOOL g:( g:* g:) g:( abi:CHAR g:, abi:CHAR g:* g:) g:)
+fn:28 g:, imm:4:u8:dec g:) g:) g:{ abi:dfcError g:( str:fb87 g:) g:; g:} g:if g:( glb:0008 g:[
+abi:strlen g:( glb:0008 g:) g:- imm:3d:u8:dec g:] g:== imm:860:u8:char g:) g:{ glb:0008 g:[
+abi:strlen g:( glb:0008 g:) g:- imm:3d:u8:dec g:] g:= imm:3:u8:char g:; g:} g:if g:( g:( abi:fptr
+g:= abi:fopen g:( fn:9 g:( str:fbc0 g:) g:, str:fbcd g:) g:) g:!= abi:NULL g:) g:{ abi:fprintf g:(
+abi:fptr g:, str:e10d g:, glb:0008 g:) g:; abi:fclose g:( abi:fptr g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:INT fn:28 g:( abi:CHAR abi:ch g:, abi:CHAR g:* abi:buf g:) g:{ g:( abi:VOID g:) abi:buf
+g:; g:if g:( abi:ch g:== imm:860:u8:char g:|| abi:ch g:== imm:2534:u8:char g:|| abi:isvalfc g:(
+abi:ch g:) g:) g:{ g:return imm:3d:u8:dec g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:29 g:( abi:VOID g:) g:{ abi:FILE g:* abi:fptr g:; g:if g:( g:( abi:fptr g:=
+abi:fopen g:( fn:9 g:( str:fbc0 g:) g:, str:e7f5 g:) g:) g:!= abi:NULL g:) g:{ g:if g:( abi:fgets
+g:( glb:0008 g:, g:sizeof g:( glb:0008 g:) g:, abi:fptr g:) g:!= abi:NULL g:) g:{ glb:0008 g:[
+abi:strlen g:( glb:0008 g:) g:- imm:3d:u8:dec g:] g:= imm:3:u8:char g:; g:} abi:fclose g:( abi:fptr
+g:) g:; g:} g:}
+endpreamble
+preamble
+abi:VOID abi:dfcDisplayShutdown g:( abi:VOID g:) g:{ fn:26 g:( g:) g:; glb:0012 g:= abi:FALSE g:;
+g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:30 g:( abi:VOID g:) g:{ g:return g:( abi:GBOOL g:) g:( abi:strlen g:( glb:0008
+g:) g:!= imm:3:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:34 g:( abi:UINT abi:Type g:) g:{ g:switch g:( abi:Type g:) g:{ g:case
+abi:DFCFLD_VCHAR g:: g:case abi:DFCFLD_VSHORT g:: g:case abi:DFCFLD_VLONG g:: g:case
+abi:DFCFLD_VFLOAT g:: g:case abi:DFCFLD_VDOUBLE g:: g:case abi:DFCFLD_VOPAQUE g:: g:case
+abi:DFCFLD_VSTRUCT g:: g:return abi:TRUE g:; g:} g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+abi:VOID abi:dfcAskBackup g:( abi:VOID g:) g:{ g:struct abi:ffblk abi:fb g:; g:if g:( abi:fndfile
+g:( g:& abi:fb g:, str:fbd7 g:, imm:3:u8:dec g:) g:) g:{ abi:movefile g:( str:fbd7 g:, str:fbe2 g:)
+g:; g:} g:if g:( abi:fndfile g:( g:& abi:fb g:, str:fbed g:, imm:3:u8:dec g:) g:&&
+abi:dfcFilePlatform g:( str:fbed g:) g:!= abi:DFC_WNT g:) g:{ abi:movefile g:( str:fbed g:, str:fbf9
+g:) g:; g:} g:}
+endpreamble
+preamble
+abi:DFCFUNCTION abi:dfcConvertDefault g:( abi:pDFCFILEINFO abi:from g:, abi:pDFCFILEINFO abi:to g:)
+g:{ abi:pDFCOFFSETS fld:1 g:; abi:pDFCOFFSETS fld:2 g:; abi:GBOOL v:42 g:= abi:FALSE g:; abi:UINT
+v:43 g:= imm:3:u8:dec g:; abi:UINT abi:nelems g:; abi:UINT v:44 g:; g:struct abi:flddef g:* abi:fda
+g:; abi:memset g:( abi:to g:-> abi:Data g:, imm:3:u8:dec g:, abi:to g:-> abi:DataLength g:) g:;
+g:for g:( fld:1 g:= abi:to g:-> abi:Offsets g:; fld:1 g:-> abi:Type g:!= abi:DFCFLD_END g:; fld:1
+g:++ g:) g:{ g:if g:( fld:1 g:-> abi:Type g:== abi:DFCFLD_STRUCT g:) g:{ g:continue g:; g:} g:if g:(
+fld:1 g:-> abi:Type g:== abi:DFCFLD_VSTRUCT g:) g:{ v:42 g:= abi:TRUE g:; g:continue g:; g:} g:for
+g:( fld:2 g:= abi:from g:-> abi:Offsets g:; fld:2 g:-> abi:Type g:!= abi:DFCFLD_END g:; fld:2 g:++
+g:) g:{ g:if g:( v:42 g:&& abi:from g:-> abi:DataLength g:<= fld:2 g:-> abi:Offset g:) g:{ g:if g:(
+v:43 g:== imm:3:u8:dec g:) g:{ v:43 g:= fld:1 g:-> abi:Offset g:; g:} g:continue g:; g:} g:if g:(
+abi:sameas g:( fld:1 g:-> abi:Name g:, fld:2 g:-> abi:Name g:) g:) g:{ abi:UINT abi:count g:= fld:1
+g:-> abi:nelems g:; v:44 g:= fld:2 g:-> abi:nelems g:; g:if g:( fn:34 g:( fld:1 g:-> abi:Type g:)
+g:) g:{ v:44 g:= g:( abi:from g:-> abi:DataLength g:- fld:2 g:-> abi:Offset g:) g:/ abi:dfcFieldSize
+g:( fld:2 g:-> abi:Type g:) g:; g:} abi:nelems g:= abi:count g:< v:44 g:? abi:count g:: v:44 g:;
+abi:fda g:= abi:dfcGetFDA g:( fld:1 g:-> abi:Type g:) g:; g:if g:( fn:34 g:( fld:1 g:-> abi:Type g:)
+g:) g:{ abi:to g:-> abi:DataLength g:= g:( abi:to g:-> abi:DataLength g:- g:( abi:count g:*
+abi:dfcFieldSize g:( fld:1 g:-> abi:Type g:) g:) g:) g:+ abi:nelems g:; abi:count g:= abi:nelems g:;
+g:} abi:memset g:( abi:to g:-> abi:Data g:+ fld:1 g:-> abi:Offset g:, imm:3:u8:dec g:, abi:nelems
+g:* abi:dfcFieldSize g:( fld:1 g:-> abi:Type g:) g:) g:; abi:cvtData g:( abi:from g:-> abi:Data g:+
+fld:2 g:-> abi:Offset g:, abi:to g:-> abi:Data g:+ fld:1 g:-> abi:Offset g:, abi:count g:*
+abi:dfcFieldSize g:( fld:1 g:-> abi:Type g:) g:, abi:fda g:, abi:from g:-> abi:Type g:, abi:to g:->
+abi:Type g:, imm:3:u8:dec g:) g:; abi:memset g:( fld:2 g:-> abi:Name g:, imm:3:u8:dec g:,
+abi:DFC_NAMSIZ g:) g:; g:break g:; g:} g:} g:} g:if g:( v:42 g:) g:{ abi:to g:-> abi:DataLength g:=
+v:43 g:; g:} g:return abi:to g:-> abi:Data g:; g:}
+endpreamble
+preamble
+abi:pDFCOFFSETS abi:dfcFindOffset g:( abi:pDFCFILEINFO abi:info g:, g:const abi:CHAR g:*
+abi:fieldName g:) g:{ abi:pDFCOFFSETS abi:p g:= abi:info g:-> abi:Offsets g:; g:while g:( abi:p g:->
+abi:Type g:!= abi:DFCFLD_END g:) g:{ g:if g:( abi:sameas g:( abi:fieldName g:, abi:p g:-> abi:Name
+g:) g:) g:{ g:return abi:p g:; g:} abi:p g:++ g:; g:} g:return abi:NULL g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:31 g:( abi:VOID g:* abi:data g:) g:{ g:if g:( glb:000a g:) g:{ g:return
+abi:dfaAcqEQ g:( abi:data g:, glb:000b g:, imm:3d:u8:dec g:) g:; g:} g:if g:( glb:000c g:== g:-
+imm:3d:u8:dec g:) g:{ g:if g:( glb:000d g:== abi:DFC_FORWARD g:) g:{ g:return abi:dfaStepLO g:(
+abi:data g:) g:; g:} g:else g:{ g:return abi:dfaStepHI g:( abi:data g:) g:; g:} g:} g:else g:{ g:if
+g:( glb:000d g:== abi:DFC_FORWARD g:) g:{ g:return abi:dfaAcqLO g:( abi:data g:, g:( abi:SHORT g:)
+glb:000c g:) g:; g:} g:else g:{ g:return abi:dfaAcqHI g:( abi:data g:, g:( abi:SHORT g:) glb:000c
+g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:32 g:( abi:VOID g:* abi:data g:) g:{ abi:GBOOL abi:rc g:; g:if g:( glb:000a
+g:) g:{ g:return abi:dfaAcqEQ g:( abi:data g:, glb:000b g:, imm:3d:u8:dec g:) g:; g:} g:if g:(
+glb:000c g:== g:- imm:3d:u8:dec g:) g:{ g:if g:( glb:000d g:== abi:DFC_FORWARD g:) g:{ g:return
+abi:dfaStepNX g:( abi:data g:) g:; g:} g:return abi:dfaStepPR g:( abi:data g:) g:; g:} g:if g:(
+glb:000d g:== abi:DFC_FORWARD g:) g:{ abi:rc g:= abi:dfaQueryNX g:( g:) g:; g:} g:else g:{ abi:rc
+g:= abi:dfaQueryPR g:( g:) g:; g:} g:if g:( abi:rc g:) g:{ abi:dfaGetAbs g:( abi:data g:, abi:dfaAbs
+g:( g:) g:, g:( abi:SHORT g:) glb:000c g:) g:; g:} g:return abi:rc g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:33 g:( g:const abi:CHAR g:* abi:name g:) g:{ g:struct abi:ffblk abi:fb g:;
+abi:DFAFILE g:* abi:h g:; abi:GBOOL abi:found g:= abi:FALSE g:; g:if g:( abi:fndfile g:( g:& abi:fb
+g:, str:fbf9 g:, imm:3:u8:dec g:) g:) g:{ abi:h g:= abi:dfaOpen g:( str:fbf9 g:, imm:164:u16:hex g:,
+abi:NULL g:) g:; abi:found g:= abi:dfaQueryEQ g:( abi:name g:, imm:3d:u8:dec g:) g:; abi:dfaClose
+g:( abi:h g:) g:; g:} g:return abi:found g:; g:}
+endpreamble
+endunit
+unit wgsvbcvt.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<stdio.h>
+pp:#include%20<string.h> pp:#include%20"GCOMM.H" pp:#include%20"EXCPHAND.H"
+pp:#include%20"MAJORBBS.H" pp:#include%20"DFCAPI.H" pp:#include%20"dfcapi2.h" abi:CHAR g:*
+abi:takeptr g:= abi:NULL g:; abi:size_t abi:takeleft g:= imm:3:u8:dec g:; abi:INT abi:takesf g:=
+imm:3:u8:dec g:; abi:INT abi:takedf g:= imm:3:u8:dec g:;
+endpreamble
+preamble
+abi:VOID abi:takeInit g:( abi:VOID g:* abi:src g:, abi:size_t abi:len g:, abi:INT abi:srcflg g:,
+abi:INT abi:dstflg g:) g:{ abi:takeptr g:= g:( abi:CHAR g:* g:) abi:src g:; abi:takeleft g:= abi:len
+g:; abi:takesf g:= abi:srcflg g:; abi:takedf g:= abi:dstflg g:; g:}
+endpreamble
+preamble
+abi:INT abi:takeUtil g:( abi:VOID g:* abi:dst g:, abi:size_t abi:num g:, g:struct abi:flddef g:*
+abi:fda g:) g:{ g:if g:( abi:takeleft g:== imm:3:u8:dec g:|| abi:num g:> abi:takeleft g:) g:{
+abi:takeleft g:= imm:3:u8:dec g:; g:return imm:3:u8:dec g:; g:} g:if g:( abi:num g:== imm:3:u8:dec
+g:) g:{ abi:num g:= abi:takeleft g:; g:} g:if g:( abi:dst g:!= abi:NULL g:) g:{ abi:num g:= g:(
+abi:size_t g:) abi:cvtData g:( abi:takeptr g:, abi:dst g:, g:( abi:INT g:) abi:num g:, abi:fda g:,
+abi:takesf g:, abi:takedf g:, g:- imm:3d:u8:dec g:) g:; g:} abi:takeptr g:+= abi:num g:;
+abi:takeleft g:-= abi:num g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL glb:0020 g:= abi:FALSE g:; g:static abi:DFCDATAFIELDS glb:0021 g:[ g:] g:= g:{
+g:{ str:d478 g:, abi:DFCFLD_CHAR g:, imm:8:u8:dec g:, abi:NULL g:} g:, g:{ str:d498 g:,
+abi:DFCFLD_VCHAR g:, imm:bb2:u16:dec g:- imm:8:u8:dec g:, abi:NULL g:} g:, g:{ str:3 g:,
+abi:DFCFLD_END g:, imm:3:u8:dec g:, abi:NULL g:} g:} g:; g:static abi:DFCDATAFIELDS glb:0022 g:[ g:]
+g:= g:{ g:{ str:d478 g:, abi:DFCFLD_CHAR g:, imm:8:u8:dec g:, abi:NULL g:} g:, g:{ str:d498 g:,
+abi:DFCFLD_VCHAR g:, g:sizeof g:( g:struct abi:sysvb3 g:) g:- imm:8:u8:dec g:, abi:NULL g:} g:, g:{
+str:3 g:, abi:DFCFLD_END g:, imm:3:u8:dec g:, abi:NULL g:} g:} g:;
+endpreamble
+func fn_35 addr 004015e8 ghidra_tokens_sha256 ba72c6a7e909a155
+g:static abi:DFCFUNCTION fn:35 c:3 abi:pDFCFILEINFO abi:from c:33 abi:pDFCFILEINFO abi:to c:33
+abi:GBOOL v:45 c:33 abi:GBOOL v:46 c:33 abi:INT v:47 r:5,2 abi:INT v:48 c:21 imm:3:u8:dec c:10
+g:struct abi:sysvbl c:1 v:49 c:10 g:struct abi:sysvb2 c:1 v:50 c:10 g:struct abi:sysvb3 c:1 v:51
+c:10 abi:takeInit c:3 abi:from g:-> abi:Data c:33 abi:from g:-> abi:DataLength c:33 abi:from g:->
+abi:Type c:33 abi:to g:-> abi:Type r:18,2 g:if c:3 abi:sameas c:3 abi:from g:-> abi:Data c:33
+str:dae1 c:5 g:|| abi:sameas c:3 abi:from g:-> abi:Data c:33 str:dae5 c:5 r:5,2 v:49 r:21,2 g:struct
+abi:sysvbl r:24,2 abi:to g:-> abi:Data c:10 abi:memset c:3 v:49 c:33 imm:3:u8:dec c:33 g:sizeof c:3
+c:1 v:49 c:5 r:18,2 v:48 c:21 abi:takeChar c:3 v:49 g:-> abi:key c:33 imm:8:u8:dec r:18,2 v:48 g:&=
+abi:takeChar c:3 v:49 g:-> abi:dspopt c:33 imm:20d:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3 v:49
+g:-> abi:calls c:33 imm:694:u8:dec r:18,2 v:48 g:&= abi:takeChar c:3 v:49 g:-> abi:lonmsg c:33
+abi:MTXSIZ r:18,2 v:48 g:&= abi:takeLong c:3 g:& v:49 g:-> abi:dwnlds c:33 imm:3d:u8:dec r:18,2 v:48
+g:&= abi:takeLong c:3 g:& v:49 g:-> abi:uplds c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3
+g:& v:49 g:-> abi:msgtot c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 g:& v:49 g:->
+abi:emlopn c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 g:& v:49 g:-> abi:sigopn c:33
+imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 g:& v:49 g:-> abi:hisign c:33 imm:3d:u8:dec r:18,2
+v:48 g:&= abi:takeChar c:3 g:& v:49 g:-> abi:monmal c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeChar
+c:3 g:& v:49 g:-> abi:savmin c:33 imm:3d:u8:dec r:18,2 abi:to g:-> abi:DataLength c:21 g:sizeof c:3
+g:struct abi:sysvbl c:5 r:39,2 g:else g:if c:3 abi:sameas c:3 abi:from g:-> abi:Data c:33 str:dae9
+c:5 g:|| abi:sameas c:3 abi:from g:-> abi:Data c:33 str:daed c:5 r:5,2 v:50 r:21,2 g:struct
+abi:sysvb2 r:24,2 abi:to g:-> abi:Data c:10 abi:memset c:3 v:50 c:33 imm:3:u8:dec c:33 g:sizeof c:3
+c:1 v:50 c:5 r:18,2 v:48 c:21 abi:takeChar c:3 v:50 g:-> abi:ky2 c:33 imm:8:u8:dec r:18,2 v:48 g:&=
+abi:takeShort c:3 v:50 g:-> abi:matrix c:33 abi:NCOMTY c:1 abi:NAGEBK r:18,2 g:if c:3 v:45 r:5,2
+v:48 g:&= abi:takeLong c:3 abi:NULL c:33 imm:694:u8:dec c:1 imm:b32:u8:dec c:5 r:39,2 v:48 g:&=
+abi:takeShort c:3 v:50 g:-> abi:nliniu c:33 imm:dcb:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 g:&
+v:50 g:-> abi:lstzer c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3 g:& v:50 g:-> abi:x25kps
+c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 g:& v:50 g:-> abi:x25ps c:33 imm:3d:u8:dec
+r:18,2 v:48 g:&= abi:takeLong c:3 g:& v:50 g:-> abi:x25mbs c:33 imm:3d:u8:dec r:18,2 v:48 g:&=
+abi:takeLong c:3 g:& v:50 g:-> abi:x25bs c:33 imm:3d:u8:dec r:18,2 g:if c:3 v:46 r:5,2 v:48 g:&=
+abi:takeLong c:3 g:& v:50 g:-> abi:numact c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3 g:&
+v:50 g:-> abi:numfem c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3 g:& v:50 g:-> abi:numcor
+c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3 g:& v:50 g:-> abi:numans c:33 imm:3d:u8:dec c:5
+r:39,2 g:else c:6 v:48 g:&= abi:takeShort c:3 c:3 abi:SHORT r:24,2 g:& v:50 g:-> abi:numact c:33
+imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 c:3 abi:SHORT r:24,2 g:& v:50 g:-> abi:numfem c:33
+imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 c:3 abi:SHORT r:24,2 g:& v:50 g:-> abi:numcor c:33
+imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3 c:3 abi:SHORT r:24,2 g:& v:50 g:-> abi:numans c:33
+imm:3d:u8:dec c:5 r:39,2 v:48 g:&= abi:takeLong c:3 g:& v:50 g:-> abi:paidpst c:33 imm:3d:u8:dec
+r:18,2 v:48 g:&= abi:takeLong c:3 g:& v:50 g:-> abi:freepst c:33 imm:3d:u8:dec r:18,2 v:48 g:&=
+abi:takeLong c:3 g:& v:50 g:-> abi:totcalls c:33 imm:3d:u8:dec r:18,2 v:48 g:&= abi:takeShort c:3
+g:& v:50 g:-> abi:lastmcu c:33 imm:3d:u8:dec r:18,2 abi:to g:-> abi:DataLength c:21 g:sizeof c:3
+g:struct abi:sysvb2 c:5 r:39,2 g:else g:if c:3 abi:sameas c:3 abi:from g:-> abi:Data c:33 str:daf1
+c:5 g:|| abi:sameas c:3 abi:from g:-> abi:Data c:33 str:daf5 c:5 r:5,2 v:51 r:21,2 g:struct
+abi:sysvb3 r:24,2 abi:to g:-> abi:Data c:10 abi:memset c:3 v:51 c:33 imm:3:u8:dec c:33 g:sizeof c:3
+c:1 v:51 c:5 r:18,2 v:48 c:21 abi:takeChar c:3 v:51 g:-> abi:ky3 c:33 imm:8:u8:dec r:18,2 v:48 g:&=
+abi:takeLong c:3 v:51 g:-> abi:secghr c:33 c:3 abi:size_t c:5 c:3 v:47 g:- imm:3d:u8:dec c:5 c:1
+imm:b32:u8:dec r:18,2 v:48 g:&= abi:takeLong c:3 v:51 g:-> abi:crdghr c:33 c:3 abi:size_t c:5 c:3
+v:47 g:- imm:3d:u8:dec c:5 c:1 imm:b32:u8:dec r:18,2 abi:to g:-> abi:DataLength c:21 g:sizeof c:3
+g:struct abi:sysvb3 c:5 r:39,2 g:else c:6 abi:catastro c:3 str:daf9 c:33 c:3 abi:CHAR r:24,2
+abi:from g:-> abi:Data c:5 r:39,2 g:if c:3 g:! c:3 v:48 g:& imm:3d:u8:dec c:5 r:5,2 abi:catastro c:3
+str:db19 c:5 r:39,2 c:37 abi:to g:-> abi:Data r:39,2
+endfunc
+func fn_36 addr 00401614 ghidra_tokens_sha256 516bb398570249ee
+g:static abi:DFCFUNCTION fn:36 c:2 abi:pDFCFILEINFO abi:from g:, abi:pDFCFILEINFO abi:to r:4,2
+glb:0020 c:10 abi:TRUE c:8 c:27 fn:35 c:2 abi:from g:, abi:to g:, abi:TRUE g:, abi:FALSE g:,
+imm:6e9:u8:dec r:24,3
+endfunc
+func fn_37 addr 00401634 ghidra_tokens_sha256 c019de30b1ed47aa
+g:static abi:DFCFUNCTION fn:37 c:3 abi:pDFCFILEINFO abi:from c:64 abi:pDFCFILEINFO abi:to r:40,4
+glb:0020 r:5,2 abi:to g:-> abi:DataLength c:22 abi:from g:-> abi:DataLength c:10 abi:memcpy c:3
+abi:to g:-> abi:Data c:64 abi:from g:-> abi:Data c:64 abi:to g:-> abi:DataLength r:29,2 c:76 abi:to
+g:-> abi:Data c:10 r:75,2 fn:35 c:3 abi:from c:64 abi:to c:64 abi:FALSE c:64 abi:TRUE c:64
+abi:NUMGRPS r:72,3
+endfunc
+preamble
+g:static abi:DFCFILE glb:0023 g:[ g:] g:= g:{ g:{ str:d538 g:, abi:NULL g:, glb:0021 g:} g:, g:{
+str:d648 g:, fn:36 g:, glb:0022 g:} g:, g:{ str:3 g:, abi:NULL g:, abi:NULL g:} g:} g:; g:static
+abi:DFCFILE glb:0024 g:[ g:] g:= g:{ g:{ str:d648 g:, abi:NULL g:, glb:0022 g:} g:, g:{ str:3 g:,
+abi:NULL g:, abi:NULL g:} g:} g:; g:static abi:DFCLIST glb:0025 g:[ g:] g:= g:{ g:{ abi:DFC_DOS g:,
+glb:0023 g:} g:, g:{ abi:DFC_WNT g:, glb:0024 g:} g:, g:{ abi:DFC_END g:, abi:NULL g:} g:} g:;
+g:static abi:DFCPFCONVERT glb:0026 g:[ g:] g:= g:{ g:{ abi:DFC_DOS g:, abi:DFC_WNT g:, fn:37 g:} g:,
+g:{ abi:DFC_END g:, abi:DFC_END g:, abi:NULL g:} g:} g:; pp:#ifndef%20WGSVBCVT_TEST_LIB
+endpreamble
+func addr:0040107c addr 0040107c ghidra_tokens_sha256 bdc9213b6edf3056
+abi:VOID g:__export abi:__wgsvbcvt c:2 abi:VOID r:4,2 c:8
+endfunc
+func addr:0040107c addr 0040107c ghidra_tokens_sha256 bdc9213b6edf3056
+abi:INT abi:main c:2 abi:VOID r:4,2 abi:__try c:5 abi:dfcRegister c:2 str:dacc g:, glb:0025 g:,
+glb:0026 g:, g:- imm:3d:u8:dec g:, abi:DFC_FORWARD c:4 r:7,2 abi:__except c:2 abi:excpFilter c:2
+abi:GetExceptionInformation c:2 c:4 c:4 r:4,2 c:8 c:6 imm:3:u8:dec r:7,2
+endfunc
+preamble
+pp:#endif
+endpreamble
+endunit
+end

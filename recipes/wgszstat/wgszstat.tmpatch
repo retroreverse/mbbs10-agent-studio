@@ -1,0 +1,101 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 dc7366ccf04e90851612068e7804547a95355d20f8a8af7fc912edc3c4332ab5
+min_engine_version byo-replay>=1.1.0
+unit wgszstat.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<stdio.h> pp:#include%20<string.h> pp:#include%20"GCOMM.H" pp:#include%20"MAJORBBS.H"
+pp:#include%20"EXCPHAND.H" pp:#ifndef%20BUILD_CANRUN g:static abi:CHAR glb:0000 g:[ abi:GVIDSCNSIZ
+g:] g:; g:static abi:CHAR abi:scntbl g:[ imm:3d:u8:dec g:] g:[ abi:GVIDSCNSIZ g:] g:; g:static
+abi:INT abi:total g:= imm:3:u8:dec g:; g:static g:struct abi:sysvbl glb:0001 g:; g:static g:struct
+abi:sysvb2 glb:0002 g:; g:static g:struct abi:sysvb3 glb:0003 g:; g:static abi:VOID fn:0 g:(
+abi:VOID g:) g:; g:static abi:VOID fn:1 g:( abi:VOID g:) g:; pp:#ifndef%20WGSZSTAT_TEST_LIB
+endpreamble
+preamble
+abi:INT abi:main g:( abi:INT abi:argc g:, abi:CHAR g:* abi:argv g:[ g:] g:) g:{ abi:TRY g:{ abi:CHAR
+g:* abi:chcs g:[ g:] g:= g:{ str:bc94 g:, str:bcb5 g:} g:; g:if g:( g:! abi:canRunUtil g:( g:) g:)
+g:{ v:0 g:( abi:NULL g:, str:bcd6 g:, abi:argv g:[ imm:3:u8:dec g:] g:, v:1 g:| v:2 g:| v:3 g:| v:4
+g:) g:; g:return imm:3d:u8:dec g:; g:} abi:initvid g:( g:) g:; abi:cursiz g:( abi:GVIDNOCURS g:) g:;
+abi:scn2mem g:( glb:0000 g:, imm:3:u8:dec g:, abi:GVIDSCNSIZ g:) g:; abi:monorcol g:( g:) g:;
+abi:cvtscn g:( abi:scntbl g:[ imm:3:u8:dec g:] g:) g:; g:if g:( abi:argc g:> imm:3d:u8:dec g:&&
+abi:sameas g:( abi:argv g:[ imm:3d:u8:dec g:] g:, str:bd10 g:) g:) g:{ fn:0 g:( g:) g:; g:} g:else
+g:{ abi:explode g:( abi:scntbl g:[ imm:3:u8:dec g:] g:, imm:737:u8:dec g:, imm:20d:u8:dec g:,
+imm:733:u8:dec g:, imm:62d:u8:dec g:) g:; abi:proff g:( imm:3:u8:dec g:, imm:3:u8:dec g:) g:;
+abi:selatr g:= imm:712:u8:hex g:; abi:nslatr g:= imm:761:u8:hex g:; g:if g:( g:( abi:total g:=
+abi:choose g:( imm:4:u8:dec g:, abi:chcs g:, imm:76c:u8:dec g:, imm:737:u8:dec g:, imm:768:u8:dec
+g:, imm:766:u8:dec g:, abi:TRUE g:) g:) g:!= g:- abi:ESC g:) g:{ abi:proff g:( imm:3:u8:dec g:,
+imm:3:u8:dec g:) g:; fn:0 g:( g:) g:; g:} g:} abi:setatr g:( imm:728:u8:hex g:) g:; abi:gprintf g:(
+str:165 g:) g:; abi:locate g:( imm:3:u8:dec g:, imm:7ae:u8:dec g:) g:; abi:mem2scn g:( glb:0000 g:,
+imm:3:u8:dec g:, abi:GVIDSCNSIZ g:) g:; abi:cursiz g:( abi:GVIDLILCURS g:) g:; abi:clsvid g:( g:)
+g:; g:return imm:3:u8:dec g:; g:} abi:EXCEPT g:{ g:return imm:3d:u8:dec g:; g:} g:}
+endpreamble
+preamble
+pp:#endif
+endpreamble
+func fn_0 addr 004013d5 ghidra_tokens_sha256 941e1f2ac2dbed60
+g:static abi:VOID fn:0 c:2 abi:VOID r:4,2 abi:INT abi:i c:70 abi:j c:8 abi:DFAFILE c:86 v:5 c:8
+abi:explodeto c:2 abi:scntbl c:26 c:64 c:28 c:70 c:64 c:70 c:64 c:70 c:36 c:70 imm:8:u8:dec c:70
+imm:11b:u8:dec c:70 imm:75:u8:dec r:49,2 v:5 c:46 abi:dfaOpen c:2 str:bd1c c:70 g:sizeof c:2
+g:struct abi:sysvb3 r:96,2 abi:NULL r:49,2 abi:dfaGetEQ c:2 g:& glb:0001 c:70 str:bd28 c:70 r:127,3
+abi:dfaGetEQ c:2 g:& glb:0002 c:70 str:bd2c c:70 r:127,3 abi:dfaGetEQ c:2 g:& glb:0003 c:70 str:bd30
+c:70 c:64 r:55,4 abi:total r:4,2 glb:0001 g:. abi:dwnlds c:46 f:64:long c:8 glb:0001 g:. abi:uplds
+c:46 f:64:long c:8 glb:0002 g:. abi:x25kps c:46 f:64:long c:8 glb:0002 g:. abi:x25ps r:102,3
+glb:0002 g:. abi:x25mbs c:46 f:64:long c:8 glb:0002 g:. abi:x25bs c:46 f:64:long c:8 glb:0002 g:.
+abi:paidpst c:46 f:64:long c:8 glb:0002 g:. abi:freepst c:46 f:64:long c:8 glb:0002 g:. abi:totcalls
+c:46 f:64:long r:118,2 g:for c:2 abi:i r:102,3 abi:i g:< imm:696:u8:dec c:8 abi:i g:++ r:4,2
+glb:0001 g:. abi:calls c:26 abi:i c:28 c:46 f:64:long r:118,2 g:for c:2 abi:i r:102,3 abi:i g:<
+abi:NUMGRPS g:- imm:3d:u8:dec c:8 abi:i g:++ r:4,2 g:for c:2 abi:j r:102,3 abi:j g:< imm:7ae:u8:dec
+c:8 abi:j g:++ r:4,2 glb:0003 g:. abi:secghr c:26 abi:i c:28 c:26 abi:j c:28 c:46 f:64:long c:8
+glb:0003 g:. abi:crdghr c:26 abi:i c:28 c:26 abi:j c:28 c:46 f:64:long r:118,2 c:119 g:for c:2 abi:i
+r:102,3 abi:i g:< imm:940:u8:dec c:8 abi:i g:++ r:4,2 glb:0002 g:. abi:nliniu c:26 abi:i c:28
+r:102,3 c:119 glb:0002 g:. abi:lstzer c:46 abi:today r:48,3 abi:dfaGetEQ c:2 abi:NULL c:70 str:bd28
+c:70 r:127,3 abi:dfaUpdateV c:2 g:& glb:0001 c:70 g:sizeof c:2 g:struct abi:sysvbl c:4 r:49,2
+abi:dfaGetEQ c:2 abi:NULL c:70 str:bd2c c:70 r:127,3 abi:dfaUpdateV c:2 g:& glb:0002 c:70 g:sizeof
+c:2 g:struct abi:sysvb2 c:4 r:49,2 abi:dfaGetEQ c:2 abi:NULL c:70 str:bd30 c:70 r:127,3
+abi:dfaUpdateV c:2 g:& glb:0003 c:70 g:sizeof c:2 g:struct abi:sysvb3 c:4 r:49,2 abi:dfaClose c:2
+v:5 r:49,2 fn:1 r:116,4
+endfunc
+func fn_1 addr 00401210 ghidra_tokens_sha256 2db5672f60509e45
+g:static abi:VOID fn:1 c:2 abi:VOID r:4,2 abi:DFAFILE c:127 abi:bbptr c:8 g:struct abi:mdstats v:6
+c:8 g:struct abi:acclass v:7 c:8 abi:bbptr c:43 abi:dfaOpen c:2 str:bd34 g:, g:sizeof c:2 g:struct
+abi:mdstats c:4 g:, abi:NULL r:33,4 abi:dfaQueryLO c:2 r:39,2 r:4,2 abi:dfaAbsRec c:2 abi:NULL g:,
+r:39,2 r:82,3 abi:memcpy r:85,2 v:6 g:, abi:bbptr g:-> abi:data g:, g:sizeof c:2 g:struct
+abi:mdstats c:4 r:17,2 v:6 g:. abi:creds c:43 f:39:long c:8 v:6 g:. abi:seconds c:43 f:39:long c:8
+abi:dfaUpdate r:85,2 v:6 c:4 r:100,4 abi:dfaQueryNX r:16,2 c:4 r:77,2 abi:dfaClose c:2 abi:bbptr
+r:17,2 abi:bbptr c:43 abi:dfaOpen c:2 str:bd41 g:, g:sizeof c:2 g:struct abi:acclass c:4 g:,
+abi:NULL r:33,4 abi:dfaQueryLO c:2 r:39,2 r:4,2 abi:dfaAbsRec c:2 abi:NULL g:, r:39,2 r:82,3
+abi:memcpy r:85,2 v:7 g:, abi:bbptr g:-> abi:data g:, g:sizeof c:2 g:struct abi:acclass c:4 r:17,2
+v:7 g:. abi:seconds c:43 f:39:long c:8 abi:dfaUpdate r:85,2 v:7 c:4 r:100,4 abi:dfaQueryNX r:16,2
+c:4 r:77,2 abi:dfaClose c:2 abi:bbptr c:4 r:77,2
+endfunc
+preamble
+pp:#endif pp:#ifdef%20BUILD_CANRUN g:static abi:CHAR g:* glb:0004 g:= str:e240 g:; g:static abi:CHAR
+g:* glb:0005 g:= str:e25e g:; g:static abi:GBOOL fn:2 g:( abi:HANDLE v:8 g:) g:;
+endpreamble
+preamble
+abi:GBOOL abi:canRunUtil g:( abi:VOID g:) g:{ abi:HANDLE abi:h g:; abi:h g:= v:9 g:( v:10 g:,
+abi:FALSE g:, glb:0004 g:) g:; g:if g:( abi:h g:!= abi:NULL g:) g:{ abi:CloseHandle g:( abi:h g:)
+g:; g:return abi:FALSE g:; g:} abi:h g:= v:11 g:( abi:NULL g:, abi:FALSE g:, abi:FALSE g:, glb:0005
+g:) g:; g:if g:( abi:h g:== abi:NULL g:) g:{ g:return abi:FALSE g:; g:} g:if g:( abi:GetLastError
+g:( g:) g:== v:12 g:) g:{ abi:CloseHandle g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:if g:( g:!
+fn:2 g:( abi:h g:) g:) g:{ abi:CloseHandle g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:return
+abi:TRUE g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:2 g:( abi:HANDLE v:8 g:) g:{ abi:GBOOL abi:ok g:= abi:TRUE g:; v:13 v:14 g:;
+g:if g:( g:! abi:isWinNT g:( g:) g:) g:{ g:return abi:TRUE g:; g:} v:14 g:= g:( v:13 g:) v:15 g:(
+v:16 g:, v:17 g:) g:; g:if g:( v:14 g:== abi:NULL g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:if g:(
+abi:ok g:) g:{ g:if g:( g:! v:18 g:( v:14 g:, v:19 g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:} g:if
+g:( abi:ok g:) g:{ g:if g:( g:! v:20 g:( v:14 g:, abi:TRUE g:, abi:NULL g:, abi:FALSE g:) g:) g:{
+abi:ok g:= abi:FALSE g:; g:} g:} g:if g:( abi:ok g:) g:{ g:if g:( g:! v:21 g:( v:8 g:, v:22 g:, v:14
+g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:} g:if g:( g:! abi:ok g:&& v:14 g:!= abi:NULL g:) g:{
+v:23 g:( v:14 g:) g:; g:} g:return abi:ok g:; g:}
+endpreamble
+preamble
+pp:#endif
+endpreamble
+endunit
+end

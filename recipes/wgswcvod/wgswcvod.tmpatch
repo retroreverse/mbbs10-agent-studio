@@ -1,0 +1,738 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 4d4cf5cc83609137d9e95e12c8ad2954102f0056c99afe603b3b9fda62898c61
+min_engine_version byo-replay>=1.1.0
+unit vodfile.cpp
+preamble
+pp:#include%20<windows.h> pp:#include%20<string.h> pp:#include%20<stddef.h>
+pp:#include%20"wgserver.h" pp:#include%20"wgswcvod.h" pp:#include%20"vodfile.h" g:typedef g:struct
+st:0 g:{ g:char abi:filename g:[ imm:797d:u16:dec g:] g:; abi:DWORD fld:0 g:; v:0 fld:1 g:;
+abi:VODHEADER abi:header g:; g:} glb:0000 g:; g:typedef g:struct st:1 g:{ g:char abi:filename g:[
+imm:797d:u16:dec g:] g:; v:0 fld:1 g:; abi:DWORD fld:0 g:; abi:VODBLOCKHDR fld:2 g:; v:1 fld:3 g:;
+g:void g:* abi:buf g:; g:unsigned g:long abi:bufSize g:; abi:VODHEADER abi:header g:; g:} glb:0001
+g:; g:enum g:{ v:2 g:= abi:offsetof g:( abi:VODBLOCKHDR g:, abi:type g:) g:+ g:sizeof g:( g:short
+g:) g:} g:; g:static glb:0000 g:* glb:0002 g:= abi:NULL g:; g:static glb:0001 g:* glb:0003 g:=
+abi:NULL g:; g:static g:unsigned g:int glb:0004 g:= imm:3:u8:dec g:; g:static g:unsigned g:int
+glb:0005 g:= imm:3:u8:dec g:; g:short fn:0 g:( g:const g:char g:* abi:filename g:) g:; g:int fn:1
+g:( g:const g:char g:* abi:filename g:) g:; g:int fn:2 g:( g:void g:) g:; g:short fn:3 g:( g:int
+abi:handle g:) g:; g:void fn:4 g:( g:int abi:handle g:, g:int abi:type g:, g:unsigned g:long abi:len
+g:, g:void g:* abi:data g:, abi:DWORD abi:timestamp g:) g:; g:void fn:5 g:( g:int abi:handle g:,
+g:int abi:type g:, g:unsigned g:long abi:len g:, g:void g:* abi:data g:) g:; g:int fn:6 g:( g:void
+g:) g:; g:short fn:7 g:( g:int abi:handle g:, abi:VODBLOCKHDR g:* abi:hdr g:) g:; g:short fn:8 g:(
+g:int abi:handle g:, abi:VODBLOCKHDR g:* abi:hdr g:, g:void g:* abi:buf g:) g:; g:void fn:9 g:(
+g:int abi:handle g:) g:; g:short fn:10 g:( g:int abi:handle g:, g:unsigned g:long abi:size g:) g:;
+g:short fn:11 g:( g:int abi:handle g:, abi:DWORD v:3 g:, abi:VODBLOCKHDR g:* abi:hdr g:) g:; g:short
+fn:12 g:( g:int abi:handle g:, abi:VODBLOCKHDR g:* abi:hdr g:) g:; g:short fn:13 g:( g:const g:char
+g:* abi:filename g:) g:;
+endpreamble
+func addr:00408328 addr 00408328 ghidra_tokens_sha256 61efaf96edd0595f
+c:0 abi:__videmand r:2,4 c:8
+endfunc
+preamble
+g:int fn:14 g:( g:const g:char g:* abi:filename g:, g:short abi:height g:, g:short abi:width g:,
+g:short abi:audioRate g:) g:{ v:4 abi:of g:; g:int abi:idx g:= g:- imm:3d:u8:dec g:; g:if g:( g:!
+fn:0 g:( abi:filename g:) g:) g:{ abi:idx g:= fn:2 g:( g:) g:; g:if g:( g:( glb:0002 g:[ abi:idx g:]
+g:. fld:1 g:= v:5 g:( abi:filename g:, g:& abi:of g:, v:6 g:| v:7 g:) g:) g:!= v:8 g:) g:{
+abi:stlcpy g:( glb:0002 g:[ abi:idx g:] g:. abi:filename g:, abi:filename g:, imm:797d:u16:dec g:)
+g:; glb:0002 g:[ abi:idx g:] g:. fld:0 g:= abi:GetTickCount g:( g:) g:; abi:memset g:( g:& glb:0002
+g:[ abi:idx g:] g:. abi:header g:, imm:3:u8:dec g:, g:sizeof g:( abi:VODHEADER g:) g:) g:; glb:0002
+g:[ abi:idx g:] g:. abi:header g:. abi:magic g:= abi:VOD_MAGIC g:; glb:0002 g:[ abi:idx g:] g:.
+abi:header g:. abi:height g:= abi:height g:; glb:0002 g:[ abi:idx g:] g:. abi:header g:. abi:width
+g:= abi:width g:; glb:0002 g:[ abi:idx g:] g:. abi:header g:. abi:audioRate g:= abi:audioRate g:;
+glb:0002 g:[ abi:idx g:] g:. abi:header g:. abi:version g:= abi:VOD_VERSION g:; abi:stlcpy g:(
+glb:0002 g:[ abi:idx g:] g:. abi:header g:. abi:sig g:, str:aa24 g:, imm:8:u8:dec g:) g:; v:9 g:(
+glb:0002 g:[ abi:idx g:] g:. fld:1 g:, g:( abi:LPCSTR g:) g:& glb:0002 g:[ abi:idx g:] g:.
+abi:header g:, g:sizeof g:( abi:VODHEADER g:) g:) g:; g:} g:else g:{ abi:idx g:= g:- imm:3d:u8:dec
+g:; g:} g:} g:return abi:idx g:; g:}
+endpreamble
+preamble
+g:short fn:0 g:( g:const g:char g:* abi:filename g:) g:{ g:short abi:open g:; g:if g:( g:(
+abi:HANDLE g:) fn:1 g:( abi:filename g:) g:== abi:INVALID_HANDLE_VALUE g:) g:{ abi:open g:=
+imm:3:u8:dec g:; g:} g:else g:{ abi:open g:= imm:3d:u8:dec g:; g:} g:return abi:open g:; g:}
+endpreamble
+preamble
+g:int fn:1 g:( g:const g:char g:* abi:filename g:) g:{ g:unsigned g:int abi:i g:; g:for g:( abi:i
+g:= imm:3:u8:dec g:; abi:i g:< glb:0004 g:; abi:i g:++ g:) g:{ g:if g:( abi:sameas g:( glb:0002 g:[
+abi:i g:] g:. abi:filename g:, abi:filename g:) g:) g:{ g:return abi:i g:; g:} g:} g:return g:-
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int fn:2 g:( g:void g:) g:{ g:int v:10 g:= g:- imm:3d:u8:dec g:; g:unsigned g:int abi:i g:; g:for
+g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0004 g:; abi:i g:++ g:) g:{ g:if g:( abi:strlen g:(
+glb:0002 g:[ abi:i g:] g:. abi:filename g:) g:== imm:3:u8:dec g:) g:{ v:10 g:= abi:i g:; g:break g:;
+g:} g:} g:if g:( v:10 g:== g:- imm:3d:u8:dec g:) g:{ glb:0002 g:= g:( glb:0000 g:* g:) abi:alcrsz
+g:( glb:0002 g:, glb:0004 g:* g:sizeof g:( glb:0000 g:) g:, glb:0004 g:* g:sizeof g:( glb:0000 g:)
+g:+ g:sizeof g:( glb:0000 g:) g:) g:; v:10 g:= glb:0004 g:; glb:0004 g:++ g:; g:} g:return v:10 g:;
+g:}
+endpreamble
+preamble
+g:short fn:3 g:( g:int abi:handle g:) g:{ g:if g:( glb:0002 g:[ abi:handle g:] g:. fld:1 g:!=
+imm:3:u8:dec g:) g:{ v:0 fld:1 g:= glb:0002 g:[ abi:handle g:] g:. fld:1 g:; abi:memset g:( g:&
+glb:0002 g:[ abi:handle g:] g:, imm:3:u8:dec g:, g:sizeof g:( glb:0000 g:) g:) g:; g:return g:( v:11
+g:( fld:1 g:) g:== imm:3:u8:dec g:) g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:4 g:( g:int abi:handle g:, g:int abi:type g:, g:unsigned g:long abi:len g:, g:void g:*
+abi:data g:, abi:DWORD abi:timestamp g:) g:{ abi:VODBLOCKHDR abi:hdr g:; abi:memset g:( g:& abi:hdr
+g:, imm:3:u8:dec g:, g:sizeof g:( abi:VODBLOCKHDR g:) g:) g:; abi:hdr g:. abi:timestamp g:=
+abi:timestamp g:; abi:hdr g:. abi:type g:= g:( g:short g:) abi:type g:; abi:hdr g:. abi:length g:=
+abi:len g:; v:9 g:( glb:0002 g:[ abi:handle g:] g:. fld:1 g:, g:( abi:LPCSTR g:) g:& abi:hdr g:, v:2
+g:) g:; v:9 g:( glb:0002 g:[ abi:handle g:] g:. fld:1 g:, g:( abi:LPCSTR g:) abi:data g:, abi:len
+g:) g:; g:}
+endpreamble
+preamble
+g:void fn:5 g:( g:int abi:handle g:, g:int abi:type g:, g:unsigned g:long abi:len g:, g:void g:*
+abi:data g:) g:{ fn:4 g:( abi:handle g:, abi:type g:, abi:len g:, abi:data g:, abi:GetTickCount g:(
+g:) g:- glb:0002 g:[ abi:handle g:] g:. fld:0 g:) g:; g:}
+endpreamble
+preamble
+g:int abi:vodOpenRead g:( g:const g:char g:* abi:filename g:) g:{ v:4 abi:of g:; g:int abi:idx g:=
+fn:6 g:( g:) g:; g:if g:( g:( glb:0003 g:[ abi:idx g:] g:. fld:1 g:= v:5 g:( abi:filename g:, g:&
+abi:of g:, v:12 g:) g:) g:!= v:8 g:) g:{ g:if g:( v:13 g:( glb:0003 g:[ abi:idx g:] g:. fld:1 g:,
+g:& glb:0003 g:[ abi:idx g:] g:. abi:header g:, g:sizeof g:( abi:VODHEADER g:) g:) g:== g:sizeof g:(
+abi:VODHEADER g:) g:) g:{ abi:stlcpy g:( glb:0003 g:[ abi:idx g:] g:. abi:filename g:, abi:filename
+g:, imm:797d:u16:dec g:) g:; glb:0003 g:[ abi:idx g:] g:. fld:0 g:= abi:GetTickCount g:( g:) g:;
+glb:0003 g:[ abi:idx g:] g:. fld:2 g:. abi:type g:= abi:VOD_RET_WAIT g:; g:} g:else g:{
+abi:vodCloseRead g:( abi:idx g:) g:; abi:idx g:= g:- imm:3d:u8:dec g:; g:} g:} g:else g:{ abi:idx
+g:= g:- imm:3d:u8:dec g:; g:} g:return abi:idx g:; g:}
+endpreamble
+preamble
+g:short abi:vodCloseRead g:( g:int abi:handle g:) g:{ g:if g:( glb:0003 g:[ abi:handle g:] g:. fld:1
+g:!= imm:3:u8:dec g:) g:{ v:0 fld:1 g:= glb:0003 g:[ abi:handle g:] g:. fld:1 g:; fn:9 g:(
+abi:handle g:) g:; abi:memset g:( g:& glb:0003 g:[ abi:handle g:] g:, imm:3:u8:dec g:, g:sizeof g:(
+glb:0001 g:) g:) g:; g:return g:( v:11 g:( fld:1 g:) g:== imm:3:u8:dec g:) g:; g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int fn:6 g:( g:void g:) g:{ g:int v:10 g:= g:- imm:3d:u8:dec g:; g:unsigned g:int abi:i g:; g:for
+g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0005 g:; abi:i g:++ g:) g:{ g:if g:( abi:strlen g:(
+glb:0003 g:[ abi:i g:] g:. abi:filename g:) g:== imm:3:u8:dec g:) g:{ v:10 g:= abi:i g:; g:break g:;
+g:} g:} g:if g:( v:10 g:== g:- imm:3d:u8:dec g:) g:{ glb:0003 g:= g:( glb:0001 g:* g:) abi:alcrsz
+g:( glb:0003 g:, glb:0005 g:* g:sizeof g:( glb:0001 g:) g:, glb:0005 g:* g:sizeof g:( glb:0001 g:)
+g:+ g:sizeof g:( glb:0001 g:) g:) g:; abi:memset g:( g:& glb:0003 g:[ glb:0005 g:] g:, imm:3:u8:dec
+g:, g:sizeof g:( glb:0001 g:) g:) g:; v:10 g:= glb:0005 g:; glb:0005 g:++ g:; g:} g:return v:10 g:;
+g:}
+endpreamble
+preamble
+g:short fn:7 g:( g:int abi:handle g:, abi:VODBLOCKHDR g:* abi:hdr g:) g:{ g:if g:( v:13 g:( glb:0003
+g:[ abi:handle g:] g:. fld:1 g:, abi:hdr g:, v:2 g:) g:!= v:2 g:) g:{ g:return imm:3:u8:dec g:; g:}
+g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:8 g:( g:int abi:handle g:, abi:VODBLOCKHDR g:* abi:hdr g:, g:void g:* abi:buf g:) g:{
+g:if g:( g:( g:unsigned g:long g:) v:13 g:( glb:0003 g:[ abi:handle g:] g:. fld:1 g:, abi:buf g:,
+abi:hdr g:-> abi:length g:) g:!= abi:hdr g:-> abi:length g:) g:{ g:return imm:3:u8:dec g:; g:}
+g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void g:* abi:vodNextBlock g:( g:int abi:handle g:, g:int g:* abi:type g:, g:unsigned g:long g:*
+abi:len g:) g:{ abi:DWORD v:14 g:= abi:GetTickCount g:( g:) g:- glb:0003 g:[ abi:handle g:] g:.
+fld:0 g:; g:* abi:len g:= imm:3:u8:dec g:; g:if g:( glb:0003 g:[ abi:handle g:] g:. fld:2 g:.
+abi:type g:== abi:VOD_RET_WAIT g:) g:{ g:if g:( g:! fn:7 g:( abi:handle g:, g:& glb:0003 g:[
+abi:handle g:] g:. fld:2 g:) g:) g:{ g:* abi:type g:= abi:VOD_RET_EOF g:; g:return str:3 g:; g:} g:}
+g:if g:( v:14 g:< glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:timestamp g:) g:{ g:* abi:type g:=
+abi:VOD_RET_WAIT g:; g:return str:3 g:; g:} g:if g:( v:14 g:- glb:0003 g:[ abi:handle g:] g:. fld:2
+g:. abi:timestamp g:> imm:7eaa:u16:dec g:) g:{ g:if g:( g:! fn:11 g:( abi:handle g:, v:14 g:, g:&
+glb:0003 g:[ abi:handle g:] g:. fld:2 g:) g:) g:{ g:* abi:type g:= abi:VOD_RET_EOF g:; g:return
+str:3 g:; g:} g:} g:else g:if g:( v:14 g:- glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:timestamp
+g:> imm:994:u8:dec g:) g:{ g:if g:( glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:type g:!=
+abi:VOD_RET_AUDIO g:) g:{ g:if g:( g:! fn:12 g:( abi:handle g:, g:& glb:0003 g:[ abi:handle g:] g:.
+fld:2 g:) g:) g:{ g:* abi:type g:= abi:VOD_RET_EOF g:; g:return str:3 g:; g:} g:} g:} g:if g:(
+glb:0003 g:[ abi:handle g:] g:. abi:bufSize g:< glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:length
+g:) g:{ fn:9 g:( abi:handle g:) g:; g:if g:( g:! fn:10 g:( abi:handle g:, glb:0003 g:[ abi:handle
+g:] g:. fld:2 g:. abi:length g:) g:) g:{ abi:shocst g:( str:aa28 g:, str:aa3e g:, glb:0003 g:[
+abi:handle g:] g:. abi:filename g:, glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:length g:) g:; g:*
+abi:type g:= abi:VOD_RET_EOF g:; g:return str:3 g:; g:} glb:0003 g:[ abi:handle g:] g:. abi:bufSize
+g:= glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:length g:; g:} g:if g:( g:! fn:8 g:( abi:handle
+g:, g:& glb:0003 g:[ abi:handle g:] g:. fld:2 g:, glb:0003 g:[ abi:handle g:] g:. abi:buf g:) g:)
+g:{ g:* abi:type g:= abi:VOD_RET_EOF g:; g:return str:3 g:; g:} g:* abi:type g:= glb:0003 g:[
+abi:handle g:] g:. fld:2 g:. abi:type g:; glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:type g:=
+abi:VOD_RET_WAIT g:; g:* abi:len g:= glb:0003 g:[ abi:handle g:] g:. fld:2 g:. abi:length g:;
+g:return glb:0003 g:[ abi:handle g:] g:. abi:buf g:; g:}
+endpreamble
+preamble
+g:void fn:9 g:( g:int abi:handle g:) g:{ g:if g:( glb:0003 g:[ abi:handle g:] g:. abi:buf g:!=
+abi:NULL g:) g:{ v:15 g:( glb:0003 g:[ abi:handle g:] g:. fld:3 g:) g:; v:16 g:( glb:0003 g:[
+abi:handle g:] g:. fld:3 g:) g:; glb:0003 g:[ abi:handle g:] g:. abi:buf g:= abi:NULL g:; g:} g:}
+endpreamble
+preamble
+g:short fn:10 g:( g:int abi:handle g:, g:unsigned g:long abi:size g:) g:{ g:if g:( g:( glb:0003 g:[
+abi:handle g:] g:. fld:3 g:= v:17 g:( v:18 g:, abi:size g:) g:) g:== abi:NULL g:) g:{ g:return
+imm:3:u8:dec g:; g:} g:if g:( g:( glb:0003 g:[ abi:handle g:] g:. abi:buf g:= v:19 g:( glb:0003 g:[
+abi:handle g:] g:. fld:3 g:) g:) g:== abi:NULL g:) g:{ v:16 g:( glb:0003 g:[ abi:handle g:] g:.
+fld:3 g:) g:; g:return imm:3:u8:dec g:; g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:11 g:( g:int abi:handle g:, abi:DWORD v:3 g:, abi:VODBLOCKHDR g:* abi:hdr g:) g:{ g:int
+abi:count g:= imm:3:u8:dec g:; g:while g:( v:3 g:> abi:hdr g:-> abi:timestamp g:&& g:( v:3 g:-
+abi:hdr g:-> abi:timestamp g:) g:> imm:7eaa:u16:dec g:) g:{ g:if g:( v:20 g:( glb:0003 g:[
+abi:handle g:] g:. fld:1 g:, abi:hdr g:-> abi:length g:, v:21 g:) g:== v:8 g:) g:{ g:return
+imm:3:u8:dec g:; g:} g:if g:( g:! fn:7 g:( abi:handle g:, abi:hdr g:) g:) g:{ g:return imm:3:u8:dec
+g:; g:} abi:count g:++ g:; g:if g:( abi:count g:== imm:a:u8:dec g:) g:{ g:break g:; g:} g:} glb:0003
+g:[ abi:handle g:] g:. fld:0 g:= abi:GetTickCount g:( g:) g:- abi:hdr g:-> abi:timestamp g:-
+imm:7eaa:u16:dec g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:12 g:( g:int abi:handle g:, abi:VODBLOCKHDR g:* abi:hdr g:) g:{ g:int abi:count g:=
+imm:3:u8:dec g:; g:while g:( abi:hdr g:-> abi:type g:!= abi:VOD_RET_AUDIO g:) g:{ g:if g:( v:20 g:(
+glb:0003 g:[ abi:handle g:] g:. fld:1 g:, abi:hdr g:-> abi:length g:, v:21 g:) g:== v:8 g:) g:{
+g:return imm:3:u8:dec g:; g:} g:if g:( g:! fn:7 g:( abi:handle g:, abi:hdr g:) g:) g:{ g:return
+imm:3:u8:dec g:; g:} abi:count g:++ g:; g:if g:( abi:count g:== imm:a:u8:dec g:) g:{ g:break g:; g:}
+g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:13 g:( g:const g:char g:* abi:filename g:) g:{ g:int abi:handle g:; g:if g:( g:(
+abi:HANDLE g:) g:( abi:handle g:= abi:vodOpenRead g:( abi:filename g:) g:) g:!=
+abi:INVALID_HANDLE_VALUE g:) g:{ abi:VODHEADER abi:hdr g:; abi:vodGetReadHeader g:( abi:handle g:,
+g:& abi:hdr g:) g:; g:if g:( abi:hdr g:. abi:magic g:== abi:VOD_MAGIC g:&& abi:hdr g:. abi:sig g:[
+g:sizeof g:( abi:hdr g:. abi:sig g:) g:- imm:3d:u8:dec g:] g:== imm:3:u8:dec g:&& abi:hdr g:.
+abi:version g:== abi:VOD_VERSION g:&& abi:sameas g:( abi:hdr g:. abi:sig g:, str:aa24 g:) g:) g:{
+abi:vodCloseRead g:( abi:handle g:) g:; g:return imm:3d:u8:dec g:; g:} abi:vodCloseRead g:(
+abi:handle g:) g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:vodGetReadHeader g:( g:int abi:handle g:, abi:VODHEADER g:* abi:hdr g:) g:{ g:* abi:hdr
+g:= glb:0003 g:[ abi:handle g:] g:. abi:header g:; g:}
+endpreamble
+endunit
+unit vodreq.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20"wgserver.h" pp:#include%20"vodfile.h"
+pp:#include%20"vodreq.h"
+endpreamble
+preamble
+abi:vodStreamInfo g::: abi:vodStreamInfo g:( g:const g:char g:* abi:n g:, g:int abi:s g:, g:int
+abi:h g:) g:{ abi:name g:= g:new g:char g:[ abi:strlen g:( abi:n g:) g:+ imm:3d:u8:dec g:] g:;
+abi:stlcpy g:( abi:name g:, abi:n g:, abi:strlen g:( abi:n g:) g:+ imm:3d:u8:dec g:) g:; abi:seed
+g:= abi:s g:; abi:handle g:= abi:h g:; abi:audioBytes g:= abi:videoFrames g:= imm:3:u8:dec g:;
+abi:videoOpen g:= abi:audioOpen g:= imm:3:u8:dec g:; abi:hasOverflow g:= imm:3:u8:dec g:;
+abi:overflowBuf g:= abi:NULL g:; abi:overflowCap g:= imm:3:u8:dec g:; abi:overflowType g:=
+imm:3:u8:dec g:; abi:overflowLen g:= imm:3:u8:dec g:; abi:videoReadIdx g:= abi:videoWriteIdx g:=
+imm:3:u8:dec g:; abi:audioReadIdx g:= abi:audioWriteIdx g:= imm:3:u8:dec g:; abi:frameNumber g:=
+imm:3:u8:dec g:; abi:vodGetReadHeader g:( abi:handle g:, g:& abi:header g:) g:; abi:next g:=
+abi:NULL g:; g:}
+endpreamble
+preamble
+abi:vodStreamInfo g::: g:~ abi:vodStreamInfo g:( g:) g:{ g:if g:( abi:handle g:!= g:- imm:3d:u8:dec
+g:) g:{ g:if g:( g:! abi:vodCloseRead g:( abi:handle g:) g:) g:{ abi:shocst g:( str:ad04 g:,
+str:ad14 g:, abi:handle g:, abi:name g:) g:; g:} abi:handle g:= g:- imm:3d:u8:dec g:; g:} g:if g:(
+abi:name g:!= abi:NULL g:) g:{ g:delete g:[ g:] abi:name g:; abi:name g:= abi:NULL g:; g:} g:if g:(
+abi:overflowBuf g:!= abi:NULL g:) g:{ g:delete g:[ g:] abi:overflowBuf g:; abi:overflowBuf g:=
+abi:NULL g:; g:} g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getAudioBytes g:( g:) g:{ g:return abi:audioBytes g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getVideoFrames g:( g:) g:{ g:return abi:videoFrames g:; g:}
+endpreamble
+preamble
+g:void abi:vodStreamInfo g::: abi:setAudioOpen g:( g:short abi:v g:) g:{ abi:audioOpen g:= abi:v g:;
+g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:isAudioOpen g:( g:) g:{ g:return abi:audioOpen g:; g:}
+endpreamble
+preamble
+g:void abi:vodStreamInfo g::: abi:setVideoOpen g:( g:short abi:v g:) g:{ abi:videoOpen g:= abi:v g:;
+g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:isVideoOpen g:( g:) g:{ g:return abi:videoOpen g:; g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:matchHandle g:( g:int abi:h g:) g:{ g:return g:( g:short g:) g:(
+abi:h g:== abi:handle g:) g:; g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:matchNameSeed g:( g:const g:char g:* abi:n g:, g:int abi:s g:)
+g:{ g:return g:( g:short g:) g:( abi:sameas g:( abi:n g:, abi:name g:) g:&& abi:s g:== abi:seed g:)
+g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:popVideoFrame g:( g:void g:* abi:buf g:) g:{ g:int v:22 g:=
+imm:3:u8:dec g:; g:if g:( abi:videoFrames g:> imm:3:u8:dec g:) g:{ abi:memcpy g:( abi:buf g:,
+abi:videoFramesBuf g:[ abi:videoReadIdx g:] g:, abi:VOD_FRAME_SIZE g:) g:; abi:videoReadIdx g:++ g:;
+g:if g:( abi:videoReadIdx g:>= abi:VOD_VIDEO_SLOTS g:) g:{ abi:videoReadIdx g:= imm:3:u8:dec g:; g:}
+abi:videoFrames g:-- g:; g:if g:( abi:videoFrames g:> imm:3:u8:dec g:) g:{ abi:frameNumber g:++ g:;
+g:} g:} g:return v:22 g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:popAudioBytes g:( g:void g:* abi:buf g:, g:int abi:maxLen g:) g:{
+g:int abi:count g:= imm:3:u8:dec g:; g:if g:( abi:audioBytes g:> imm:3:u8:dec g:) g:{ g:int abi:n
+g:= g:( abi:maxLen g:> abi:audioBytes g:) g:? abi:audioBytes g:: abi:maxLen g:; abi:count g:= abi:n
+g:; g:while g:( abi:n g:-- g:> imm:3:u8:dec g:) g:{ g:* g:( g:( g:unsigned g:char g:* g:) abi:buf
+g:) g:= abi:audioBuf g:[ abi:audioReadIdx g:++ g:] g:; abi:buf g:= g:( g:unsigned g:char g:* g:)
+abi:buf g:+ imm:3d:u8:dec g:; g:if g:( abi:audioReadIdx g:>= abi:VOD_AUDIO_BUFSIZE g:) g:{
+abi:audioReadIdx g:= imm:3:u8:dec g:; g:} g:} abi:audioBytes g:-= abi:count g:; g:} g:return
+abi:count g:; g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:pumpData g:( g:) g:{ g:short abi:ok g:= imm:3d:u8:dec g:; g:if
+g:( abi:hasOverflow g:) g:{ g:if g:( abi:overflowType g:== imm:3:u8:dec g:) g:{ g:int v:23 g:=
+abi:audioFreeSpace g:( g:) g:; g:int abi:n g:= g:( v:23 g:> abi:overflowLen g:) g:? abi:overflowLen
+g:: v:23 g:; g:if g:( abi:n g:> imm:3:u8:dec g:) g:{ abi:pushAudioBytes g:( abi:overflowBuf g:,
+abi:n g:) g:; abi:consumeOverflow g:( abi:n g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} g:} g:else g:{
+g:int v:24 g:= abi:videoFreeSlots g:( g:) g:; g:int v:25 g:= g:( g:unsigned g:int g:)
+abi:overflowLen g:/ abi:VOD_FRAME_SIZE g:; g:int abi:n g:= g:( v:24 g:< v:25 g:) g:? v:24 g:: v:25
+g:; g:if g:( abi:n g:> imm:3:u8:dec g:) g:{ abi:pushVideoFrames g:( abi:overflowBuf g:, abi:n g:)
+g:; abi:consumeOverflow g:( abi:n g:* abi:VOD_FRAME_SIZE g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:}
+g:} g:} g:int abi:type g:= abi:VOD_RET_EOF g:; g:unsigned g:long abi:len g:= imm:3:u8:dec g:; g:void
+g:* abi:data g:= abi:vodNextBlock g:( abi:handle g:, g:& abi:type g:, g:& abi:len g:) g:; g:switch
+g:( abi:type g:) g:{ g:case abi:VOD_RET_AUDIO g:: g:{ g:int abi:total g:= abi:len g:; g:int abi:n
+g:= g:( abi:audioFreeSpace g:( g:) g:> abi:total g:) g:? abi:total g:: abi:audioFreeSpace g:( g:)
+g:; g:int v:26 g:= abi:total g:- abi:n g:; g:if g:( abi:n g:> imm:3:u8:dec g:) g:{
+abi:pushAudioBytes g:( abi:data g:, abi:n g:) g:; g:} g:if g:( v:26 g:> imm:3:u8:dec g:) g:{
+abi:appendOverflow g:( imm:3:u8:dec g:, g:( g:unsigned g:char g:* g:) abi:data g:+ abi:n g:, v:26
+g:) g:; g:} g:} g:break g:; g:case abi:VOD_RET_VIDEO g:: g:{ g:int abi:count g:= imm:3d:u8:dec g:;
+abi:VODVIDEOFRAME v:27 g:; v:27 g:. abi:len g:= abi:len g:; abi:memcpy g:( v:27 g:. abi:data g:,
+abi:data g:, g:( v:27 g:. abi:len g:> abi:VOD_FRAME_DATA g:) g:? abi:VOD_FRAME_DATA g:: v:27 g:.
+abi:len g:) g:; g:int abi:n g:= g:( abi:videoFreeSlots g:( g:) g:> abi:count g:) g:? abi:count g::
+abi:videoFreeSlots g:( g:) g:; abi:pushVideoFrames g:( g:& v:27 g:, abi:n g:) g:; g:} g:break g:;
+g:case abi:VOD_RET_EOF g:: abi:ok g:= imm:3:u8:dec g:; g:break g:; g:case abi:VOD_RET_WAIT g::
+g:break g:; g:default g:: abi:shocst g:( str:ad35 g:, str:ad40 g:) g:; abi:ok g:= imm:3:u8:dec g:;
+g:break g:; g:} g:if g:( g:! abi:ok g:&& abi:getVideoFrames g:( g:) g:<= imm:3:u8:dec g:) g:{
+abi:frameNumber g:= g:- imm:3d:u8:dec g:; g:} g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:appendOverflow g:( g:int abi:type g:, g:void g:* abi:data g:,
+g:int abi:len g:) g:{ g:if g:( abi:type g:== imm:3d:u8:dec g:&& abi:audioOpen g:) g:{ g:return
+imm:3d:u8:dec g:; g:} g:if g:( g:( abi:type g:== imm:3:u8:dec g:&& g:! abi:audioOpen g:) g:|| g:(
+abi:type g:== imm:3d:u8:dec g:&& g:! abi:videoOpen g:) g:) g:{ g:return imm:3d:u8:dec g:; g:}
+abi:hasOverflow g:= imm:3d:u8:dec g:; abi:overflowType g:= abi:type g:; g:int abi:need g:=
+abi:overflowLen g:+ abi:len g:; g:if g:( abi:need g:> abi:overflowCap g:) g:{ g:int v:28 g:= g:( g:(
+abi:need g:+ imm:279a:u16:dec g:) g:/ imm:7:u16:dec g:) g:* imm:7:u16:dec g:; g:unsigned g:char g:*
+v:29 g:= g:new g:unsigned g:char g:[ v:28 g:] g:; g:if g:( abi:overflowCap g:> imm:3:u8:dec g:) g:{
+abi:memcpy g:( v:29 g:, abi:overflowBuf g:, abi:overflowLen g:) g:; g:delete g:[ g:] abi:overflowBuf
+g:; g:} abi:overflowBuf g:= v:29 g:; abi:overflowCap g:= v:28 g:; g:} abi:memcpy g:( abi:overflowBuf
+g:+ abi:overflowLen g:, abi:data g:, abi:len g:) g:; abi:overflowLen g:+= abi:len g:; g:return
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:consumeOverflow g:( g:int abi:len g:) g:{ abi:memmove g:(
+abi:overflowBuf g:, abi:overflowBuf g:+ abi:len g:, abi:overflowLen g:- abi:len g:) g:;
+abi:overflowLen g:-= abi:len g:; g:if g:( abi:overflowLen g:== imm:3:u8:dec g:) g:{ abi:hasOverflow
+g:= imm:3:u8:dec g:; g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:pushAudioBytes g:( g:void g:* abi:data g:, g:int abi:len g:) g:{
+g:while g:( abi:len g:-- g:> imm:3:u8:dec g:) g:{ abi:audioBuf g:[ abi:audioWriteIdx g:++ g:] g:=
+g:* g:( g:unsigned g:char g:* g:) abi:data g:; abi:data g:= g:( g:unsigned g:char g:* g:) abi:data
+g:+ imm:3d:u8:dec g:; g:if g:( abi:audioWriteIdx g:>= abi:VOD_AUDIO_BUFSIZE g:) g:{
+abi:audioWriteIdx g:= imm:3:u8:dec g:; g:} abi:audioBytes g:++ g:; g:} g:return imm:3d:u8:dec g:;
+g:}
+endpreamble
+preamble
+g:short abi:vodStreamInfo g::: abi:pushVideoFrames g:( g:void g:* abi:frames g:, g:int abi:count g:)
+g:{ g:if g:( abi:count g:> abi:videoFreeSlots g:( g:) g:) g:{ g:int v:30 g:= abi:count g:-
+abi:videoFreeSlots g:( g:) g:; g:while g:( v:30 g:> imm:3:u8:dec g:) g:{ abi:videoReadIdx g:++ g:;
+g:if g:( abi:videoReadIdx g:>= abi:VOD_VIDEO_SLOTS g:) g:{ abi:videoReadIdx g:= imm:3:u8:dec g:; g:}
+abi:videoFrames g:-- g:; g:} g:} g:while g:( abi:count g:-- g:> imm:3:u8:dec g:) g:{ abi:memcpy g:(
+abi:videoFramesBuf g:[ abi:videoWriteIdx g:++ g:] g:, abi:frames g:, abi:VOD_FRAME_SIZE g:) g:;
+abi:frames g:= g:( g:unsigned g:char g:* g:) abi:frames g:+ abi:VOD_FRAME_SIZE g:; g:if g:(
+abi:videoWriteIdx g:>= abi:VOD_VIDEO_SLOTS g:) g:{ abi:videoWriteIdx g:= imm:3:u8:dec g:; g:} g:if
+g:( abi:videoFrames g:== imm:3:u8:dec g:) g:{ abi:frameNumber g:++ g:; g:} abi:videoFrames g:++ g:;
+g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:audioFreeSpace g:( g:) g:{ g:return abi:VOD_AUDIO_BUFSIZE g:-
+abi:audioBytes g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:videoFreeSlots g:( g:) g:{ g:return abi:VOD_VIDEO_SLOTS g:-
+abi:videoFrames g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getHandle g:( g:) g:{ g:return abi:handle g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getAudioWaiting g:( g:) g:{ g:return abi:audioOpen g:?
+abi:audioBytes g:: imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getFrameNumber g:( g:) g:{ g:if g:( abi:handle g:== g:-
+imm:3d:u8:dec g:) g:{ g:return g:- imm:3d:u8:dec g:; g:} abi:pumpData g:( g:) g:; g:if g:(
+abi:videoFrames g:> imm:3:u8:dec g:) g:{ abi:frameNumber g:++ g:; g:} g:return abi:frameNumber g:;
+g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getFrameHeight g:( g:) g:{ g:return abi:header g:. abi:height g:;
+g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getFrameWidth g:( g:) g:{ g:return abi:header g:. abi:width g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:hasAudio g:( g:) g:{ g:return abi:getAudioRate g:( g:) g:>
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getAudioRate g:( g:) g:{ g:return abi:header g:. abi:audioRate g:;
+g:}
+endpreamble
+preamble
+g:int abi:vodStreamInfo g::: abi:getVersion g:( g:) g:{ g:return abi:header g:. abi:version g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:vodStreamInfo g::: abi:getName g:( g:) g:{ g:return abi:name g:; g:}
+endpreamble
+endunit
+unit vodstring.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20<ctype.h> pp:#include%20"vodstring.h" g:static abi:String g:*
+abi:empty g:= imm:3:u8:dec g:; g:int abi:String g::: abi:npos g:= g:- imm:3d:u8:dec g:; g:int
+abi:StringData g::: abi:instances g:; g:int abi:StringInitializer g::: abi:count g:;
+endpreamble
+preamble
+abi:String g::: abi:String g:( g:) g:{ abi:buffer g:= abi:empty g:-> abi:buffer g:; abi:acquire g:(
+g:) g:; g:}
+endpreamble
+preamble
+abi:String g::: abi:String g:( g:const g:char g:* abi:text g:) g:{ abi:buffer g:= g:new
+abi:StringData g:( abi:text g:) g:; abi:acquire g:( g:) g:; g:}
+endpreamble
+preamble
+abi:String g::: abi:String g:( g:const abi:String g:& abi:other g:) g:{ abi:buffer g:= abi:other g:.
+abi:buffer g:; abi:acquire g:( g:) g:; g:}
+endpreamble
+preamble
+abi:String g::: abi:String g:( g:char abi:c g:, g:int abi:count g:) g:{ abi:buffer g:= g:new
+abi:StringData g:( abi:c g:, abi:count g:) g:; abi:acquire g:( g:) g:; g:}
+endpreamble
+preamble
+abi:String g::: g:~ abi:String g:( g:) g:{ abi:release g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:String g::: abi:init g:( g:) g:{ abi:empty g:= g:new abi:String g:( str:3 g:) g:; g:}
+endpreamble
+preamble
+g:void abi:String g::: abi:cleanup g:( g:) g:{ g:delete abi:empty g:; abi:empty g:= imm:3:u8:dec g:;
+g:}
+endpreamble
+preamble
+abi:String g:& abi:String g::: g:operator g:= g:( g:const abi:String g:& abi:other g:) g:{ g:if g:(
+g:& abi:other g:!= g:this g:) g:{ abi:release g:( g:) g:; abi:buffer g:= abi:other g:. abi:buffer
+g:; abi:acquire g:( g:) g:; g:} g:return g:* g:this g:; g:} abi:String g:& abi:String g:::
+g:operator g:= g:( g:const g:char g:* abi:text g:) g:{ abi:release g:( g:) g:; abi:buffer g:= g:new
+abi:StringData g:( abi:text g:) g:; abi:acquire g:( g:) g:; g:return g:* g:this g:; g:} abi:String
+g:& abi:String g::: g:operator g:+= g:( g:const abi:String g:& abi:other g:) g:{ g:int abi:size g:=
+abi:buffer g:-> abi:length g:+ abi:other g:. abi:buffer g:-> abi:length g:; abi:reserve g:( abi:size
+g:) g:; abi:strcat g:( abi:buffer g:-> abi:text g:, abi:other g:. abi:buffer g:-> abi:text g:) g:;
+abi:buffer g:-> abi:length g:= abi:size g:; g:return g:* g:this g:; g:} abi:String g:& abi:String
+g::: g:operator g:+= g:( g:const g:char g:* abi:text g:) g:{ g:if g:( g:! abi:text g:) g:return g:*
+g:this g:; g:int abi:size g:= abi:buffer g:-> abi:length g:+ abi:strlen g:( abi:text g:) g:;
+abi:reserve g:( abi:size g:) g:; abi:strcat g:( abi:buffer g:-> abi:text g:, abi:text g:) g:;
+abi:buffer g:-> abi:length g:= abi:size g:; g:return g:* g:this g:; g:} g:void abi:String g:::
+abi:append g:( g:const g:char g:* abi:text g:, g:int abi:count g:) g:{ g:if g:( abi:text g:) g:{
+g:int abi:size g:= abi:buffer g:-> abi:length g:+ abi:count g:; abi:reserve g:( abi:size g:) g:;
+abi:strncat g:( abi:buffer g:-> abi:text g:, abi:text g:, abi:count g:) g:; abi:buffer g:->
+abi:length g:= abi:size g:; g:} g:}
+endpreamble
+preamble
+abi:String g:& abi:String g::: g:operator g:+= g:( g:char abi:c g:) g:{ g:if g:( abi:c g:) g:{
+abi:reserve g:( abi:buffer g:-> abi:length g:+ imm:3d:u8:dec g:) g:; abi:buffer g:-> abi:text g:[
+abi:buffer g:-> abi:length g:] g:= abi:c g:; abi:buffer g:-> abi:length g:++ g:; abi:buffer g:->
+abi:text g:[ abi:buffer g:-> abi:length g:] g:= imm:3:u8:dec g:; g:} g:return g:* g:this g:; g:}
+g:char g:& abi:String g::: g:operator g:[ g:] g:( g:int abi:pos g:) g:{ g:return abi:buffer g:->
+abi:text g:[ abi:pos g:] g:; g:} g:const g:char g:& abi:String g::: g:operator g:[ g:] g:( g:int
+abi:pos g:) g:const g:{ g:return abi:buffer g:-> abi:text g:[ abi:pos g:] g:; g:} g:void abi:String
+g::: abi:reserve g:( g:int abi:size g:) g:{ g:if g:( abi:buffer g:-> abi:referenceCount g:( g:) g:>
+imm:3d:u8:dec g:) g:{ abi:StringData g:* v:31 g:= g:new abi:StringData g:( imm:3:u8:dec g:, abi:size
+g:) g:; g:for g:( g:int abi:i g:= imm:3:u8:dec g:; g:( g:unsigned g:int g:) abi:size g:>= g:(
+g:unsigned g:int g:) abi:i g:&& abi:i g:<= abi:buffer g:-> abi:length g:; abi:i g:++ g:) v:31 g:->
+abi:text g:[ abi:i g:] g:= abi:buffer g:-> abi:text g:[ abi:i g:] g:; v:31 g:-> abi:text g:[
+abi:size g:] g:= imm:3:u8:dec g:; g:int abi:n g:= abi:length g:( g:) g:; g:if g:( abi:size g:>=
+abi:n g:) abi:size g:= abi:length g:( g:) g:; v:31 g:-> abi:length g:= abi:size g:; abi:release g:(
+g:) g:; abi:buffer g:= v:31 g:; abi:acquire g:( g:) g:; g:return g:; g:} abi:buffer g:-> abi:reserve
+g:( abi:size g:) g:; g:}
+endpreamble
+preamble
+abi:String abi:String g::: abi:substr g:( g:int abi:pos g:, g:int abi:count g:) g:const g:{ g:if g:(
+abi:count g:== g:- imm:3d:u8:dec g:) abi:count g:= abi:buffer g:-> abi:length g:- abi:pos g:;
+abi:String abi:part g:( imm:3:u8:dec g:, abi:count g:) g:; g:for g:( g:int abi:i g:= imm:3:u8:dec
+g:; abi:i g:< abi:count g:; abi:i g:++ g:) abi:part g:[ abi:i g:] g:= abi:buffer g:-> abi:text g:[
+abi:pos g:+ abi:i g:] g:; g:return abi:part g:; g:} g:void abi:String g::: abi:insert g:( g:unsigned
+g:int abi:pos g:, g:const g:char g:* abi:text g:) g:{ abi:String abi:left g:= abi:substr g:(
+imm:3:u8:dec g:, abi:pos g:) g:; abi:String abi:right g:= abi:substr g:( abi:pos g:) g:; g:while g:(
+g:( g:void g:* g:) abi:left g:. abi:length g:( g:) g:< g:( g:void g:* g:) abi:pos g:) abi:left g:+=
+imm:54:u8:char g:; abi:String abi:result g:( abi:left g:) g:; abi:result g:+= abi:text g:;
+abi:result g:+= abi:right g:; g:int abi:size g:= abi:result g:. abi:buffer g:-> abi:length g:;
+abi:buffer g:-> abi:text g:[ imm:3:u8:dec g:] g:= imm:3:u8:dec g:; abi:reserve g:( abi:size g:) g:;
+abi:strcpy g:( abi:buffer g:-> abi:text g:, abi:result g:. abi:buffer g:-> abi:text g:) g:;
+abi:buffer g:-> abi:length g:= abi:size g:; g:}
+endpreamble
+preamble
+g:void abi:String g::: abi:remove g:( g:int abi:pos g:, g:int abi:count g:) g:{ g:if g:( abi:pos
+g:>= abi:buffer g:-> abi:length g:) g:return g:; g:if g:( abi:count g:== g:- imm:3d:u8:dec g:)
+abi:count g:= abi:buffer g:-> abi:length g:- abi:pos g:; g:if g:( abi:pos g:+ abi:count g:>
+abi:buffer g:-> abi:length g:) abi:count g:= abi:buffer g:-> abi:length g:- abi:pos g:; g:if g:(
+abi:pos g:< abi:buffer g:-> abi:length g:&& abi:count g:> imm:3:u8:dec g:) g:{ g:if g:( abi:buffer
+g:-> abi:referenceCount g:( g:) g:> imm:3:u8:dec g:) g:{ abi:StringData g:* abi:copy g:= g:new
+abi:StringData g:( g:* abi:buffer g:) g:; abi:release g:( g:) g:; abi:buffer g:= abi:copy g:;
+abi:acquire g:( g:) g:; g:} g:char g:* abi:dst g:= abi:buffer g:-> abi:text g:+ abi:pos g:; g:char
+g:* abi:src g:= abi:buffer g:-> abi:text g:+ abi:pos g:+ abi:count g:; g:while g:( g:* abi:src g:)
+g:* abi:dst g:++ g:= g:* abi:src g:++ g:; g:* abi:dst g:= imm:3:u8:dec g:; g:} abi:buffer g:->
+abi:length g:-= abi:count g:; abi:reserve g:( abi:buffer g:-> abi:length g:) g:; g:}
+endpreamble
+preamble
+g:int abi:String g::: abi:find g:( g:char abi:c g:, g:int abi:ignoreCase g:) g:const g:{ g:if g:(
+g:! abi:ignoreCase g:) g:{ g:char g:* abi:p g:= abi:strchr g:( abi:buffer g:-> abi:text g:, abi:c
+g:) g:; g:if g:( g:! abi:p g:) g:return g:- imm:3d:u8:dec g:; g:return abi:p g:- abi:buffer g:->
+abi:text g:; g:} g:char g:* abi:p g:= abi:buffer g:-> abi:text g:; abi:c g:= g:( g:char g:)
+abi:tolower g:( abi:c g:) g:; g:while g:( g:* abi:p g:) g:{ g:if g:( abi:tolower g:( g:* abi:p g:)
+g:== abi:c g:) g:return abi:p g:- abi:buffer g:-> abi:text g:; abi:p g:++ g:; g:} g:return g:-
+imm:3d:u8:dec g:; g:} g:int abi:String g::: abi:rfind g:( g:char abi:c g:, g:int abi:ignoreCase g:)
+g:const g:{ g:if g:( g:! abi:ignoreCase g:) g:{ g:char g:* abi:p g:= abi:strrchr g:( abi:buffer g:->
+abi:text g:, abi:c g:) g:; g:if g:( g:! abi:p g:) g:return g:- imm:3d:u8:dec g:; g:return abi:p g:-
+abi:buffer g:-> abi:text g:; g:} g:char g:* abi:p g:= abi:buffer g:-> abi:text g:; abi:c g:= g:(
+g:char g:) abi:tolower g:( abi:c g:) g:; g:int abi:pos g:= g:- imm:3d:u8:dec g:; g:while g:( g:*
+abi:p g:) g:{ g:if g:( abi:tolower g:( g:* abi:p g:) g:== abi:c g:) abi:pos g:= abi:p g:- abi:buffer
+g:-> abi:text g:; abi:p g:++ g:; g:} g:return abi:pos g:; g:} g:int abi:String g::: abi:find g:(
+g:const g:char g:* abi:part g:, g:int abi:ignoreCase g:) g:const g:{ g:if g:( g:! abi:ignoreCase g:)
+g:{ g:char g:* abi:p g:= abi:strstr g:( abi:buffer g:-> abi:text g:, abi:part g:) g:; g:if g:( g:!
+abi:p g:) g:return g:- imm:3d:u8:dec g:; g:return abi:p g:- abi:buffer g:-> abi:text g:; g:} g:const
+g:char g:* abi:last g:= abi:buffer g:-> abi:text g:+ abi:strlen g:( abi:buffer g:-> abi:text g:) g:-
+abi:strlen g:( abi:part g:) g:; g:for g:( g:char g:* abi:p g:= abi:buffer g:-> abi:text g:; abi:p
+g:<= abi:last g:; abi:p g:++ g:) g:{ g:if g:( g:! abi:strnicmp g:( abi:p g:, abi:part g:, abi:strlen
+g:( abi:part g:) g:) g:) g:return abi:p g:- abi:buffer g:-> abi:text g:; g:} g:return g:-
+imm:3d:u8:dec g:; g:} g:void abi:String g::: abi:acquire g:( g:) g:{ abi:buffer g:->
+abi:addReference g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:String g::: abi:release g:( g:) g:{ abi:buffer g:-> abi:removeReference g:( g:) g:; g:if
+g:( abi:buffer g:-> abi:referenceCount g:( g:) g:<= imm:3:u8:dec g:) g:{ g:delete abi:buffer g:;
+abi:buffer g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:bool g:operator g:== g:( g:const abi:String g:& abi:a g:, g:const abi:String g:& abi:b g:) g:{
+g:return abi:strcmp g:( abi:a g:. abi:c_str g:( g:) g:, abi:b g:. abi:c_str g:( g:) g:) g:==
+imm:3:u8:dec g:; g:} g:bool g:operator g:== g:( g:const g:char g:* abi:a g:, g:const abi:String g:&
+abi:b g:) g:{ g:return abi:strcmp g:( abi:a g:, abi:b g:. abi:c_str g:( g:) g:) g:== imm:3:u8:dec
+g:; g:} g:bool g:operator g:== g:( g:const abi:String g:& abi:a g:, g:const g:char g:* abi:b g:) g:{
+g:return abi:strcmp g:( abi:a g:. abi:c_str g:( g:) g:, abi:b g:) g:== imm:3:u8:dec g:; g:}
+abi:String g:operator g:+ g:( g:const abi:String g:& abi:a g:, g:const abi:String g:& abi:b g:) g:{
+abi:String abi:result g:( abi:a g:) g:; abi:result g:+= abi:b g:; g:return abi:result g:; g:}
+abi:String g:operator g:+ g:( g:const abi:String g:& abi:a g:, g:const g:char g:* abi:b g:) g:{
+abi:String abi:result g:( abi:a g:) g:; g:if g:( abi:b g:) abi:result g:+= abi:b g:; g:return
+abi:result g:; g:} g:bool g:operator g:!= g:( g:const abi:String g:& abi:a g:, g:const abi:String
+g:& abi:b g:) g:{ g:return abi:strcmp g:( abi:a g:. abi:c_str g:( g:) g:, abi:b g:. abi:c_str g:(
+g:) g:) g:!= imm:3:u8:dec g:; g:} g:bool g:operator g:>= g:( g:const abi:String g:& abi:a g:,
+g:const abi:String g:& abi:b g:) g:{ g:return abi:strcmp g:( abi:a g:. abi:c_str g:( g:) g:, abi:b
+g:. abi:c_str g:( g:) g:) g:>= imm:3:u8:dec g:; g:} g:bool g:operator g:<= g:( g:const abi:String
+g:& abi:a g:, g:const abi:String g:& abi:b g:) g:{ g:return abi:strcmp g:( abi:a g:. abi:c_str g:(
+g:) g:, abi:b g:. abi:c_str g:( g:) g:) g:<= imm:3:u8:dec g:; g:} g:bool g:operator g:> g:( g:const
+abi:String g:& abi:a g:, g:const abi:String g:& abi:b g:) g:{ g:return abi:strcmp g:( abi:a g:.
+abi:c_str g:( g:) g:, abi:b g:. abi:c_str g:( g:) g:) g:> imm:3:u8:dec g:; g:} g:static g:inline
+g:unsigned g:int fn:15 g:( g:unsigned g:int abi:n g:) g:{ g:unsigned abi:size g:= abi:n g:+
+imm:54:u8:dec g:; abi:size g:-- g:; abi:size g:/= imm:54:u8:dec g:; abi:size g:*= imm:54:u8:dec g:;
+g:return abi:size g:; g:}
+endpreamble
+preamble
+abi:StringData g::: abi:StringData g:( g:) g:{ abi:text g:= g:new g:char g:[ imm:54:u8:dec g:] g:;
+abi:capacity g:= imm:54:u8:dec g:; abi:length g:= imm:3:u8:dec g:; abi:text g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:dec g:; abi:references g:= imm:3:u8:dec g:; abi:created g:( g:) g:; g:}
+endpreamble
+preamble
+abi:StringData g::: abi:StringData g:( g:const g:char g:* abi:source g:) g:{ abi:capacity g:= fn:15
+g:( abi:strlen g:( abi:source g:) g:+ imm:3d:u8:dec g:) g:; abi:text g:= g:new g:char g:[
+abi:capacity g:] g:; abi:strcpy g:( abi:text g:, abi:source g:) g:; abi:length g:= abi:strlen g:(
+abi:source g:) g:; abi:references g:= imm:3:u8:dec g:; abi:created g:( g:) g:; g:}
+endpreamble
+preamble
+abi:StringData g::: abi:StringData g:( g:const abi:StringData g:& abi:other g:) g:{ g:if g:( g:&
+abi:other g:!= g:this g:) g:{ abi:capacity g:= abi:other g:. abi:capacity g:; abi:text g:= g:new
+g:char g:[ abi:capacity g:] g:; abi:strcpy g:( abi:text g:, abi:other g:. abi:text g:) g:;
+abi:length g:= abi:other g:. abi:length g:; abi:references g:= imm:3:u8:dec g:; abi:created g:( g:)
+g:; g:} g:}
+endpreamble
+preamble
+abi:StringData g::: abi:StringData g:( g:char abi:c g:, g:int abi:count g:) g:{ g:( g:void g:)
+abi:count g:; abi:capacity g:= fn:15 g:( abi:count g:+ imm:3d:u8:dec g:) g:; abi:text g:= g:new
+g:char g:[ abi:capacity g:] g:; abi:memset g:( abi:text g:, abi:c g:, abi:count g:) g:; abi:text g:[
+abi:count g:] g:= imm:3:u8:dec g:; abi:length g:= abi:count g:; abi:references g:= imm:3:u8:dec g:;
+abi:created g:( g:) g:; g:}
+endpreamble
+preamble
+abi:StringData g::: g:~ abi:StringData g:( g:) g:{ g:delete g:[ g:] abi:text g:; abi:text g:=
+imm:3:u8:dec g:; abi:destroyed g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:StringData g::: abi:reserve g:( g:int abi:size g:) g:{ g:int abi:n g:= abi:size g:; g:if
+g:( g:++ abi:n g:> abi:capacity g:) g:{ abi:n g:= fn:15 g:( abi:n g:) g:; g:char g:* abi:next g:=
+g:new g:char g:[ abi:n g:] g:; abi:memcpy g:( abi:next g:, abi:text g:, abi:capacity g:) g:;
+g:delete g:[ g:] abi:text g:; abi:text g:= abi:next g:; abi:capacity g:= abi:n g:; g:} g:}
+endpreamble
+preamble
+g:void abi:StringData g::: abi:addReference g:( g:) g:{ g:++ abi:references g:; g:}
+endpreamble
+preamble
+g:void abi:StringData g::: abi:removeReference g:( g:) g:{ g:-- abi:references g:; g:}
+endpreamble
+preamble
+g:int abi:StringData g::: abi:referenceCount g:( g:) g:const g:{ g:return abi:references g:; g:}
+g:void abi:StringData g::: abi:created g:( g:) g:{ g:++ abi:instances g:; g:}
+endpreamble
+preamble
+g:void abi:StringData g::: abi:destroyed g:( g:) g:{ g:-- abi:instances g:; g:if g:( abi:instances
+g:== imm:3:u8:dec g:) g:return g:; g:}
+endpreamble
+preamble
+abi:StringModRefs g::: abi:StringModRefs g:( g:) g:{ g:if g:( abi:count g:++ g:== imm:3:u8:dec g:)
+abi:String g::: abi:init g:( g:) g:; g:}
+endpreamble
+preamble
+abi:StringModRefs g::: g:~ abi:StringModRefs g:( g:) g:{ g:if g:( g:-- abi:count g:== imm:3:u8:dec
+g:) abi:String g::: abi:cleanup g:( g:) g:; g:}
+endpreamble
+preamble
+g:int abi:String g::: abi:find_first_of g:( g:const g:char g:* abi:chars g:, g:int abi:pos g:)
+g:const g:{ g:int abi:found g:= abi:npos g:; g:for g:( g:int abi:i g:= abi:pos g:; abi:i g:<
+abi:buffer g:-> abi:length g:; abi:i g:++ g:) g:{ g:if g:( abi:strchr g:( abi:chars g:, abi:buffer
+g:-> abi:text g:[ abi:i g:] g:) g:) g:{ abi:found g:= abi:i g:; g:break g:; g:} g:} g:return
+abi:found g:; g:} g:int abi:String g::: abi:find_first_not_of g:( g:const g:char g:* abi:chars g:,
+g:int abi:pos g:) g:const g:{ g:int abi:found g:= abi:npos g:; g:for g:( g:int abi:i g:= abi:pos g:;
+abi:i g:< abi:buffer g:-> abi:length g:; abi:i g:++ g:) g:{ g:if g:( g:! abi:strchr g:( abi:chars
+g:, abi:buffer g:-> abi:text g:[ abi:i g:] g:) g:) g:{ abi:found g:= abi:i g:; g:break g:; g:} g:}
+g:return abi:found g:; g:} g:typedef g:char glb:0006 g:[ g:( g:sizeof g:( abi:String g:) g:==
+imm:8:u8:dec g:) g:? imm:3d:u8:dec g:: g:- imm:3d:u8:dec g:] g:;
+endpreamble
+endunit
+unit wgswcvod.cpp
+preamble
+pp:#include%20<map.h> pp:#include%20<vector> pp:#include%20"vodstring.h" pp:#include%20"wgserver.h"
+pp:#include%20"wgswcvod.h" pp:#include%20"vodfile.h" pp:#include%20"vodreq.h" g:static
+abi:VodRequest g:* glb:0007 g:= abi:NULL g:; g:static abi:std g::: abi:map g:< abi:String g:, g:int
+g:, abi:lessStr g:> glb:0008 g:; g:static abi:std g::: abi:map g:< g:int g:, abi:String g:, abi:std
+g::: abi:less g:< g:int g:> g:> glb:0009 g:; abi:VodRequest g:* fn:16 g:( g:int abi:handle g:) g:;
+abi:VodRequest g:* fn:17 g:( g:const g:char g:* abi:name g:, g:int abi:seed g:) g:; g:int fn:18 g:(
+g:const g:char g:* abi:name g:, g:int abi:seed g:) g:; g:short fn:19 g:( g:const abi:String g:&
+abi:name g:, g:int abi:seed g:, g:int abi:handle g:) g:; g:short fn:20 g:( g:int abi:handle g:) g:;
+g:short fn:21 g:( g:void g:) g:;
+endpreamble
+func addr:00402428 addr 00402428 ghidra_tokens_sha256 72ad720d2aca6ee2
+c:0 r:2,5 c:9
+endfunc
+func addr:00402429 addr 00402429 ghidra_tokens_sha256 1fe203021b25f5ab
+c:0 r:2,9 c:13
+endfunc
+func addr:0040242f addr 0040242f ghidra_tokens_sha256 1549c27c13795fc7
+c:75 r:2,2 g:const g:char c:27 abi:name c:45 c:75 abi:seed r:6,2 c:75 abi:handle c:54 fn:18 c:3
+abi:name c:45 abi:seed r:57,4 abi:handle c:119 g:- imm:3d:u8:dec r:6,2 c:152 abi:handle r:106,2
+abi:String v:32 c:3 abi:name r:57,4 g:! fn:21 r:56,2 r:6,2 c:152 g:- imm:3d:u8:dec r:106,2
+abi:handle c:54 abi:vodOpenRead c:3 abi:name r:57,4 abi:handle c:119 g:- imm:3d:u8:dec r:6,2 fn:19
+c:3 v:32 c:45 abi:seed c:45 abi:handle c:6 r:150,3 abi:handle r:106,2
+endfunc
+func addr:004024e2 addr 004024e2 ghidra_tokens_sha256 2cf642aac14e736a
+g:short r:2,2 g:int abi:handle r:5,2 c:25 fn:20 c:3 abi:handle c:5 r:26,2
+endfunc
+func addr:004024f0 addr 004024f0 ghidra_tokens_sha256 f81239e6e0a344c9
+c:14 r:2,2 c:14 abi:handle c:60 c:4 c:11 abi:buf c:60 c:14 abi:maxLen c:60 r:23,2 abi:bytesRead
+r:5,2 c:14 v:22 c:32 abi:VOD_RET_EOF c:9 abi:VodRequest c:11 abi:req c:32 fn:16 c:3 abi:handle
+r:39,3 abi:bytesRead r:43,5 abi:req g:!= abi:NULL r:5,2 abi:req g:-> abi:setAudioOpen c:3 c:86
+r:79,4 abi:req g:-> abi:getAudioBytes r:38,2 g:<= c:44 c:88 g:! abi:req g:-> abi:pumpData c:3
+r:109,4 v:22 r:63,2 r:46,2 abi:req g:-> abi:getAudioBytes r:38,2 g:> c:44 r:5,2 c:11 abi:bytesRead
+c:32 abi:req g:-> abi:popAudioBytes c:3 abi:buf c:60 abi:maxLen r:39,2 v:22 c:32 abi:VOD_RET_AUDIO
+r:63,4 v:22 c:32 abi:VOD_RET_WAIT r:150,3 c:65 r:56,3 str:a8de c:60 str:a8f2 r:62,3 c:112 v:22
+r:63,2
+endfunc
+func addr:0040257a addr 0040257a ghidra_tokens_sha256 7024cda1799fa8a6
+c:14 c:2 r:91,2 abi:handle c:51 c:4 c:11 abi:buf r:5,2 c:14 v:22 c:28 abi:VOD_RET_EOF c:9
+abi:VodRequest c:11 abi:req c:28 fn:16 c:3 abi:handle r:35,4 abi:req g:!= abi:NULL r:5,2 abi:req
+g:-> abi:setVideoOpen c:3 c:77 r:35,4 abi:req g:-> abi:getVideoFrames r:34,2 g:<= c:99 c:79 g:!
+abi:req g:-> abi:pumpData c:3 r:100,4 abi:VOD_RET_EOF r:54,2 r:37,2 abi:req g:-> abi:getVideoFrames
+r:34,2 g:> c:99 r:5,2 abi:req g:-> abi:popVideoFrame c:3 abi:buf r:35,2 v:22 c:28 abi:VOD_RET_VIDEO
+r:54,4 v:22 c:28 abi:VOD_RET_WAIT r:134,3 c:56 r:47,3 str:a8fd c:51 str:a8f2 r:53,3 c:103 v:22
+r:54,2
+endfunc
+func addr:004025f9 addr 004025f9 ghidra_tokens_sha256 dda3f1e9e10c2ad6
+c:7 r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:27 fn:16 c:3 abi:handle r:30,4
+abi:req c:35 abi:NULL r:41,4 str:a911 c:46 str:a8f2 r:30,2 c:138 r:52,3 abi:req g:->
+abi:setAudioOpen c:3 c:52 r:30,4 g:! abi:req g:-> abi:isAudioOpen r:29,2 g:&& g:! abi:req g:->
+abi:isVideoOpen r:29,2 r:5,2 fn:20 c:3 abi:handle r:135,4 c:134 r:53,2
+endfunc
+func addr:00402656 addr 00402656 ghidra_tokens_sha256 4bb08d8280e88808
+c:7 r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:27 fn:16 c:3 abi:handle r:30,4
+abi:req c:35 abi:NULL r:41,4 str:a92b c:46 str:a8f2 r:30,2 c:138 r:52,3 abi:req g:->
+abi:setVideoOpen c:3 c:52 r:30,4 g:! abi:req g:-> abi:isAudioOpen r:29,2 g:&& g:! abi:req g:->
+abi:isVideoOpen r:29,2 r:5,2 fn:20 c:3 abi:handle r:135,4 c:134 r:53,2
+endfunc
+preamble
+abi:VodRequest g:* fn:16 g:( g:int abi:handle g:) g:{ abi:VodRequest g:* abi:found g:= abi:NULL g:;
+abi:VodRequest g:* abi:cur g:= glb:0007 g:; g:while g:( abi:cur g:!= abi:NULL g:) g:{ g:if g:(
+abi:cur g:-> abi:matchHandle g:( abi:handle g:) g:) g:{ abi:found g:= abi:cur g:; g:break g:; g:}
+abi:cur g:= abi:cur g:-> abi:next g:; g:} g:return abi:found g:; g:}
+endpreamble
+preamble
+abi:VodRequest g:* fn:17 g:( g:const g:char g:* abi:name g:, g:int abi:seed g:) g:{ abi:VodRequest
+g:* abi:found g:= abi:NULL g:; abi:VodRequest g:* abi:cur g:= glb:0007 g:; g:while g:( abi:cur g:!=
+abi:NULL g:) g:{ g:if g:( abi:cur g:-> abi:matchNameSeed g:( abi:name g:, abi:seed g:) g:) g:{
+abi:found g:= abi:cur g:; g:break g:; g:} abi:cur g:= abi:cur g:-> abi:next g:; g:} g:return
+abi:found g:; g:}
+endpreamble
+preamble
+g:int fn:18 g:( g:const g:char g:* abi:name g:, g:int abi:seed g:) g:{ abi:VodRequest g:* abi:req
+g:= fn:17 g:( abi:name g:, abi:seed g:) g:; g:if g:( abi:req g:!= abi:NULL g:) g:{ g:return abi:req
+g:-> abi:getHandle g:( g:) g:; g:} g:return g:- imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:19 g:( g:const abi:String g:& abi:name g:, g:int abi:seed g:, g:int abi:handle g:) g:{
+abi:VodRequest g:* abi:req g:= g:new abi:VodRequest g:( abi:name g:. abi:c_str g:( g:) g:, abi:seed
+g:, abi:handle g:) g:; abi:req g:-> abi:next g:= glb:0007 g:; glb:0007 g:= abi:req g:; g:if g:(
+glb:0008 g:. abi:find g:( abi:name g:) g:== glb:0008 g:. abi:end g:( g:) g:) g:{ glb:0008 g:[
+abi:name g:] g:= imm:3:u8:dec g:; g:} glb:0008 g:[ abi:name g:] g:++ g:; g:return imm:3d:u8:dec g:;
+g:}
+endpreamble
+preamble
+g:short fn:20 g:( g:int abi:handle g:) g:{ abi:VodRequest g:* abi:req g:= fn:16 g:( abi:handle g:)
+g:; g:if g:( abi:req g:== abi:NULL g:) g:{ abi:shocst g:( str:a945 g:, str:a8f2 g:) g:; g:return
+imm:3:u8:dec g:; g:} g:if g:( abi:req g:== glb:0007 g:) g:{ glb:0007 g:= glb:0007 g:-> abi:next g:;
+g:} g:else g:{ abi:VodRequest g:* abi:prev g:= glb:0007 g:; g:while g:( abi:prev g:!= abi:NULL g:&&
+abi:prev g:-> abi:next g:!= abi:req g:) g:{ abi:prev g:= abi:prev g:-> abi:next g:; g:} g:if g:(
+abi:prev g:!= abi:NULL g:) g:{ abi:prev g:-> abi:next g:= abi:req g:-> abi:next g:; g:} g:}
+abi:String abi:name g:( abi:req g:-> abi:getName g:( g:) g:) g:; g:if g:( glb:0008 g:. abi:find g:(
+abi:name g:) g:!= glb:0008 g:. abi:end g:( g:) g:) g:{ glb:0008 g:[ abi:name g:] g:-- g:; g:if g:(
+glb:0008 g:[ abi:name g:] g:<= imm:3:u8:dec g:) g:{ glb:0008 g:. abi:erase g:( abi:name g:) g:; g:}
+g:} g:delete abi:req g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+func addr:00402abb addr 00402abb ghidra_tokens_sha256 93eff3edf09c3033
+g:int r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:8 abi:req c:15 fn:16 c:3 abi:handle r:18,4
+abi:req c:23 abi:NULL r:29,4 str:a95a c:34 str:a8f2 r:36,3 g:- imm:3d:u8:dec r:40,2 c:38 abi:req
+g:-> abi:getAudioWaiting r:17,3 c:41
+endfunc
+func addr:00402aeb addr 00402aeb ghidra_tokens_sha256 f982f97ffaba8b01
+g:short r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:15 fn:16 c:3 abi:handle r:18,4
+abi:req c:23 abi:NULL r:29,4 str:a976 c:34 str:a8f2 r:36,6 c:38 abi:req g:-> abi:isAudioOpen r:17,3
+c:41
+endfunc
+func addr:00402b1a addr 00402b1a ghidra_tokens_sha256 320e03824d0756e8
+c:57 c:2 r:56,2 abi:handle r:6,2 abi:VodRequest c:9 abi:req c:19 fn:16 c:3 abi:handle r:22,4 abi:req
+c:27 abi:NULL r:33,4 str:a98f c:38 str:a8f2 r:40,3 g:- imm:3d:u8:dec r:44,2 c:42 abi:req g:->
+abi:getFrameNumber r:21,3 c:45
+endfunc
+func addr:00402b4a addr 00402b4a ghidra_tokens_sha256 088024d8dd603f03
+g:int r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:15 fn:16 c:3 abi:handle r:18,4
+abi:req c:23 abi:NULL r:29,4 str:a9aa c:34 str:a8f2 r:36,3 g:- imm:3d:u8:dec r:40,2 c:38 abi:req
+g:-> abi:getFrameHeight r:17,3 c:41
+endfunc
+func addr:00402b7a addr 00402b7a ghidra_tokens_sha256 f7e3001c97c0b535
+g:int r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:15 fn:16 c:3 abi:handle r:18,4
+abi:req c:23 abi:NULL r:29,4 str:a9c5 c:34 str:a8f2 r:36,3 g:- imm:3d:u8:dec r:40,2 c:38 abi:req
+g:-> abi:getFrameWidth r:17,3 c:41
+endfunc
+func addr:00402baa addr 00402baa ghidra_tokens_sha256 4d346ce58f9046da
+g:int r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:15 fn:16 c:3 abi:handle r:18,4
+abi:req c:23 abi:NULL r:29,4 str:a9df c:34 str:a8f2 r:36,3 g:- imm:3d:u8:dec r:40,2 c:38 abi:req
+g:-> abi:hasAudio r:17,3 c:41
+endfunc
+func addr:00402bda addr 00402bda ghidra_tokens_sha256 b06772a3e26cee01
+g:int r:2,2 g:int abi:handle r:5,2 abi:VodRequest c:11 abi:req c:15 fn:16 c:3 abi:handle r:18,4
+abi:req c:23 abi:NULL r:29,4 str:a9f7 c:34 str:a8f2 r:36,3 g:- imm:3d:u8:dec r:40,2 c:38 abi:req
+g:-> abi:getAudioRate r:17,3 c:41
+endfunc
+preamble
+g:short fn:21 g:( g:void g:) g:{ g:return imm:3d:u8:dec g:; g:}
+endpreamble
+endunit
+end

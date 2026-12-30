@@ -1,0 +1,73 @@
+{
+  "format": "mbbs10-zpatch/1",
+  "name": "004-galqwk-unsigned-zip-lengths",
+  "description": "Guard negative/zero lengths with unsigned comparisons in GALQWK.DLL unzip_read() and read_bits().",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "modules/galqwk/galqwk.c",
+      "base_sha256": "027696c4b7497abb06e8ff37320031362ca27cbabbfeac8674c71d17034903db",
+      "eol": "crlf",
+      "hunks": [
+        {
+          "start_line": 2173,
+          "delete_count": 0,
+          "delete_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "insert": [
+            "  if (len<=0) {",
+            "    return 0;",
+            "  }"
+          ]
+        },
+        {
+          "start_line": 2179,
+          "delete_count": 2,
+          "delete_sha256": "c509381ff653db7f70cd54c1a6d72116d5fa945bdfb36d04c71c3505756d2554",
+          "insert": [
+            "    if (zr.zlh.compsize<=0) {",
+            "      return 0;"
+          ]
+        },
+        {
+          "start_line": 2182,
+          "delete_count": 2,
+          "delete_sha256": "3f2ded0685508960fb526a6d3921b7683ee4cfe827619333654a37fbeb1d0d1a",
+          "insert": [
+            "    nread=(short)fread(dst, 1, ((unsigned long)zr.zlh.compsize<(unsigned long)len)?(size_t)zr.zlh.compsize:(size_t)len, zr.zipfp);",
+            "    if (nread>0) {"
+          ]
+        },
+        {
+          "start_line": 2333,
+          "delete_count": 3,
+          "delete_sha256": "31ebda50e6d7e599b81c603beb02eec223574ccbba34b9155c93790bcae50496",
+          "insert": [
+            "        unsigned long rem;",
+            "        size_t chunk;",
+            "        if (zr.zlh.compsize<=zr.inread) {",
+            "          zr.zipeof=1;",
+            "          zr.incnt=0;",
+            "          return 0;"
+          ]
+        },
+        {
+          "start_line": 2337,
+          "delete_count": 0,
+          "delete_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "insert": [
+            "        rem=(unsigned long)(zr.zlh.compsize-zr.inread);",
+            "        chunk=(rem<512UL)?(size_t)rem:512U;"
+          ]
+        },
+        {
+          "start_line": 2338,
+          "delete_count": 1,
+          "delete_sha256": "f3d4a89fa47f9c686090d6ecfb8b3e9b0719f40b6e4d39813de538d366e47e6f",
+          "insert": [
+            "        if (zr.incnt<=0) {"
+          ]
+        }
+      ]
+    }
+  ]
+}

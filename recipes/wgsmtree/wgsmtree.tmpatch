@@ -1,0 +1,139 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 85e39d6d69047e4518754fd247123cc81492f20352c7c45f954c052874d5f4a7
+min_engine_version byo-replay>=1.2.0
+unit wgsmtree_data.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20"gcomm.h"
+pp:#include%20"wgsmtree_data.h"
+endpreamble
+func addr:00401000 addr 00401000 ghidra_tokens_sha256 e2ded0fb4278c0df
+abi:VOID abi:wgsmtree_init_tree c:2 abi:MtreeTree c:7 abi:t r:4,2 abi:memset c:2 abi:t c:70 c:39
+c:70 g:sizeof c:2 c:7 abi:t c:4 c:4 r:59,2
+endfunc
+func addr:004016c2 addr 004016c2 ghidra_tokens_sha256 168e9d612f68bce8
+abi:VOID abi:wgsmtree_free_tree c:2 abi:MtreeTree c:96 abi:t r:4,2 r:58,2 abi:t g:-> abi:nodes c:221
+abi:NULL r:4,2 abi:free c:2 abi:t g:-> abi:nodes r:71,3 abi:memset c:2 abi:t c:81 c:23 c:81 g:sizeof
+r:95,2 abi:t c:4 r:71,3
+endfunc
+func addr:004018b5 addr 004018b5 ghidra_tokens_sha256 467a759f2c1c8ca9
+abi:INT abi:wgsmtree_add_node c:2 abi:MtreeTree c:28 abi:t c:77 g:const abi:MtreeNode c:28 abi:node
+r:127,4 abi:t g:-> abi:count g:>= abi:t g:-> abi:capacity r:4,2 abi:INT v:0 r:502,2 abi:t g:->
+abi:capacity r:97,3 g:? imm:41:u8:dec c:309 abi:t g:-> abi:capacity c:28 r:624,2 abi:MtreeNode c:28
+abi:tmp r:502,2 abi:MtreeNode r:87,2 abi:realloc c:2 abi:t g:-> abi:nodes r:317,2 abi:size_t c:4 v:0
+c:28 g:sizeof c:2 abi:MtreeNode c:4 r:79,4 abi:tmp c:97 abi:NULL r:4,2 c:298 c:512 r:299,3 abi:t
+g:-> abi:nodes c:71 abi:tmp c:8 abi:t g:-> abi:capacity c:71 v:0 r:105,2 abi:t g:-> abi:nodes c:39
+abi:t g:-> abi:count c:41 r:578,2 abi:node r:297,2 abi:t g:-> abi:count g:++ r:105,2
+endfunc
+func addr:00401fef addr 00401fef ghidra_tokens_sha256 d578982adc4d62bf
+abi:INT abi:wgsmtree_find_page c:2 g:const abi:MtreeTree c:25 abi:t c:74 g:const abi:CHAR c:25
+abi:pageName r:4,2 abi:INT abi:i c:8 g:for c:2 abi:i r:368,3 abi:i c:904 abi:t g:-> abi:count c:8
+abi:i g:++ r:243,4 abi:sameas c:2 abi:t g:-> abi:nodes c:39 abi:i c:41 g:. abi:pageName r:236,2
+abi:CHAR r:84,2 abi:pageName r:303,3 c:217 abi:i r:663,3 c:217 c:408 r:218,3
+endfunc
+func addr:004026bf addr 004026bf ghidra_tokens_sha256 f7fbbd592f476028
+g:const abi:CHAR c:22 abi:wgsmtree_page_type_name c:2 abi:INT abi:pageType r:4,2 r:348,2
+abi:pageType r:351,3 abi:MTREE_PAGE_MENU c:355 c:344 str:1d390 r:476,2 abi:MTREE_PAGE_MODULE c:355
+c:344 str:1d39a r:476,2 abi:MTREE_PAGE_FILE c:355 c:344 str:1d3a6 r:476,2 abi:MTREE_PAGE_CS_MODULE
+c:355 c:344 str:1d3b0 r:476,2 abi:MTREE_PAGE_TERM_MODULE c:355 c:344 str:1d3c5 c:8 g:default c:355
+c:344 str:1d390 r:305,3
+endfunc
+func addr:00402f83 addr 00402f83 ghidra_tokens_sha256 4cdef9e175f2c788
+g:const abi:CHAR c:13 abi:wgsmtree_vis_mode_name c:2 abi:INT abi:visMode r:4,2 r:380,2 abi:visMode
+r:383,3 abi:MTREE_VIS_HIDE c:387 c:376 str:1d5da r:508,2 abi:MTREE_VIS_DIM c:387 c:376 str:1d5e6
+r:508,2 abi:MTREE_VIS_SHOW c:387 c:376 str:1d5f2 c:8 g:default c:387 c:376 str:1d5f2 r:1120,3
+endfunc
+func addr:00403a4e addr 00403a4e ghidra_tokens_sha256 47cf7cbbf3c043e2
+abi:BOOL abi:wgsmtree_save_tree c:2 g:const abi:CHAR c:19 abi:path c:40 g:const abi:MtreeTree c:19
+abi:t r:4,2 abi:FILE c:19 abi:fp c:8 abi:DWORD v:1 r:113,2 r:33,2 g:unsigned c:15 c:4 imm:6f:u8:char
+g:<< imm:87b:u8:dec c:4 g:| r:33,2 g:unsigned c:15 c:4 imm:0:u8:char g:<< imm:41:u8:dec c:4 g:|
+r:33,2 g:unsigned c:15 c:4 imm:50:u8:char g:<< imm:281:u8:dec c:4 g:| c:2 g:unsigned c:15 c:4
+imm:73:u8:char r:30,2 abi:LONG abi:cnt r:113,2 abi:LONG c:4 abi:t g:-> abi:count c:8 abi:fp c:27
+abi:fopen c:2 abi:path c:40 str:f086 r:30,4 abi:fp c:43 abi:NULL r:4,2 c:168 abi:FALSE r:110,2
+r:32,2 abi:fwrite c:2 g:& v:1 c:40 g:sizeof c:2 v:1 c:4 c:40 c:82 c:40 abi:fp r:68,2 c:82 g:||
+abi:fwrite c:2 g:& abi:cnt c:40 g:sizeof c:2 abi:cnt c:4 c:40 c:82 c:40 abi:fp r:68,2 c:82 r:4,2
+abi:fclose c:2 abi:fp r:166,3 abi:FALSE r:110,2 r:32,2 abi:cnt g:> c:44 g:&& abi:fwrite c:2 abi:t
+g:-> abi:nodes c:40 g:sizeof c:2 abi:MtreeNode c:4 c:40 c:2 abi:size_t c:4 abi:cnt c:40 abi:fp
+r:68,2 c:2 abi:size_t c:4 abi:cnt r:4,2 abi:fclose c:2 abi:fp r:166,3 abi:FALSE r:110,2 abi:fclose
+c:2 abi:fp r:166,3 abi:TRUE r:110,2
+endfunc
+func addr:00403b30 addr 00403b30 ghidra_tokens_sha256 2edda756931e0dff
+abi:BOOL abi:wgsmtree_load_tree c:2 g:const abi:CHAR c:16 abi:path g:, abi:MtreeTree c:16 abi:t
+r:4,2 abi:FILE c:16 abi:fp c:8 abi:DWORD v:1 r:23,3 abi:LONG abi:cnt r:23,3 abi:LONG abi:i c:8
+abi:MtreeNode abi:node c:8 abi:wgsmtree_free_tree c:2 abi:t r:35,2 abi:fp c:23 abi:fopen c:2
+abi:path g:, str:1d892 r:90,4 abi:fp c:29 abi:NULL r:100,3 abi:FALSE r:36,2 r:26,2 abi:fread c:2 g:&
+v:1 g:, g:sizeof c:2 v:1 c:4 g:, c:21 g:, abi:fp r:81,2 c:21 g:|| v:1 c:82 c:2 r:93,2 g:unsigned c:9
+c:4 imm:6f:u8:char g:<< imm:87b:u8:dec c:4 g:| r:93,2 g:unsigned c:9 c:4 imm:0:u8:char g:<<
+imm:41:u8:dec c:4 g:| r:93,2 g:unsigned c:9 c:4 imm:50:u8:char g:<< imm:281:u8:dec c:4 g:| c:2
+g:unsigned c:9 c:4 imm:73:u8:char c:4 g:|| abi:fread c:2 g:& abi:cnt g:, g:sizeof c:2 abi:cnt c:4
+g:, c:21 g:, abi:fp r:81,2 c:21 g:|| abi:cnt g:< c:24 g:|| abi:cnt g:> imm:3b:u32:dec r:4,2
+abi:fclose c:2 abi:fp r:150,3 abi:FALSE r:36,2 g:for c:2 abi:i r:23,3 abi:i g:< abi:cnt c:8 abi:i
+g:++ c:4 r:65,3 abi:fread c:2 g:& abi:node g:, g:sizeof c:2 abi:node c:4 g:, c:21 g:, abi:fp r:81,2
+c:21 r:4,2 abi:fclose c:2 abi:fp r:35,2 abi:wgsmtree_free_tree c:2 abi:t r:150,3 abi:FALSE r:36,2
+r:26,2 abi:wgsmtree_add_node c:2 abi:t g:, g:& abi:node c:4 g:< r:99,3 abi:fclose c:2 abi:fp r:35,2
+abi:wgsmtree_free_tree c:2 abi:t r:150,3 abi:FALSE r:36,2 c:37 abi:fclose c:2 abi:fp r:150,3
+abi:TRUE r:36,2
+endfunc
+endunit
+unit wgsmtree_main.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<conio.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20"gcomm.h" pp:#include%20"excphand.h" pp:#include%20"wgsmtree_data.h"
+pp:#ifndef%20UNIT_TEST_STATE_ONLY g:static abi:GBOOL fn:0 g:( abi:HANDLE v:2 g:) g:; g:static
+abi:GBOOL fn:1 g:( abi:VOID g:) g:; pp:#endif
+endpreamble
+func fn_2 addr 00403c8c ghidra_tokens_sha256 68e3de16e11560e8
+g:static abi:BOOL fn:2 c:2 abi:INT abi:argc c:289 abi:CHAR r:39,2 abi:argv r:4,2 abi:INT abi:i
+r:147,3 abi:i r:403,3 abi:i c:398 abi:argc c:9 abi:i g:++ r:1146,4 abi:sameas c:2 abi:argv c:57
+abi:i c:59 c:289 str:1d419 r:556,3 c:1101 abi:TRUE r:666,3 c:1101 abi:FALSE r:187,2
+endfunc
+preamble
+g:int abi:main g:( g:int abi:argc g:, g:char g:* g:* abi:argv g:) g:{ abi:__try g:{ abi:MtreeTree
+v:3 g:; g:if g:( g:! fn:1 g:( g:) g:) g:{ v:4 g:( abi:NULL g:, str:1d3df g:, abi:argv g:[
+imm:3:u8:dec g:] g:, v:5 g:| v:6 g:| v:7 g:| v:8 g:) g:; g:return imm:3d:u8:dec g:; g:} g:if g:( g:!
+fn:2 g:( abi:argc g:, abi:argv g:) g:) g:{ abi:printf g:( strc:1d424:88+75:1 g:) g:; g:return
+imm:3d:u8:dec g:; g:} abi:wgsmtree_init_tree g:( g:& v:3 g:) g:; g:if g:( g:! abi:wgsmtree_load_tree
+g:( str:1d4b1 g:, g:& v:3 g:) g:) g:{ abi:MtreeNode v:9 g:; abi:memset g:( g:& v:9 g:, imm:3:u8:dec
+g:, g:sizeof g:( v:9 g:) g:) g:; abi:strcpy g:( v:9 g:. abi:pageName g:, str:1d5c6 g:) g:;
+abi:strcpy g:( v:9 g:. abi:selName g:, strc:2aca4:2+1d4fe:3+1d390:4 g:) g:; v:9 g:. abi:pageType g:=
+abi:MTREE_PAGE_MENU g:; v:9 g:. abi:visMode g:= abi:MTREE_VIS_SHOW g:; v:9 g:. abi:parentIdx g:= g:-
+imm:3d:u8:dec g:; abi:wgsmtree_add_node g:( g:& v:3 g:, g:& v:9 g:) g:; g:} abi:printf g:(
+strc:1d7a0:5+2bcde:4+75:1 g:, str:1d47d g:, str:1d487 g:, v:3 g:. abi:count g:) g:; abi:printf g:(
+strc:2c627:6+1d65c:2+5929:2+1d6ca:4+1df38:3+2c60f:5+2c687:4+2ac41:4 g:) g:; g:while g:( v:10 g:( g:)
+g:!= imm:1066:u8:dec g:) g:{ g:} abi:wgsmtree_save_tree g:( str:1d4b1 g:, g:& v:3 g:) g:;
+abi:wgsmtree_free_tree g:( g:& v:3 g:) g:; g:return imm:3:u8:dec g:; g:} abi:__except g:(
+abi:excpFilter g:( abi:GetExceptionInformation g:( g:) g:) g:) g:{ g:return imm:3d:u8:dec g:; g:}
+g:}
+endpreamble
+preamble
+pp:#ifndef%20UNIT_TEST_STATE_ONLY g:static g:const abi:CHAR g:* glb:0000 g:[ imm:148:u8:dec g:] g:=
+g:{ str:2c84c g:, str:2c868 g:, str:2c886 g:} g:;
+endpreamble
+preamble
+g:static abi:GBOOL fn:1 g:( abi:VOID g:) g:{ abi:HANDLE abi:h g:; abi:h g:= v:11 g:( v:12 g:,
+abi:FALSE g:, glb:0000 g:[ imm:3:u8:dec g:] g:) g:; g:if g:( abi:h g:!= abi:NULL g:) g:{
+abi:CloseHandle g:( abi:h g:) g:; g:return abi:FALSE g:; g:} abi:h g:= v:13 g:( abi:NULL g:,
+abi:FALSE g:, abi:FALSE g:, glb:0000 g:[ imm:4:u8:dec g:] g:) g:; g:if g:( abi:h g:== abi:NULL g:)
+g:{ g:return abi:FALSE g:; g:} g:if g:( abi:GetLastError g:( g:) g:== v:14 g:) g:{ abi:CloseHandle
+g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:if g:( g:! fn:0 g:( abi:h g:) g:) g:{ abi:CloseHandle
+g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:0 g:( abi:HANDLE v:2 g:) g:{ abi:GBOOL abi:ok g:= abi:TRUE g:; v:15 v:16 g:;
+g:if g:( g:! abi:isWinNT g:( g:) g:) g:{ g:return abi:TRUE g:; g:} v:16 g:= g:( v:15 g:) v:17 g:(
+v:18 g:, v:19 g:) g:; g:if g:( v:16 g:== abi:NULL g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:if g:(
+abi:ok g:&& g:! v:20 g:( v:16 g:, v:21 g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:} g:if g:( abi:ok g:&&
+g:! v:22 g:( v:16 g:, abi:TRUE g:, abi:NULL g:, abi:FALSE g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:}
+g:if g:( abi:ok g:&& g:! v:23 g:( v:2 g:, v:24 g:, v:16 g:) g:) g:{ abi:ok g:= abi:FALSE g:; g:}
+g:if g:( g:! abi:ok g:&& v:16 g:!= abi:NULL g:) g:{ v:25 g:( v:16 g:) g:; g:} g:return abi:ok g:;
+g:}
+endpreamble
+preamble
+pp:#endif
+endpreamble
+endunit
+end

@@ -1,0 +1,251 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "findSemiOrQuoteEnd",
+    "fn_1": "extractQuotedOrTrimmed",
+    "fn_2": "getHeaderParamCore",
+    "fn_3": "findCharRange",
+    "fn_4": "isDirURL",
+    "fn_5": "dnfMapCmp",
+    "fn_6": "dnfCloneMap",
+    "fn_7": "htmlBreaksImpl",
+    "fn_8": "mpMatch",
+    "fn_9": "mpOffset",
+    "fn_10": "optCopy",
+    "fn_11": "optWordEq",
+    "fn_12": "getAuthAllowedTypes",
+    "fn_13": "setAuthAllowedTypes",
+    "fn_14": "getAuthCookieName",
+    "fn_15": "setAuthCookieName",
+    "fn_16": "getAuthDefaultType",
+    "fn_17": "setAuthDefaultType",
+    "fn_18": "getAuthRealm",
+    "fn_19": "setAuthRealm",
+    "fn_20": "getParmTimeSlice",
+    "fn_21": "setParmTimeSlice",
+    "fn_22": "optCmp",
+    "fn_23": "findOpt",
+    "fn_24": "createParmMlt",
+    "fn_25": "tvbCmp"
+  },
+  "globals": {
+    "g_0000": "dnfMaps",
+    "g_0001": "dnfTemplateTvb",
+    "g_0002": "baseMap",
+    "g_0003": "uidFactory",
+    "g_0004": "agentList",
+    "g_0005": "univAgentList",
+    "g_0006": "acthSessionMap",
+    "g_0007": "sessionAuthMap",
+    "g_0008": "origUrlTvb",
+    "g_0009": "urlStr",
+    "g_000a": "optTable",
+    "g_000b": "parmMlt",
+    "g_000c": "parmMltParser",
+    "g_000d": "createParmUrl",
+    "g_000e": "parmUrlParser",
+    "g_000f": "parmStreambuf",
+    "g_0010": "parmUrl",
+    "g_0011": "tvbSortedDefs",
+    "g_0012": "tvbWildDefs",
+    "g_0013": "tvbWildFlag",
+    "g_0014": "tvbWildProbe"
+  },
+  "structs": {
+    "s0": "acthOptEntry"
+  },
+  "fields": {
+    "f0": "rdstate",
+    "f1": "rdbuf",
+    "f2": "out_waiting",
+    "f3": "gcount",
+    "f4": "freeze",
+    "f5": "flush",
+    "f6": "authType",
+    "f7": "authMeth",
+    "f8": "curUrl",
+    "f9": "push_back",
+    "f10": "find_first_not_of",
+    "f11": "c_str",
+    "f12": "assign",
+    "f13": "back"
+  },
+  "locals": {
+    "preamble_5": {
+      "v0": "quoted",
+      "v1": "avail",
+      "v2": "copyLen",
+      "v60": "ctBuf"
+    },
+    "preamble_9": {
+      "v3": "eq",
+      "v33": "orig",
+      "v34": "copySteps"
+    },
+    "preamble_11": {
+      "v4": "d1",
+      "v5": "d2",
+      "v6": "h1",
+      "v7": "h2"
+    },
+    "preamble_12": {
+      "v8": "badbit",
+      "v9": "failbit",
+      "v10": "eofbit"
+    },
+    "preamble_13": {
+      "v8": "badbit",
+      "v9": "failbit",
+      "v10": "eofbit"
+    },
+    "preamble_20": {
+      "v11": "elapsed",
+      "v57": "fullBound",
+      "v58": "closed"
+    },
+    "addr:0040235b": {
+      "v12": "ret",
+      "v13": "resetRow",
+      "v14": "endl"
+    },
+    "addr:004029b0": {
+      "v14": "endl"
+    },
+    "addr:00402a9e": {
+      "v15": "bad",
+      "v14": "endl"
+    },
+    "addr:00402b5f": {
+      "v14": "endl"
+    },
+    "addr:00402c79": {
+      "v16": "slen",
+      "v14": "endl",
+      "v17": "nread",
+      "v18": "matchPos"
+    },
+    "addr:00402f07": {
+      "v14": "endl"
+    },
+    "addr:00403131": {
+      "v19": "endIdx",
+      "v14": "endl",
+      "v20": "tblSw1",
+      "v21": "tblSw2",
+      "v22": "tblRow2",
+      "v23": "endSw2",
+      "v24": "rowLen",
+      "v25": "c1",
+      "v26": "c2"
+    },
+    "preamble_7": {
+      "v27": "rem",
+      "v28": "chunk",
+      "v29": "tvb",
+      "v14": "endl",
+      "v30": "setw",
+      "v31": "dec",
+      "v32": "q"
+    },
+    "addr:00404860": {
+      "v35": "normBase",
+      "v36": "normTmpl"
+    },
+    "preamble_2": {
+      "v37": "cr",
+      "v61": "hdrs"
+    },
+    "preamble_3": {
+      "v38": "setp",
+      "v39": "pbase",
+      "v40": "sent",
+      "v41": "epptr",
+      "v42": "pbump",
+      "v43": "newSiz",
+      "v44": "nb"
+    },
+    "addr:00407ad3": {
+      "v45": "maj",
+      "v12": "ret"
+    },
+    "addr:00407e82": {
+      "v12": "ret"
+    },
+    "addr:00407eac": {
+      "v12": "ret"
+    },
+    "addr:00407eee": {
+      "v12": "ret"
+    },
+    "addr:0040631b": {
+      "v12": "ret"
+    },
+    "addr:00406339": {
+      "v46": "oss",
+      "v47": "ifs",
+      "v29": "tvb"
+    },
+    "addr:004066fb": {
+      "v32": "q"
+    },
+    "addr:004067ab": {
+      "v48": "tok"
+    },
+    "addr:00406c1c": {
+      "v46": "oss",
+      "v32": "q"
+    },
+    "addr:00406e2c": {
+      "v49": "raw",
+      "v50": "enc"
+    },
+    "addr:0040719b": {
+      "v51": "foundSpecific",
+      "v52": "foundUniversal"
+    },
+    "addr:00407247": {
+      "v53": "cookiePfx",
+      "v54": "npos"
+    },
+    "addr:0040770f": {
+      "v55": "colon"
+    },
+    "preamble_19": {
+      "v56": "delta"
+    },
+    "preamble_21": {
+      "v14": "endl",
+      "v59": "delimiter"
+    },
+    "preamble_1": {
+      "v12": "ret",
+      "v61": "hdrs",
+      "v55": "colon",
+      "v62": "nlen",
+      "v63": "cpy",
+      "v64": "parsed",
+      "v65": "bbuf",
+      "v66": "blen",
+      "v67": "nameBuf",
+      "v68": "meth",
+      "v32": "q",
+      "v69": "iss",
+      "v3": "eq",
+      "v4": "d1",
+      "v5": "d2",
+      "v6": "h1",
+      "v7": "h2",
+      "v70": "setg",
+      "v71": "underflow"
+    },
+    "addr:00419a0c": {
+      "v67": "nameBuf",
+      "v72": "needRead",
+      "v73": "resolved"
+    },
+    "addr:00419c53": {
+      "v12": "ret"
+    }
+  },
+  "labels": {}
+}

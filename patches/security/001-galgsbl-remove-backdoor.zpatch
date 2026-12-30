@@ -1,0 +1,49 @@
+{
+  "format": "mbbs10-zpatch/1",
+  "name": "001-galgsbl-remove-backdoor",
+  "description": "Disable the legacy .&|:{#s10*z@k$>q registration-number disclosure hook in GALGSBL.DLL while preserving all 88 export ordinals and struct gsblinf layout.",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "modules/galgsbl/galgsbl.c",
+      "base_sha256": "7c99a7edc7429751b788375a9d1d5f20130e7c3f22204397a6b34ca00c242687",
+      "eol": "crlf",
+      "hunks": [
+        {
+          "start_line": 854,
+          "delete_count": 4,
+          "delete_sha256": "33924bfd96dc21d8110bb2fd99e2d558622c49df65dedcef9d88781a0d6cc02d",
+          "insert": [
+            "  done:return (n);"
+          ]
+        },
+        {
+          "start_line": 878,
+          "delete_count": 3,
+          "delete_sha256": "abd5bcc773855b3028e4ddf55ea34f9fc68b3f7a1794b201efdbcc2ba2a9067a",
+          "insert": [
+            "  memset(gi.s.rnokey, 0, sizeof(gi.s.rnokey));"
+          ]
+        },
+        {
+          "start_line": 910,
+          "delete_count": 1,
+          "delete_sha256": "49eeb39658d6cd00f468905ae6b870964fd77f396f50a98a7bd5d2582f1e181a",
+          "insert": [
+            "  yield_slot.keychk_fn=NULL;"
+          ]
+        },
+        {
+          "start_line": 2445,
+          "delete_count": 10,
+          "delete_sha256": "f3d67e3f8c27fdbd2d78b09b6cc77b5ff18f445158ea4af9d86a3d22a59bc105",
+          "insert": [
+            "  /* Stock registration-number disclosure hook disabled by security patch 001. */",
+            "  (void)chn;",
+            "  (void)buf;"
+          ]
+        }
+      ]
+    }
+  ]
+}

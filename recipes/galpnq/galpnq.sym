@@ -1,0 +1,549 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "cyc_resusrs_hlp",
+    "fn_1": "cyc_resusrs2_hlp",
+    "fn_2": "cyc_delques_hlp",
+    "fn_3": "cyc_inc_hlp",
+    "fn_4": "shwrslt_hlp",
+    "fn_5": "getlook_hlp",
+    "fn_6": "disstats_hlp",
+    "fn_7": "duppoll_hlp",
+    "fn_8": "nonpoll_hlp",
+    "fn_9": "poldft_in",
+    "fn_10": "ismult_in",
+    "fn_11": "questxt_hlp",
+    "fn_12": "fndstat_hlp",
+    "fn_13": "usrinpoll_in",
+    "fn_14": "initasc_hlp",
+    "fn_15": "rstflgs_hlp",
+    "fn_16": "ispollop_in",
+    "fn_17": "chk_clearance_hlp",
+    "fn_18": "setinplen_hlp",
+    "fn_19": "okdate_hlp",
+    "fn_20": "qtypevfy_hlp",
+    "fn_21": "rsltper_hlp",
+    "fn_22": "chk_answer_hlp",
+    "fn_23": "remove_tally_hlp",
+    "fn_24": "chkprev_hlp",
+    "fn_25": "loadprev_hlp"
+  },
+  "globals": {
+    "g_0000": "galpnq_strings",
+    "g_0001": "anno_chans",
+    "g_0002": "pnqcs_strings",
+    "g_0003": "num_annochans",
+    "g_0004": "sav_pollModified",
+    "g_0005": "cs_rsplist",
+    "g_0006": "cs_rsqlist",
+    "g_0007": "cs_quest",
+    "g_0008": "cs_ans",
+    "g_0009": "cs_stat",
+    "g_000a": "cs_rsplstat",
+    "g_000b": "cs_rspoll",
+    "g_000c": "anno_idx",
+    "g_000d": "annopoll"
+  },
+  "structs": {},
+  "fields": {},
+  "locals": {
+    "preamble": {
+      "v0": "selectany"
+    },
+    "preamble_4": {
+      "v1": "CLRWHL",
+      "v2": "NOMOREQ",
+      "v169": "dosd"
+    },
+    "addr:10002810": {
+      "v3": "ASKNO",
+      "v4": "RETLON"
+    },
+    "preamble_5": {
+      "v5": "RSLTPMT",
+      "v6": "GETRES",
+      "v7": "CMDNOTU"
+    },
+    "preamble_6": {
+      "v8": "GETLOOK",
+      "v9": "MAIN",
+      "v10": "GETLUP",
+      "v172": "comp"
+    },
+    "preamble_7": {
+      "v10": "GETLUP",
+      "v11": "DISSTATS",
+      "v12": "STATSHRT",
+      "v177": "nchoice",
+      "v178": "mc_ansbuf",
+      "v133": "OUTOFRNG",
+      "v164": "BADANSR"
+    },
+    "preamble_8": {
+      "v13": "DUPPOLL",
+      "v14": "GETPOLL",
+      "v15": "SAVEPOLL",
+      "v16": "AUTOINC",
+      "v118": "ap",
+      "v119": "va_start",
+      "v120": "va_end",
+      "v179": "CLRBRNCH"
+    },
+    "preamble_9": {
+      "v17": "NONPOLL",
+      "v14": "GETPOLL",
+      "v15": "SAVEPOLL",
+      "v16": "AUTOINC",
+      "v13": "DUPPOLL"
+    },
+    "addr:10002a80": {
+      "v18": "MAINKEY",
+      "v19": "NOACC",
+      "v20": "NOPOLLS",
+      "v21": "WELCOME",
+      "v22": "WELCOMES",
+      "v9": "MAIN",
+      "v23": "DELCONF",
+      "v24": "DELHELP",
+      "v25": "POLLDEL",
+      "v14": "GETPOLL",
+      "v26": "EDITPOLL",
+      "v27": "RESCONF",
+      "v28": "RESHELP",
+      "v29": "RESUSRS",
+      "v30": "PNACHNG",
+      "v31": "QUESOPTS",
+      "v32": "QNACHNG",
+      "v33": "ANACHNG"
+    },
+    "preamble_10": {
+      "v34": "COMPPOLL",
+      "v35": "COMPPOL2",
+      "v36": "ANSONCE",
+      "v67": "TAKEPOLL"
+    },
+    "addr:100033a0": {
+      "v37": "ADDFQUES",
+      "v38": "ADDQUES",
+      "v39": "ADDHELP",
+      "v14": "GETPOLL",
+      "v31": "QUESOPTS",
+      "v40": "AQWRNG"
+    },
+    "addr:100034d0": {
+      "v41": "ASCIIFIL"
+    },
+    "addr:10003590": {
+      "v42": "MEQUIT",
+      "v43": "MESAVE",
+      "v44": "_v",
+      "v45": "BADASTGS",
+      "v31": "QUESOPTS",
+      "v16": "AUTOINC"
+    },
+    "addr:100036f0": {
+      "v46": "tmplt"
+    },
+    "addr:10004970": {
+      "v47": "POLLTDL",
+      "v48": "POLLEXP",
+      "v49": "POLLAE"
+    },
+    "addr:10004a30": {
+      "v50": "SHWSTAT",
+      "v11": "DISSTATS",
+      "v51": "ENDSTAT",
+      "v10": "GETLUP"
+    },
+    "addr:10004c80": {
+      "v52": "GLUPHDR",
+      "v53": "LUPLSTG",
+      "v54": "NOACCESS",
+      "v8": "GETLOOK",
+      "v10": "GETLUP",
+      "v55": "MORLUP"
+    },
+    "addr:10004d40": {
+      "v56": "probe",
+      "v57": "GETQUES",
+      "v58": "LISTQUES",
+      "v59": "MORQUES",
+      "v16": "AUTOINC"
+    },
+    "addr:10004e30": {
+      "v56": "probe",
+      "v60": "ENDRSLT",
+      "v6": "GETRES"
+    },
+    "addr:10004e60": {
+      "v61": "ans_idx",
+      "v62": "del_err",
+      "v1": "CLRWHL",
+      "v34": "COMPPOLL",
+      "v63": "GETTAKE"
+    },
+    "addr:10005190": {
+      "v64": "WHEEL"
+    },
+    "addr:10005560": {
+      "v65": "SAVEQUES",
+      "v31": "QUESOPTS",
+      "v16": "AUTOINC",
+      "v66": "QTXTABRT"
+    },
+    "addr:10005750": {
+      "v67": "TAKEPOLL"
+    },
+    "addr:10005960": {
+      "v68": "ASTGATPL",
+      "v33": "ANACHNG",
+      "v69": "ASTGNTPQ"
+    },
+    "addr:10005c10": {
+      "v26": "EDITPOLL",
+      "v70": "EDITHELP",
+      "v14": "GETPOLL",
+      "v71": "POLATPL",
+      "v72": "POLNTPD",
+      "v30": "PNACHNG",
+      "v73": "NOQEDIT",
+      "v57": "GETQUES",
+      "v23": "DELCONF",
+      "v27": "RESCONF",
+      "v7": "CMDNOTU"
+    },
+    "addr:10005d20": {
+      "v74": "QUESATPL",
+      "v75": "QUESNTPD",
+      "v32": "QNACHNG",
+      "v76": "QUESNTPQ"
+    },
+    "addr:10006010": {
+      "v77": "POLLNF"
+    },
+    "preamble_14": {
+      "v10": "GETLUP",
+      "v8": "GETLOOK",
+      "v55": "MORLUP",
+      "v77": "POLLNF",
+      "v11": "DISSTATS",
+      "v78": "NOLOOKEY"
+    },
+    "preamble_15": {
+      "v67": "TAKEPOLL",
+      "v118": "ap",
+      "v122": "ans_found"
+    },
+    "preamble_16": {
+      "v14": "GETPOLL",
+      "v9": "MAIN",
+      "v79": "PLLOPKEY",
+      "v71": "POLATPL",
+      "v80": "POLNTPQ",
+      "v81": "USRTKGP",
+      "v26": "EDITPOLL"
+    },
+    "preamble_17": {
+      "v59": "MORQUES",
+      "v57": "GETQUES",
+      "v82": "LISTQHDR",
+      "v26": "EDITPOLL",
+      "v16": "AUTOINC",
+      "v83": "QUESNF",
+      "v31": "QUESOPTS",
+      "v7": "CMDNOTU"
+    },
+    "preamble_18": {
+      "v9": "MAIN",
+      "v77": "POLLNF",
+      "v84": "NORESKEY",
+      "v85": "SHWRSLT",
+      "v6": "GETRES",
+      "v86": "GRSHRT"
+    },
+    "preamble_19": {
+      "v63": "GETTAKE",
+      "v9": "MAIN",
+      "v36": "ANSONCE",
+      "v87": "NOQUES",
+      "v88": "NOACCKEY",
+      "v77": "POLLNF",
+      "v89": "TPHDR",
+      "v67": "TAKEPOLL"
+    },
+    "preamble_20": {
+      "v90": "HSLHDR",
+      "v91": "POLLANC",
+      "v92": "POLLINS",
+      "v93": "POLLASK"
+    },
+    "preamble_21": {
+      "v94": "fnbuf",
+      "v95": "GOTKEY",
+      "v96": "CRDSPST",
+      "v97": "CRDSDED",
+      "v98": "GRNTFIL",
+      "v99": "MSGSNT"
+    },
+    "preamble_22": {
+      "v100": "slen",
+      "v67": "TAKEPOLL"
+    },
+    "preamble_23": {
+      "v101": "lognam",
+      "v41": "ASCIIFIL"
+    },
+    "addr:100061d0": {
+      "v102": "savlng",
+      "v103": "SUPKEY",
+      "v79": "PLLOPKEY",
+      "v104": "ANOUNCCS",
+      "v105": "DISPPOLL",
+      "v67": "TAKEPOLL",
+      "v71": "POLATPL",
+      "v80": "POLNTPQ",
+      "v74": "QUESATPL",
+      "v76": "QUESNTPQ",
+      "v68": "ASTGATPL",
+      "v69": "ASTGNTPQ"
+    },
+    "addr:1000aa00": {
+      "v106": "alrdyin"
+    },
+    "addr:1000b940": {
+      "v107": "nextq"
+    },
+    "addr:1000bc30": {
+      "v94": "fnbuf",
+      "v95": "GOTKEY",
+      "v96": "CRDSPST",
+      "v97": "CRDSDED",
+      "v98": "GRNTFIL",
+      "v99": "MSGSNT"
+    },
+    "addr:1000c2b0": {
+      "v108": "skip_nl"
+    },
+    "addr:1000da20": {
+      "v109": "pnam"
+    },
+    "addr:1000f0b0": {
+      "v110": "takstr",
+      "v111": "CSPOLANC"
+    },
+    "preamble_2": {
+      "v109": "pnam",
+      "v6": "GETRES",
+      "v63": "GETTAKE"
+    },
+    "preamble_3": {
+      "v18": "MAINKEY",
+      "v141": "mil"
+    },
+    "addr:1000f5e0": {
+      "v112": "lvl"
+    },
+    "addr:1000f870": {
+      "v113": "is_new",
+      "v114": "sav_prior",
+      "v115": "sav_abs",
+      "v116": "INVCRDAT",
+      "v117": "INVCLDAT"
+    },
+    "preamble_12": {
+      "v121": "txtp"
+    },
+    "addr:100066f0": {
+      "v123": "GTHDR",
+      "v124": "MAINHDR",
+      "v20": "NOPOLLS",
+      "v6": "GETRES",
+      "v14": "GETPOLL",
+      "v63": "GETTAKE",
+      "v125": "GRHDR",
+      "v126": "GPHDR",
+      "v105": "DISPPOLL",
+      "v127": "MORERES",
+      "v128": "MORPOLL",
+      "v129": "MOREGT"
+    },
+    "addr:10006c00": {
+      "v130": "rv",
+      "v83": "QUESNF",
+      "v82": "LISTQHDR"
+    },
+    "addr:10006cb0": {
+      "v67": "TAKEPOLL"
+    },
+    "addr:10006d50": {
+      "v131": "QUESTXT",
+      "v132": "QUESABRT",
+      "v31": "QUESOPTS",
+      "v16": "AUTOINC",
+      "v133": "OUTOFRNG"
+    },
+    "addr:10006e80": {
+      "v4": "RETLON",
+      "v134": "EMGEXIT"
+    },
+    "addr:10006fa0": {
+      "v34": "COMPPOLL",
+      "v35": "COMPPOL2",
+      "v36": "ANSONCE"
+    },
+    "addr:10007000": {
+      "v135": "prev_prior",
+      "v136": "POLLQUIT",
+      "v26": "EDITPOLL",
+      "v14": "GETPOLL",
+      "v137": "ERRUPD",
+      "v17": "NONPOLL",
+      "v15": "SAVEPOLL",
+      "v16": "AUTOINC",
+      "v13": "DUPPOLL"
+    },
+    "addr:10007430": {
+      "v9": "MAIN",
+      "v138": "MNSHRT",
+      "v139": "EXIT",
+      "v140": "MAININFO",
+      "v63": "GETTAKE",
+      "v6": "GETRES",
+      "v8": "GETLOOK",
+      "v14": "GETPOLL",
+      "v7": "CMDNOTU"
+    },
+    "addr:100075e0": {
+      "v142": "setsta",
+      "v9": "MAIN",
+      "v138": "MNSHRT",
+      "v140": "MAININFO",
+      "v26": "EDITPOLL",
+      "v77": "POLLNF",
+      "v49": "POLLAE",
+      "v48": "POLLEXP",
+      "v47": "POLLTDL",
+      "v81": "USRTKGP",
+      "v16": "AUTOINC",
+      "v38": "ADDQUES",
+      "v37": "ADDFQUES",
+      "v83": "QUESNF",
+      "v13": "DUPPOLL",
+      "v15": "SAVEPOLL",
+      "v65": "SAVEQUES",
+      "v143": "DELQUES",
+      "v144": "DUNDELQ",
+      "v1": "CLRWHL",
+      "v34": "COMPPOLL",
+      "v31": "QUESOPTS",
+      "v145": "QOSHRT",
+      "v131": "QUESTXT",
+      "v6": "GETRES",
+      "v14": "GETPOLL",
+      "v63": "GETTAKE",
+      "v146": "LOGON",
+      "v67": "TAKEPOLL",
+      "v147": "TPCLR",
+      "v148": "CLEARSCN",
+      "v149": "DISPONLY",
+      "v150": "CURANS",
+      "v151": "CUROEAEF",
+      "v152": "CUROEAEP",
+      "v153": "CURANSF",
+      "v154": "CURANSP",
+      "v155": "CURANSFM",
+      "v156": "CURANSPM",
+      "v157": "CUROEAIF",
+      "v158": "CUROEAIP",
+      "v159": "SHRTPOLF",
+      "v160": "SHRTPOLL",
+      "v161": "SHRTPLFM",
+      "v162": "SHRTPOLM",
+      "v163": "SAVEMULT",
+      "v164": "BADANSR",
+      "v85": "SHWRSLT",
+      "v165": "NORSLTS",
+      "v10": "GETLUP",
+      "v166": "NOSTATS",
+      "v8": "GETLOOK",
+      "v55": "MORLUP",
+      "v11": "DISSTATS",
+      "v92": "POLLINS",
+      "v93": "POLLASK",
+      "v91": "POLLANC",
+      "v23": "DELCONF",
+      "v27": "RESCONF",
+      "v25": "POLLDEL",
+      "v29": "RESUSRS",
+      "v167": "RESDUN",
+      "v57": "GETQUES",
+      "v137": "ERRUPD",
+      "v5": "RSLTPMT"
+    },
+    "addr:10008550": {
+      "v168": "ret"
+    },
+    "addr:10008830": {
+      "v132": "QUESABRT",
+      "v31": "QUESOPTS",
+      "v16": "AUTOINC",
+      "v131": "QUESTXT"
+    },
+    "addr:10008c70": {
+      "v31": "QUESOPTS",
+      "v145": "QOSHRT",
+      "v57": "GETQUES",
+      "v73": "NOQEDIT",
+      "v170": "CNTDLQ1",
+      "v143": "DELQUES",
+      "v171": "MULTCLR",
+      "v45": "BADASTGS",
+      "v7": "CMDNOTU"
+    },
+    "addr:100096f0": {
+      "v85": "SHWRSLT",
+      "v173": "RSLTAS",
+      "v174": "RSLTTOT",
+      "v5": "RSLTPMT"
+    },
+    "addr:10009920": {
+      "v175": "clrflg",
+      "v176": "QERRUPD"
+    },
+    "addr:10009a40": {
+      "v67": "TAKEPOLL",
+      "v34": "COMPPOLL",
+      "v63": "GETTAKE"
+    },
+    "addr:1000a060": {
+      "v180": "ANSSTG"
+    },
+    "addr:1000a1b0": {
+      "v67": "TAKEPOLL",
+      "v133": "OUTOFRNG",
+      "v181": "MUSTANSR",
+      "v34": "COMPPOLL",
+      "v63": "GETTAKE",
+      "v182": "NOPREV",
+      "v159": "SHRTPOLF",
+      "v160": "SHRTPOLL",
+      "v161": "SHRTPLFM",
+      "v162": "SHRTPOLM",
+      "v92": "POLLINS"
+    },
+    "addr:1000a5f0": {
+      "v183": "tr"
+    },
+    "addr:1000a960": {
+      "v67": "TAKEPOLL"
+    }
+  },
+  "labels": {
+    "addr:10003590": {
+      "L0": "done_nosave"
+    },
+    "preamble_18": {
+      "L1": "reshow"
+    }
+  }
+}

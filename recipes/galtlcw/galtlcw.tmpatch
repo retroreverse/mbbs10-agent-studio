@@ -1,0 +1,1397 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 507306c445c3b5da24367262cc81d2367a102c79158910c94646056b8585365b
+min_engine_version byo-replay>=1.1.0
+unit objmap.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20"galtlcw_int.h"
+endpreamble
+func fn_0 addr 004013f0 ghidra_tokens_sha256 f0d1fc7d1ac52e65
+c:0 fn:0 c:2 r:4,2 c:8
+endfunc
+preamble
+abi:objMap g::: abi:objMap g:( g:) g:{ abi:countVal g:= imm:3:u8:dec g:; abi:head g:= imm:3:u8:dec
+g:; abi:tail g:= imm:3:u8:dec g:; abi:cur g:= imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+abi:objMap g::: g:~ abi:objMap g:( g:) g:{ abi:clear g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:objMap g::: abi:clear g:( g:) g:{ g:while g:( abi:tail g:) abi:removeTail g:( g:) g:; g:}
+endpreamble
+preamble
+g:int abi:objMap g::: abi:addHead g:( g:const g:char g:* abi:key g:, g:void g:* abi:obj g:) g:{ g:if
+g:( abi:find g:( abi:key g:) g:) g:return g:- imm:3d:u8:dec g:; abi:objMapNode g:* abi:node g:=
+g:new abi:objMapNode g:; g:int abi:len g:= abi:strlen g:( abi:key g:) g:; abi:node g:-> abi:key g:=
+g:new g:char g:[ abi:len g:+ imm:3d:u8:dec g:] g:; abi:node g:-> abi:obj g:= abi:obj g:; abi:strcpy
+g:( abi:node g:-> abi:key g:, abi:key g:) g:; abi:node g:-> abi:prev g:= imm:3:u8:dec g:; abi:node
+g:-> abi:next g:= abi:head g:; abi:head g:= abi:node g:; g:if g:( abi:node g:-> abi:next g:) g:{
+abi:objMapNode g:* abi:n g:= abi:node g:-> abi:next g:; abi:n g:-> abi:prev g:= abi:head g:; g:}
+g:if g:( g:! abi:tail g:) abi:tail g:= abi:node g:; abi:countVal g:++ g:; g:return abi:countVal g:-
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:objMap g::: abi:addTail g:( g:const g:char g:* abi:key g:, g:void g:* abi:obj g:) g:{
+abi:objMapNode g:* abi:node g:= g:new abi:objMapNode g:; g:int abi:len g:= abi:strlen g:( abi:key
+g:) g:; abi:node g:-> abi:key g:= g:new g:char g:[ abi:len g:+ imm:3d:u8:dec g:] g:; abi:node g:->
+abi:obj g:= abi:obj g:; abi:strcpy g:( abi:node g:-> abi:key g:, abi:key g:) g:; abi:node g:->
+abi:next g:= imm:3:u8:dec g:; abi:node g:-> abi:prev g:= abi:tail g:; abi:tail g:= abi:node g:; g:if
+g:( abi:node g:-> abi:prev g:) g:{ abi:objMapNode g:* abi:n g:= abi:node g:-> abi:prev g:; abi:n
+g:-> abi:next g:= abi:tail g:; g:} g:if g:( g:! abi:head g:) abi:head g:= abi:node g:; abi:countVal
+g:++ g:; g:return abi:countVal g:- imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:objMap g::: abi:count g:( g:) g:{ g:return abi:countVal g:; g:}
+endpreamble
+preamble
+g:void abi:objMap g::: abi:setCur g:( abi:objMapNode g:* abi:node g:) g:{ abi:cur g:= abi:node g:;
+g:if g:( abi:cur g:) g:{ abi:nextCur g:= abi:cur g:-> abi:next g:; abi:prevCur g:= abi:cur g:->
+abi:prev g:; g:} g:else g:{ abi:nextCur g:= imm:3:u8:dec g:; abi:prevCur g:= imm:3:u8:dec g:; g:}
+g:}
+endpreamble
+preamble
+g:void g:* abi:objMap g::: abi:find g:( g:const g:char g:* abi:key g:) g:{ abi:objMapNode g:* abi:p
+g:= abi:head g:; g:while g:( abi:p g:) g:{ g:if g:( abi:sameas g:( abi:key g:, abi:p g:-> abi:key
+g:) g:) g:{ abi:setCur g:( abi:p g:) g:; g:return abi:p g:-> abi:obj g:; g:} abi:p g:= abi:p g:->
+abi:next g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void g:* abi:objMap g::: abi:find g:( g:int abi:idx g:) g:{ g:int abi:i g:= imm:3:u8:dec g:;
+abi:objMapNode g:* abi:p g:= abi:head g:; g:if g:( abi:idx g:< imm:3:u8:dec g:|| abi:idx g:>=
+abi:countVal g:) g:return imm:3:u8:dec g:; g:while g:( abi:i g:< abi:idx g:) g:{ abi:p g:= abi:p
+g:-> abi:next g:; abi:i g:++ g:; g:} abi:setCur g:( abi:p g:) g:; g:return abi:p g:-> abi:obj g:;
+g:}
+endpreamble
+preamble
+abi:objMapNode g:* abi:objMap g::: abi:findNode g:( g:const g:char g:* abi:key g:) g:{
+abi:objMapNode g:* abi:p g:= abi:head g:; g:while g:( abi:p g:) g:{ g:if g:( abi:p g:-> abi:key g:&&
+abi:sameas g:( abi:key g:, abi:p g:-> abi:key g:) g:) g:{ abi:setCur g:( abi:p g:) g:; g:return
+abi:p g:; g:} abi:p g:= abi:p g:-> abi:next g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+abi:objMapNode g:* abi:objMap g::: abi:findNode g:( g:int abi:idx g:) g:{ g:int abi:i g:=
+imm:3:u8:dec g:; abi:objMapNode g:* abi:p g:= abi:head g:; g:if g:( abi:idx g:< imm:3:u8:dec g:||
+abi:idx g:>= abi:countVal g:) g:return imm:3:u8:dec g:; g:while g:( abi:i g:< abi:idx g:) g:{ abi:p
+g:= abi:p g:-> abi:next g:; abi:i g:++ g:; g:} abi:setCur g:( abi:p g:) g:; g:return abi:p g:; g:}
+endpreamble
+preamble
+g:short abi:objMap g::: abi:remove g:( g:const g:char g:* abi:key g:) g:{ abi:objMapNode g:* abi:p
+g:= abi:findNode g:( abi:key g:) g:; g:if g:( g:! abi:p g:) g:return imm:3:u8:dec g:; abi:setCur g:(
+abi:p g:) g:; abi:objMapNode g:* abi:prev g:= abi:p g:-> abi:prev g:; abi:objMapNode g:* abi:next
+g:= abi:p g:-> abi:next g:; g:delete g:[ g:] abi:p g:-> abi:key g:; g:if g:( g:! abi:prev g:)
+abi:head g:= abi:next g:; g:else abi:prev g:-> abi:next g:= abi:next g:; g:if g:( g:! abi:next g:)
+abi:tail g:= abi:prev g:; g:else abi:next g:-> abi:prev g:= abi:prev g:; g:delete abi:p g:;
+abi:countVal g:-- g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:objMap g::: abi:remove g:( g:int abi:idx g:) g:{ abi:objMapNode g:* abi:p g:=
+abi:findNode g:( abi:idx g:) g:; g:if g:( g:! abi:p g:) g:return imm:3:u8:dec g:; abi:setCur g:(
+abi:p g:) g:; abi:objMapNode g:* abi:prev g:= abi:p g:-> abi:prev g:; abi:objMapNode g:* abi:next
+g:= abi:p g:-> abi:next g:; g:delete g:[ g:] abi:p g:-> abi:key g:; g:if g:( g:! abi:prev g:)
+abi:head g:= abi:next g:; g:else abi:prev g:-> abi:next g:= abi:next g:; g:if g:( g:! abi:next g:)
+abi:tail g:= abi:prev g:; g:else abi:next g:-> abi:prev g:= abi:prev g:; g:delete abi:p g:;
+abi:countVal g:-- g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:objMap g::: abi:removeHead g:( g:) g:{ abi:objMapNode g:* abi:p g:= abi:head g:; g:if g:(
+abi:p g:) g:{ abi:setCur g:( abi:p g:) g:; g:if g:( abi:tail g:== abi:head g:) abi:tail g:=
+imm:3:u8:dec g:; abi:head g:= abi:p g:-> abi:next g:; g:if g:( abi:head g:) abi:head g:-> abi:prev
+g:= imm:3:u8:dec g:; g:delete g:[ g:] abi:p g:-> abi:key g:; g:delete abi:p g:; abi:countVal g:--
+g:; g:} g:}
+endpreamble
+preamble
+g:void abi:objMap g::: abi:removeTail g:( g:) g:{ abi:objMapNode g:* abi:p g:= abi:tail g:; g:if g:(
+abi:p g:) g:{ abi:setCur g:( abi:p g:) g:; g:if g:( abi:head g:== abi:tail g:) abi:head g:=
+imm:3:u8:dec g:; abi:tail g:= abi:p g:-> abi:prev g:; g:if g:( abi:tail g:) abi:tail g:-> abi:next
+g:= imm:3:u8:dec g:; g:delete g:[ g:] abi:p g:-> abi:key g:; g:delete abi:p g:; abi:countVal g:--
+g:; g:} g:}
+endpreamble
+preamble
+g:void g:* abi:objMap g::: abi:getHead g:( g:) g:{ g:if g:( abi:head g:) g:{ abi:setCur g:( abi:head
+g:) g:; g:return abi:head g:-> abi:obj g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void g:* abi:objMap g::: abi:getTail g:( g:) g:{ g:if g:( abi:tail g:) g:{ abi:setCur g:( abi:tail
+g:) g:; g:return abi:tail g:-> abi:obj g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void g:* abi:objMap g::: abi:getNext g:( g:) g:{ abi:objMapNode g:* abi:p g:= abi:nextCur g:; g:if
+g:( abi:p g:) g:{ abi:setCur g:( abi:p g:) g:; g:return abi:p g:-> abi:obj g:; g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void g:* abi:objMap g::: abi:getPrev g:( g:) g:{ abi:objMapNode g:* abi:p g:= abi:prevCur g:; g:if
+g:( abi:p g:) g:{ abi:setCur g:( abi:p g:) g:; g:return abi:p g:-> abi:obj g:; g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+endunit
+unit smbwrap.cpp
+preamble
+pp:#include%20"galtlcw_int.h" g:extern g:const g:short glb:0000 g:= imm:3d:u8:dec g:; g:extern
+g:const g:short glb:0001 g:= imm:4:u8:dec g:; g:static g:short glb:0002 g:= imm:3:u8:dec g:;
+endpreamble
+func fn_1 addr 0040115c ghidra_tokens_sha256 e1c2128dd386dd6b
+c:0 fn:1 c:2 r:4,2 c:8
+endfunc
+preamble
+abi:smbWrap g::: abi:smbWrap g:( g:unsigned g:int abi:reclen g:, abi:SMBKEY g:* abi:keys g:, g:int
+abi:nkeys g:) g:{ abi:countVal g:= imm:3:u8:dec g:; abi:curKey g:= imm:3:u8:dec g:; abi:savedKey g:=
+imm:3:u8:dec g:; abi:savedNum g:= imm:3:u8:dec g:; abi:smbInit g:( g:) g:; abi:smb g:= abi:smbOpen
+g:( abi:reclen g:, abi:keys g:, abi:nkeys g:) g:; g:}
+endpreamble
+preamble
+abi:smbWrap g::: abi:smbWrap g:( g:) g:{ abi:smb g:= imm:3:u8:dec g:; abi:countVal g:= imm:3:u8:dec
+g:; abi:curKey g:= imm:3:u8:dec g:; abi:savedKey g:= imm:3:u8:dec g:; abi:savedNum g:= imm:3:u8:dec
+g:; abi:smbInit g:( g:) g:; g:}
+endpreamble
+preamble
+abi:smbWrap g::: g:~ abi:smbWrap g:( g:) g:{ g:if g:( abi:smb g:) g:{ abi:smbClose g:( abi:smb g:)
+g:; abi:smb g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:short abi:smbWrap g::: abi:open g:( g:unsigned g:int abi:reclen g:, abi:SMBKEY g:* abi:keys g:,
+g:int abi:nkeys g:) g:{ g:if g:( abi:smb g:) g:{ glb:0002 g:= glb:0000 g:; g:return imm:3:u8:dec g:;
+g:} g:if g:( g:( abi:smb g:= abi:smbOpen g:( abi:reclen g:, abi:keys g:, abi:nkeys g:) g:) g:!=
+imm:3:u8:dec g:) g:return imm:3d:u8:dec g:; glb:0002 g:= glb:0001 g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:smbWrap g::: abi:attach g:( abi:SMB g:* abi:s g:) g:{ g:if g:( abi:smb g:) g:{ glb:0002
+g:= glb:0000 g:; g:return imm:3:u8:dec g:; g:} abi:smb g:= abi:s g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:smbWrap g::: abi:close g:( g:) g:{ g:if g:( abi:smb g:) g:{ abi:smbClose g:( abi:smb g:)
+g:; abi:smb g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:short abi:smbWrap g::: abi:lastError g:( g:) g:{ g:return glb:0002 g:; g:}
+endpreamble
+preamble
+abi:SMB g:* abi:smbWrap g::: abi:getSMB g:( g:) g:{ g:return abi:smb g:; g:}
+endpreamble
+preamble
+g:long abi:smbWrap g::: abi:count g:( g:) g:{ g:return abi:countVal g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:insert g:( g:void g:* abi:data g:) g:{ abi:countVal g:++ g:;
+g:return abi:smbInsert g:( abi:smb g:, abi:data g:) g:; g:}
+endpreamble
+preamble
+g:void abi:smbWrap g::: abi:del g:( g:) g:{ abi:smbDelete g:( abi:smb g:) g:; abi:countVal g:-- g:;
+g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getEqual g:( g:void g:* abi:key g:, g:int abi:keyno g:) g:{ g:void
+g:* abi:r g:= abi:smbGetEqual g:( abi:smb g:, abi:key g:, abi:keyno g:) g:; abi:curKey g:= abi:keyno
+g:; g:return abi:r g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getPrevious g:( g:) g:{ g:return abi:smbGetPrevious g:( abi:smb g:)
+g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getHigh g:( g:int abi:keyno g:) g:{ abi:curKey g:= abi:keyno g:;
+g:return abi:smbGetHigh g:( abi:smb g:, abi:keyno g:) g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getLow g:( g:int abi:keyno g:) g:{ abi:curKey g:= abi:keyno g:;
+g:return abi:smbGetLow g:( abi:smb g:, abi:keyno g:) g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getNext g:( g:) g:{ g:return abi:smbGetNext g:( abi:smb g:) g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:currentData g:( g:) g:{ g:return abi:smbCurrentData g:( abi:smb g:)
+g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:currentNumber g:( g:) g:{ g:return abi:smbCurrentNumber g:( abi:smb
+g:) g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getBynum g:( g:void g:* abi:num g:, g:int abi:keyno g:) g:{
+abi:curKey g:= abi:keyno g:; g:return abi:smbGetBynum g:( abi:smb g:, abi:num g:, abi:keyno g:) g:;
+g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getGreater g:( g:void g:* abi:key g:, g:int abi:keyno g:) g:{
+abi:curKey g:= abi:keyno g:; g:return abi:smbGetGreater g:( abi:smb g:, abi:key g:, abi:keyno g:)
+g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:getLess g:( g:void g:* abi:key g:, g:int abi:keyno g:) g:{
+abi:curKey g:= abi:keyno g:; g:return abi:smbGetLess g:( abi:smb g:, abi:key g:, abi:keyno g:) g:;
+g:}
+endpreamble
+preamble
+g:void abi:smbWrap g::: abi:savePos g:( g:) g:{ abi:savedKey g:= abi:curKey g:; abi:savedNum g:=
+abi:smbCurrentNumber g:( abi:smb g:) g:; g:}
+endpreamble
+preamble
+g:void g:* abi:smbWrap g::: abi:restorePos g:( g:) g:{ g:return abi:smbGetBynum g:( abi:smb g:,
+abi:savedNum g:, abi:savedKey g:) g:; g:}
+endpreamble
+endunit
+unit tlcsmbu.cpp
+preamble
+pp:#ifdef%20TLC_CODE_END g:static g:const g:unsigned g:long glb:0003 g:= imm:3:u8:dec g:; pp:#endif
+pp:#ifndef%20TLC_CODE_END pp:#include%20"galtlcw_int.h"
+endpreamble
+func fn_2 addr 00406534 ghidra_tokens_sha256 39c4d2a11e207273
+c:0 fn:2 c:2 r:4,2 c:8
+endfunc
+preamble
+g:int abi:smbCompareUSHORT g:( g:unsigned g:short g:* abi:a g:, g:unsigned g:short g:* abi:b g:) g:{
+g:unsigned g:short abi:left g:= g:* abi:a g:, abi:right g:= g:* abi:b g:; g:return abi:left g:==
+abi:right g:? imm:108:u8:dec g:: g:( abi:left g:> abi:right g:? imm:4:u8:dec g:: imm:3d:u8:dec g:)
+g:; g:}
+endpreamble
+preamble
+g:int abi:smbCompareULONG g:( g:unsigned g:long g:* abi:a g:, g:unsigned g:long g:* abi:b g:) g:{
+g:unsigned g:long abi:left g:= g:* abi:a g:, abi:right g:= g:* abi:b g:; g:return abi:left g:==
+abi:right g:? imm:108:u8:dec g:: g:( abi:left g:> abi:right g:? imm:4:u8:dec g:: imm:3d:u8:dec g:)
+g:; g:}
+endpreamble
+preamble
+abi:SMBKEY abi:worUserKeys g:[ imm:631:u8:dec g:] g:= g:{ g:{ imm:8:u8:dec g:, g:( abi:SMBCMP g:)
+abi:smbCompareULONG g:} g:, g:{ imm:4:u8:dec g:, g:( abi:SMBCMP g:) abi:smbCompareUSHORT g:} g:, g:{
+imm:3:u8:dec g:, imm:3:u8:dec g:} g:, g:{ imm:3:u8:dec g:, g:( abi:SMBCMP g:) abi:smbCompareULONG
+g:} g:, g:{ imm:3:u8:dec g:, imm:3:u8:dec g:} g:} g:; g:struct abi:flddef abi:fdaChan g:[ g:] g:=
+g:{ g:{ abi:CVTFLD_SHORT g:, imm:4:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:, g:{
+abi:CVTFLD_CHAR g:, imm:18:u8:dec g:, imm:8:u8:dec g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:,
+imm:5a:u8:dec g:, imm:1fa:u8:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:, imm:7e5:u8:dec g:,
+imm:13d9:u8:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:, imm:e03:u8:dec g:, imm:75c:u8:hex
+g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_END g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:}
+g:} g:; g:struct abi:flddef abi:fdaUserStatus g:[ g:] g:= g:{ g:{ abi:CVTFLD_SHORT g:, imm:4:u8:dec
+g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_LONG g:, imm:4:u8:dec g:, imm:8:u8:dec g:,
+imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_SHORT g:, imm:3d:u8:dec g:, imm:752:u8:dec g:, imm:3:u8:dec g:}
+g:, g:{ abi:CVTFLD_END g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:} g:; g:struct
+abi:flddef abi:fdaTransMsg g:[ g:] g:= g:{ g:{ abi:CVTFLD_CHAR g:, imm:66a:u8:dec g:, imm:3:u8:dec
+g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_SHORT g:, imm:108:u8:dec g:, imm:11d:u8:hex g:, imm:3:u8:dec
+g:} g:, g:{ abi:CVTFLD_LONG g:, imm:4:u8:dec g:, imm:51:u8:hex g:, imm:3:u8:dec g:} g:, g:{
+abi:CVTFLD_CHAR g:, imm:66a:u8:dec g:, imm:55:u8:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR
+g:, imm:66a:u8:dec g:, imm:661:u8:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:, imm:3:u8:dec
+g:, imm:198a:u16:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_END g:, imm:3:u8:dec g:, imm:3:u8:dec
+g:, imm:3:u8:dec g:} g:} g:; g:struct abi:flddef abi:fdaActMsg g:[ g:] g:= g:{ g:{ abi:CVTFLD_CHAR
+g:, imm:4476:u16:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:,
+imm:77f:u8:dec g:, imm:4476:u16:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:, imm:41:u8:dec
+g:, imm:2025:u16:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_SHORT g:, imm:108:u8:dec g:,
+imm:440f:u16:hex g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_LONG g:, imm:4:u8:dec g:, imm:18ae:u16:hex
+g:, imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_CHAR g:, imm:3:u8:dec g:, imm:22b9:u16:hex g:, imm:3:u8:dec
+g:} g:, g:{ abi:CVTFLD_END g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:} g:; g:struct
+abi:flddef abi:fdaChatMsg g:[ g:] g:= g:{ g:{ abi:CVTFLD_LONG g:, imm:4:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:} g:, g:{ abi:CVTFLD_SHORT g:, imm:3d:u8:dec g:, imm:231:u8:dec g:, imm:3:u8:dec g:}
+g:, g:{ abi:CVTFLD_END g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:} g:; pp:#endif
+endpreamble
+endunit
+unit tlcwor.cpp
+preamble
+pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20"galtlcw_int.h" g:static g:short glb:0004 g:; g:static g:int g:( g:* glb:0005 g:) g:(
+g:void g:) g:; g:static g:void g:( g:* glb:0006 g:) g:( g:void g:) g:; g:static g:void g:( g:*
+glb:0007 g:) g:( g:const g:char g:* g:) g:; g:static g:void g:( g:* glb:0008 g:) g:( g:const g:char
+g:* g:) g:; g:static g:void g:( g:* glb:0009 g:) g:( g:const g:char g:* g:, g:short g:) g:; g:static
+abi:GBOOL g:( g:* glb:000a g:) g:( g:const g:char g:* g:) g:; g:static g:short g:( g:* glb:000b g:)
+g:( g:const g:char g:* g:) g:; g:static g:void g:( g:* glb:000c g:) g:( g:const g:char g:* g:) g:;
+g:static g:void g:( g:* glb:000d g:) g:( g:const g:char g:* g:) g:; g:static abi:GBOOL g:( g:*
+glb:000e g:) g:( g:const g:char g:* g:) g:; abi:HMCVFILE abi:msgWortlc g:; g:static abi:DFAFILE g:*
+glb:000f g:; g:static g:char g:* glb:0010 g:; g:static g:short glb:0011 g:; g:char g:* abi:worAlst1
+g:; g:char g:* abi:worAlst2 g:; g:char g:* abi:actRate1 g:; g:char g:* abi:actRate2 g:; g:static
+g:char g:* glb:0012 g:; g:static g:short g:* glb:0013 g:; abi:smbWrap g:* abi:worUserSmb g:; g:int
+abi:worTransIdx g:; abi:GBOOL fn:3 g:( g:void g:) g:; g:void fn:4 g:( g:void g:) g:; g:void fn:5 g:(
+g:short abi:online g:) g:; g:void fn:6 g:( g:void g:) g:; g:void fn:7 g:( g:void g:) g:; g:void fn:8
+g:( g:void g:) g:; g:void fn:9 g:( g:const abi:WORNODE g:* abi:node g:) g:; g:void fn:10 g:( g:const
+abi:WORNODE g:* abi:node g:) g:; g:void fn:11 g:( g:short abi:cmdnum g:, g:unsigned g:int abi:len
+g:, g:void g:* abi:buf g:) g:; g:void fn:12 g:( g:short abi:cmdnum g:, g:unsigned g:int abi:len g:,
+g:void g:* abi:buf g:) g:; abi:tlcChanInfo g:* fn:13 g:( g:short abi:sub g:) g:; g:void fn:14 g:(
+abi:worChanPkt g:* abi:pkt g:) g:; g:int fn:15 g:( g:void g:) g:; g:void fn:16 g:( g:const g:char
+g:* abi:uid g:) g:; g:void fn:17 g:( g:const g:char g:* abi:uid g:) g:; g:short fn:18 g:( g:short
+g:* abi:flags g:, g:short abi:bit g:) g:; g:void fn:19 g:( abi:wortusrRec g:* abi:rec g:) g:; g:void
+fn:20 g:( g:const g:char g:* abi:nodeId g:) g:; g:void fn:21 g:( g:const g:char g:* abi:nodeId g:)
+g:; g:void fn:22 g:( g:void g:) g:; g:void fn:23 g:( g:const g:char g:* abi:nodeId g:) g:; g:void
+fn:24 g:( g:const g:char g:* abi:u g:, g:short abi:invis g:) g:; g:short fn:25 g:( g:const g:char
+g:* abi:chName g:) g:; g:short fn:26 g:( g:const g:char g:* abi:uid g:) g:; g:short fn:27 g:(
+g:const g:char g:* abi:uid g:) g:; g:void fn:28 g:( g:const g:char g:* abi:uid g:) g:; g:void fn:29
+g:( g:const g:char g:* abi:uid g:) g:; abi:GBOOL fn:30 g:( g:const g:char g:* abi:uid g:) g:; g:void
+fn:31 g:( g:void g:) g:; g:void fn:32 g:( g:const g:char g:* abi:nodeId g:) g:; g:short fn:33 g:(
+g:void g:* glb:0014 g:) g:; g:struct abi:tlcDynCmdInfo glb:0015 g:= g:{ str:6700 g:, str:6710 g:,
+imm:3d:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, g:( g:short g:( g:* g:) g:(
+g:const g:char g:* g:) g:) fn:33 g:} g:; g:struct abi:module glb:0016 g:= g:{ str:3 g:, fn:3 g:,
+imm:3:u8:dec g:, abi:dfsthn g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, fn:6 g:} g:; abi:WORMODULE glb:0017 g:= g:{ str:6768 g:, str:6772 g:, fn:7 g:, fn:8
+g:, fn:9 g:, fn:10 g:, fn:11 g:, fn:12 g:} g:;
+endpreamble
+func fn_34 addr 004018f0 ghidra_tokens_sha256 5206eb1139d68802
+c:0 fn:34 c:2 r:4,2 c:8
+endfunc
+func addr:004018f1 addr 004018f1 ghidra_tokens_sha256 3b9710290f33f2d5
+g:extern str:1cf3 c:0 r:2,5 c:13 v:0 r:42,9 abi:worTransIdx r:52,3 str:67d4 r:56,2 abi:worTransInfo
+r:59,4 fn:4 r:65,4 c:57 glb:0017 r:41,2 glb:0005 c:52 abi:worGlobalHDL c:9 abi:worGlobalHDL c:52
+fn:15 c:9 glb:0006 c:52 abi:worGlobalHelpHDL c:9 abi:worGlobalHelpHDL c:52 fn:31 c:9 abi:msgWortlc
+r:113,3 str:67de r:41,2 glb:000f r:120,3 str:67e9 c:35 f:125:dec r:126,4 r:139,2 glb:0016 g:.
+abi:descrp c:35 r:132,2 str:67f5 c:5 c:35 f:136:dec r:41,2 glb:0013 c:52 c:3 c:7 r:77,2 r:149,2
+abi:nterms r:157,7 glb:0016 r:41,2 glb:0007 c:52 abi:worUsrAddHook c:9 abi:worUsrAddHook c:52 fn:16
+c:9 glb:0008 c:52 abi:worUsrRemHook c:9 abi:worUsrRemHook c:52 fn:17 c:9 glb:0009 c:52
+abi:worUserInvis c:9 abi:worUserInvis c:52 fn:24 c:9 glb:000a c:52 c:3 abi:GBOOL c:3 r:540,3 g:const
+g:char r:77,2 c:5 abi:palvrfyhook c:9 abi:palvrfyhook c:52 fn:26 c:9 glb:000b c:52 abi:palisonhook
+c:9 abi:palisonhook c:52 fn:27 c:9 glb:000c c:52 r:3,2 c:3 r:540,3 g:const g:char r:77,2 c:5
+abi:tlcenter c:9 abi:tlcenter c:52 c:3 g:char r:77,2 fn:28 c:9 glb:000d c:52 r:3,2 c:3 r:540,3
+g:const g:char r:77,2 c:5 abi:tlcexit c:9 abi:tlcexit c:52 c:3 g:char r:77,2 fn:29 r:311,3 r:307,2
+abi:DOBNOT c:5 c:5 glb:0004 g:|= c:309 r:311,3 r:307,2 abi:DOULON c:5 c:5 glb:0004 g:|= c:158
+r:311,3 r:307,2 abi:DOULOF c:5 c:5 glb:0004 g:|= c:365 r:311,3 r:307,2 abi:DOBLOGN c:5 c:5 glb:0004
+g:|= r:386,2 glb:000e c:52 abi:worPreUsrDelHook c:9 abi:worPreUsrDelHook c:52 fn:30 c:9 abi:worAlst1
+r:410,3 abi:WORALST r:41,2 abi:worAlst2 r:410,3 abi:WORALST2 r:41,2 glb:0012 r:410,3 abi:WLCHNAME
+r:41,2 v:0 r:431,3 abi:ACTRATE c:35 str:6801 c:35 str:680e c:35 str:6814 c:35 str:681a r:443,6 v:0
+r:450,4 r:455,2 str:6820 r:41,2 abi:actRate1 c:52 abi:worRatings c:544 v:0 c:451 r:545,2 c:9 v:0
+r:431,3 abi:ACTRATE2 c:35 str:6801 c:35 str:680e c:35 str:6814 c:35 str:681a r:443,6 v:0 r:450,4
+r:455,2 str:6820 r:41,2 abi:actRate2 c:52 abi:worRatings c:544 v:0 c:451 r:545,2 c:9 glb:0010 c:52
+c:3 g:char r:77,2 r:149,2 imm:1198:u16:hex r:41,2 abi:worUserSmb c:52 g:new abi:smbWrap c:3
+imm:41:u8:dec c:35 abi:worUserKeys c:35 r:427,3 glb:0011 r:306,3 abi:USEWLCH r:580,4 c:57 glb:0015
+r:458,3
+endfunc
+preamble
+abi:GBOOL fn:3 g:( g:void g:) g:{ abi:wortusrRec abi:rec g:; abi:dfaSetBlk g:( glb:000f g:) g:; g:if
+g:( g:! abi:dfaAcqEQ g:( g:& abi:rec g:, abi:usaptr g:-> abi:userid g:, imm:3:u8:dec g:) g:) g:{
+abi:memset g:( g:& abi:rec g:, imm:3:u8:dec g:, g:sizeof g:( abi:rec g:) g:) g:; abi:stlcpy g:(
+abi:rec g:. abi:userid g:, abi:usaptr g:-> abi:userid g:, abi:UIDSIZ g:) g:; abi:rec g:. abi:flags
+g:= glb:0004 g:; abi:dfaInsert g:( g:& abi:rec g:) g:; g:} glb:0013 g:[ abi:usrnum g:] g:= abi:rec
+g:. abi:flags g:; abi:dfaRstBlk g:( g:) g:; g:if g:( g:! g:( abi:usrptr g:-> abi:flags g:&
+imm:3a:u32:long g:) g:) g:{ fn:5 g:( imm:3d:u8:dec g:) g:; g:if g:( glb:0013 g:[ abi:usrnum g:] g:&
+imm:231:u8:dec g:) fn:22 g:( g:) g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:4 g:( g:void g:) g:{ fn:5 g:( imm:3d:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:void fn:5 g:( g:short abi:online g:) g:{ abi:worUserRec abi:pkt g:; abi:WORUSER abi:wu g:; g:if
+g:( abi:worConnected g:( g:) g:) g:{ abi:memset g:( g:& abi:pkt g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:pkt g:) g:) g:; abi:pkt g:. abi:node g:= g:( g:short g:) abi:worNodeNUM g:; abi:pkt g:. abi:sub
+g:= g:- imm:3d:u8:dec g:; g:if g:( abi:worGetUserInfo g:( g:& abi:wu g:, abi:usaptr g:-> abi:userid
+g:) g:) g:{ abi:pkt g:. abi:userNum g:= abi:wu g:. abi:UserNumber g:; abi:pkt g:. abi:teleId g:=
+abi:tlcUserFindID g:( abi:usaptr g:-> abi:userid g:) g:; abi:worSendFDA g:( str:6768 g:, g:( g:short
+g:) g:( abi:online g:? imm:74:u8:dec g:: imm:43:u8:dec g:) g:, g:sizeof g:( abi:pkt g:) g:, g:&
+abi:pkt g:, abi:fdaUserStatus g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:void fn:6 g:( g:void g:) g:{ abi:clsmsg g:( abi:msgWortlc g:) g:; abi:dfaClose g:( glb:000f g:)
+g:; g:}
+endpreamble
+preamble
+g:void fn:7 g:( g:void g:) g:{ abi:worUserRec abi:pkt g:; abi:WORUSER abi:wu g:; abi:tlcUserInfo g:*
+abi:u g:; g:int abi:i g:; abi:worSend g:( str:6768 g:, imm:108:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:) g:; abi:worSend g:( str:6768 g:, imm:46:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec
+g:) g:; abi:pkt g:. abi:sub g:= g:- imm:3d:u8:dec g:; abi:pkt g:. abi:node g:= g:( g:short g:)
+abi:worNodeNUM g:; g:for g:( abi:u g:= abi:tlcUserGetFirst g:( g:) g:; abi:u g:; abi:u g:=
+abi:tlcUserGetNext g:( g:) g:) g:{ g:if g:( abi:u g:-> abi:slot g:!= g:- imm:3d:u8:dec g:)
+g:continue g:; g:if g:( abi:worGetUserInfo g:( g:& abi:wu g:, abi:u g:-> abi:uniqueId g:) g:) g:{
+abi:pkt g:. abi:userNum g:= abi:wu g:. abi:UserNumber g:; abi:pkt g:. abi:teleId g:=
+abi:tlcUserFindID g:( abi:u g:-> abi:uniqueId g:) g:; abi:worSendFDA g:( str:6768 g:, imm:74:u8:dec
+g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:, abi:fdaUserStatus g:) g:; g:} g:} g:for g:( abi:i
+g:= imm:3:u8:dec g:; abi:i g:< abi:nterms g:; abi:i g:++ g:) g:{ g:if g:( abi:usroff g:( abi:i g:)
+g:-> abi:state g:== imm:106:u8:dec g:&& abi:worGetUserInfo g:( g:& abi:wu g:, abi:uacoff g:( abi:i
+g:) g:-> abi:userid g:) g:) g:{ abi:pkt g:. abi:userNum g:= abi:wu g:. abi:UserNumber g:; abi:pkt
+g:. abi:teleId g:= abi:tlcUserFindID g:( abi:uacoff g:( abi:i g:) g:-> abi:userid g:) g:;
+abi:worSendFDA g:( str:6768 g:, imm:74:u8:dec g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:,
+abi:fdaUserStatus g:) g:; g:} g:} g:if g:( glb:0011 g:) abi:tlcSetDefaultChannel g:( glb:0012 g:)
+g:; g:}
+endpreamble
+preamble
+g:void fn:8 g:( g:void g:) g:{ abi:tlcChanInfo g:* abi:ch g:; g:char abi:chName g:[ imm:5a:u8:dec
+g:] g:; abi:setmbk g:( abi:msgTlc g:) g:; abi:ch g:= abi:tlcChannelGetFirst g:( g:) g:; g:while g:(
+abi:ch g:) g:{ abi:stlcpy g:( abi:chName g:, abi:ch g:-> abi:name g:, imm:5a:u8:dec g:) g:; g:if g:(
+abi:ch g:-> abi:typeFlags g:& imm:3c:u16:hex g:) g:{ abi:worRemoveChanUsers g:( abi:ch g:-> abi:name
+g:) g:; abi:tlcChannelMoveAllUsers g:( abi:ch g:-> abi:name g:, abi:tlcGetDefaultChannel g:( g:) g:,
+imm:4:u8:dec g:, imm:75c:u8:dec g:) g:; abi:ch g:= abi:tlcChannelGetInfo g:( abi:chName g:) g:;
+abi:worDeleteChannel g:( abi:ch g:-> abi:name g:) g:; g:} abi:ch g:= abi:tlcChannelGetGT g:(
+abi:chName g:) g:; g:} g:while g:( abi:worUserSmb g:-> abi:getLow g:( imm:3:u8:dec g:) g:)
+abi:worUserSmb g:-> abi:del g:( g:) g:; abi:rstmbk g:( g:) g:; g:if g:( glb:0011 g:)
+abi:tlcSetDefaultChannel g:( str:3 g:) g:; g:}
+endpreamble
+preamble
+g:void fn:9 g:( g:const abi:WORNODE g:* abi:node g:) g:{ g:int abi:i g:; g:if g:(
+abi:worNodeSquelched g:( abi:node g:-> abi:ID g:) g:) g:return g:; abi:setmbk g:( abi:msgWortlc g:)
+g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:nterms g:; abi:i g:++ g:) g:{ abi:othusp g:=
+abi:usroff g:( abi:i g:) g:; g:if g:( abi:onsysn g:( abi:uacoff g:( abi:i g:) g:-> abi:userid g:,
+imm:3d:u8:dec g:) g:&& abi:othusp g:-> abi:state g:== imm:106:u8:dec g:&& g:! g:( abi:othusp g:->
+abi:flags g:& imm:253:u32:long g:) g:&& g:( glb:0013 g:[ abi:othusn g:] g:& imm:3d:u8:dec g:) g:&&
+g:! g:( abi:othusp g:-> abi:flags g:& imm:3d:u8:dec g:) g:&& abi:worRatingHaskeyUseridBynum g:(
+abi:uacoff g:( abi:i g:) g:-> abi:userid g:, abi:node g:-> abi:Rating g:) g:) g:{ abi:prfmlt g:(
+abi:NODCON4 g:+ imm:3d:u8:dec g:, abi:node g:-> abi:ID g:, g:! abi:node g:-> abi:Name g:[
+imm:3:u8:dec g:] g:? str:21c g:: abi:spr g:( str:6847 g:, abi:node g:-> abi:Name g:) g:) g:;
+abi:injoth g:( g:) g:; g:} g:} abi:rstmbk g:( g:) g:; g:}
+endpreamble
+preamble
+g:void fn:10 g:( g:const abi:WORNODE g:* abi:node g:) g:{ g:int abi:i g:; abi:worUserRec g:* abi:rec
+g:; g:if g:( abi:worNodeSquelched g:( abi:node g:-> abi:ID g:) g:) g:return g:; abi:setmbk g:(
+abi:msgWortlc g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:nterms g:; abi:i g:++ g:)
+g:{ abi:othusp g:= abi:usroff g:( abi:i g:) g:; g:if g:( abi:onsysn g:( abi:uacoff g:( abi:i g:)
+g:-> abi:userid g:, imm:3d:u8:dec g:) g:&& abi:othusp g:-> abi:state g:== imm:106:u8:dec g:&& g:!
+g:( abi:othusp g:-> abi:flags g:& imm:253:u32:long g:) g:&& g:( glb:0013 g:[ abi:othusn g:] g:&
+imm:3d:u8:dec g:) g:&& g:! g:( abi:othusp g:-> abi:flags g:& imm:3d:u8:dec g:) g:&&
+abi:worRatingHaskeyUseridBynum g:( abi:uacoff g:( abi:i g:) g:-> abi:userid g:, abi:node g:->
+abi:Rating g:) g:) g:{ abi:prfmlt g:( abi:NODDIS4 g:+ imm:3d:u8:dec g:, abi:node g:-> abi:ID g:, g:!
+abi:node g:-> abi:Name g:[ imm:3:u8:dec g:] g:? str:21c g:: abi:spr g:( str:6847 g:, abi:node g:->
+abi:Name g:) g:) g:; abi:injoth g:( g:) g:; g:} g:} abi:rstmbk g:( g:) g:; g:while g:( g:( abi:rec
+g:= g:( abi:worUserRec g:* g:) abi:worUserSmb g:-> abi:getEqual g:( g:( g:void g:* g:) g:& abi:node
+g:-> abi:Number g:, imm:3d:u8:dec g:) g:) g:!= imm:3:u8:dec g:) g:{ abi:worUserRec g:* abi:current
+g:= abi:rec g:; abi:RemoveInviteNUM g:( g:( g:const g:char g:* g:) abi:current g:-> abi:teleId g:,
+abi:current g:-> abi:node g:) g:; abi:worUserSmb g:-> abi:del g:( g:) g:; g:} g:}
+endpreamble
+preamble
+g:void fn:11 g:( g:short abi:cmdnum g:, g:unsigned g:int abi:len g:, g:void g:* abi:buf g:) g:{
+abi:tlcChanInfo g:* g:volatile abi:ch g:; abi:worChatPkt g:* v:1 g:; abi:WORUSER abi:wu g:; g:char
+v:2 g:[ imm:11d:u8:dec g:] g:; g:char abi:line g:[ imm:854:u8:dec g:] g:; abi:WORNODE v:3 g:; g:char
+v:4 g:[ imm:7e5:u8:dec g:] g:; abi:tlcUserInfo g:* v:5 g:; abi:tlcUserInfo g:* abi:u2 g:; g:register
+abi:worUserRec g:* v:6 g:; abi:worActPkt g:* v:7 g:; g:int v:8 g:; g:int abi:i g:; g:char g:*
+abi:item g:; g:char g:* abi:field g:; g:( g:void g:) abi:len g:; abi:setmbk g:( abi:msgTlc g:) g:;
+g:switch g:( abi:cmdnum g:) g:{ g:case imm:3d:u8:dec g:: g:{ abi:worConvertFDA g:( abi:fdaChan g:)
+g:; g:if g:( g:! abi:worNodeSquelched g:( g:( g:( abi:worChanPkt g:* g:) abi:buf g:) g:-> abi:nodeId
+g:) g:) fn:14 g:( g:( abi:worChanPkt g:* g:) abi:buf g:) g:; g:break g:; g:} g:case imm:4:u8:dec g::
+g:{ g:short abi:sub g:= g:* g:( g:short g:* g:) abi:buf g:; g:if g:( g:( abi:ch g:= fn:13 g:(
+abi:sub g:) g:) g:!= imm:3:u8:dec g:) g:{ abi:worRemoveChanUsers g:( abi:ch g:-> abi:name g:) g:;
+abi:tlcChannelMoveAllUsers g:( abi:ch g:-> abi:name g:, abi:tlcGetDefaultChannel g:( g:) g:,
+imm:4:u8:dec g:, imm:75c:u8:dec g:) g:; abi:worDeleteChannel g:( abi:ch g:-> abi:name g:) g:; g:}
+g:break g:; g:} g:case imm:41:u8:dec g:: abi:worConvertFDA g:( abi:fdaActMsg g:) g:; v:7 g:= g:(
+abi:worActPkt g:* g:) abi:buf g:; abi:ch g:= fn:13 g:( v:7 g:-> abi:sub g:) g:; g:if g:( abi:ch g:)
+g:{ g:if g:( v:7 g:-> abi:fromNum g:== imm:3:u8:dec g:) abi:stzcpy g:( v:2 g:, str:684a g:,
+imm:66a:u8:dec g:) g:; g:else abi:stzcpy g:( v:2 g:, abi:worNumberToAlias g:( v:7 g:-> abi:fromNum
+g:) g:, imm:66a:u8:dec g:) g:; g:if g:( g:* v:2 g:) abi:worChanActionAll g:( v:7 g:, abi:ch g:->
+abi:name g:) g:; g:} g:break g:; g:case imm:8:u8:dec g:: abi:worConvertFDA g:( abi:fdaTransMsg g:)
+g:; abi:ch g:= fn:13 g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:sub g:) g:; g:if g:(
+abi:ch g:) g:{ g:if g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:fromNum g:==
+imm:3:u8:dec g:) abi:stzcpy g:( v:2 g:, str:684a g:, imm:66a:u8:dec g:) g:; g:else abi:stzcpy g:(
+v:2 g:, abi:worNumberToAlias g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:fromNum g:)
+g:, imm:66a:u8:dec g:) g:; g:if g:( g:* v:2 g:) abi:worChanSendMsg g:( abi:ch g:-> abi:name g:, v:2
+g:, abi:worNumberToUserid g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:toNum g:) g:, g:(
+g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:text g:, g:( g:( abi:worTransPkt g:* g:) abi:buf
+g:) g:-> abi:msgType g:, g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:extra g:, g:( g:(
+abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:toUid g:, g:( g:( abi:worTransPkt g:* g:) abi:buf g:)
+g:-> abi:arg1 g:, g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:arg2 g:) g:; g:} g:break g:;
+g:case imm:72c:u8:dec g:: abi:worConvertFDA g:( abi:fdaChatMsg g:) g:; v:1 g:= g:( abi:worChatPkt
+g:* g:) abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToAlias g:( v:1 g:-> abi:toNum g:)
+g:) g:; abi:u2 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:1 g:-> abi:fromNum g:) g:) g:;
+g:if g:( g:! abi:u2 g:) g:{ g:unsigned g:long abi:tmp g:= v:1 g:-> abi:toNum g:; v:1 g:-> abi:toNum
+g:= v:1 g:-> abi:fromNum g:; v:1 g:-> abi:fromNum g:= abi:tmp g:; v:1 g:-> abi:code g:= g:( g:short
+g:) abi:cmdnum g:; abi:worSendFDA g:( str:6768 g:, imm:14cd:u8:dec g:, g:sizeof g:( g:* v:1 g:) g:,
+g:& v:1 g:, abi:fdaChatMsg g:) g:; g:} g:else g:if g:( v:5 g:) g:{ g:short v:9 g:; g:if g:(
+abi:sameas g:( abi:tlcUserGetChatUser g:( abi:u2 g:-> abi:uniqueId g:) g:, v:5 g:-> abi:uniqueId g:)
+g:) g:{ g:if g:( v:5 g:-> abi:flags g:& imm:255:u8:hex g:) g:{ g:if g:( abi:u2 g:-> abi:slot g:>=
+imm:3:u8:dec g:) abi:aachat g:[ abi:u2 g:-> abi:slot g:* imm:44:u8:dec g:] g:= v:5 g:-> abi:slot g:;
+abi:tlcUserSetChatUser g:( v:5 g:-> abi:uniqueId g:, abi:u2 g:-> abi:uniqueId g:) g:;
+abi:tlcUserChatBegin g:( v:5 g:-> abi:uniqueId g:, imm:3d:u8:dec g:) g:; abi:tlcUserChatBegin g:(
+abi:u2 g:-> abi:uniqueId g:, imm:4:u8:dec g:) g:; g:} g:else g:{ g:unsigned g:long abi:tmp g:= v:1
+g:-> abi:toNum g:; v:1 g:-> abi:toNum g:= v:1 g:-> abi:fromNum g:; v:1 g:-> abi:fromNum g:= abi:tmp
+g:; v:1 g:-> abi:code g:= imm:77f:u8:dec g:; abi:worSendFDA g:( str:6768 g:, imm:787:u8:dec g:,
+g:sizeof g:( g:* v:1 g:) g:, g:& v:1 g:, abi:fdaChatMsg g:) g:; g:} g:break g:; g:} g:if g:( abi:u2
+g:-> abi:flags g:& imm:3c:u16:hex g:) v:9 g:= imm:8:u8:dec g:; g:else g:if g:(
+abi:tlcUserCheckForget g:( abi:u2 g:-> abi:uniqueId g:, v:5 g:-> abi:uniqueId g:) g:) v:9 g:=
+imm:41:u8:dec g:; g:else g:if g:( abi:pagesetUid g:( abi:u2 g:-> abi:uniqueId g:) g:== imm:4:u8:dec
+g:) v:9 g:= imm:106:u8:dec g:; g:else g:if g:( abi:pageIgnoredRou g:( abi:u2 g:-> abi:uniqueId g:,
+v:5 g:-> abi:uniqueId g:) g:) v:9 g:= imm:7f6:u8:dec g:; g:else g:if g:( g:! g:( abi:u2 g:->
+abi:flags g:& imm:255:u8:hex g:) g:) v:9 g:= imm:10a:u8:dec g:; g:else g:{ abi:stlcpy g:( abi:tlcwrk
+g:, v:5 g:-> abi:uniqueId g:, imm:66a:u8:dec g:) g:; g:if g:( abi:tlcUserSetContext g:( v:5 g:->
+abi:uniqueId g:) g:) abi:tlcTransCmdResult g:( abi:tlcTransUserIs g:( abi:u2 g:-> abi:uniqueId g:)
+g:, abi:u2 g:, imm:15dd:u8:dec g:, imm:3d:u8:dec g:, imm:752:u8:dec g:) g:; g:break g:; g:} g:{
+g:unsigned g:long abi:tmp g:= v:1 g:-> abi:toNum g:; v:1 g:-> abi:toNum g:= v:1 g:-> abi:fromNum g:;
+v:1 g:-> abi:fromNum g:= abi:tmp g:; v:1 g:-> abi:code g:= v:9 g:; abi:worSendFDA g:( str:6768 g:,
+imm:1a:u8:dec g:, g:sizeof g:( g:* v:1 g:) g:, g:& v:1 g:, abi:fdaChatMsg g:) g:; g:} g:} g:break
+g:; g:case imm:1a:u8:dec g:: abi:worConvertFDA g:( abi:fdaChatMsg g:) g:; v:1 g:= g:( abi:worChatPkt
+g:* g:) abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToAlias g:( v:1 g:-> abi:toNum g:)
+g:) g:; g:if g:( g:! v:5 g:) g:break g:; abi:u2 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:(
+v:1 g:-> abi:fromNum g:) g:) g:; g:if g:( g:! abi:u2 g:) g:break g:; abi:stlcpy g:( abi:tlcwrk g:,
+v:5 g:-> abi:uniqueId g:, imm:66a:u8:dec g:) g:; abi:tlcUserSetContext g:( v:5 g:-> abi:uniqueId g:)
+g:; abi:tlcTransCmdResult g:( abi:tlcTransUserIs g:( abi:u2 g:-> abi:uniqueId g:) g:, abi:u2 g:,
+imm:15dd:u8:dec g:, imm:3:u8:dec g:, v:1 g:-> abi:code g:) g:; g:break g:; g:case imm:14cd:u8:dec
+g:: abi:worConvertFDA g:( abi:fdaChatMsg g:) g:; v:1 g:= g:( abi:worChatPkt g:* g:) abi:buf g:;
+abi:u2 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:1 g:-> abi:fromNum g:) g:) g:; g:if
+g:( g:! abi:u2 g:) g:break g:; v:8 g:= abi:usrnum g:; abi:stlcpy g:( abi:tlcwrk g:,
+abi:tlcUserGetChatUser g:( abi:u2 g:-> abi:uniqueId g:) g:, imm:66a:u8:dec g:) g:;
+abi:tlcUserSetChatUser g:( abi:u2 g:-> abi:uniqueId g:, str:3 g:) g:; g:if g:( abi:u2 g:-> abi:slot
+g:>= imm:3:u8:dec g:) abi:curusr g:( abi:u2 g:-> abi:slot g:) g:; g:else abi:clingo g:= imm:3:u8:dec
+g:; abi:setmbk g:( abi:msgWortlc g:) g:; abi:prfmsg g:( imm:62b:u8:dec g:, abi:tlcwrk g:) g:;
+abi:tlcUserSendText g:( abi:u2 g:-> abi:uniqueId g:, abi:tlcwrk g:, imm:3:u8:dec g:, imm:3:u8:dec
+g:, imm:77f:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:;
+abi:rstmbk g:( g:) g:; abi:clrprf g:( g:) g:; abi:curusr g:( v:8 g:) g:; g:break g:; g:case
+imm:11b:u8:dec g:: abi:worConvertFDA g:( abi:fdaChatMsg g:) g:; v:1 g:= g:( abi:worChatPkt g:* g:)
+abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToAlias g:( v:1 g:-> abi:toNum g:) g:) g:;
+abi:u2 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:1 g:-> abi:fromNum g:) g:) g:; g:if
+g:( g:! abi:u2 g:|| g:! v:5 g:|| g:! abi:sameas g:( abi:tlcUserGetChatUser g:( abi:u2 g:->
+abi:uniqueId g:) g:, v:5 g:-> abi:uniqueId g:) g:) g:{ g:unsigned g:long abi:tmp g:= v:1 g:->
+abi:toNum g:; v:1 g:-> abi:toNum g:= v:1 g:-> abi:fromNum g:; v:1 g:-> abi:fromNum g:= abi:tmp g:;
+v:1 g:-> abi:code g:= g:( g:short g:) abi:cmdnum g:; abi:worSendFDA g:( str:6768 g:, imm:cf2:u8:dec
+g:, g:sizeof g:( g:* v:1 g:) g:, g:& v:1 g:, abi:fdaChatMsg g:) g:; g:} g:else g:{ g:if g:( abi:u2
+g:-> abi:slot g:>= imm:3:u8:dec g:) abi:aachat g:[ abi:u2 g:-> abi:slot g:* imm:44:u8:dec g:] g:=
+v:5 g:-> abi:slot g:; abi:tlcUserSetChatUser g:( v:5 g:-> abi:uniqueId g:, abi:u2 g:-> abi:uniqueId
+g:) g:; abi:tlcUserChatBegin g:( abi:u2 g:-> abi:uniqueId g:, imm:4:u8:dec g:) g:; g:} g:break g:;
+g:case imm:cf2:u8:dec g:: abi:worConvertFDA g:( abi:fdaChatMsg g:) g:; v:1 g:= g:( abi:worChatPkt
+g:* g:) abi:buf g:; abi:u2 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:1 g:-> abi:fromNum
+g:) g:) g:; g:if g:( g:! abi:u2 g:) g:break g:; abi:tlcUserSetChatUser g:( abi:u2 g:-> abi:uniqueId
+g:, str:3 g:) g:; abi:ExitChat g:( v:1 g:-> abi:code g:== imm:a39:u8:dec g:, abi:u2 g:->
+abi:uniqueId g:, imm:3:u8:dec g:) g:; g:break g:; g:case imm:787:u8:dec g:: abi:worConvertFDA g:(
+abi:fdaChatMsg g:) g:; v:1 g:= g:( abi:worChatPkt g:* g:) abi:buf g:; abi:u2 g:= abi:tlcUserGetInfo
+g:( abi:worNumberToUserid g:( v:1 g:-> abi:fromNum g:) g:) g:; g:if g:( g:! abi:u2 g:) g:break g:;
+abi:tlcTransCmdResult g:( abi:tlcTransUserIs g:( abi:u2 g:-> abi:uniqueId g:) g:, abi:u2 g:,
+imm:15dd:u8:dec g:, imm:3:u8:dec g:, imm:77f:u8:dec g:) g:; g:break g:; g:case imm:631:u8:dec g::
+abi:worConvertFDA g:( abi:fdaTransMsg g:) g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid
+g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:toNum g:) g:) g:; g:if g:( v:5 g:) g:{ g:if
+g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:fromNum g:== imm:3:u8:dec g:) abi:stzcpy
+g:( v:2 g:, str:684a g:, imm:66a:u8:dec g:) g:; g:else abi:stzcpy g:( v:2 g:, abi:worNumberToAlias
+g:( g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:fromNum g:) g:, imm:66a:u8:dec g:) g:; g:if
+g:( g:* v:2 g:) abi:tlcUserSendText g:( v:5 g:-> abi:uniqueId g:, v:2 g:, imm:3:u8:dec g:, g:( g:(
+abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:text g:, g:( g:( abi:worTransPkt g:* g:) abi:buf g:)
+g:-> abi:msgType g:, g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:extra g:, g:( g:long g:)
+g:( g:( abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:toUid g:, g:( g:long g:) g:( g:(
+abi:worTransPkt g:* g:) abi:buf g:) g:-> abi:arg1 g:, g:( g:long g:) g:( g:( abi:worTransPkt g:* g:)
+abi:buf g:) g:-> abi:arg2 g:) g:; g:} g:break g:; g:case imm:15dd:u8:dec g:: abi:worConvertFDA g:(
+abi:fdaActMsg g:) g:; v:7 g:= g:( abi:worActPkt g:* g:) abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:(
+abi:worNumberToUserid g:( v:7 g:-> abi:fromNum g:) g:) g:; abi:u2 g:= abi:tlcUserGetInfo g:(
+abi:worNumberToUserid g:( v:7 g:-> abi:toNum g:) g:) g:; g:if g:( v:5 g:) g:{ abi:setmbk g:(
+abi:msgTlc g:) g:; abi:tlcUserSendText g:( v:5 g:-> abi:uniqueId g:, g:! abi:u2 g:? str:684f g::
+abi:u2 g:-> abi:uniqueId g:, imm:3:u8:dec g:, v:7 g:-> abi:listName g:, imm:3:u8:dec g:,
+imm:201d:u16:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; abi:rstmbk g:( g:) g:;
+g:} g:break g:; g:case imm:77f:u8:dec g:: abi:worConvertFDA g:( abi:fdaActMsg g:) g:; v:7 g:= g:(
+abi:worActPkt g:* g:) abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:7 g:->
+abi:fromNum g:) g:) g:; g:if g:( v:5 g:) g:{ abi:setmbk g:( abi:msgTlc g:) g:; abi:tlcUserSendText
+g:( v:5 g:-> abi:uniqueId g:, str:684a g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:56:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; abi:rstmbk g:( g:) g:; g:}
+g:break g:; g:case imm:66e:u8:dec g:: abi:worConvertFDA g:( abi:fdaActMsg g:) g:; v:7 g:= g:(
+abi:worActPkt g:* g:) abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:7 g:->
+abi:fromNum g:) g:) g:; abi:stlcpy g:( v:2 g:, v:5 g:-> abi:uniqueId g:, imm:66a:u8:dec g:) g:; v:5
+g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:7 g:-> abi:toNum g:) g:) g:; g:if g:( v:5 g:)
+g:{ abi:setmbk g:( abi:msgTlc g:) g:; abi:tlcUserSendText g:( v:5 g:-> abi:uniqueId g:, v:2 g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:816:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec
+g:, imm:3:u8:dec g:) g:; abi:rstmbk g:( g:) g:; g:} g:break g:; g:case imm:70b:u8:dec g::
+abi:worConvertFDA g:( abi:fdaActMsg g:) g:; v:7 g:= g:( abi:worActPkt g:* g:) abi:buf g:; v:5 g:=
+abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:7 g:-> abi:fromNum g:) g:) g:; abi:stlcpy g:( v:2
+g:, v:5 g:-> abi:uniqueId g:, imm:66a:u8:dec g:) g:; v:5 g:= abi:tlcUserGetInfo g:(
+abi:worNumberToUserid g:( v:7 g:-> abi:toNum g:) g:) g:; g:if g:( v:5 g:) g:{ abi:setmbk g:(
+abi:msgTlc g:) g:; abi:tlcUserSendText g:( v:5 g:-> abi:uniqueId g:, v:2 g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:, imm:814:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec
+g:) g:; abi:rstmbk g:( g:) g:; g:} g:break g:; g:case imm:7f6:u8:dec g:: abi:worConvertFDA g:(
+abi:fdaActMsg g:) g:; v:7 g:= g:( abi:worActPkt g:* g:) abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:(
+abi:worNumberToUserid g:( v:7 g:-> abi:toNum g:) g:) g:; abi:ch g:= fn:13 g:( v:7 g:-> abi:sub g:)
+g:; g:if g:( v:5 g:&& abi:ch g:) g:{ g:if g:( v:7 g:-> abi:fromNum g:== imm:3:u8:dec g:) abi:stzcpy
+g:( v:2 g:, str:684a g:, imm:66a:u8:dec g:) g:; g:else abi:stzcpy g:( v:2 g:, abi:worNumberToAlias
+g:( v:7 g:-> abi:fromNum g:) g:, imm:66a:u8:dec g:) g:; g:if g:( g:* v:2 g:) g:{ g:switch g:(
+abi:worChanActionTo g:( v:7 g:, v:5 g:-> abi:uniqueId g:, abi:ch g:-> abi:name g:, imm:3:u8:dec g:)
+g:) g:{ g:case imm:3d:u8:dec g:: abi:worSendFDA g:( str:6768 g:, imm:15dd:u8:dec g:, abi:strlen g:(
+g:( g:( abi:worActPkt g:* g:) abi:buf g:) g:-> abi:rest g:) g:+ imm:22b9:u16:hex g:, abi:buf g:,
+abi:fdaActMsg g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:worSendFDA g:( str:6768 g:,
+imm:77f:u8:dec g:, abi:strlen g:( g:( g:( abi:worActPkt g:* g:) abi:buf g:) g:-> abi:rest g:) g:+
+imm:22b9:u16:hex g:, abi:buf g:, abi:fdaActMsg g:) g:; g:break g:; g:case imm:108:u8:dec g::
+abi:worSendFDA g:( str:6768 g:, imm:66e:u8:dec g:, abi:strlen g:( g:( g:( abi:worActPkt g:* g:)
+abi:buf g:) g:-> abi:rest g:) g:+ imm:22b9:u16:hex g:, abi:buf g:, abi:fdaActMsg g:) g:; g:break g:;
+g:case imm:8:u8:dec g:: abi:worSendFDA g:( str:6768 g:, imm:70b:u8:dec g:, abi:strlen g:( g:( g:(
+abi:worActPkt g:* g:) abi:buf g:) g:-> abi:rest g:) g:+ imm:22b9:u16:hex g:, abi:buf g:,
+abi:fdaActMsg g:) g:; g:break g:; g:case imm:3:u8:dec g:: g:default g:: abi:worSendFDA g:( str:6768
+g:, imm:41:u8:dec g:, abi:strlen g:( g:( g:( abi:worActPkt g:* g:) abi:buf g:) g:-> abi:rest g:) g:+
+imm:22b9:u16:hex g:, abi:buf g:, abi:fdaActMsg g:) g:; g:break g:; g:} g:} g:} g:break g:; g:case
+imm:a39:u8:dec g:: abi:worConvertFDA g:( abi:fdaActMsg g:) g:; v:7 g:= g:( abi:worActPkt g:* g:)
+abi:buf g:; v:5 g:= abi:tlcUserGetInfo g:( abi:worNumberToUserid g:( v:7 g:-> abi:toNum g:) g:) g:;
+abi:ch g:= fn:13 g:( v:7 g:-> abi:sub g:) g:; g:if g:( v:5 g:&& abi:ch g:) g:{ g:if g:( v:7 g:->
+abi:fromNum g:== imm:3:u8:dec g:) abi:stzcpy g:( v:2 g:, str:684a g:, imm:66a:u8:dec g:) g:; g:else
+abi:stzcpy g:( v:2 g:, abi:worNumberToAlias g:( v:7 g:-> abi:fromNum g:) g:, imm:66a:u8:dec g:) g:;
+g:if g:( g:* v:2 g:) g:{ g:switch g:( abi:worChanActionTo g:( v:7 g:, v:5 g:-> abi:uniqueId g:,
+abi:ch g:-> abi:name g:, imm:3d:u8:dec g:) g:) g:{ g:case imm:3:u8:dec g:: g:break g:; g:case
+imm:3d:u8:dec g:: abi:worSendFDA g:( str:6768 g:, imm:15dd:u8:dec g:, abi:strlen g:( g:( g:(
+abi:worActPkt g:* g:) abi:buf g:) g:-> abi:rest g:) g:+ imm:22b9:u16:hex g:, abi:buf g:,
+abi:fdaActMsg g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:worSendFDA g:( str:6768 g:,
+imm:77f:u8:dec g:, abi:strlen g:( g:( g:( abi:worActPkt g:* g:) abi:buf g:) g:-> abi:rest g:) g:+
+imm:22b9:u16:hex g:, abi:buf g:, abi:fdaActMsg g:) g:; g:break g:; g:} g:} g:} g:break g:; g:case
+imm:106:u8:dec g:: g:case imm:a:u8:dec g:: abi:worConvertFDA g:( abi:fdaUserStatus g:) g:; v:6 g:=
+g:( abi:worUserRec g:* g:) abi:buf g:; g:if g:( abi:worGetUserInfoByNumber g:( g:& abi:wu g:, v:6
+g:-> abi:userNum g:) g:&& g:! g:( abi:wu g:. abi:Flags g:& g:( abi:WLUSER_INVIS g:|
+abi:WLUSER_SQUELCHED g:) g:) g:) g:{ abi:stlcpy g:( v:2 g:, abi:worUserToAlias g:( g:( g:const
+g:char g:* g:) g:& abi:wu g:) g:, imm:66a:u8:dec g:) g:; g:if g:( g:( abi:ch g:= fn:13 g:( v:6 g:->
+abi:sub g:) g:) g:!= imm:3:u8:dec g:) abi:worChanUserEnter g:( abi:ch g:-> abi:name g:, v:2 g:) g:;
+g:} g:break g:; g:case imm:10a:u8:dec g:: abi:worConvertFDA g:( abi:fdaUserStatus g:) g:; v:6 g:=
+g:( abi:worUserRec g:* g:) abi:buf g:; g:if g:( abi:worGetUserInfoByNumber g:( g:& abi:wu g:, v:6
+g:-> abi:userNum g:) g:) g:{ abi:stlcpy g:( v:2 g:, abi:worUserToAlias g:( g:( g:const g:char g:*
+g:) g:& abi:wu g:) g:, imm:66a:u8:dec g:) g:; g:if g:( g:( abi:ch g:= fn:13 g:( v:6 g:-> abi:sub g:)
+g:) g:!= imm:3:u8:dec g:) abi:worChanUserLeave g:( abi:ch g:-> abi:name g:, v:2 g:) g:; g:} g:break
+g:; g:case imm:231:u8:dec g:: g:{ g:const g:char g:* abi:nodeId g:= g:( g:const g:char g:* g:)
+abi:buf g:; fn:32 g:( abi:nodeId g:) g:; g:} g:break g:; g:case imm:75:u8:dec g:: abi:memset g:(
+glb:0010 g:, imm:3:u8:dec g:, imm:1198:u16:hex g:) g:; abi:strcat g:( glb:0010 g:, abi:itemidx g:(
+g:( g:char g:* g:) abi:buf g:, imm:3:u8:dec g:) g:) g:; abi:strcat g:( glb:0010 g:, str:2054 g:) g:;
+abi:strcat g:( glb:0010 g:, abi:itemidx g:( g:( g:char g:* g:) abi:buf g:, imm:3d:u8:dec g:) g:) g:;
+abi:strcat g:( glb:0010 g:, str:2054 g:) g:; abi:strcat g:( glb:0010 g:, abi:spr g:( str:6859 g:,
+abi:worNodeNUM g:) g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:nterms g:; abi:i g:++
+g:) g:{ g:if g:( abi:usroff g:( abi:i g:) g:-> abi:state g:>= imm:4:u8:dec g:&& abi:worGetUserInfo
+g:( g:& abi:wu g:, abi:uacoff g:( abi:i g:) g:-> abi:userid g:) g:) g:{ abi:sprintf g:( abi:line g:,
+str:685d g:, abi:wu g:. abi:UserNumber g:, abi:module g:[ abi:usroff g:( abi:i g:) g:-> abi:substt
+g:] g:-> abi:descrp g:) g:; abi:strcat g:( glb:0010 g:, abi:line g:) g:; g:} g:} g:for g:( v:5 g:=
+abi:tlcTransGetFirstUser g:( abi:iAHTrans g:, imm:3:u8:dec g:) g:; v:5 g:; v:5 g:=
+abi:tlcTransGetNextUser g:( abi:iAHTrans g:, imm:3:u8:dec g:) g:) g:{ g:if g:( abi:worGetUserInfo
+g:( g:& abi:wu g:, v:5 g:-> abi:uniqueId g:) g:) g:{ abi:sprintf g:( abi:line g:, str:685d g:,
+abi:wu g:. abi:UserNumber g:, abi:module g:[ abi:GetTeleState g:( g:) g:] g:-> abi:descrp g:) g:;
+abi:strcat g:( glb:0010 g:, abi:line g:) g:; g:} g:} abi:worSend g:( str:6768 g:, imm:118:u8:dec g:,
+g:( g:unsigned g:short g:) g:- imm:3d:u8:dec g:, glb:0010 g:) g:; g:break g:; g:case imm:118:u8:dec
+g:: abi:setmbk g:( abi:msgWortlc g:) g:; g:if g:( abi:onsysn g:( abi:uacoff g:( g:( g:int g:)
+abi:atol g:( g:( abi:item g:= abi:itemidx g:( g:( g:char g:* g:) abi:buf g:, imm:3:u8:dec g:) g:,
+abi:item g:) g:) g:) g:-> abi:userid g:, imm:3d:u8:dec g:) g:) g:{ abi:item g:= abi:itemidx g:( g:(
+g:char g:* g:) abi:buf g:, imm:4:u8:dec g:) g:; abi:worNodeInfoBynum g:( g:& v:3 g:, g:( g:unsigned
+g:short g:) abi:atol g:( abi:item g:) g:) g:; abi:prfmlt g:( abi:WLMODHE3 g:+ imm:3d:u8:dec g:, v:3
+g:. abi:ID g:, v:3 g:. abi:Name g:) g:; g:if g:( abi:itemcnt g:( g:( g:char g:* g:) abi:buf g:) g:<
+imm:8:u8:dec g:) g:{ abi:prfmlt g:( abi:WLUSFT2 g:+ imm:4:u8:dec g:) g:; g:} g:else g:{ abi:i g:=
+imm:108:u8:dec g:; g:do g:{ abi:field g:= abi:itemidx g:( g:( g:char g:* g:) abi:buf g:, abi:i g:)
+g:; abi:stlcpy g:( v:4 g:, abi:worUseridUnmake g:( abi:worNumberToAlias g:( g:( g:unsigned g:long
+g:) abi:atol g:( abi:field g:) g:) g:) g:, imm:7e5:u8:dec g:) g:; g:char g:* abi:description g:=
+abi:itemidx g:( g:( g:char g:* g:) abi:buf g:, abi:i g:+ imm:3d:u8:dec g:) g:; g:if g:( v:4 g:[
+imm:3:u8:dec g:] g:) abi:prfmlt g:( abi:WLMODLI2 g:+ imm:3d:u8:dec g:, v:4 g:, abi:description g:)
+g:; abi:i g:+= imm:4:u8:dec g:; g:} g:while g:( abi:i g:< abi:itemcnt g:( g:( g:char g:* g:) abi:buf
+g:) g:) g:; g:} g:if g:( g:! g:( abi:othusp g:-> abi:flags g:& imm:3d:u8:dec g:) g:) abi:injoth g:(
+g:) g:; g:} abi:rstmbk g:( g:) g:; g:break g:; g:case imm:672:u8:dec g:: abi:setmbk g:(
+abi:msgWortlc g:) g:; g:if g:( abi:onsysn g:( abi:uacoff g:( g:( g:int g:) abi:atol g:( g:( abi:item
+g:= abi:itemidx g:( g:( g:char g:* g:) abi:buf g:, imm:3:u8:dec g:) g:, abi:item g:) g:) g:) g:->
+abi:userid g:, imm:3d:u8:dec g:) g:) g:{ abi:worNodeInfo g:( g:& v:3 g:, abi:itemidx g:( g:( g:char
+g:* g:) abi:buf g:, imm:4:u8:dec g:) g:) g:; g:if g:( g:! g:( abi:othusp g:-> abi:flags g:&
+imm:3d:u8:dec g:) g:) g:{ abi:prfmlt g:( abi:WLNAMB g:, v:3 g:. abi:ID g:, v:3 g:. abi:Name g:) g:;
+abi:injoth g:( g:) g:; g:} g:} abi:rstmbk g:( g:) g:; g:break g:; g:case imm:752:u8:dec g::
+abi:stlcpy g:( v:2 g:, abi:worNumberToAlias g:( g:( g:unsigned g:long g:) abi:atol g:( g:( abi:item
+g:= abi:itemidx g:( g:( g:char g:* g:) abi:buf g:, imm:3:u8:dec g:) g:, abi:item g:) g:) g:) g:,
+imm:66a:u8:dec g:) g:; g:if g:( v:2 g:[ imm:3:u8:dec g:] g:) g:{ g:if g:( g:( v:5 g:=
+abi:tlcUserGetInfo g:( v:2 g:) g:) g:!= imm:3:u8:dec g:) g:{ abi:field g:= abi:itemidx g:( g:(
+g:char g:* g:) abi:buf g:, imm:3d:u8:dec g:) g:; g:if g:( abi:atol g:( abi:field g:) g:) v:5 g:->
+abi:flags g:|= imm:41:u8:hex g:; g:else v:5 g:-> abi:flags g:&= g:~ imm:41:u8:hex g:; g:} g:}
+g:break g:; g:case imm:74:u8:dec g:: abi:worConvertFDA g:( abi:fdaUserStatus g:) g:; v:6 g:= g:(
+abi:worUserRec g:* g:) abi:buf g:; abi:worUserSmb g:-> abi:insert g:( v:6 g:) g:; g:break g:; g:case
+imm:43:u8:dec g:: abi:worConvertFDA g:( abi:fdaUserStatus g:) g:; v:6 g:= g:( abi:worUserRec g:* g:)
+abi:buf g:; g:if g:( abi:worUserSmb g:-> abi:getEqual g:( g:& v:6 g:-> abi:userNum g:, imm:3:u8:dec
+g:) g:) abi:worUserSmb g:-> abi:del g:( g:) g:; g:break g:; g:case imm:7e5:u8:dec g::
+abi:worConvertFDA g:( abi:fdaUserStatus g:) g:; v:6 g:= g:( abi:worUserRec g:* g:) abi:buf g:; g:if
+g:( abi:worGetUserInfoByNumber g:( g:& abi:wu g:, v:6 g:-> abi:userNum g:) g:&& g:! g:( abi:wu g:.
+abi:Flags g:& g:( abi:WLUSER_INVIS g:| abi:WLUSER_SQUELCHED g:) g:) g:) g:{ abi:stlcpy g:( v:2 g:,
+abi:worUserToAlias g:( g:( g:const g:char g:* g:) g:& abi:wu g:) g:, imm:66a:u8:dec g:) g:;
+abi:tlcUserInfo g:* abi:user g:= abi:tlcUserGetInfo g:( v:2 g:) g:; g:if g:( abi:user g:) g:{ g:if
+g:( v:6 g:-> abi:sub g:) abi:user g:-> abi:flags g:|= imm:54:u8:hex g:; g:else abi:user g:->
+abi:flags g:&= g:~ imm:54:u8:hex g:; abi:tlcPublicSendAllChannels g:( abi:user g:-> abi:uniqueId g:,
+abi:user g:-> abi:uniqueId g:, imm:3:u8:dec g:, imm:72c:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:} g:} g:break g:; g:} abi:rstmbk g:( g:) g:;
+abi:tlcOutputFinished g:( g:) g:; g:}
+endpreamble
+preamble
+g:void fn:12 g:( g:short abi:cmdnum g:, g:unsigned g:int abi:len g:, g:void g:* abi:buf g:) g:{ g:(
+g:void g:) abi:cmdnum g:; g:( g:void g:) abi:len g:; g:( g:void g:) abi:buf g:; g:}
+endpreamble
+preamble
+g:void abi:worRemoveChanUsers g:( g:const g:char g:* abi:chName g:) g:{ abi:tlcUserInfo g:* abi:u
+g:; g:char v:2 g:[ imm:11d:u8:dec g:] g:; abi:u g:= abi:tlcChannelGetFirstUser g:( abi:chName g:)
+g:; g:while g:( abi:u g:) g:{ abi:stlcpy g:( v:2 g:, abi:u g:-> abi:uniqueId g:, imm:66a:u8:dec g:)
+g:; g:if g:( abi:tlcTransUserIs g:( abi:u g:-> abi:uniqueId g:) g:== abi:worTransIdx g:) g:{
+abi:worChanUserLeave g:( abi:chName g:, v:2 g:) g:; abi:u g:= abi:tlcChannelGetUserGT g:( abi:chName
+g:, v:2 g:) g:; g:} g:else g:{ abi:u g:= abi:tlcChannelGetUserGT g:( abi:chName g:, v:2 g:) g:; g:}
+g:} g:}
+endpreamble
+preamble
+g:void fn:32 g:( g:const g:char g:* abi:nodeId g:) g:{ abi:tlcUserInfo g:* abi:u g:; g:char v:2 g:[
+imm:11d:u8:dec g:] g:; g:for g:( abi:u g:= abi:tlcUserGetFirst g:( g:) g:; abi:u g:; abi:u g:=
+abi:tlcUserGetGT g:( v:2 g:) g:) g:{ abi:stlcpy g:( v:2 g:, abi:u g:-> abi:uniqueId g:,
+imm:66a:u8:dec g:) g:; g:if g:( abi:tlcTransUserIs g:( abi:u g:-> abi:uniqueId g:) g:==
+abi:worTransIdx g:&& abi:samend g:( abi:u g:-> abi:uniqueId g:, abi:nodeId g:) g:)
+abi:worChanUserLeave g:( abi:u g:-> abi:curChan g:, abi:u g:-> abi:uniqueId g:) g:; g:} g:}
+endpreamble
+preamble
+abi:tlcChanInfo g:* fn:13 g:( g:short abi:sub g:) g:{ abi:tlcChanInfo g:* abi:ch g:; abi:ch g:=
+abi:tlcChannelGetFirst g:( g:) g:; g:do g:{ g:if g:( abi:ch g:-> abi:typeFlags g:& imm:3c:u16:hex
+g:) g:{ g:short abi:current g:= g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:->
+abi:sub g:; g:if g:( abi:current g:== abi:sub g:) g:return abi:ch g:; g:} g:} g:while g:( g:( abi:ch
+g:= abi:tlcChannelGetNext g:( g:) g:) g:!= imm:3:u8:dec g:) g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:14 g:( abi:worChanPkt g:* abi:pkt g:) g:{ abi:worChanCtx g:* v:10 g:; abi:tlcChanInfo v:11
+g:; g:if g:( g:! abi:pkt g:-> abi:chName g:[ imm:3:u8:dec g:] g:) g:return g:; v:10 g:= g:new
+abi:worChanCtx g:; v:10 g:-> abi:sub g:= abi:pkt g:-> abi:sub g:; abi:stlcpy g:( v:10 g:->
+abi:nodeId g:, abi:pkt g:-> abi:nodeId g:, imm:18:u8:dec g:) g:; v:10 g:-> abi:rating g:= abi:pkt
+g:-> abi:rating g:; abi:memset g:( g:& v:11 g:, imm:3:u8:dec g:, g:sizeof g:( v:11 g:) g:) g:;
+abi:stlcpy g:( v:11 g:. abi:name g:, abi:pkt g:-> abi:chName g:, imm:5a:u8:dec g:) g:; abi:stlcpy
+g:( v:11 g:. abi:topic g:, abi:pkt g:-> abi:topic g:, imm:e03:u8:dec g:) g:; abi:stlcpy g:( v:11 g:.
+abi:enterMsg g:, abi:worAlst1 g:, imm:41:u8:dec g:) g:; abi:stlcpy g:( v:11 g:. abi:exitMsg g:,
+abi:worAlst2 g:, imm:41:u8:dec g:) g:; v:11 g:. abi:context g:= v:10 g:; abi:setmbk g:( abi:msgTlc
+g:) g:; v:11 g:. abi:maxUsers g:= g:( g:short g:) abi:numopt g:( abi:TELCCR g:, g:- imm:2c44:u16:dec
+g:, imm:2c44:u16:dec g:) g:; abi:rstmbk g:( g:) g:; v:11 g:. abi:typeFlags g:|= imm:610:u16:hex g:;
+abi:setmbk g:( abi:msgTlc g:) g:; g:if g:( abi:tlcChannelCreateCustom g:( g:& v:11 g:, g:&
+abi:worChanInfo g:) g:!= imm:3d:u8:dec g:) g:delete v:10 g:; g:}
+endpreamble
+preamble
+g:void abi:worDeleteChannel g:( g:const g:char g:* abi:chName g:) g:{ abi:worChanCtx g:* v:10 g:=
+g:( abi:worChanCtx g:* g:) abi:tlcChannelGetInfo g:( abi:chName g:) g:-> abi:context g:; g:delete
+v:10 g:; abi:tlcChannelRemove g:( abi:chName g:) g:; g:}
+endpreamble
+preamble
+g:int fn:15 g:( g:void g:) g:{ g:int v:12 g:; g:short abi:on g:; abi:setmbk g:( abi:msgWortlc g:)
+g:; g:if g:( abi:sameas g:( abi:margv g:[ imm:3:u8:dec g:] g:+ imm:3d:u8:dec g:, str:9cb g:) g:) g:{
+g:if g:( abi:margc g:== imm:3d:u8:dec g:) fn:22 g:( g:) g:; g:else fn:23 g:( abi:margv g:[
+imm:3d:u8:dec g:] g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:margv g:[ imm:3:u8:dec g:] g:+
+imm:3d:u8:dec g:, str:195f g:) g:) g:{ g:if g:( abi:margc g:== imm:3d:u8:dec g:) g:{ abi:setmbk g:(
+abi:wormsg g:) g:; abi:prfmsg g:( imm:15bc:u8:dec g:) g:; abi:outprf g:( abi:usrnum g:) g:;
+abi:rstmbk g:( g:) g:; g:} g:else g:{ fn:20 g:( abi:margv g:[ imm:3d:u8:dec g:] g:) g:; g:} g:}
+g:else g:if g:( abi:margc g:== imm:3d:u8:dec g:&& abi:sameas g:( abi:margv g:[ imm:3:u8:dec g:] g:+
+imm:3d:u8:dec g:, str:f05 g:) g:) g:{ abi:wortusrRec abi:rec g:; abi:on g:= fn:18 g:( g:& glb:0013
+g:[ abi:usrnum g:] g:, imm:3d:u8:dec g:) g:; abi:stzcpy g:( abi:rec g:. abi:userid g:, abi:usaptr
+g:-> abi:userid g:, abi:UIDSIZ g:) g:; abi:rec g:. abi:flags g:= glb:0013 g:[ abi:usrnum g:] g:;
+fn:19 g:( g:& abi:rec g:) g:; abi:prfmsg g:( abi:BLNKSET g:+ imm:3d:u8:dec g:, abi:on g:? str:3 g::
+str:686b g:) g:; abi:outprf g:( abi:usrnum g:) g:; g:} g:else g:if g:( abi:margc g:== imm:3d:u8:dec
+g:&& abi:sameas g:( abi:margv g:[ imm:3:u8:dec g:] g:+ imm:3d:u8:dec g:, str:6876 g:) g:) g:{
+abi:wortusrRec abi:rec g:; abi:on g:= fn:18 g:( g:& glb:0013 g:[ abi:usrnum g:] g:, imm:4:u8:dec g:)
+g:; abi:stzcpy g:( abi:rec g:. abi:userid g:, abi:usaptr g:-> abi:userid g:, abi:UIDSIZ g:) g:;
+abi:rec g:. abi:flags g:= glb:0013 g:[ abi:usrnum g:] g:; fn:19 g:( g:& abi:rec g:) g:; abi:prfmsg
+g:( abi:BLONSET g:+ imm:3d:u8:dec g:, abi:on g:? str:3 g:: str:686b g:) g:; abi:outprf g:(
+abi:usrnum g:) g:; g:} g:else g:if g:( abi:margc g:== imm:3d:u8:dec g:&& abi:sameas g:( abi:margv
+g:[ imm:3:u8:dec g:] g:+ imm:3d:u8:dec g:, str:687a g:) g:) g:{ abi:wortusrRec abi:rec g:; abi:on
+g:= fn:18 g:( g:& glb:0013 g:[ abi:usrnum g:] g:, imm:8:u8:dec g:) g:; abi:stzcpy g:( abi:rec g:.
+abi:userid g:, abi:usaptr g:-> abi:userid g:, abi:UIDSIZ g:) g:; abi:rec g:. abi:flags g:= glb:0013
+g:[ abi:usrnum g:] g:; fn:19 g:( g:& abi:rec g:) g:; abi:prfmsg g:( abi:BLOFSET g:+ imm:3d:u8:dec
+g:, abi:on g:? str:3 g:: str:686b g:) g:; abi:outprf g:( abi:usrnum g:) g:; g:} g:else g:if g:(
+abi:margc g:== imm:3d:u8:dec g:&& abi:sameas g:( abi:margv g:[ imm:3:u8:dec g:] g:+ imm:3d:u8:dec
+g:, str:1d71 g:) g:) g:{ abi:wortusrRec abi:rec g:; abi:on g:= fn:18 g:( g:& glb:0013 g:[ abi:usrnum
+g:] g:, imm:231:u8:dec g:) g:; abi:stzcpy g:( abi:rec g:. abi:userid g:, abi:usaptr g:-> abi:userid
+g:, abi:UIDSIZ g:) g:; abi:rec g:. abi:flags g:= glb:0013 g:[ abi:usrnum g:] g:; fn:19 g:( g:&
+abi:rec g:) g:; abi:prfmsg g:( abi:BLOGSET g:+ imm:3d:u8:dec g:, abi:on g:? str:3 g:: str:686b g:)
+g:; abi:outprf g:( abi:usrnum g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:margv g:[ imm:3:u8:dec
+g:] g:+ imm:3d:u8:dec g:, str:161d g:) g:) g:{ g:if g:( abi:margc g:> imm:3d:u8:dec g:) g:{ fn:21
+g:( abi:margv g:[ imm:3d:u8:dec g:] g:) g:; g:} g:else g:{ abi:prfmsg g:( abi:NOTINTL g:) g:;
+abi:outprf g:( abi:usrnum g:) g:; g:} g:} g:else g:{ v:12 g:= glb:0005 g:( g:) g:; g:return v:12 g:;
+g:} abi:rstmbk g:( g:) g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:16 g:( g:const g:char g:* abi:uid g:) g:{ abi:WORUSER abi:wu g:; g:int abi:i g:; g:if g:(
+abi:worGetUserInfo g:( g:& abi:wu g:, abi:uid g:) g:&& g:! g:( abi:wu g:. abi:Flags g:&
+abi:WLUSER_INVIS g:) g:) g:{ abi:setmbk g:( abi:msgWortlc g:) g:; g:for g:( abi:i g:= imm:3:u8:dec
+g:; abi:i g:< abi:nterms g:; abi:i g:++ g:) g:{ abi:othusp g:= abi:usroff g:( abi:i g:) g:; g:if g:(
+abi:onsysn g:( abi:uacoff g:( abi:i g:) g:-> abi:userid g:, imm:3d:u8:dec g:) g:&& abi:othusp g:->
+abi:state g:== imm:106:u8:dec g:&& g:! g:( abi:othusp g:-> abi:flags g:& imm:253:u32:long g:) g:&&
+g:( glb:0013 g:[ abi:othusn g:] g:& imm:4:u8:dec g:) g:&& g:! g:( abi:othusp g:-> abi:flags g:&
+imm:3d:u8:dec g:) g:) g:{ g:if g:( g:! abi:samein g:( str:18 g:, abi:uid g:) g:) g:{ abi:prfmlt g:(
+abi:WLUSLON2 g:+ imm:3d:u8:dec g:, abi:uid g:, abi:spr g:( str:6884 g:, g:( abi:wu g:. abi:Flags g:&
+abi:WLUSER_MALE g:) g:? str:688e g:: str:6893 g:, abi:wu g:. abi:Age g:) g:, abi:worUsers g:( g:)
+g:) g:; abi:injoth g:( g:) g:; g:} g:else g:if g:( abi:worConnected g:( g:) g:&& g:! g:( abi:wu g:.
+abi:Flags g:& g:( abi:WLUSER_INVIS g:| abi:WLUSER_SQUELCHED g:) g:) g:) g:{ abi:prfmlt g:(
+abi:WLUSLON2 g:+ imm:3d:u8:dec g:, abi:worUserToAlias g:( g:( g:const g:char g:* g:) g:& abi:wu g:)
+g:, abi:spr g:( str:6884 g:, g:( abi:wu g:. abi:Flags g:& abi:WLUSER_MALE g:) g:? str:688e g::
+str:6893 g:, abi:wu g:. abi:Age g:) g:, abi:worUsers g:( g:) g:) g:; abi:injoth g:( g:) g:; g:} g:}
+g:} abi:rstmbk g:( g:) g:; g:} glb:0007 g:( abi:uid g:) g:; g:}
+endpreamble
+preamble
+g:void fn:17 g:( g:const g:char g:* abi:uid g:) g:{ abi:WORUSER abi:wu g:; g:int abi:i g:;
+abi:setmbk g:( abi:msgWortlc g:) g:; g:if g:( abi:worGetUserInfo g:( g:& abi:wu g:, abi:uid g:) g:&&
+g:! g:( abi:wu g:. abi:Flags g:& abi:WLUSER_INVIS g:) g:) g:{ g:for g:( abi:i g:= imm:3:u8:dec g:;
+abi:i g:< abi:nterms g:; abi:i g:++ g:) g:{ abi:othusp g:= abi:usroff g:( abi:i g:) g:; g:if g:(
+abi:onsysn g:( abi:uacoff g:( abi:i g:) g:-> abi:userid g:, imm:3d:u8:dec g:) g:&& abi:othusp g:->
+abi:state g:== imm:106:u8:dec g:&& g:! g:( abi:othusp g:-> abi:flags g:& imm:253:u32:long g:) g:&&
+g:( glb:0013 g:[ abi:othusn g:] g:& imm:8:u8:dec g:) g:&& g:! g:( abi:othusp g:-> abi:flags g:&
+imm:3d:u8:dec g:) g:) g:{ g:if g:( g:! abi:samein g:( str:18 g:, abi:uid g:) g:) g:{ abi:prfmlt g:(
+abi:WLUSLOF2 g:+ imm:3d:u8:dec g:, abi:uid g:, abi:worUsers g:( g:) g:) g:; abi:injoth g:( g:) g:;
+g:} g:else g:if g:( abi:worConnected g:( g:) g:&& g:! g:( abi:wu g:. abi:Flags g:&
+abi:WLUSER_SQUELCHED g:) g:) g:{ abi:prfmlt g:( abi:WLUSLOF2 g:+ imm:3d:u8:dec g:,
+abi:worUserToAlias g:( g:( g:const g:char g:* g:) g:& abi:wu g:) g:, abi:worUsers g:( g:) g:) g:;
+abi:injoth g:( g:) g:; g:} g:} g:} g:} abi:rstmbk g:( g:) g:; g:if g:( abi:onsysn g:( abi:uid g:,
+imm:3d:u8:dec g:) g:) g:{ abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:( abi:uid g:) g:; g:if
+g:( abi:u g:) g:{ abi:tlcChanInfo g:* abi:ch g:= abi:tlcChannelGetInfo g:( abi:u g:-> abi:curChan
+g:) g:; g:if g:( abi:ch g:-> abi:typeFlags g:& imm:3c:u16:hex g:) abi:worChanRemoveUser g:( g:(
+g:const g:char g:* g:) abi:ch g:, abi:u g:, imm:108:u8:dec g:) g:; g:} g:} fn:5 g:( imm:3:u8:dec g:)
+g:; glb:0008 g:( abi:uid g:) g:; g:}
+endpreamble
+preamble
+g:short fn:18 g:( g:short g:* abi:flags g:, g:short abi:bit g:) g:{ g:if g:( g:* abi:flags g:&
+abi:bit g:) g:{ g:* abi:flags g:&= g:( g:short g:) g:( g:~ abi:bit g:) g:; g:return imm:3:u8:dec g:;
+g:} g:* abi:flags g:|= abi:bit g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:19 g:( abi:wortusrRec g:* abi:rec g:) g:{ abi:dfaSetBlk g:( glb:000f g:) g:; g:if g:(
+abi:dfaAcqEQ g:( imm:3:u8:dec g:, abi:rec g:-> abi:userid g:, imm:3:u8:dec g:) g:) abi:dfaUpdate g:(
+abi:rec g:) g:; g:else abi:dfaInsert g:( abi:rec g:) g:; abi:dfaRstBlk g:( g:) g:; g:}
+endpreamble
+preamble
+g:void fn:20 g:( g:const g:char g:* abi:nodeId g:) g:{ abi:WORUSER abi:wu g:; abi:WORNODE v:3 g:;
+g:if g:( g:! abi:worConnected g:( g:) g:) g:{ abi:setmbk g:( abi:wormsg g:) g:; abi:prfmsg g:(
+imm:fe2:u8:dec g:) g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:return g:; g:}
+abi:setmbk g:( abi:msgWortlc g:) g:; g:if g:( abi:worNodeLinked g:( abi:nodeId g:) g:&& g:!
+abi:worNodeSquelched g:( abi:nodeId g:) g:) g:{ abi:worNodeInfo g:( g:& v:3 g:, abi:nodeId g:) g:;
+g:} g:else g:{ g:switch g:( abi:worNodeFind g:( g:& v:3 g:, abi:nodeId g:) g:) g:{ g:case
+imm:3:u8:dec g:: abi:prfmsg g:( abi:WLBDHE4 g:, abi:nodeId g:) g:; abi:outprf g:( abi:usrnum g:) g:;
+abi:rstmbk g:( g:) g:; g:return g:; g:case imm:3d:u8:dec g:: g:break g:; g:default g:: abi:prfmsg
+g:( abi:FUPMT g:, abi:nodeId g:) g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:;
+g:return g:; g:} g:} g:if g:( abi:worRatingHaskeyBynum g:( v:3 g:. abi:Rating g:) g:) g:{ abi:prfmsg
+g:( abi:WLUSHE3 g:+ imm:3d:u8:dec g:, v:3 g:. abi:ID g:) g:; g:if g:( g:! abi:sameas g:( v:3 g:.
+abi:ID g:, abi:worDomain g:( g:) g:) g:) g:{ g:if g:( abi:worUserFirstNode g:( g:& abi:wu g:, v:3
+g:. abi:ID g:) g:) g:{ g:do g:{ g:if g:( g:! g:( abi:wu g:. abi:Flags g:& abi:WLUSER_INVIS g:) g:)
+g:{ abi:outprf g:( abi:usrnum g:) g:; abi:clrprf g:( g:) g:; abi:prfmsg g:( abi:WLUSLI3 g:+
+imm:3d:u8:dec g:, abi:wu g:. abi:Alias g:, g:( abi:wu g:. abi:Flags g:& abi:WLUSER_MALE g:) g:?
+str:11ab g:: str:1a46 g:, abi:wu g:. abi:Age g:) g:; g:} g:} g:while g:( abi:worUserNextNode g:( g:&
+abi:wu g:) g:) g:; abi:prfmsg g:( abi:WLUSFT2 g:+ imm:3d:u8:dec g:, abi:worUsersNode g:( v:3 g:.
+abi:ID g:) g:) g:; g:} g:else g:{ abi:prfmsg g:( abi:WLUSNOU2 g:+ imm:3d:u8:dec g:) g:; g:} g:}
+g:else g:{ g:if g:( abi:worUserFirstLocal g:( g:& abi:wu g:) g:) g:{ g:do g:{ g:if g:( g:! g:(
+abi:wu g:. abi:Flags g:& abi:WLUSER_INVIS g:) g:) g:{ abi:outprf g:( abi:usrnum g:) g:; abi:clrprf
+g:( g:) g:; abi:prfmsg g:( abi:WLUSLI3 g:+ imm:3d:u8:dec g:, abi:wu g:. abi:Userid g:, g:( abi:wu
+g:. abi:Flags g:& abi:WLUSER_MALE g:) g:? str:11ab g:: str:1a46 g:, abi:wu g:. abi:Age g:) g:; g:}
+g:} g:while g:( abi:worUserNextLocal g:( g:& abi:wu g:) g:) g:; abi:prfmsg g:( abi:WLUSFT2 g:+
+imm:3d:u8:dec g:, abi:worUsersLocal g:( g:) g:) g:; g:} g:else g:{ abi:prfmsg g:( abi:WLUSNOU2 g:+
+imm:3d:u8:dec g:) g:; g:} g:} abi:rstmbk g:( g:) g:; abi:outprf g:( abi:usrnum g:) g:; g:} g:else
+g:{ abi:prfmsg g:( abi:WLBDHE4 g:, abi:nodeId g:) g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk
+g:( g:) g:; g:} g:}
+endpreamble
+preamble
+g:void fn:21 g:( g:const g:char g:* abi:nodeId g:) g:{ abi:WORNODE v:3 g:; g:if g:( g:!
+abi:worConnected g:( g:) g:) g:{ abi:setmbk g:( abi:wormsg g:) g:; abi:prfmsg g:( imm:fe2:u8:dec g:)
+g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:return g:; g:} g:if g:( abi:margc
+g:== imm:3d:u8:dec g:) g:{ abi:prfmsg g:( abi:NOTINTL g:) g:; abi:outprf g:( abi:usrnum g:) g:;
+g:return g:; g:} g:if g:( abi:worNodeLinked g:( abi:nodeId g:) g:&& g:! abi:worNodeSquelched g:(
+abi:nodeId g:) g:) g:{ abi:worNodeInfo g:( g:& v:3 g:, abi:nodeId g:) g:; g:} g:else g:{ g:switch
+g:( abi:worNodeFind g:( g:& v:3 g:, abi:nodeId g:) g:) g:{ g:case imm:3:u8:dec g:: abi:prfmsg g:(
+abi:WLBDHE4 g:, abi:nodeId g:) g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:return
+g:; g:case imm:3d:u8:dec g:: g:break g:; g:default g:: abi:prfmsg g:( abi:FUPMT g:, abi:nodeId g:)
+g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:return g:; g:} g:} abi:prfmsg g:(
+abi:WLMODHE3 g:, v:3 g:. abi:ID g:, v:3 g:. abi:Name g:, v:3 g:. abi:Phone g:, v:3 g:. abi:City g:,
+v:3 g:. abi:Sysop g:, v:3 g:. abi:Blurb g:, v:3 g:. abi:ipaddr g:, v:3 g:. abi:webaddr g:) g:;
+abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:}
+endpreamble
+preamble
+g:void fn:22 g:( g:void g:) g:{ abi:WORNODE v:3 g:; g:int abi:cnt g:= imm:3:u8:dec g:; abi:setmbk
+g:( abi:msgWortlc g:) g:; g:if g:( abi:worConnected g:( g:) g:) g:{ abi:prfmsg g:( abi:WLBDLI4 g:)
+g:; abi:outprf g:( abi:usrnum g:) g:; abi:worNodeFirst g:( g:& v:3 g:) g:; g:do g:{ g:if g:( g:!
+abi:worNodeSquelched g:( v:3 g:. abi:ID g:) g:&& abi:worRatingHaskeyBynum g:( v:3 g:. abi:Rating g:)
+g:) g:{ abi:cnt g:++ g:; abi:prfmsg g:( abi:WLBDFT5 g:, v:3 g:. abi:ID g:, v:3 g:. abi:City g:, g:(
+v:3 g:. abi:Number g:== abi:worNodeNUM g:) g:? abi:worUsersLocal g:( g:) g:: abi:worUsersNode g:(
+v:3 g:. abi:ID g:) g:) g:; abi:outprf g:( abi:usrnum g:) g:; g:} g:} g:while g:( abi:worNodeNext g:(
+g:& v:3 g:) g:) g:; abi:prfmsg g:( abi:NODCON4 g:, abi:worUsersWorld g:( g:) g:+ abi:worUsersLocal
+g:( g:) g:, abi:cnt g:, abi:worGlobal g:) g:; g:} g:else g:{ abi:setmbk g:( abi:wormsg g:) g:;
+abi:prfmsg g:( imm:fe2:u8:dec g:) g:; abi:rstmbk g:( g:) g:; g:} abi:rstmbk g:( g:) g:; abi:outprf
+g:( abi:usrnum g:) g:; g:}
+endpreamble
+preamble
+g:void fn:23 g:( g:const g:char g:* abi:nodeId g:) g:{ abi:WORNODE v:3 g:; g:if g:( g:!
+abi:worConnected g:( g:) g:) g:{ abi:setmbk g:( abi:wormsg g:) g:; abi:prfmsg g:( imm:fe2:u8:dec g:)
+g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:return g:; g:} g:if g:(
+abi:worNodeLinked g:( abi:nodeId g:) g:&& g:! abi:worNodeSquelched g:( abi:nodeId g:) g:) g:{
+abi:worNodeInfo g:( g:& v:3 g:, abi:nodeId g:) g:; g:} g:else g:{ abi:setmbk g:( abi:msgWortlc g:)
+g:; g:switch g:( abi:worNodeFind g:( g:& v:3 g:, abi:nodeId g:) g:) g:{ g:case imm:3:u8:dec g::
+abi:prfmsg g:( abi:WLBDHE4 g:, abi:nodeId g:) g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:(
+g:) g:; g:return g:; g:case imm:3d:u8:dec g:: g:break g:; g:default g:: abi:prfmsg g:( abi:FUPMT g:,
+abi:nodeId g:) g:; abi:outprf g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:return g:; g:}
+abi:rstmbk g:( g:) g:; g:} g:if g:( abi:worRatingHaskeyBynum g:( v:3 g:. abi:Rating g:) g:) g:{
+abi:worSend g:( str:6768 g:, imm:75:u8:dec g:, g:( g:unsigned g:short g:) g:- imm:3d:u8:dec g:,
+abi:spr g:( str:689c g:, abi:usrnum g:, abi:worNodeNUM g:, v:3 g:. abi:ID g:) g:) g:; g:} g:else g:{
+abi:setmbk g:( abi:msgWortlc g:) g:; abi:prfmsg g:( abi:WLBDHE4 g:, abi:nodeId g:) g:; abi:outprf
+g:( abi:usrnum g:) g:; abi:rstmbk g:( g:) g:; g:} g:}
+endpreamble
+preamble
+g:void fn:24 g:( g:const g:char g:* abi:u g:, g:short abi:invis g:) g:{ g:const g:char g:* abi:uid
+g:= abi:worUserToUserid g:( abi:u g:) g:; g:short abi:sub g:; g:const g:char g:* abi:alias g:;
+abi:worUserRec abi:pkt g:; g:if g:( g:! abi:samein g:( str:18 g:, abi:uid g:) g:&& g:! abi:invis g:)
+g:{ abi:tlcUserInfo g:* v:13 g:= abi:tlcUserGetInfo g:( abi:uid g:) g:; g:if g:( v:13 g:) g:{
+abi:sub g:= fn:25 g:( v:13 g:-> abi:curChan g:) g:; g:if g:( abi:sub g:!= g:- imm:3d:u8:dec g:) g:{
+abi:memset g:( g:& abi:pkt g:, imm:3:u8:dec g:, g:sizeof g:( abi:pkt g:) g:) g:; abi:pkt g:.
+abi:userNum g:= g:( g:( abi:WORUSER g:* g:) abi:u g:) g:-> abi:UserNumber g:; abi:pkt g:. abi:teleId
+g:= abi:tlcUserFindID g:( abi:uid g:) g:; abi:pkt g:. abi:sub g:= abi:sub g:; abi:worSendFDA g:(
+str:6768 g:, imm:a:u8:dec g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:, abi:fdaUserStatus g:) g:;
+g:} g:} g:} g:else g:if g:( abi:samein g:( str:18 g:, abi:uid g:) g:&& abi:invis g:) g:{ abi:alias
+g:= abi:worUserToAlias g:( abi:u g:) g:; abi:tlcUserInfo g:* v:13 g:= abi:tlcUserGetInfo g:(
+abi:alias g:) g:; g:if g:( v:13 g:&& fn:25 g:( v:13 g:-> abi:curChan g:) g:!= g:- imm:3d:u8:dec g:)
+abi:worChanUserLeave g:( v:13 g:-> abi:curChan g:, abi:alias g:) g:; g:} glb:0009 g:( abi:u g:,
+abi:invis g:) g:; g:}
+endpreamble
+preamble
+g:short fn:25 g:( g:const g:char g:* abi:chName g:) g:{ abi:tlcChanInfo g:* abi:ch g:=
+abi:tlcChannelGetInfo g:( abi:chName g:) g:; g:if g:( abi:ch g:&& g:( abi:ch g:-> abi:typeFlags g:&
+imm:3c:u16:hex g:) g:) g:return g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:->
+abi:sub g:; g:return g:- imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:26 g:( g:const g:char g:* abi:uid g:) g:{ g:if g:( g:! abi:samein g:( str:18 g:, abi:uid
+g:) g:) g:return glb:000a g:( abi:uid g:) g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:27 g:( g:const g:char g:* abi:uid g:) g:{ g:if g:( g:! abi:samein g:( str:18 g:, abi:uid
+g:) g:) g:return glb:000b g:( abi:uid g:) g:; g:if g:( abi:worAliasToNumber g:( abi:uid g:) g:!=
+abi:WLUSER_NOT_FOUND g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:28 g:( g:const g:char g:* abi:uid g:) g:{ abi:worUserRec abi:pkt g:; abi:WORUSER abi:wu
+g:; g:if g:( g:! abi:onsysn g:( abi:uid g:, imm:3d:u8:dec g:) g:) g:{ abi:worUserAssignNum g:(
+abi:uid g:) g:; abi:pkt g:. abi:node g:= g:( g:short g:) abi:worNodeNUM g:; abi:pkt g:. abi:sub g:=
+g:- imm:3d:u8:dec g:; g:if g:( abi:worGetUserInfo g:( g:& abi:wu g:, abi:uid g:) g:) g:{ abi:pkt g:.
+abi:userNum g:= abi:wu g:. abi:UserNumber g:; g:if g:( g:( abi:pkt g:. abi:teleId g:=
+abi:tlcUserFindID g:( abi:uid g:) g:) g:== imm:3:u8:dec g:) abi:pkt g:. abi:teleId g:=
+abi:tlcUserCreateUniqueID g:( abi:uid g:) g:; abi:worSendFDA g:( str:6768 g:, imm:74:u8:dec g:,
+g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:, abi:fdaUserStatus g:) g:; g:} g:} glb:000c g:( abi:uid
+g:) g:; g:}
+endpreamble
+preamble
+g:void fn:29 g:( g:const g:char g:* abi:uid g:) g:{ abi:worUserRec abi:pkt g:; abi:WORUSER abi:wu
+g:; g:if g:( g:! abi:onsysn g:( abi:uid g:, imm:3d:u8:dec g:) g:) g:{ abi:pkt g:. abi:node g:= g:(
+g:short g:) abi:worNodeNUM g:; abi:pkt g:. abi:sub g:= g:- imm:3d:u8:dec g:; g:if g:(
+abi:worGetUserInfo g:( g:& abi:wu g:, abi:uid g:) g:) g:{ abi:pkt g:. abi:userNum g:= abi:wu g:.
+abi:UserNumber g:; abi:pkt g:. abi:teleId g:= abi:tlcUserFindID g:( abi:uid g:) g:; abi:worSendFDA
+g:( str:6768 g:, imm:43:u8:dec g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:, abi:fdaUserStatus
+g:) g:; abi:worUserDeleteNum g:( abi:uid g:) g:; g:} g:} glb:000d g:( abi:uid g:) g:; g:}
+endpreamble
+preamble
+abi:GBOOL fn:30 g:( g:const g:char g:* abi:uid g:) g:{ g:if g:( abi:tlcUserGetInfo g:( abi:uid g:)
+g:) g:{ g:if g:( abi:onsysn g:( abi:uid g:, imm:3d:u8:dec g:) g:) g:{ g:if g:( abi:tlcTransUserIs
+g:( abi:uid g:) g:== abi:iAHTrans g:) g:return imm:3:u8:dec g:; g:return imm:3d:u8:dec g:; g:}
+g:return imm:3:u8:dec g:; g:} g:return glb:000e g:( abi:uid g:) g:; g:}
+endpreamble
+preamble
+g:void fn:31 g:( g:void g:) g:{ abi:setmbk g:( abi:msgWortlc g:) g:; abi:prfmsg g:( abi:BLNKSET g:)
+g:; abi:outprf g:( abi:usrnum g:) g:; abi:clrprf g:( g:) g:; abi:prf g:( str:3 g:) g:; abi:rstmbk
+g:( g:) g:; g:}
+endpreamble
+preamble
+g:short fn:33 g:( g:void g:* glb:0014 g:) g:{ g:struct st:0 g:{ abi:tlcUserInfo g:* abi:user g:;
+g:char g:* abi:rest g:; g:} g:* abi:args g:= g:( g:struct st:0 g:* g:) glb:0014 g:; abi:stzcpy g:(
+abi:input g:, abi:args g:-> abi:rest g:, abi:tinpsz g:) g:; abi:parsin g:( g:) g:; g:if g:(
+abi:margc g:!= imm:3:u8:dec g:) g:return imm:3:u8:dec g:; g:if g:( abi:worConnected g:( g:) g:) g:{
+abi:args g:-> abi:rest g:= abi:worDomain g:( g:) g:; g:return abi:tlcCommandIssue g:( str:68a6 g:,
+abi:args g:) g:; g:} abi:setmbk g:( abi:wormsg g:) g:; abi:prfmsg g:( imm:fe2:u8:dec g:) g:;
+abi:rstmbk g:( g:) g:; abi:tlcTransOutput g:( abi:tlcTransUserIs g:( abi:args g:-> abi:user g:->
+abi:uniqueId g:) g:, abi:args g:-> abi:user g:) g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+endunit
+unit tlcworch.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20<stdlib.h> pp:#include%20"galtlcw_int.h" abi:tlcDynChanInfo
+abi:worChanInfo g:= g:{ imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, g:( g:void g:( g:* g:)
+g:( g:void g:* g:, g:const g:char g:* g:, g:short g:) g:) abi:worChanAddUser g:, g:( g:void g:( g:*
+g:) g:( g:void g:* g:, abi:tlcUserInfo g:* g:, g:short g:) g:) abi:worChanRemoveUser g:, g:( g:void
+g:( g:* g:) g:( g:const g:char g:* g:) g:) abi:worChanBeforeExit g:, imm:3:u8:dec g:, g:( g:short
+g:( g:* g:) g:( g:void g:* g:, g:const g:char g:* g:, g:short g:) g:) abi:worChanIsSysop g:} g:;
+endpreamble
+func fn_35 addr 004047ac ghidra_tokens_sha256 3f874d607ba7ab6e
+c:0 fn:35 c:2 r:4,2 c:8
+endfunc
+preamble
+g:short abi:worChanAddUser g:( g:const g:char g:* abi:chName g:, abi:tlcUserInfo g:* abi:u g:) g:{
+abi:worUserRec abi:pkt g:; g:if g:( abi:tlcChannelGetUser g:( abi:chName g:, abi:u g:-> abi:uniqueId
+g:) g:) g:return imm:3:u8:dec g:; abi:memset g:( g:& abi:pkt g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:pkt g:) g:) g:; abi:pkt g:. abi:userNum g:= abi:worUseridToNumber g:( abi:u g:-> abi:uniqueId
+g:) g:; abi:pkt g:. abi:teleId g:= abi:tlcUserFindID g:( abi:u g:-> abi:uniqueId g:) g:; abi:pkt g:.
+abi:sub g:= g:( g:( abi:worChanCtx g:* g:) abi:tlcChannelGetInfo g:( abi:chName g:) g:-> abi:context
+g:) g:-> abi:sub g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:& imm:41:u8:hex g:) g:) g:{
+abi:worSendFDA g:( str:6768 g:, imm:106:u8:dec g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:,
+abi:fdaUserStatus g:) g:; abi:pkt g:. abi:sub g:= g:( g:short g:) g:( abi:u g:-> abi:flags g:&
+imm:54:u8:hex g:) g:; abi:worSendFDA g:( str:6768 g:, imm:7e5:u8:dec g:, g:sizeof g:( abi:pkt g:)
+g:, g:& abi:pkt g:, abi:fdaUserStatus g:) g:; g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:worChanRemoveUser g:( g:const g:char g:* abi:chName g:, abi:tlcUserInfo g:* abi:u g:,
+g:short abi:reason g:) g:{ g:( g:void g:) abi:reason g:; abi:worUserRec abi:pkt g:; abi:memset g:(
+g:& abi:pkt g:, imm:3:u8:dec g:, g:sizeof g:( abi:pkt g:) g:) g:; abi:pkt g:. abi:userNum g:=
+abi:worUseridToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:pkt g:. abi:sub g:= g:( g:(
+abi:worChanCtx g:* g:) abi:tlcChannelGetInfo g:( abi:chName g:) g:-> abi:context g:) g:-> abi:sub
+g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:& imm:41:u8:hex g:) g:) abi:worSendFDA g:( str:6768 g:,
+imm:10a:u8:dec g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:, abi:fdaUserStatus g:) g:; g:return
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:worChanBeforeExit g:( abi:tlcUserInfo g:* abi:u g:) g:{ abi:tlcUserSendText g:( abi:u
+g:-> abi:uniqueId g:, str:684a g:, imm:3:u8:dec g:, abi:u g:-> abi:curChan g:, imm:10a:u8:dec g:,
+imm:f19:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:void abi:worChanUserEnter g:( g:const g:char g:* abi:chName g:, g:const g:char g:* abi:alias g:)
+g:{ g:unsigned g:long abi:unum g:; g:int abi:node g:; abi:worUserRec g:* abi:rec g:; abi:tlcUserInfo
+v:13 g:; abi:WORUSER abi:wu g:; abi:unum g:= abi:worAliasToNumber g:( abi:alias g:) g:; g:if g:( g:!
+abi:tlcUserInChannel g:( abi:alias g:, abi:chName g:) g:&& abi:unum g:!= abi:WLUSER_NOT_FOUND g:)
+g:{ abi:node g:= abi:unum g:/ imm:3f4a:u16:dec g:; g:void g:* abi:entry g:= abi:worUserSmb g:->
+abi:getEqual g:( g:& abi:unum g:, imm:3:u8:dec g:) g:; g:if g:( abi:entry g:) g:{ abi:rec g:= g:(
+abi:worUserRec g:* g:) abi:entry g:; abi:rec g:-> abi:sub g:= g:( g:( abi:worChanCtx g:* g:)
+abi:tlcChannelGetInfo g:( abi:chName g:) g:-> abi:context g:) g:-> abi:sub g:; abi:memset g:( g:&
+v:13 g:, imm:3:u8:dec g:, g:sizeof g:( v:13 g:) g:) g:; abi:strcpy g:( v:13 g:. abi:uniqueId g:,
+abi:alias g:) g:; v:13 g:. abi:slot g:= g:- imm:4:u8:dec g:; v:13 g:. abi:fgtId g:= g:( g:long g:)
+abi:unum g:; v:13 g:. abi:fgtSub g:= g:( g:short g:) abi:node g:; v:13 g:. abi:flags g:|=
+imm:255:u8:hex g:; g:if g:( abi:worGetUserInfoByAlias g:( g:& abi:wu g:, abi:alias g:) g:) g:{ v:13
+g:. abi:sex g:= g:( g:unsigned g:char g:) g:( g:( abi:wu g:. abi:Flags g:& abi:WLUSER_MALE g:) g:?
+imm:0:u8:char g:: imm:abf:u8:char g:) g:; v:13 g:. abi:msgCount g:= g:( g:short g:) abi:wu g:.
+abi:Age g:; g:} abi:tlcUserCreate g:( g:& v:13 g:, abi:worTransIdx g:, abi:chName g:) g:;
+abi:tlcPublicSendAllChannels g:( v:13 g:. abi:uniqueId g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:43:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:} g:}
+g:}
+endpreamble
+preamble
+g:void abi:worChanUserLeave g:( g:const g:char g:* abi:chName g:, g:const g:char g:* abi:uid g:) g:{
+abi:tlcUserInfo g:* abi:u g:; abi:worUserRec g:* abi:rec g:; g:unsigned g:long abi:id g:; g:void g:*
+abi:entry g:; abi:tlcUserInfo g:* v:14 g:; abi:u g:= g:( abi:tlcUserInfo g:* g:)
+abi:tlcChannelGetUser g:( abi:chName g:, abi:uid g:) g:; g:if g:( g:! abi:u g:) g:return g:; abi:id
+g:= abi:u g:-> abi:fgtId g:; abi:entry g:= abi:worUserSmb g:-> abi:getEqual g:( g:& abi:id g:,
+imm:3:u8:dec g:) g:; abi:tlcChannelSetContext g:( abi:chName g:) g:; g:if g:( abi:entry g:) g:{
+abi:rec g:= g:( abi:worUserRec g:* g:) abi:entry g:; g:short abi:current g:= g:( g:( abi:worChanCtx
+g:* g:) abi:tlcChannelGetInfo g:( abi:chName g:) g:-> abi:context g:) g:-> abi:sub g:; g:if g:(
+abi:current g:== abi:rec g:-> abi:sub g:) abi:rec g:-> abi:sub g:= g:- imm:3d:u8:dec g:; g:} g:if
+g:( abi:u g:-> abi:flags g:& imm:3c:u16:hex g:) g:{ v:14 g:= abi:tlcUserGetInfo g:(
+abi:tlcUserGetChatUser g:( abi:u g:-> abi:uniqueId g:) g:) g:; g:if g:( v:14 g:&& g:( v:14 g:->
+abi:flags g:& imm:3c:u16:hex g:) g:) g:{ g:if g:( abi:sameas g:( abi:tlcUserGetChatUser g:( v:14
+g:-> abi:uniqueId g:) g:, abi:u g:-> abi:uniqueId g:) g:) g:{ abi:tlcUserSetChatUser g:( v:14 g:->
+abi:uniqueId g:, imm:3:u8:dec g:) g:; abi:ExitChat g:( imm:3d:u8:dec g:, v:14 g:-> abi:uniqueId g:,
+imm:3:u8:dec g:) g:; g:} g:} g:} abi:tlcTransRemoveUser g:( abi:worTransIdx g:, abi:u g:) g:;
+abi:tlcPublicSendAllChannels g:( abi:uid g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:a:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; abi:tlcUserRemove g:(
+abi:uid g:, abi:chName g:) g:; g:}
+endpreamble
+preamble
+g:void abi:worChanSendMsg g:( g:const g:char g:* abi:chName g:, g:const g:char g:* abi:fromUid g:,
+g:const g:char g:* abi:toUid g:, g:const g:char g:* abi:text g:, g:short abi:msgType g:, g:short
+abi:extra g:, g:const g:char g:* abi:uidArg g:, g:const g:char g:* abi:arg1 g:, g:const g:char g:*
+abi:arg2 g:) g:{ g:int v:15 g:; g:int abi:i g:; v:15 g:= abi:tlcTransGetNumber g:( g:) g:; g:const
+g:char g:* abi:key g:= imm:3:u8:dec g:; g:if g:( abi:msgType g:== imm:4:u8:dec g:) g:{ abi:uidArg
+g:= abi:worNumberToUserid g:( g:( g:unsigned g:long g:) abi:atol g:( abi:uidArg g:) g:) g:; g:if g:(
+abi:samein g:( str:18 g:, abi:uidArg g:) g:) abi:uidArg g:= abi:worUseridToAlias g:( abi:uidArg g:)
+g:; g:if g:( g:! g:* abi:uidArg g:) g:goto abi:done g:; g:} g:else g:if g:( abi:msgType g:==
+imm:672:u8:dec g:) g:{ abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if
+g:( abi:u g:) g:{ abi:u g:-> abi:flags g:|= imm:3c:u16:hex g:; abi:u g:-> abi:flags g:&= g:~
+imm:255:u8:hex g:; g:} g:} g:else g:if g:( abi:msgType g:== imm:70b:u8:dec g:) g:{ abi:tlcUserInfo
+g:* abi:u g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:) g:{
+abi:tlcUserSetChatUser g:( abi:u g:-> abi:uniqueId g:, imm:3:u8:dec g:) g:; abi:u g:-> abi:flags
+g:&= g:~ imm:3c:u16:hex g:; abi:u g:-> abi:flags g:|= imm:255:u8:hex g:; g:} g:} g:else g:if g:(
+abi:msgType g:== imm:46:u8:dec g:) g:{ abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:(
+abi:fromUid g:) g:; g:if g:( abi:u g:) g:{ abi:u g:-> abi:flags g:|= imm:18:u8:hex g:; abi:u g:->
+abi:flags g:&= g:~ imm:255:u8:hex g:; g:} g:} g:else g:if g:( abi:msgType g:== imm:7f6:u8:dec g:)
+g:{ abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:) g:{
+abi:u g:-> abi:flags g:&= g:~ imm:18:u8:hex g:; abi:u g:-> abi:flags g:|= imm:255:u8:hex g:; g:} g:}
+g:if g:( g:* abi:fromUid g:!= imm:3:u8:char g:) g:{ g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:<
+v:15 g:; abi:i g:++ g:) g:{ g:if g:( abi:i g:!= abi:worTransIdx g:) abi:tlcTransSendAllKey g:( abi:i
+g:, abi:fromUid g:, abi:toUid g:, abi:text g:, abi:msgType g:, abi:chName g:, abi:extra g:,
+abi:uidArg g:, abi:arg1 g:, abi:arg2 g:, abi:key g:) g:; g:} g:} abi:done g:: g:return g:; g:}
+endpreamble
+preamble
+g:void abi:worChanActionAll g:( abi:worActPkt g:* abi:pkt g:, g:const g:char g:* abi:chName g:) g:{
+g:const g:char g:* abi:txt g:; abi:WORUSER abi:wu g:; g:char abi:toUid g:[ imm:11d:u8:dec g:] g:;
+g:char abi:fromUid g:[ imm:11d:u8:dec g:] g:; g:char abi:actWord g:[ imm:43e1:u16:hex g:] g:; g:char
+v:16 g:[ imm:11d:u8:dec g:] g:; g:short v:17 g:= imm:3:u8:dec g:; abi:tlcUserInfo g:* abi:u g:;
+g:int abi:i g:; g:if g:( g:! abi:worGetUserInfoByNumber g:( g:& abi:wu g:, abi:pkt g:-> abi:fromNum
+g:) g:) abi:fromUid g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:else g:if g:( g:! abi:wu g:.
+abi:BoardNumber g:) abi:stlcpy g:( abi:fromUid g:, abi:wu g:. abi:Userid g:, imm:66a:u8:dec g:) g:;
+g:else abi:stlcpy g:( abi:fromUid g:, abi:worNumberToAlias g:( abi:pkt g:-> abi:fromNum g:) g:,
+imm:66a:u8:dec g:) g:; g:if g:( abi:pkt g:-> abi:toNum g:== g:( g:unsigned g:long g:) g:-
+imm:3d:u8:dec g:) g:{ v:17 g:= imm:3d:u8:dec g:; g:} g:else g:if g:( g:! abi:worGetUserInfoByNumber
+g:( g:& abi:wu g:, abi:pkt g:-> abi:toNum g:) g:) g:{ abi:toUid g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:char g:; g:} g:else g:if g:( g:! abi:wu g:. abi:BoardNumber g:) g:{ abi:stlcpy g:(
+abi:toUid g:, abi:wu g:. abi:Userid g:, imm:66a:u8:dec g:) g:; g:} g:else g:{ abi:stlcpy g:(
+abi:toUid g:, abi:worNumberToAlias g:( abi:pkt g:-> abi:toNum g:) g:, imm:66a:u8:dec g:) g:; g:if
+g:( abi:sameas g:( abi:toUid g:, str:3 g:) g:) g:return g:; g:} abi:tlcUserInfo g:* abi:from g:=
+abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( g:! abi:from g:|| g:( abi:from g:-> abi:flags
+g:& imm:231:u8:dec g:) g:) g:return g:; abi:memset g:( abi:actWord g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:actWord g:) g:) g:; abi:strcpy g:( abi:actWord g:+ imm:41:u8:hex g:, abi:pkt g:-> abi:listName
+g:) g:; g:* g:( g:short g:* g:) g:( abi:actWord g:+ imm:4cba:u16:hex g:) g:= abi:pkt g:->
+abi:hasRest g:; g:if g:( g:! abi:actHasFromUser g:( abi:pkt g:-> abi:word g:) g:)
+abi:worChanPrependNeedBrd g:( abi:pkt g:-> abi:word g:) g:; g:if g:( g:! abi:pkt g:-> abi:isComplx
+g:) g:{ abi:strcpy g:( abi:actWord g:+ imm:54:u8:hex g:, abi:pkt g:-> abi:word g:) g:; g:if g:( g:(
+abi:txt g:= abi:fmtsimpall g:( abi:actWord g:, abi:fromUid g:) g:) g:== imm:3:u8:dec g:) g:return
+g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:tlcTransGetNumber g:( g:) g:; abi:i g:++ g:)
+g:{ g:if g:( abi:i g:!= abi:worTransIdx g:) abi:tlcTransSendAllKey g:( abi:i g:, abi:fromUid g:,
+abi:toUid g:, abi:txt g:, imm:118:u8:dec g:, abi:chName g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:, abi:worRatingKey g:( abi:pkt g:-> abi:rating g:) g:) g:; g:} g:}
+g:else g:if g:( abi:pkt g:-> abi:hasRest g:) g:{ abi:strcpy g:( abi:actWord g:+ imm:104:u16:hex g:,
+abi:pkt g:-> abi:word g:) g:; g:if g:( g:( abi:txt g:= abi:fmtcomplxall g:( abi:actWord g:,
+abi:fromUid g:, abi:toUid g:, abi:pkt g:-> abi:rest g:) g:) g:== imm:3:u8:dec g:) g:return g:; g:for
+g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:tlcTransGetNumber g:( g:) g:; abi:i g:++ g:) g:{ g:if
+g:( abi:i g:!= abi:worTransIdx g:) abi:tlcTransSendAllKey g:( abi:i g:, abi:fromUid g:, abi:toUid
+g:, abi:txt g:, imm:118:u8:dec g:, abi:chName g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, abi:worRatingKey g:( abi:pkt g:-> abi:rating g:) g:) g:; g:} g:} g:else g:{
+abi:strcpy g:( abi:actWord g:+ imm:104:u16:hex g:, abi:pkt g:-> abi:word g:) g:; g:if g:( v:17 g:)
+abi:txt g:= abi:fmtcomplxall g:( abi:actWord g:, abi:fromUid g:, str:68dd g:, abi:pkt g:-> abi:rest
+g:) g:; g:else abi:txt g:= abi:fmtcomplxall g:( abi:actWord g:, abi:fromUid g:, abi:toUid g:,
+abi:pkt g:-> abi:rest g:) g:; g:if g:( g:! abi:txt g:) g:return g:; abi:u g:=
+abi:tlcChannelGetFirstUser g:( abi:chName g:) g:; g:while g:( abi:u g:) g:{ abi:stlcpy g:( v:16 g:,
+abi:u g:-> abi:uniqueId g:, imm:66a:u8:dec g:) g:; g:if g:( abi:sameas g:( abi:u g:-> abi:uniqueId
+g:, abi:toUid g:) g:|| abi:sameas g:( abi:u g:-> abi:uniqueId g:, abi:fromUid g:) g:) g:{ abi:u g:=
+abi:tlcChannelGetUserGT g:( abi:chName g:, v:16 g:) g:; g:continue g:; g:} g:else g:{ g:if g:(
+abi:tlcUserCheckAccess g:( abi:u g:-> abi:uniqueId g:, abi:worRatingKey g:( abi:pkt g:-> abi:rating
+g:) g:) g:) abi:tlcUserSendText g:( abi:u g:-> abi:uniqueId g:, abi:fromUid g:, imm:3:u8:dec g:,
+abi:txt g:, imm:118:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:)
+g:; g:} abi:u g:= abi:tlcChannelGetUserGT g:( abi:chName g:, v:16 g:) g:; g:} abi:clrmlt g:( g:) g:;
+g:} g:}
+endpreamble
+preamble
+g:short abi:worChanActionTo g:( abi:worActPkt g:* abi:pkt g:, g:const g:char g:* abi:chName g:,
+g:const g:char g:* glb:0018 g:, g:short abi:quiet g:) g:{ g:const g:char g:* abi:txt g:; abi:WORUSER
+abi:wu g:; g:char abi:fromUid g:[ imm:11d:u8:dec g:] g:; g:char abi:toUid g:[ imm:11d:u8:dec g:] g:;
+g:char abi:actWord g:[ imm:43e1:u16:hex g:] g:; abi:tlcUserInfo g:* abi:u g:; g:( g:void g:)
+abi:chName g:; g:if g:( g:! abi:worGetUserInfoByNumber g:( g:& abi:wu g:, abi:pkt g:-> abi:toNum g:)
+g:|| abi:wu g:. abi:BoardNumber g:) g:return imm:4:u8:dec g:; abi:stlcpy g:( abi:toUid g:, abi:wu
+g:. abi:Userid g:, imm:66a:u8:dec g:) g:; abi:stlcpy g:( abi:fromUid g:, abi:worNumberToAlias g:(
+abi:pkt g:-> abi:fromNum g:) g:, imm:66a:u8:dec g:) g:; abi:memset g:( abi:actWord g:, imm:3:u8:dec
+g:, g:sizeof g:( abi:actWord g:) g:) g:; abi:strcpy g:( abi:actWord g:+ imm:41:u8:hex g:, abi:pkt
+g:-> abi:listName g:) g:; g:* g:( g:short g:* g:) g:( abi:actWord g:+ imm:4cba:u16:hex g:) g:=
+abi:pkt g:-> abi:hasRest g:; g:if g:( g:! abi:actHasFromUser g:( abi:pkt g:-> abi:word g:) g:)
+abi:worChanPrependNeedBrd g:( abi:pkt g:-> abi:word g:) g:; abi:u g:= abi:tlcUserGetInfo g:(
+abi:toUid g:) g:; g:if g:( g:! abi:sameas g:( glb:0018 g:, abi:u g:-> abi:curChan g:) g:) g:return
+imm:4:u8:dec g:; g:if g:( abi:u g:) g:{ g:if g:( abi:tlcUserCheckForget g:( abi:u g:-> abi:uniqueId
+g:, abi:fromUid g:) g:) g:return imm:8:u8:dec g:; g:if g:( abi:tlcUserCheckIgnore g:( abi:u g:->
+abi:uniqueId g:, abi:fromUid g:) g:) g:return imm:108:u8:dec g:; g:if g:( abi:tlcUserCheckAccess g:(
+abi:u g:-> abi:uniqueId g:, abi:worRatingKey g:( abi:pkt g:-> abi:rating g:) g:) g:) g:{ g:if g:(
+g:! g:( abi:u g:-> abi:flags g:& imm:231:u8:dec g:) g:) g:{ g:if g:( abi:pkt g:-> abi:isComplx g:&&
+g:! abi:pkt g:-> abi:hasRest g:) g:{ abi:strcpy g:( abi:actWord g:+ imm:104:u16:hex g:, abi:pkt g:->
+abi:word g:) g:; g:if g:( g:( abi:txt g:= abi:fmtcomplxto g:( abi:actWord g:, abi:fromUid g:,
+abi:toUid g:) g:) g:!= imm:3:u8:dec g:) abi:tlcUserSendText g:( abi:u g:-> abi:uniqueId g:,
+abi:fromUid g:, imm:3:u8:dec g:, abi:txt g:, imm:118:u8:dec g:, g:( g:short g:) g:( abi:quiet g:?
+imm:3d:u8:dec g:: imm:3:u8:dec g:) g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:}
+g:if g:( g:! abi:quiet g:&& glb:0018 g:) abi:worChanActionAll g:( abi:pkt g:, glb:0018 g:) g:; g:}
+g:return imm:3:u8:dec g:; g:} g:return imm:3d:u8:dec g:; g:} g:return imm:4:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:worChanIsSysop g:( g:const g:char g:* abi:chName g:, abi:tlcUserInfo g:* abi:u g:, g:int
+abi:level g:) g:{ abi:tlcChanInfo g:* abi:ch g:; abi:worChanCtx g:* v:10 g:; abi:ch g:=
+abi:tlcChannelGetInfo g:( abi:chName g:) g:; g:if g:( g:! abi:ch g:) g:return imm:3:u8:dec g:; v:10
+g:= g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:; g:if g:( g:! v:10 g:) g:{ abi:shocst g:(
+str:68e1 g:, str:68fa g:, abi:ch g:) g:; g:return imm:3:u8:dec g:; g:} g:switch g:( abi:level g:)
+g:{ g:case imm:3:u8:dec g:: g:case imm:3d:u8:dec g:: g:case imm:4:u8:dec g:: g:return
+abi:tlcUserCheckAccess g:( abi:u g:-> abi:uniqueId g:, abi:worRatingKeyBynum g:( v:10 g:->
+abi:rating g:) g:) g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:worChanPrependNeedBrd g:( g:char g:* abi:text g:) g:{ g:char abi:tmp g:[ imm:4476:u16:dec
+g:] g:; abi:setmbk g:( abi:msgWortlc g:) g:; abi:stlcpy g:( abi:tmp g:, abi:text g:,
+imm:4476:u16:dec g:) g:; abi:stlcpy g:( abi:text g:, abi:rawmsg g:( abi:NEEDBRD g:) g:,
+imm:4476:u16:dec g:) g:; abi:stlcat g:( abi:text g:, abi:tmp g:, imm:4476:u16:dec g:) g:; abi:rstmbk
+g:( g:) g:; g:}
+endpreamble
+endunit
+unit tlcwortr.cpp
+preamble
+pp:#include%20<string.h> pp:#include%20"galtlcw_int.h" g:static abi:worTransPkt g:* glb:0019 g:;
+endpreamble
+func fn_36 addr 00405374 ghidra_tokens_sha256 12d695f43e1ab252
+c:0 fn:36 c:2 r:4,2 c:8
+endfunc
+preamble
+g:void fn:37 g:( g:void g:) g:{ glb:0019 g:= g:( abi:worTransPkt g:* g:) g:new g:char g:[
+imm:1198:u16:hex g:] g:; g:}
+endpreamble
+preamble
+g:void fn:38 g:( g:void g:) g:{ g:delete g:[ g:] g:( g:char g:* g:) glb:0019 g:; g:}
+endpreamble
+preamble
+g:void fn:39 g:( g:const g:char g:* abi:fromUid g:, g:const g:char g:* abi:toUid g:, g:const g:char
+g:* abi:text g:, g:short abi:msgType g:, g:const g:char g:* abi:chName g:, g:short abi:extra g:,
+g:const g:char g:* abi:uidArg g:, g:const g:char g:* abi:arg1 g:, g:const g:char g:* abi:arg2 g:)
+g:{ g:int v:18 g:= imm:3:u8:dec g:; abi:tlcChanInfo g:* g:volatile abi:ch g:; abi:worUserRec
+abi:status g:; abi:worActPkt g:* v:7 g:; g:char g:* v:19 g:; g:if g:( abi:chName g:) g:{ abi:ch g:=
+abi:tlcChannelGetInfo g:( abi:chName g:) g:; g:if g:( g:! abi:worConnected g:( g:) g:|| g:! abi:ch
+g:|| g:! g:( abi:ch g:-> abi:typeFlags g:& imm:3c:u16:hex g:) g:) g:{ g:if g:( g:! abi:ch g:)
+abi:shocst g:( str:693c g:, str:6951 g:, abi:chName g:) g:; g:return g:; g:} g:} g:if g:( abi:samein
+g:( str:18 g:, abi:fromUid g:) g:) g:return g:; g:if g:( abi:msgType g:== imm:a:u8:dec g:) g:{
+abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:->
+abi:slot g:< imm:3:u8:dec g:) g:return g:; abi:memset g:( g:& abi:status g:, imm:3:u8:dec g:,
+g:sizeof g:( abi:status g:) g:) g:; abi:status g:. abi:userNum g:= abi:worUseridToNumber g:( abi:u
+g:-> abi:uniqueId g:) g:; abi:ch g:= abi:tlcChannelGetInfo g:( abi:u g:-> abi:curChan g:) g:; g:if
+g:( g:! abi:ch g:|| g:! g:( abi:ch g:-> abi:typeFlags g:& imm:3c:u16:hex g:) g:) g:return g:;
+abi:status g:. abi:sub g:= g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:-> abi:sub
+g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:& imm:41:u8:hex g:) g:) abi:worSendFDA g:( str:6768 g:,
+imm:10a:u8:dec g:, g:sizeof g:( abi:status g:) g:, g:& abi:status g:, abi:fdaUserStatus g:) g:;
+g:return g:; g:} g:else g:if g:( abi:msgType g:== imm:43:u8:dec g:) g:{ abi:tlcUserInfo g:* abi:u
+g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:-> abi:slot g:< imm:3:u8:dec g:)
+g:return g:; abi:memset g:( g:& abi:status g:, imm:3:u8:dec g:, g:sizeof g:( abi:status g:) g:) g:;
+abi:status g:. abi:userNum g:= abi:worUseridToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:status
+g:. abi:teleId g:= abi:tlcUserFindID g:( abi:fromUid g:) g:; abi:ch g:= abi:tlcChannelGetInfo g:(
+abi:u g:-> abi:curChan g:) g:; g:if g:( g:! abi:ch g:|| g:! g:( abi:ch g:-> abi:typeFlags g:&
+imm:3c:u16:hex g:) g:) g:return g:; abi:status g:. abi:sub g:= g:( g:( abi:worChanCtx g:* g:) abi:ch
+g:-> abi:context g:) g:-> abi:sub g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:& imm:41:u8:hex g:)
+g:) g:{ abi:worSendFDA g:( str:6768 g:, imm:106:u8:dec g:, g:sizeof g:( abi:status g:) g:, g:&
+abi:status g:, abi:fdaUserStatus g:) g:; abi:status g:. abi:sub g:= g:( g:short g:) g:( abi:u g:->
+abi:flags g:& imm:54:u8:hex g:) g:; abi:worSendFDA g:( str:6768 g:, imm:7e5:u8:dec g:, g:sizeof g:(
+abi:status g:) g:, g:& abi:status g:, abi:fdaUserStatus g:) g:; g:} g:return g:; g:} g:else g:if g:(
+abi:msgType g:== imm:72c:u8:dec g:) g:{ abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:(
+abi:fromUid g:) g:; g:if g:( abi:u g:-> abi:slot g:< imm:3:u8:dec g:) g:return g:; abi:memset g:(
+g:& abi:status g:, imm:3:u8:dec g:, g:sizeof g:( abi:status g:) g:) g:; abi:status g:. abi:userNum
+g:= abi:worUseridToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:status g:. abi:teleId g:=
+abi:tlcUserFindID g:( abi:fromUid g:) g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:& imm:41:u8:hex
+g:) g:) g:{ abi:status g:. abi:sub g:= g:( g:short g:) g:( abi:u g:-> abi:flags g:& imm:54:u8:hex
+g:) g:; abi:worSendFDA g:( str:6768 g:, imm:7e5:u8:dec g:, g:sizeof g:( abi:status g:) g:, g:&
+abi:status g:, abi:fdaUserStatus g:) g:; g:} g:return g:; g:} g:else g:{ g:if g:( g:! abi:chName g:)
+g:return g:; g:if g:( abi:msgType g:== imm:118:u8:dec g:) g:{ v:7 g:= g:( abi:worActPkt g:* g:)
+glb:0019 g:; g:if g:( abi:actIsFile g:( g:) g:) g:return g:; abi:memset g:( v:7 g:, imm:3:u8:dec g:,
+imm:13c6:u16:hex g:) g:; v:19 g:= g:( g:char g:* g:) abi:actWordInfoGetCurrent g:(
+abi:actListGetCurrent g:( g:) g:) g:; g:if g:( g:! v:19 g:) g:return g:; abi:uidArg g:=
+abi:actGetLastDirected g:( g:) g:; abi:strcpy g:( v:7 g:-> abi:listName g:, v:19 g:+ imm:41:u8:hex
+g:) g:; v:7 g:-> abi:fromNum g:= abi:worUseridToNumber g:( abi:fromUid g:) g:; v:7 g:-> abi:sub g:=
+g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:-> abi:sub g:; g:if g:( g:* g:( g:short
+g:* g:) g:( v:19 g:+ imm:4cba:u16:hex g:) g:) g:{ abi:rstrin g:( g:) g:; abi:stlcpy g:( v:7 g:->
+abi:rest g:, abi:margv g:[ imm:3d:u8:dec g:] g:, imm:4cc7:u16:hex g:) g:; v:18 g:= abi:strlen g:(
+v:7 g:-> abi:rest g:) g:; abi:parsin g:( g:) g:; v:7 g:-> abi:hasRest g:= imm:3d:u8:dec g:; g:}
+g:else g:if g:( abi:uidArg g:&& g:* abi:uidArg g:) g:{ g:if g:( abi:sameas g:( abi:uidArg g:,
+str:684a g:) g:) v:7 g:-> abi:toNum g:= g:( g:unsigned g:long g:) g:- imm:3d:u8:dec g:; g:else g:if
+g:( abi:samein g:( str:18 g:, abi:uidArg g:) g:) v:7 g:-> abi:toNum g:= abi:worAliasToNumber g:(
+abi:uidArg g:) g:; g:else v:7 g:-> abi:toNum g:= abi:worUseridToNumber g:( abi:uidArg g:) g:; g:}
+g:if g:( g:( v:7 g:-> abi:hasRest g:&& abi:margc g:> imm:3d:u8:dec g:) g:|| v:7 g:-> abi:toNum g:!=
+imm:3:u8:dec g:) g:{ abi:strcpy g:( v:7 g:-> abi:word g:, v:19 g:+ imm:104:u16:hex g:) g:; v:7 g:->
+abi:isComplx g:= imm:3d:u8:dec g:; g:} g:else g:{ abi:strcpy g:( v:7 g:-> abi:word g:, v:19 g:+
+imm:54:u8:hex g:) g:; g:} g:if g:( abi:sameas g:( abi:actListGetCurrent g:( g:) g:, abi:worAlst1 g:)
+g:) abi:strcpy g:( v:7 g:-> abi:rating g:, abi:actRate1 g:) g:; g:else g:if g:( abi:sameas g:(
+abi:actListGetCurrent g:( g:) g:, abi:worAlst2 g:) g:) abi:strcpy g:( v:7 g:-> abi:rating g:,
+abi:actRate2 g:) g:; g:else abi:strcpy g:( v:7 g:-> abi:rating g:, abi:worRatings g:[ imm:3:u8:dec
+g:] g:) g:; g:short v:20 g:= imm:41:u8:dec g:; abi:worSendFDA g:( str:6768 g:, v:20 g:, v:18 g:+
+imm:22b9:u16:hex g:, v:7 g:, abi:fdaActMsg g:) g:; g:return g:; g:} g:} abi:memset g:( glb:0019 g:,
+imm:3:u8:dec g:, imm:4e41:u16:hex g:) g:; glb:0019 g:-> abi:sub g:= g:( g:( abi:worChanCtx g:* g:)
+abi:ch g:-> abi:context g:) g:-> abi:sub g:; glb:0019 g:-> abi:msgType g:= abi:msgType g:; glb:0019
+g:-> abi:extra g:= abi:extra g:; g:if g:( abi:sameas g:( abi:fromUid g:, str:684a g:) g:) glb:0019
+g:-> abi:fromNum g:= imm:3:u8:dec g:; g:else glb:0019 g:-> abi:fromNum g:= abi:worUseridToNumber g:(
+abi:fromUid g:) g:; g:if g:( abi:uidArg g:) g:{ g:if g:( abi:msgType g:== imm:4:u8:dec g:) g:{
+g:const g:char g:* abi:target g:= abi:samein g:( str:18 g:, abi:uidArg g:) g:? abi:ul2as g:(
+abi:worAliasToNumber g:( abi:uidArg g:) g:) g:: abi:ul2as g:( abi:worUseridToNumber g:( abi:uidArg
+g:) g:) g:; abi:stzcpy g:( glb:0019 g:-> abi:toUid g:, abi:target g:, imm:66a:u8:dec g:) g:; g:}
+g:else g:{ abi:stlcpy g:( glb:0019 g:-> abi:toUid g:, abi:uidArg g:, imm:66a:u8:dec g:) g:; g:} g:}
+g:if g:( abi:arg1 g:) abi:stlcpy g:( glb:0019 g:-> abi:arg1 g:, abi:arg1 g:, imm:66a:u8:dec g:) g:;
+g:if g:( abi:arg2 g:) abi:stlcpy g:( glb:0019 g:-> abi:arg2 g:, abi:arg2 g:, imm:66a:u8:dec g:) g:;
+g:if g:( abi:text g:) abi:stlcpy g:( glb:0019 g:-> abi:text g:, abi:text g:, imm:4f53:u16:hex g:)
+g:; v:18 g:= abi:strlen g:( glb:0019 g:-> abi:text g:) g:; g:if g:( abi:toUid g:) g:{ g:if g:(
+abi:samein g:( str:18 g:, abi:toUid g:) g:) glb:0019 g:-> abi:toNum g:= abi:worAliasToNumber g:(
+abi:toUid g:) g:; g:else glb:0019 g:-> abi:toNum g:= abi:worUseridToNumber g:( abi:toUid g:) g:; g:}
+g:else g:{ abi:worSendFDA g:( str:6768 g:, imm:8:u8:dec g:, v:18 g:+ imm:198a:u16:hex g:, glb:0019
+g:, abi:fdaTransMsg g:) g:; g:} g:}
+endpreamble
+preamble
+g:void fn:40 g:( g:const g:char g:* abi:fromUid g:, g:const g:char g:* abi:toUid g:, g:const g:char
+g:* abi:text g:, g:short abi:msgType g:, g:const g:char g:* abi:chName g:, g:short abi:extra g:,
+g:const g:char g:* abi:uidArg g:, g:const g:char g:* abi:arg1 g:, g:const g:char g:* abi:arg2 g:)
+g:{ g:int v:18 g:= imm:3:u8:dec g:; abi:tlcChanInfo g:* abi:ch g:; abi:worUserRec abi:status g:;
+abi:worActPkt g:* v:7 g:; g:const g:char g:* abi:dir g:; g:if g:( abi:chName g:) g:{ abi:ch g:=
+abi:tlcChannelGetInfo g:( abi:chName g:) g:; g:if g:( g:! abi:worConnected g:( g:) g:|| g:! abi:ch
+g:|| g:! g:( abi:ch g:-> abi:typeFlags g:& imm:3c:u16:hex g:) g:) g:{ g:if g:( g:! abi:ch g:)
+abi:shocst g:( str:693c g:, str:6951 g:, abi:chName g:) g:; g:return g:; g:} g:} g:if g:( abi:samein
+g:( str:18 g:, abi:fromUid g:) g:) g:return g:; g:if g:( abi:msgType g:== imm:a:u8:dec g:) g:{
+abi:tlcUserInfo g:* abi:u g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:->
+abi:slot g:>= imm:3:u8:dec g:) g:{ abi:memset g:( g:& abi:status g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:status g:) g:) g:; abi:status g:. abi:userNum g:= abi:worUseridToNumber g:( abi:u g:->
+abi:uniqueId g:) g:; abi:ch g:= abi:tlcChannelGetInfo g:( abi:u g:-> abi:curChan g:) g:; g:if g:(
+abi:ch g:) g:{ abi:status g:. abi:sub g:= g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:)
+g:-> abi:sub g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:& imm:41:u8:hex g:) g:) abi:worSendFDA g:(
+str:6768 g:, imm:10a:u8:dec g:, g:sizeof g:( abi:status g:) g:, g:& abi:status g:, abi:fdaUserStatus
+g:) g:; g:} g:} g:} g:else g:if g:( abi:msgType g:== imm:43:u8:dec g:) g:{ abi:tlcUserInfo g:* abi:u
+g:= abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:-> abi:slot g:>= imm:3:u8:dec g:)
+g:{ abi:memset g:( g:& abi:status g:, imm:3:u8:dec g:, g:sizeof g:( abi:status g:) g:) g:;
+abi:status g:. abi:userNum g:= abi:worUseridToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:status
+g:. abi:teleId g:= abi:tlcUserFindID g:( abi:fromUid g:) g:; abi:ch g:= abi:tlcChannelGetInfo g:(
+abi:u g:-> abi:curChan g:) g:; g:if g:( abi:ch g:) g:{ abi:status g:. abi:sub g:= g:( g:(
+abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:-> abi:sub g:; g:if g:( g:! g:( abi:u g:->
+abi:flags g:& imm:41:u8:hex g:) g:) g:{ abi:worSendFDA g:( str:6768 g:, imm:106:u8:dec g:, g:sizeof
+g:( abi:status g:) g:, g:& abi:status g:, abi:fdaUserStatus g:) g:; abi:status g:. abi:sub g:= g:(
+g:short g:) g:( abi:u g:-> abi:flags g:& imm:54:u8:hex g:) g:; abi:worSendFDA g:( str:6768 g:,
+imm:7e5:u8:dec g:, g:sizeof g:( abi:status g:) g:, g:& abi:status g:, abi:fdaUserStatus g:) g:; g:}
+g:} g:} g:} g:else g:if g:( abi:msgType g:== imm:72c:u8:dec g:) g:{ abi:tlcUserInfo g:* abi:u g:=
+abi:tlcUserGetInfo g:( abi:fromUid g:) g:; g:if g:( abi:u g:-> abi:slot g:>= imm:3:u8:dec g:) g:{
+abi:memset g:( g:& abi:status g:, imm:3:u8:dec g:, g:sizeof g:( abi:status g:) g:) g:; abi:status
+g:. abi:userNum g:= abi:worUseridToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:status g:.
+abi:teleId g:= abi:tlcUserFindID g:( abi:fromUid g:) g:; g:if g:( g:! g:( abi:u g:-> abi:flags g:&
+imm:41:u8:hex g:) g:) g:{ abi:status g:. abi:sub g:= g:( g:short g:) g:( abi:u g:-> abi:flags g:&
+imm:54:u8:hex g:) g:; abi:worSendFDA g:( str:6768 g:, imm:7e5:u8:dec g:, g:sizeof g:( abi:status g:)
+g:, g:& abi:status g:, abi:fdaUserStatus g:) g:; g:} g:} g:} g:else g:{ g:if g:( g:! abi:chName g:)
+g:return g:; g:if g:( abi:msgType g:== imm:118:u8:dec g:) g:{ v:7 g:= g:( abi:worActPkt g:* g:)
+glb:0019 g:; g:if g:( abi:actIsFile g:( g:) g:) g:return g:; abi:memset g:( v:7 g:, imm:3:u8:dec g:,
+imm:13c6:u16:hex g:) g:; g:char g:* v:19 g:= g:( g:char g:* g:) abi:actWordInfoGetCurrent g:(
+abi:actListGetCurrent g:( g:) g:) g:; g:if g:( g:! v:19 g:) g:return g:; abi:dir g:=
+abi:actGetLastDirected g:( g:) g:; abi:strcpy g:( v:7 g:-> abi:listName g:, v:19 g:+ imm:41:u8:hex
+g:) g:; v:7 g:-> abi:fromNum g:= abi:worUseridToNumber g:( abi:fromUid g:) g:; v:7 g:-> abi:sub g:=
+g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:-> abi:sub g:; g:if g:( g:* g:( g:short
+g:* g:) g:( v:19 g:+ imm:4cba:u16:hex g:) g:) g:{ abi:rstrin g:( g:) g:; abi:stlcpy g:( v:7 g:->
+abi:rest g:, abi:margv g:[ imm:3d:u8:dec g:] g:, imm:4cc7:u16:hex g:) g:; v:18 g:= abi:strlen g:(
+v:7 g:-> abi:rest g:) g:; abi:parsin g:( g:) g:; v:7 g:-> abi:hasRest g:= imm:3d:u8:dec g:; g:}
+g:else g:if g:( abi:dir g:&& g:* abi:dir g:) g:{ g:if g:( abi:sameas g:( abi:dir g:, str:684a g:)
+g:) v:7 g:-> abi:toNum g:= g:( g:unsigned g:long g:) g:- imm:3d:u8:dec g:; g:else g:if g:(
+abi:samein g:( str:18 g:, abi:dir g:) g:) v:7 g:-> abi:toNum g:= abi:worAliasToNumber g:( abi:dir
+g:) g:; g:else v:7 g:-> abi:toNum g:= abi:worUseridToNumber g:( abi:dir g:) g:; g:} g:if g:( g:( v:7
+g:-> abi:hasRest g:&& abi:margc g:> imm:3d:u8:dec g:) g:|| v:7 g:-> abi:toNum g:!= imm:3:u8:dec g:)
+g:{ abi:strcpy g:( v:7 g:-> abi:word g:, v:19 g:+ imm:104:u16:hex g:) g:; v:7 g:-> abi:isComplx g:=
+imm:3d:u8:dec g:; g:} g:else g:{ abi:strcpy g:( v:7 g:-> abi:word g:, v:19 g:+ imm:54:u8:hex g:) g:;
+g:} g:if g:( abi:sameas g:( abi:actListGetCurrent g:( g:) g:, abi:worAlst1 g:) g:) abi:strcpy g:(
+v:7 g:-> abi:rating g:, abi:actRate1 g:) g:; g:else g:if g:( abi:sameas g:( abi:actListGetCurrent
+g:( g:) g:, abi:worAlst2 g:) g:) abi:strcpy g:( v:7 g:-> abi:rating g:, abi:actRate2 g:) g:; g:else
+abi:strcpy g:( v:7 g:-> abi:rating g:, abi:worRatings g:[ imm:3:u8:dec g:] g:) g:; g:short v:20 g:=
+imm:41:u8:dec g:; abi:worSendFDA g:( str:6768 g:, v:20 g:, v:18 g:+ imm:22b9:u16:hex g:, v:7 g:,
+abi:fdaActMsg g:) g:; g:return g:; g:} g:} abi:memset g:( glb:0019 g:, imm:3:u8:dec g:,
+imm:4e41:u16:hex g:) g:; glb:0019 g:-> abi:sub g:= g:( g:( abi:worChanCtx g:* g:) abi:ch g:->
+abi:context g:) g:-> abi:sub g:; glb:0019 g:-> abi:msgType g:= abi:msgType g:; glb:0019 g:->
+abi:extra g:= abi:extra g:; g:if g:( abi:sameas g:( abi:fromUid g:, str:684a g:) g:) glb:0019 g:->
+abi:fromNum g:= imm:3:u8:dec g:; g:else glb:0019 g:-> abi:fromNum g:= abi:worUseridToNumber g:(
+abi:fromUid g:) g:; g:if g:( abi:uidArg g:) g:{ g:if g:( abi:msgType g:== imm:4:u8:dec g:) g:{
+g:const g:char g:* abi:target g:= abi:samein g:( str:18 g:, abi:uidArg g:) g:? abi:ul2as g:(
+abi:worAliasToNumber g:( abi:uidArg g:) g:) g:: abi:ul2as g:( abi:worUseridToNumber g:( abi:uidArg
+g:) g:) g:; abi:stzcpy g:( glb:0019 g:-> abi:toUid g:, abi:target g:, imm:66a:u8:dec g:) g:; g:}
+g:else g:{ abi:stlcpy g:( glb:0019 g:-> abi:toUid g:, abi:uidArg g:, imm:66a:u8:dec g:) g:; g:} g:}
+g:if g:( abi:arg1 g:) abi:stlcpy g:( glb:0019 g:-> abi:arg1 g:, abi:arg1 g:, imm:66a:u8:dec g:) g:;
+g:if g:( abi:arg2 g:) abi:stlcpy g:( glb:0019 g:-> abi:arg2 g:, abi:arg2 g:, imm:66a:u8:dec g:) g:;
+g:if g:( abi:text g:) abi:stlcpy g:( glb:0019 g:-> abi:text g:, abi:text g:, imm:4f53:u16:hex g:)
+g:; v:18 g:= abi:strlen g:( glb:0019 g:-> abi:text g:) g:; g:if g:( abi:toUid g:) g:{ g:if g:(
+abi:samein g:( str:18 g:, abi:toUid g:) g:) glb:0019 g:-> abi:toNum g:= abi:worAliasToNumber g:(
+abi:toUid g:) g:; g:else glb:0019 g:-> abi:toNum g:= abi:worUseridToNumber g:( abi:toUid g:) g:; g:}
+g:else g:{ abi:worSendFDA g:( str:6768 g:, imm:8:u8:dec g:, v:18 g:+ imm:198a:u16:hex g:, glb:0019
+g:, abi:fdaTransMsg g:) g:; g:} g:}
+endpreamble
+preamble
+g:void fn:41 g:( g:const g:char g:* abi:fromUid g:, g:const g:char g:* abi:toUid g:, g:const g:char
+g:* abi:text g:, g:short abi:msgType g:, g:short abi:extra g:, g:const g:char g:* abi:uidArg g:,
+g:const g:char g:* abi:arg1 g:, g:const g:char g:* abi:arg2 g:) g:{ g:int v:18 g:= imm:3:u8:dec g:;
+abi:tlcChanInfo g:* abi:ch g:; abi:worActPkt g:* v:7 g:; g:char g:* v:19 g:; g:const g:char g:*
+abi:dir g:; g:if g:( g:! abi:worConnected g:( g:) g:|| g:! abi:toUid g:|| abi:samein g:( str:18 g:,
+abi:fromUid g:) g:) g:return g:; g:if g:( abi:msgType g:== imm:118:u8:dec g:) g:{ v:7 g:= g:(
+abi:worActPkt g:* g:) glb:0019 g:; g:if g:( abi:actIsFile g:( g:) g:) g:return g:; abi:memset g:(
+v:7 g:, imm:3:u8:dec g:, imm:13c6:u16:hex g:) g:; v:19 g:= g:( g:char g:* g:)
+abi:actWordInfoGetCurrent g:( abi:actListGetCurrent g:( g:) g:) g:; g:if g:( g:! v:19 g:) g:return
+g:; abi:ch g:= abi:tlcChannelGetInfo g:( abi:tlcUserGetInfo g:( abi:fromUid g:) g:-> abi:curChan g:)
+g:; abi:dir g:= abi:actGetLastDirected g:( g:) g:; abi:strcpy g:( v:7 g:-> abi:listName g:, v:19 g:+
+imm:41:u8:hex g:) g:; v:7 g:-> abi:fromNum g:= abi:worUseridToNumber g:( abi:fromUid g:) g:; v:7
+g:-> abi:sub g:= g:( g:( abi:worChanCtx g:* g:) abi:ch g:-> abi:context g:) g:-> abi:sub g:; g:if
+g:( g:* g:( g:short g:* g:) g:( v:19 g:+ imm:4cba:u16:hex g:) g:) g:{ abi:rstrin g:( g:) g:;
+abi:stlcpy g:( v:7 g:-> abi:rest g:, abi:margv g:[ imm:3d:u8:dec g:] g:, imm:4cc7:u16:hex g:) g:;
+v:18 g:= abi:strlen g:( v:7 g:-> abi:rest g:) g:; abi:parsin g:( g:) g:; v:7 g:-> abi:hasRest g:=
+imm:3d:u8:dec g:; g:} g:else g:if g:( abi:dir g:&& g:! abi:sameas g:( abi:dir g:, str:3 g:) g:) g:{
+g:if g:( abi:samein g:( str:18 g:, abi:dir g:) g:) v:7 g:-> abi:toNum g:= abi:worAliasToNumber g:(
+abi:dir g:) g:; g:else v:7 g:-> abi:toNum g:= abi:worUseridToNumber g:( abi:dir g:) g:; g:} g:if g:(
+v:7 g:-> abi:hasRest g:|| abi:dir g:) g:{ abi:strcpy g:( v:7 g:-> abi:word g:, v:19 g:+
+imm:104:u16:hex g:) g:; v:7 g:-> abi:isComplx g:= imm:3d:u8:dec g:; g:} g:else g:{ abi:strcpy g:(
+v:7 g:-> abi:word g:, v:19 g:+ imm:54:u8:hex g:) g:; g:} g:if g:( abi:sameas g:(
+abi:actListGetCurrent g:( g:) g:, abi:worAlst1 g:) g:) abi:strcpy g:( v:7 g:-> abi:rating g:,
+abi:actRate1 g:) g:; g:else g:if g:( abi:sameas g:( abi:actListGetCurrent g:( g:) g:, abi:worAlst2
+g:) g:) abi:strcpy g:( v:7 g:-> abi:rating g:, abi:actRate2 g:) g:; g:else abi:strcpy g:( v:7 g:->
+abi:rating g:, abi:worRatings g:[ imm:3:u8:dec g:] g:) g:; g:short v:20 g:; g:if g:( abi:actIsSecret
+g:( g:) g:) v:20 g:= imm:a39:u8:dec g:; g:else v:20 g:= imm:7f6:u8:dec g:; abi:worSendFDA g:(
+str:6768 g:, v:20 g:, v:18 g:+ imm:22b9:u16:hex g:, v:7 g:, abi:fdaActMsg g:) g:; g:return g:; g:}
+g:else g:if g:( abi:msgType g:== imm:66e:u8:dec g:) g:return g:; abi:memset g:( glb:0019 g:,
+imm:3:u8:dec g:, imm:4e41:u16:hex g:) g:; g:if g:( abi:samein g:( str:18 g:, abi:toUid g:) g:)
+glb:0019 g:-> abi:toNum g:= abi:worAliasToNumber g:( abi:toUid g:) g:; g:else glb:0019 g:->
+abi:toNum g:= abi:worUseridToNumber g:( abi:toUid g:) g:; glb:0019 g:-> abi:sub g:= g:-
+imm:3d:u8:dec g:; glb:0019 g:-> abi:msgType g:= abi:msgType g:; glb:0019 g:-> abi:extra g:=
+abi:extra g:; g:if g:( abi:sameas g:( abi:fromUid g:, str:684a g:) g:) glb:0019 g:-> abi:fromNum g:=
+imm:3:u8:dec g:; glb:0019 g:-> abi:fromNum g:= abi:worUseridToNumber g:( abi:fromUid g:) g:; g:if
+g:( abi:uidArg g:) g:{ g:if g:( abi:msgType g:== imm:4:u8:dec g:) g:{ g:const g:char g:* abi:target
+g:= abi:samein g:( str:18 g:, abi:toUid g:) g:? abi:ul2as g:( abi:worAliasToNumber g:( abi:uidArg
+g:) g:) g:: abi:ul2as g:( abi:worUseridToNumber g:( abi:uidArg g:) g:) g:; abi:stlcpy g:( glb:0019
+g:-> abi:toUid g:, abi:target g:, imm:66a:u8:dec g:) g:; g:} g:else g:{ abi:stlcpy g:( glb:0019 g:->
+abi:toUid g:, abi:uidArg g:, imm:66a:u8:dec g:) g:; g:} g:} g:if g:( abi:arg1 g:) abi:stlcpy g:(
+glb:0019 g:-> abi:arg1 g:, abi:arg1 g:, imm:66a:u8:dec g:) g:; g:if g:( abi:arg2 g:) abi:stlcpy g:(
+glb:0019 g:-> abi:arg2 g:, abi:arg2 g:, imm:66a:u8:dec g:) g:; g:if g:( abi:text g:) abi:stlcpy g:(
+glb:0019 g:-> abi:text g:, abi:text g:, imm:4f53:u16:hex g:) g:; v:18 g:= abi:strlen g:( glb:0019
+g:-> abi:text g:) g:; abi:worSendFDA g:( str:6768 g:, imm:631:u8:dec g:, v:18 g:+ imm:198a:u16:hex
+g:, glb:0019 g:, abi:fdaTransMsg g:) g:; g:}
+endpreamble
+preamble
+g:short fn:42 g:( abi:tlcUserInfo g:* abi:u g:, g:short abi:msgType g:, g:short abi:ok g:, g:short
+abi:code g:) g:{ abi:worChatPkt abi:pkt g:; abi:pkt g:. abi:code g:= imm:3:u8:dec g:; g:switch g:(
+abi:msgType g:) g:{ g:case imm:15dd:u8:dec g:: g:switch g:( abi:code g:) g:{ g:case imm:43:u8:dec
+g:: abi:pkt g:. abi:fromNum g:= abi:worAliasToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:pkt g:.
+abi:toNum g:= abi:worUseridToNumber g:( abi:tlcUserGetChatUser g:( abi:u g:-> abi:uniqueId g:) g:)
+g:; abi:worSendFDA g:( str:6768 g:, imm:11b:u8:dec g:, g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:,
+abi:fdaChatMsg g:) g:; g:break g:; g:case imm:a39:u8:dec g:: g:case imm:15dd:u8:dec g:: abi:pkt g:.
+abi:fromNum g:= abi:worAliasToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:pkt g:. abi:toNum g:=
+abi:worUseridToNumber g:( abi:tlcUserGetChatUser g:( abi:u g:-> abi:uniqueId g:) g:) g:; abi:pkt g:.
+abi:code g:= abi:code g:; abi:worSendFDA g:( str:6768 g:, imm:cf2:u8:dec g:, g:sizeof g:( abi:pkt
+g:) g:, g:& abi:pkt g:, abi:fdaChatMsg g:) g:; g:break g:; g:case imm:752:u8:dec g:: abi:pkt g:.
+abi:fromNum g:= abi:worAliasToNumber g:( abi:u g:-> abi:uniqueId g:) g:; abi:pkt g:. abi:toNum g:=
+abi:worUseridToNumber g:( abi:tlcwrk g:) g:; abi:worSendFDA g:( str:6768 g:, imm:72c:u8:dec g:,
+g:sizeof g:( abi:pkt g:) g:, g:& abi:pkt g:, abi:fdaChatMsg g:) g:; g:break g:; g:default g::
+g:return imm:3d:u8:dec g:; g:} g:break g:; g:default g:: g:return imm:3d:u8:dec g:; g:} g:( g:void
+g:) abi:ok g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+abi:tlcDynTransInfo abi:worTransInfo g:= g:{ str:eb0 g:, fn:37 g:, fn:38 g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, g:( g:void g:( g:* g:) g:( abi:tlcUserInfo g:* g:, abi:tlcUserInfo g:* g:, g:const
+g:char g:* g:, g:short g:, g:short g:, g:long g:, g:long g:, g:long g:) g:) fn:39 g:, g:( g:void g:(
+g:* g:) g:( abi:tlcUserInfo g:* g:, g:short g:, g:short g:, g:long g:, g:const g:char g:* g:,
+g:short g:, g:short g:, g:long g:, g:long g:, g:long g:) g:) fn:40 g:, g:( g:void g:( g:* g:) g:(
+g:const g:char g:* g:, g:const g:char g:* g:, g:const g:char g:* g:, g:short g:, g:short g:, g:long
+g:, g:long g:, g:long g:) g:) fn:41 g:, g:( g:short g:( g:* g:) g:( g:const g:char g:* g:, g:const
+g:char g:* g:, g:short g:, g:short g:) g:) fn:42 g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:631:u8:dec g:} g:;
+endpreamble
+endunit
+end

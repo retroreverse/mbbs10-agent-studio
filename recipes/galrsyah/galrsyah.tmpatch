@@ -1,0 +1,2203 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 e710974f59a13fc8c08ecbda0ef4b7bcdaa4c18c4c4694cf2a94c884dffba449
+min_engine_version byo-replay>=1.2.0
+unit cmdparse.cpp
+preamble
+pp:#include%20<ctype.h> pp:#include%20<stdio.h> pp:#include%20<string.h> pp:#include%20<cstring.h>
+pp:#include%20"galrsyah.h"
+endpreamble
+func addr:004167f0 addr 004167f0 ghidra_tokens_sha256 f3cd93b63847f4a9
+c:0 abi:__cmdparse c:2 r:4,2 c:8
+endfunc
+preamble
+abi:cmdParse g::: abi:cmdParse g:( g:) g:: abi:pos g:( imm:3:u8:dec g:) g:{ g:}
+endpreamble
+preamble
+abi:cmdParse g::: g:~ abi:cmdParse g:( g:) g:{ g:}
+endpreamble
+preamble
+g:const g:char g:* abi:cmdParse g::: abi:parse g:( g:const g:char g:* abi:s g:) g:{ abi:cmd g:=
+abi:s g:; abi:pos g:= abi:skptwht g:( abi:cmd g:. fld:0 g:( g:) g:) g:; g:while g:( abi:isalpha g:(
+g:( g:unsigned g:char g:) g:* abi:pos g:) g:) g:{ abi:string v:0 g:( g:* abi:pos g:++ g:) g:;
+abi:verb g:+= v:0 g:; g:} g:return abi:verb g:. fld:0 g:( g:) g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:cmdParse g::: abi:next g:( g:) g:{ g:if g:( g:! abi:pos g:) g:return str:3
+g:; abi:arg g:= str:3 g:; abi:pos g:= abi:skptwht g:( abi:pos g:) g:; g:while g:( g:* abi:pos g:!=
+imm:3:u8:char g:) g:{ g:if g:( g:* abi:pos g:== imm:1080:u8:char g:) g:{ abi:pos g:++ g:; g:char g:*
+abi:end g:= abi:strchr g:( abi:pos g:, imm:1080:u8:char g:) g:; g:if g:( g:! abi:end g:) abi:end g:=
+abi:pos g:+ abi:strlen g:( abi:pos g:) g:; abi:arg g:. abi:append g:( abi:pos g:, imm:3:u8:dec g:,
+abi:end g:- abi:pos g:) g:; g:if g:( g:* abi:end g:== imm:1080:u8:char g:) abi:end g:++ g:; abi:pos
+g:= abi:end g:; g:} g:else g:{ g:if g:( abi:isspace g:( g:( g:unsigned g:char g:) g:* abi:pos g:)
+g:) g:break g:; abi:string v:0 g:( g:* abi:pos g:++ g:) g:; abi:arg g:+= v:0 g:; g:} g:} g:return
+abi:arg g:. fld:0 g:( g:) g:; g:}
+endpreamble
+preamble
+abi:xrfSearch g::: abi:xrfSearch g:( g:const g:char g:* abi:k g:, g:int abi:max g:) g:{ abi:init g:(
+abi:k g:, abi:max g:) g:; g:}
+endpreamble
+preamble
+abi:xrfSearch g::: abi:xrfSearch g:( g:const g:char g:* abi:k g:) g:{ abi:init g:( abi:k g:,
+imm:11b:u8:dec g:) g:; g:}
+endpreamble
+preamble
+abi:xrfSearch g::: g:~ abi:xrfSearch g:( g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:xrfSearch g::: abi:init g:( g:const g:char g:* abi:k g:, g:int abi:max g:) g:{
+abi:maxCount g:= abi:max g:; abi:stzcpy g:( abi:key g:, abi:k g:, abi:KEYSIZ g:) g:; abi:count g:=
+imm:3:u8:dec g:; abi:absPos g:= imm:3:u8:dec g:; abi:firstFlag g:= imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:xrfSearch g::: abi:exists g:( g:) g:{ abi:dfaSetBlk g:( abi:xrfbb g:) g:; g:short v:1
+g:= abi:dfaQuery g:( abi:key g:, imm:3:u8:dec g:, imm:77:u8:dec g:) g:; abi:dfaRstBlk g:( g:) g:;
+g:return v:1 g:; g:}
+endpreamble
+preamble
+g:long abi:xrfSearch g::: abi:getAbsPos g:( g:) g:{ g:return abi:absPos g:; g:}
+endpreamble
+preamble
+g:long abi:xrfSearch g::: abi:setAbsPos g:( g:long abi:p g:) g:{ g:long abi:old g:= abi:absPos g:;
+abi:absPos g:= abi:p g:; abi:firstFlag g:= imm:3:u8:dec g:; g:return abi:old g:; g:}
+endpreamble
+preamble
+g:char g:* abi:xrfSearch g::: abi:getCur g:( g:) g:{ abi:dfaSetBlk g:( abi:xrfbb g:) g:; g:if g:(
+g:! abi:absPos g:|| g:! abi:dfaAcqAbsLock g:( g:& abi:curRec g:, abi:absPos g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:) g:) g:{ abi:dfaRstBlk g:( g:) g:; g:return imm:3:u8:dec g:; g:} abi:dfaRstBlk g:(
+g:) g:; g:return abi:useridPtr g:= abi:curRec g:. abi:userid g:; g:}
+endpreamble
+preamble
+g:char g:* abi:xrfSearch g::: abi:getNext g:( g:) g:{ g:if g:( abi:count g:== abi:maxCount g:&&
+abi:maxCount g:!= imm:3:u8:dec g:) g:return imm:3:u8:dec g:; abi:dfaSetBlk g:( abi:xrfbb g:) g:;
+g:if g:( g:! abi:absPos g:) g:{ abi:memset g:( g:& abi:prevRec g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:prevRec g:) g:) g:; g:if g:( g:! abi:dfaAcqLock g:( g:& abi:curRec g:, abi:key g:, imm:3:u8:dec
+g:, imm:46:u8:dec g:, imm:3:u8:dec g:) g:) g:{ abi:dfaRstBlk g:( g:) g:; g:return imm:3:u8:dec g:;
+g:} g:} g:else g:{ g:if g:( g:! abi:dfaAcqAbsLock g:( g:& abi:curRec g:, abi:absPos g:, imm:3:u8:dec
+g:, imm:3:u8:dec g:) g:|| g:! abi:dfaQueryNP g:( imm:65c:u8:dec g:) g:) g:{ abi:dfaRstBlk g:( g:)
+g:; g:return imm:3:u8:dec g:; g:} g:if g:( abi:firstFlag g:) g:{ abi:memmove g:( g:& abi:prevRec g:,
+g:& abi:curRec g:, g:sizeof g:( abi:prevRec g:) g:) g:; abi:memmove g:( g:& abi:curRec g:, abi:xrfbb
+g:-> abi:data g:, g:sizeof g:( abi:curRec g:) g:) g:; g:} abi:firstFlag g:= imm:3d:u8:dec g:; g:}
+g:if g:( abi:sameto g:( abi:key g:, abi:curRec g:. abi:key g:) g:&& g:! abi:sameas g:( abi:curRec
+g:. abi:userid g:, abi:prevRec g:. abi:userid g:) g:) g:{ abi:absPos g:= abi:dfaAbs g:( g:) g:;
+abi:count g:++ g:; abi:dfaRstBlk g:( g:) g:; g:return abi:useridPtr g:= abi:curRec g:. abi:userid
+g:; g:} abi:dfaRstBlk g:( g:) g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:xrfSearch g::: abi:countAll g:( g:) g:{ g:unsigned g:short abi:cnt g:= imm:3:u8:dec g:;
+abi:dfaSetBlk g:( abi:xrfbb g:) g:; abi:memset g:( g:& abi:prevRec g:, imm:3:u8:dec g:, g:sizeof g:(
+abi:prevRec g:) g:) g:; g:if g:( abi:dfaAcqLock g:( g:& abi:curRec g:, abi:key g:, imm:3:u8:dec g:,
+imm:46:u8:dec g:, imm:3:u8:dec g:) g:) g:{ g:while g:( abi:sameto g:( abi:key g:, abi:curRec g:.
+abi:key g:) g:&& g:! abi:sameas g:( abi:curRec g:. abi:userid g:, abi:prevRec g:. abi:userid g:) g:)
+g:{ abi:cnt g:++ g:; g:if g:( g:! abi:dfaQueryNP g:( imm:65c:u8:dec g:) g:) g:break g:; abi:memmove
+g:( g:& abi:prevRec g:, g:& abi:curRec g:, g:sizeof g:( abi:prevRec g:) g:) g:; abi:memmove g:( g:&
+abi:curRec g:, abi:xrfbb g:-> abi:data g:, g:sizeof g:( abi:curRec g:) g:) g:; g:if g:( abi:cnt g:>=
+abi:maxCount g:&& abi:maxCount g:!= imm:3:u8:dec g:) g:break g:; g:} g:} abi:dfaRstBlk g:( g:) g:;
+g:return abi:cnt g:; g:}
+endpreamble
+preamble
+g:static g:int glb:0000 g:; g:static g:char glb:0001 g:[ g:] g:[ imm:75:u8:dec g:] g:= g:{ str:209f0
+g:, str:209fa g:, str:20a04 g:, str:20a0e g:, str:20a18 g:, str:20a22 g:, str:20a2c g:, str:20a36
+g:, str:20a40 g:, str:20a4a g:, str:20a54 g:, str:3 g:} g:; g:static g:char glb:0002 g:[
+imm:118:u8:dec g:] g:= str:20a68 g:; g:static g:char glb:0003 g:[ imm:631:u8:dec g:] g:= str:20a73
+g:; g:static g:char glb:0004 g:[ imm:185:u8:dec g:] g:= str:20a78 g:; g:static g:char glb:0005 g:[
+g:] g:= str:20a80 g:; g:static g:char glb:0006 g:[ g:] g:= str:20af0 g:; g:static g:char glb:0007
+g:[ imm:4:u8:dec g:] g:[ imm:a81:u8:dec g:] g:= g:{ str:20afb g:, str:20b02 g:} g:; g:static g:char
+glb:0008 g:[ imm:4:u8:dec g:] g:[ imm:a81:u8:dec g:] g:= g:{ str:20b09 g:, str:20b10 g:} g:;
+g:static g:char glb:0009 g:[ g:] g:= str:20beb g:; g:static g:char glb:000a g:[ g:] g:= str:20bf0
+g:; g:static g:char glb:000b g:[ g:] g:= str:20bf5 g:; g:static g:char glb:000c g:[ g:] g:=
+str:20bfb g:; g:static g:char glb:000d g:[ g:] g:= str:20c02 g:; g:static g:char glb:000e g:[ g:]
+g:= str:209fa g:; g:static g:char glb:000f g:[ g:] g:= str:20a40 g:; g:static g:char glb:0010 g:[
+g:] g:= str:20c18 g:; g:static g:char glb:0011 g:[ g:] g:= str:20c24 g:; g:static g:char glb:0012
+g:[ g:] g:= str:20c2d g:; g:static g:char glb:0013 g:[ g:] g:= str:20c33 g:; g:static g:char
+glb:0014 g:[ g:] g:= str:20c3b g:; g:static g:char glb:0015 g:[ g:] g:= str:20c42 g:; g:static
+g:char glb:0016 g:[ g:] g:= str:20c4d g:; g:static g:char glb:0017 g:[ g:] g:= str:20c52 g:;
+g:static g:char glb:0018 g:[ g:] g:= str:20a78 g:; g:static g:char glb:0019 g:[ g:] g:= str:20c64
+g:; g:static g:struct abi:usracc glb:001a g:; g:static g:char glb:001b g:[ imm:7:u16:dec g:] g:;
+g:static g:char glb:001c g:[ imm:7:u16:dec g:] g:; g:static g:char glb:001d g:[ imm:3c:u16:dec g:]
+g:; g:static g:char glb:001e g:[ imm:658:u8:dec g:] g:; g:static g:char glb:001f g:[ imm:658:u8:dec
+g:] g:; g:static g:char glb:0020 g:[ imm:7:u16:dec g:] g:; g:static g:char g:* fn:0 g:( g:char g:*
+abi:s g:) g:; g:static g:short fn:1 g:( g:const g:char g:* abi:start g:, g:const g:char g:* abi:url
+g:) g:; g:static g:char g:* fn:2 g:( g:const g:char g:* abi:prefix g:, g:char g:* abi:url g:,
+g:const g:char g:* abi:target g:) g:; g:static g:int fn:3 g:( g:const g:char g:* abi:s g:) g:;
+g:static g:void fn:4 g:( g:char g:* abi:s g:) g:; g:static g:short fn:5 g:( g:char abi:c g:) g:;
+g:static g:char g:* fn:6 g:( g:const g:char g:* abi:s g:, g:const g:char g:* glb:0021 g:) g:;
+g:static g:int fn:7 g:( g:char abi:c g:) g:; g:static g:int fn:8 g:( g:const g:char g:* abi:s g:)
+g:; g:static g:int fn:9 g:( g:const g:char g:* abi:s g:) g:; g:static g:int fn:10 g:( g:char abi:c
+g:) g:; g:static g:const g:char g:* fn:11 g:( g:char abi:c g:) g:;
+endpreamble
+preamble
+g:char g:* abi:linkUrls g:( g:char g:* abi:text g:, g:const g:char g:* abi:target g:) g:{ g:char g:*
+abi:p g:= abi:text g:; g:char g:* abi:u g:; g:char v:2 g:[ imm:3c:u16:dec g:] g:; g:char v:3 g:;
+abi:strcpy g:( glb:001b g:, str:3 g:) g:; g:while g:( g:( abi:u g:= fn:0 g:( abi:p g:) g:) g:!=
+imm:3:u8:dec g:) g:{ g:int abi:len g:= fn:3 g:( abi:u g:) g:; abi:stlcpy g:( v:2 g:, abi:u g:,
+abi:len g:+ imm:3d:u8:dec g:) g:; v:3 g:= g:* abi:u g:; g:* abi:u g:= imm:3:u8:char g:; abi:stlcat
+g:( glb:001b g:, abi:p g:, g:sizeof g:( glb:001b g:) g:) g:; abi:stlcat g:( glb:001b g:, fn:2 g:(
+v:2 g:, v:2 g:, abi:target g:) g:, g:sizeof g:( glb:001b g:) g:) g:; g:* abi:u g:= v:3 g:; abi:p g:=
+abi:u g:+ abi:len g:; g:} abi:stlcat g:( glb:001b g:, abi:p g:, g:sizeof g:( glb:001b g:) g:) g:;
+g:return glb:001b g:; g:}
+endpreamble
+preamble
+g:static g:char g:* fn:0 g:( g:char g:* abi:s g:) g:{ g:char g:* v:4 g:= imm:3:u8:dec g:; g:for g:(
+g:int abi:i g:= imm:3:u8:dec g:; glb:0001 g:[ abi:i g:] g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:;
+abi:i g:++ g:) g:{ g:char g:* abi:p g:= fn:6 g:( abi:s g:, glb:0001 g:[ abi:i g:] g:) g:; g:if g:(
+abi:p g:) g:{ g:if g:( abi:p g:!= abi:s g:&& g:* g:( abi:p g:- imm:3d:u8:dec g:) g:> imm:54:u8:char
+g:&& g:! fn:1 g:( abi:s g:, abi:p g:) g:) g:continue g:; g:if g:( g:! v:4 g:|| abi:p g:< v:4 g:) v:4
+g:= abi:p g:; g:} g:} g:return v:4 g:; g:}
+endpreamble
+preamble
+g:static g:short fn:12 g:( g:const g:char g:* abi:start g:, g:const g:char g:* abi:end g:) g:{ g:if
+g:( abi:end g:== abi:start g:) g:return imm:3:u8:dec g:; g:const g:char g:* abi:p g:= abi:end g:-
+imm:3d:u8:dec g:; g:switch g:( g:* abi:p g:) g:{ g:case imm:221:u8:char g:: g:case imm:26f:u8:char
+g:: g:case imm:1f8:u8:char g:: g:case imm:10a:u8:char g:: g:case imm:d41:u8:char g:: g:case
+imm:5b:u8:char g:: g:case imm:53:u8:char g:: g:case imm:5e:u8:char g:: g:break g:; g:default g::
+g:return imm:3:u8:dec g:; g:} g:while g:( abi:p g:!= abi:start g:) g:{ g:-- abi:p g:; g:if g:(
+abi:validig g:( g:* abi:p g:) g:|| g:* abi:p g:== imm:660:u8:char g:) g:continue g:; g:if g:( g:*
+abi:p g:== imm:98a:u8:char g:&& abi:p g:!= abi:start g:&& abi:p g:[ g:- imm:3d:u8:dec g:] g:==
+imm:737:u8:dec g:) g:return imm:3d:u8:dec g:; g:break g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:short fn:1 g:( g:const g:char g:* abi:start g:, g:const g:char g:* abi:url g:) g:{ g:int
+abi:len g:= imm:3:u8:dec g:; g:const g:char g:* abi:p g:= abi:url g:; g:while g:( abi:p g:!=
+abi:start g:) g:{ abi:p g:-- g:; g:if g:( g:* abi:p g:<= imm:54:u8:char g:) g:break g:; abi:len g:++
+g:; g:} g:if g:( abi:len g:== imm:3:u8:dec g:|| fn:12 g:( abi:start g:, abi:url g:) g:) g:return
+imm:3d:u8:dec g:; g:if g:( abi:len g:> imm:3d:u8:dec g:) g:{ g:if g:( abi:url g:[ g:- imm:4:u8:dec
+g:] g:== imm:54:u8:char g:&& g:( abi:url g:[ g:- imm:3d:u8:dec g:] g:== imm:971:u8:char g:|| abi:url
+g:[ g:- imm:3d:u8:dec g:] g:== imm:1080:u8:char g:) g:) g:return imm:3d:u8:dec g:; g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:char g:* fn:2 g:( g:const g:char g:* abi:prefix g:, g:char g:* abi:url g:, g:const g:char
+g:* abi:target g:) g:{ g:char v:5 g:[ imm:719:u8:dec g:] g:; g:char v:6 g:[ imm:631:u8:dec g:] g:;
+g:const g:char g:* v:7 g:; g:char v:8 g:[ imm:3c:u16:dec g:] g:; g:int abi:len g:; abi:memmove g:(
+v:5 g:, glb:0002 g:, g:sizeof g:( glb:0002 g:) g:) g:; abi:memmove g:( v:6 g:, glb:0003 g:, g:sizeof
+g:( glb:0003 g:) g:) g:; v:7 g:= abi:target g:; abi:memset g:( glb:001c g:, imm:3:u8:dec g:,
+g:sizeof g:( glb:001c g:) g:) g:; abi:memset g:( v:8 g:, imm:3:u8:dec g:, g:sizeof g:( v:8 g:) g:)
+g:; abi:len g:= fn:3 g:( abi:url g:) g:; abi:stlcpy g:( v:8 g:, abi:url g:, abi:len g:+
+imm:3d:u8:dec g:) g:; g:if g:( abi:sameto g:( glb:000e g:, v:8 g:) g:) fn:4 g:( v:8 g:) g:; g:if g:(
+abi:url g:!= abi:prefix g:) g:{ abi:stlcpy g:( glb:001c g:, abi:prefix g:, abi:strlen g:( abi:prefix
+g:) g:- abi:strlen g:( abi:url g:) g:+ imm:3d:u8:dec g:) g:; abi:stlcat g:( glb:001c g:, v:5 g:,
+g:sizeof g:( glb:001c g:) g:) g:; g:} g:else g:{ abi:stlcpy g:( glb:001c g:, v:5 g:, g:sizeof g:(
+glb:001c g:) g:) g:; g:} g:if g:( abi:sameto g:( glb:000f g:, v:8 g:) g:) g:{ g:char g:* abi:at g:=
+fn:6 g:( v:8 g:, str:18 g:) g:; g:( g:void g:) abi:at g:; g:} abi:stlcat g:( glb:001c g:, v:8 g:,
+g:sizeof g:( glb:001c g:) g:) g:; abi:stlcat g:( glb:001c g:, v:7 g:, g:sizeof g:( glb:001c g:) g:)
+g:; g:char g:* abi:end g:= abi:strchr g:( glb:001c g:, imm:3:u8:char g:) g:; abi:memmove g:( abi:end
+g:, abi:url g:, abi:len g:) g:; abi:stlcat g:( glb:001c g:, v:6 g:, g:sizeof g:( glb:001c g:) g:)
+g:; abi:stlcat g:( glb:001c g:, abi:url g:+ abi:len g:, g:sizeof g:( glb:001c g:) g:) g:; g:return
+glb:001c g:; g:}
+endpreamble
+preamble
+g:static g:int fn:3 g:( g:const g:char g:* abi:s g:) g:{ g:int abi:n g:= imm:3:u8:dec g:; g:while
+g:( fn:5 g:( g:* abi:s g:) g:) g:{ abi:n g:++ g:; abi:s g:++ g:; g:} g:return abi:n g:; g:}
+endpreamble
+preamble
+g:static g:void fn:4 g:( g:char g:* abi:s g:) g:{ g:char abi:pfx g:[ imm:185:u8:dec g:] g:;
+abi:memmove g:( abi:pfx g:, glb:0004 g:, g:sizeof g:( glb:0004 g:) g:) g:; abi:memset g:( glb:001d
+g:, imm:3:u8:dec g:, g:sizeof g:( glb:001d g:) g:) g:; abi:stlcpy g:( glb:001d g:, abi:pfx g:,
+g:sizeof g:( glb:001d g:) g:) g:; abi:stlcat g:( glb:001d g:, abi:s g:, g:sizeof g:( glb:001d g:)
+g:) g:; abi:stlcpy g:( abi:s g:, glb:001d g:, g:sizeof g:( glb:001d g:) g:) g:; g:}
+endpreamble
+preamble
+g:static g:short fn:5 g:( g:char abi:c g:) g:{ g:char g:* abi:p g:= glb:0005 g:; g:do g:{ g:if g:(
+abi:c g:== g:* abi:p g:) g:return imm:3d:u8:dec g:; abi:p g:++ g:; g:} g:while g:( g:* abi:p g:!=
+imm:3:u8:char g:) g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:char g:* fn:6 g:( g:const g:char g:* abi:s g:, g:const g:char g:* glb:0021 g:) g:{
+g:while g:( g:* abi:s g:!= imm:3:u8:char g:) g:{ g:if g:( abi:sameto g:( glb:0021 g:, abi:s g:) g:)
+g:return g:( g:char g:* g:) abi:s g:; abi:s g:++ g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:char g:* abi:plusToSpace g:( g:char g:* abi:s g:) g:{ g:int abi:i g:= imm:3:u8:dec g:; g:while g:(
+g:* abi:s g:!= imm:3:u8:char g:&& abi:i g:< abi:UIDSIZ g:- imm:3d:u8:dec g:) g:{ g:if g:( g:* abi:s
+g:== imm:664:u8:char g:) glb:001e g:[ abi:i g:] g:= imm:54:u8:char g:; g:else glb:001e g:[ abi:i g:]
+g:= g:* abi:s g:; abi:s g:++ g:; abi:i g:++ g:; g:} glb:001e g:[ abi:i g:] g:= imm:3:u8:char g:;
+g:return glb:001e g:; g:}
+endpreamble
+preamble
+g:char g:* abi:spaceToPlus g:( g:char g:* abi:s g:) g:{ g:int abi:i g:= imm:3:u8:dec g:; g:while g:(
+g:* abi:s g:!= imm:3:u8:char g:&& abi:i g:< abi:UIDSIZ g:- imm:3d:u8:dec g:) g:{ g:if g:( g:* abi:s
+g:== imm:54:u8:char g:) glb:001f g:[ abi:i g:] g:= imm:664:u8:char g:; g:else glb:001f g:[ abi:i g:]
+g:= g:* abi:s g:; abi:s g:++ g:; abi:i g:++ g:; g:} glb:001f g:[ abi:i g:] g:= imm:3:u8:char g:;
+g:return glb:001f g:; g:}
+endpreamble
+preamble
+g:struct abi:usracc g:* abi:findUserAccount g:( g:const g:char g:* abi:uid g:) g:{ g:if g:(
+abi:onsysn g:( abi:uid g:, imm:3d:u8:dec g:) g:) g:return abi:uacoff g:( abi:othusn g:) g:;
+abi:dfaSetBlk g:( abi:accbb g:) g:; g:bool abi:found g:= abi:dfaAcqLock g:( g:& glb:001a g:, abi:uid
+g:, imm:3:u8:dec g:, imm:631:u8:dec g:, imm:3:u8:dec g:) g:!= imm:3:u8:dec g:; abi:dfaRstBlk g:( g:)
+g:; g:return abi:found g:? g:& glb:001a g:: imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:switchToOnlineUser g:( g:const g:char g:* abi:uid g:) g:{ g:if g:( abi:onsysn g:( abi:uid
+g:, imm:3d:u8:dec g:) g:) g:{ glb:0000 g:= abi:usrnum g:; abi:curusr g:( abi:othusn g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:restoreOnlineUser g:( g:const g:char g:* abi:uid g:) g:{ g:if g:( abi:onsysn g:( abi:uid
+g:, imm:3d:u8:dec g:) g:) abi:curusr g:( glb:0000 g:) g:; g:}
+endpreamble
+preamble
+g:char g:* abi:getCookie g:( g:const g:char g:* abi:name g:, abi:acthSession g:* abi:sess g:) g:{
+g:char abi:buf g:[ imm:7:u16:dec g:] g:; g:char g:* v:1 g:= imm:3:u8:dec g:; abi:memset g:( abi:buf
+g:, imm:3:u8:dec g:, g:sizeof g:( abi:buf g:) g:) g:; abi:memset g:( glb:0020 g:, imm:3:u8:dec g:,
+g:sizeof g:( glb:0020 g:) g:) g:; g:if g:( abi:sess g:-> abi:header g:( glb:0010 g:, abi:buf g:,
+g:sizeof g:( abi:buf g:) g:) g:) g:{ g:char g:* v:9 g:= abi:strchr g:( abi:buf g:, imm:619:u8:char
+g:) g:; g:if g:( v:9 g:) g:{ g:char g:* v:10 g:= abi:strchr g:( abi:buf g:, imm:660:u8:char g:) g:;
+g:if g:( v:10 g:) g:* v:10 g:= imm:3:u8:char g:; abi:stlcpy g:( glb:0020 g:, v:9 g:+ imm:3d:u8:dec
+g:, g:sizeof g:( glb:0020 g:) g:) g:; g:* v:9 g:= imm:3:u8:char g:; v:1 g:= glb:0020 g:; g:if g:(
+g:! abi:sameas g:( abi:buf g:, abi:name g:) g:) v:1 g:= imm:3:u8:dec g:; g:} g:} g:return v:1 g:;
+g:}
+endpreamble
+preamble
+g:void abi:setCookie g:( g:const g:char g:* abi:name g:, g:const g:char g:* abi:val g:, g:const
+g:char g:* abi:exp g:, g:const g:char g:* abi:path g:, g:const g:char g:* abi:domain g:, g:short
+abi:secure g:, abi:acthSession g:* abi:sess g:) g:{ abi:string abi:hdr g:( abi:name g:) g:; abi:hdr
+g:+= str:a15 g:; abi:hdr g:+= abi:val g:; abi:hdr g:+= str:20c21 g:; g:if g:( abi:exp g:) g:{
+abi:hdr g:+= glb:0011 g:; abi:hdr g:+= abi:exp g:; abi:hdr g:+= str:20c21 g:; g:} g:if g:( abi:path
+g:) g:{ abi:hdr g:+= glb:0012 g:; abi:hdr g:+= abi:path g:; abi:hdr g:+= str:20c21 g:; g:} g:if g:(
+abi:domain g:) g:{ abi:hdr g:+= glb:0013 g:; abi:hdr g:+= abi:domain g:; abi:hdr g:+= str:20c21 g:;
+g:} g:if g:( abi:secure g:) g:{ abi:hdr g:+= glb:0014 g:; g:} abi:sess g:-> abi:headerField g:(
+glb:0015 g:, abi:hdr g:. fld:0 g:( g:) g:) g:; g:}
+endpreamble
+preamble
+g:char g:* abi:slashToPct g:( g:char g:* abi:s g:) g:{ g:char g:* abi:p g:= abi:s g:; g:while g:(
+g:* abi:p g:!= imm:3:u8:char g:) g:{ g:if g:( g:* abi:p g:== imm:1357:u8:char g:) g:* abi:p g:=
+imm:62b:u8:char g:; abi:p g:++ g:; g:} g:return abi:s g:; g:}
+endpreamble
+preamble
+g:char g:* abi:pctToSlash g:( g:char g:* abi:s g:) g:{ g:char g:* abi:p g:= abi:s g:; g:while g:(
+g:* abi:p g:!= imm:3:u8:char g:) g:{ g:if g:( g:* abi:p g:== imm:62b:u8:char g:) g:* abi:p g:=
+imm:1357:u8:char g:; abi:p g:++ g:; g:} g:return abi:s g:; g:}
+endpreamble
+preamble
+g:int abi:hexToInt g:( g:const g:char g:* abi:s g:) g:{ g:int abi:val g:= imm:3:u8:dec g:; g:int
+abi:any g:= imm:3:u8:dec g:; g:for g:( g:; g:; g:) g:{ g:if g:( abi:isdigit g:( g:( g:unsigned
+g:char g:) g:* abi:s g:) g:) g:{ abi:val g:= g:( abi:val g:<< imm:8:u8:dec g:) g:+ g:( g:* abi:s g:-
+imm:11bd:u8:char g:) g:; g:} g:else g:{ g:int abi:i g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i
+g:< imm:106:u8:dec g:; abi:i g:++ g:) g:{ g:if g:( abi:toupper g:( g:( g:unsigned g:char g:) g:*
+abi:s g:) g:== glb:0006 g:[ abi:i g:] g:) g:{ abi:val g:= g:( abi:val g:<< imm:8:u8:dec g:) g:+
+abi:i g:+ imm:75:u8:dec g:; g:break g:; g:} g:} g:if g:( abi:i g:== imm:106:u8:dec g:) g:{ g:if g:(
+abi:any g:&& g:( g:* abi:s g:== imm:54:u8:char g:|| g:* abi:s g:== imm:3:u8:char g:) g:) g:return
+abi:val g:; g:return g:- imm:3d:u8:dec g:; g:} g:} abi:s g:++ g:; abi:any g:= imm:3d:u8:dec g:; g:}
+g:}
+endpreamble
+preamble
+g:int abi:browserType g:( g:const g:char g:* abi:ua g:) g:{ g:char g:* v:11 g:= abi:strstr g:( g:(
+g:char g:* g:) abi:ua g:, glb:0016 g:) g:; g:char g:* v:12 g:= abi:strstr g:( g:( g:char g:* g:)
+abi:ua g:, glb:0017 g:) g:; g:int abi:kind g:= imm:4:u8:dec g:; g:if g:( v:11 g:) abi:kind g:=
+imm:3d:u8:dec g:; g:else g:if g:( v:12 g:) abi:kind g:= imm:3:u8:dec g:; g:return abi:kind g:; g:}
+endpreamble
+preamble
+g:long abi:browserVersion g:( g:const g:char g:* abi:ua g:) g:{ g:const g:char g:* abi:p g:= str:3
+g:; g:if g:( g:! abi:browserType g:( abi:ua g:) g:) g:{ g:char g:* abi:m g:= abi:strstr g:( g:(
+g:char g:* g:) abi:ua g:, glb:0017 g:) g:; g:char g:* v:13 g:= abi:strchr g:( abi:m g:,
+imm:1776:u8:char g:) g:; abi:p g:= v:13 g:? v:13 g:: abi:m g:; g:} g:else g:if g:( g:!
+abi:browserType g:( abi:ua g:) g:) g:{ g:char g:* abi:m g:= abi:strstr g:( g:( g:char g:* g:) abi:ua
+g:, glb:0016 g:) g:; abi:p g:= abi:m g:+ imm:8:u8:dec g:; g:} g:while g:( g:* abi:p g:!=
+imm:3:u8:char g:&& g:! abi:isdigit g:( g:( g:unsigned g:char g:) g:* abi:p g:) g:) abi:p g:++ g:;
+abi:ua g:= abi:p g:; g:return abi:atol g:( abi:ua g:) g:; g:}
+endpreamble
+preamble
+g:int abi:isAbsoluteUrl g:( g:const g:char g:* abi:s g:) g:{ g:return g:( g:* abi:s g:!=
+imm:1776:u8:char g:&& g:! abi:sameto g:( glb:0018 g:, abi:s g:) g:) g:? imm:3:u8:dec g::
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:int fn:7 g:( g:char abi:c g:) g:{ g:if g:( abi:c g:== imm:1357:u8:char g:|| abi:c g:==
+imm:1776:u8:char g:|| abi:c g:== imm:62b:u8:char g:|| abi:c g:== imm:971:u8:char g:|| abi:isalnum
+g:( g:( g:unsigned g:char g:) abi:c g:) g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:int fn:8 g:( g:const g:char g:* abi:s g:) g:{ g:if g:( g:* abi:s g:== imm:831:u8:char
+g:|| g:* abi:s g:== imm:828:u8:char g:|| g:* abi:s g:== imm:11eb:u8:char g:|| g:* abi:s g:==
+imm:73b:u8:char g:|| g:* abi:s g:== imm:60e:u8:char g:|| g:* abi:s g:== imm:98a:u8:char g:|| g:*
+abi:s g:== imm:729:u8:char g:|| abi:sameto g:( glb:000a g:, abi:s g:) g:|| abi:sameto g:( glb:0009
+g:, abi:s g:) g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:int fn:9 g:( g:const g:char g:* abi:s g:) g:{ g:if g:( abi:strlen g:( abi:s g:) g:>
+imm:3d:u8:dec g:&& abi:isalnum g:( g:( g:unsigned g:char g:) abi:s g:[ imm:3:u8:dec g:] g:) g:&&
+abi:isalnum g:( g:( g:unsigned g:char g:) abi:s g:[ imm:3d:u8:dec g:] g:) g:&& fn:8 g:( abi:s g:+
+imm:4:u8:dec g:) g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:int fn:10 g:( g:char abi:c g:) g:{ g:return g:( abi:c g:== imm:74:u8:char g:|| abi:c g:==
+imm:75:u8:char g:) g:? imm:3d:u8:dec g:: imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:htmlFormat g:( g:const g:char g:* abi:s g:, g:short abi:doBreaks g:, g:short
+abi:raw g:) g:{ g:static abi:string abi:out g:( str:3 g:) g:; g:const g:char g:* abi:p g:= abi:s g:;
+g:short v:14 g:= imm:3d:u8:dec g:; g:short v:15 g:= imm:3:u8:dec g:; abi:out g:= str:3 g:; g:while
+g:( g:* abi:p g:!= imm:3:u8:char g:) g:{ g:if g:( v:14 g:) g:{ v:15 g:= g:( g:short g:) fn:9 g:(
+abi:p g:) g:; v:14 g:= imm:3:u8:dec g:; g:} g:switch g:( g:* abi:p g:) g:{ g:case imm:74:u8:char g::
+g:case imm:75:u8:char g:: v:14 g:= imm:3d:u8:dec g:; g:if g:( fn:10 g:( g:* g:( abi:p g:+
+imm:3d:u8:dec g:) g:) g:) g:{ abi:out g:+= glb:0008 g:[ abi:raw g:? imm:3d:u8:dec g:: imm:3:u8:dec
+g:] g:; abi:p g:++ g:; g:} g:else g:if g:( abi:doBreaks g:&& fn:7 g:( g:* g:( abi:p g:+
+imm:3d:u8:dec g:) g:) g:&& g:! v:15 g:&& g:! fn:9 g:( abi:p g:+ imm:3d:u8:dec g:) g:) g:{ v:15 g:=
+imm:3:u8:dec g:; abi:out g:+= str:21c g:; g:} g:else g:{ abi:out g:+= glb:0007 g:[ abi:raw g:?
+imm:3d:u8:dec g:: imm:3:u8:dec g:] g:; g:} g:break g:; g:case imm:54:u8:char g:: g:if g:( g:* g:(
+abi:p g:+ imm:3d:u8:dec g:) g:== imm:54:u8:char g:&& g:! abi:raw g:) abi:out g:+= glb:0019 g:;
+g:else abi:out g:+= str:21c g:; g:break g:; g:default g:: g:if g:( g:! abi:raw g:) abi:out g:+=
+fn:11 g:( g:* abi:p g:) g:; g:else abi:out g:+= abi:string g:( g:* abi:p g:) g:; g:break g:; g:}
+abi:p g:++ g:; g:} g:return abi:out g:. fld:0 g:( g:) g:; g:}
+endpreamble
+preamble
+g:static g:const g:char g:* fn:11 g:( g:char abi:c g:) g:{ g:static abi:string abi:ch g:( str:3 g:)
+g:; abi:ch g:= str:3 g:; g:switch g:( abi:c g:) g:{ g:case imm:831:u8:char g:: abi:ch g:+= glb:0009
+g:; g:break g:; g:case imm:828:u8:char g:: abi:ch g:+= glb:000a g:; g:break g:; g:case
+imm:109:u8:char g:: abi:ch g:+= glb:000b g:; g:break g:; g:case imm:1080:u8:char g:: abi:ch g:+=
+glb:000c g:; g:break g:; g:case imm:6ac:u8:char g:: abi:ch g:+= glb:000d g:; g:break g:; g:default
+g:: abi:ch g:+= abi:string g:( abi:c g:) g:; g:break g:; g:} g:return abi:ch g:. fld:0 g:( g:) g:;
+g:}
+endpreamble
+preamble
+g:char abi:inCharRange g:( g:char abi:lo g:, g:char abi:hi g:, g:const g:char g:* abi:s g:) g:{
+g:char abi:ok g:= imm:3d:u8:dec g:; g:while g:( g:* abi:s g:!= imm:3:u8:char g:) g:{ g:if g:( g:*
+abi:s g:< abi:lo g:|| g:* abi:s g:> abi:hi g:) g:{ abi:ok g:= imm:3:u8:dec g:; g:break g:; g:} abi:s
+g:++ g:; g:} g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:int abi:hasUrlScheme g:( g:const g:char g:* abi:s g:) g:{ g:int abi:found g:= imm:3:u8:dec g:;
+g:const g:char g:* v:16 g:= abi:strchr g:( abi:s g:, imm:c1e:u8:char g:) g:; g:if g:( v:16 g:&& g:(
+v:16 g:- abi:s g:) g:< imm:75:u8:dec g:) g:{ g:while g:( g:* abi:s g:!= imm:c1e:u8:char g:) g:{ g:if
+g:( g:! abi:isalnum g:( g:( g:unsigned g:char g:) g:* abi:s g:) g:) g:goto abi:done g:; abi:s g:++
+g:; g:} abi:found g:= imm:3d:u8:dec g:; g:} abi:done g:: g:return abi:found g:; g:}
+endpreamble
+endunit
+unit galrsyah.cpp
+preamble
+pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20<ctype.h>
+pp:#include%20<direct.h> pp:#include%20<io.h> pp:#include%20<strstrea.h> pp:#include%20"galrsyah.h"
+endpreamble
+func addr:0040138f addr 0040138f ghidra_tokens_sha256 567f2c8c1075e921
+c:0 abi:__galrsyah c:2 r:4,2 c:8
+endfunc
+preamble
+g:char g:* abi:rsyKey g:= imm:3:u8:dec g:; g:short abi:numDays g:= imm:3d:u8:dec g:; g:static g:void
+g:( g:* glb:0022 g:) g:( g:) g:= imm:3:u8:dec g:; g:static abi:dnfStep glb:0023 g:[ g:] g:= g:{
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:, str:1cf94 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:3d:u8:dec g:, str:1cf9e g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1cfa4 g:)
+g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:148:u8:dec g:, str:1cfac g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:8:u8:dec g:, str:1cfb4 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:631:u8:dec
+g:, str:1cfbb g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:106:u8:dec g:, str:1cfc1 g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:a81:u8:dec g:, str:1cfcb g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:185:u8:dec g:, str:1cfd1 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:46:u8:dec g:,
+str:1cfdb g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75:u8:dec g:, str:1cfe3 g:) g:, abi:dnfStep
+g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAbout g:(
+str:1d00b g:, str:1cfed g:, glb:0023 g:) g:; g:static abi:dnfStep glb:0024 g:[ g:] g:= g:{
+abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d018 g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAudEnd g:( str:1d03f g:, str:1d021 g:, glb:0024 g:) g:;
+g:static abi:dnfStep glb:0025 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:,
+str:1d04b g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:;
+abi:dnfMap abi:mapAudit g:( str:1d03f g:, str:1d04f g:, glb:0025 g:) g:; g:static abi:dnfStep
+glb:0026 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:, str:1d06a g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1d072 g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:4:u8:dec g:, str:1d07d g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:148:u8:dec g:, str:1d088
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:8:u8:dec g:, str:1d091 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:631:u8:dec g:, str:1d09d g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:106:u8:dec g:, str:1d0a7 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:a81:u8:dec g:, str:1d0b3
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:185:u8:dec g:, str:1d0bd g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:46:u8:dec g:, str:1d0c9 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75:u8:dec
+g:, str:1d0d3 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:118:u8:dec g:, str:1d0df g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:719:u8:dec g:, str:1d0e9 g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:74:u8:dec g:, str:1d0f3 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:43:u8:dec g:, str:1d0fd
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:a:u8:dec g:, str:1d104 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:41:u8:dec g:, str:1d10c g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:1491:u8:dec g:, str:1d116 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:cf5:u8:dec g:, str:1d11f
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75f:u8:dec g:, str:1d129 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:71c:u8:dec g:, str:1d133 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:672:u8:dec g:, str:1d13d g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:66e:u8:dec g:, str:1d147
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:12f8:u8:dec g:, str:1d158 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:6f3:u8:dec g:, str:1d169 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:11b:u8:dec g:, str:1d175 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:1a:u8:dec g:, str:1d182
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:737:u8:dec g:, str:1d190 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:2d1:u8:dec g:, str:1d19e g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:18b4:u8:dec g:, str:1d1ac g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:658:u8:dec g:, str:1d1ba
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:44:u8:dec g:, str:1d1c8 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:54:u8:dec g:, str:1d1d9 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:48:u8:dec
+g:, str:1d1e7 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:1080:u8:dec g:, str:1d1f8 g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:ba7:u8:dec g:, str:1d209 g:) g:, abi:dnfStep g:( abi:DNF_END
+g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAccnt g:( str:1d234 g:,
+str:1d216 g:, glb:0026 g:) g:; g:static abi:dnfStep glb:0027 g:[ g:] g:= g:{ abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:3:u8:dec g:, str:1d243 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec
+g:, str:1d24c g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1d255 g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:148:u8:dec g:, str:1d262 g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:8:u8:dec g:, str:1d26f g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:631:u8:dec g:, str:1d27a
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:106:u8:dec g:, str:1d288 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:a81:u8:dec g:, str:1d296 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:185:u8:dec g:, str:1d2a1 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:46:u8:dec g:, str:1d2b1
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75:u8:dec g:, str:1d2be g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:118:u8:dec g:, str:1d2ca g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapVari g:( str:1d2f5 g:, str:1d2d8 g:,
+glb:0027 g:) g:; g:static abi:dnfStep glb:0028 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d306
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3d:u8:dec g:, str:1d30f g:) g:, abi:dnfStep g:(
+abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapLegend g:( str:1d336 g:, str:1d318 g:,
+glb:0028 g:) g:; g:static abi:dnfStep glb:0029 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:3:u8:dec g:, str:1d342 g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapLogAnno g:( str:1d36b g:, str:1d34d g:, glb:0029 g:) g:;
+g:static abi:dnfStep glb:002a g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:,
+str:1d37e g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1d385 g:) g:, abi:dnfStep
+g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1d389 g:) g:, abi:dnfStep g:( abi:DNF_TABLE g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:148:u8:dec g:,
+str:1d390 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:8:u8:dec g:, str:1d395 g:) g:, abi:dnfStep
+g:( abi:DNF_COLUMN g:, imm:631:u8:dec g:, str:1d39a g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:106:u8:dec g:, str:1d3a0 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:a81:u8:dec g:, str:1d3a6
+g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep
+g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapDirList g:(
+str:1d3ce g:, str:1d3b0 g:, glb:002a g:) g:; g:static abi:dnfStep glb:002b g:[ g:] g:= g:{
+abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d3e0 g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapCycle g:( str:1d402 g:, str:1d3e4 g:, glb:002b g:) g:;
+g:static abi:dnfStep glb:002c g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec
+g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d40d g:) g:,
+abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3d:u8:dec g:, str:1d419 g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:4:u8:dec g:, str:1d422 g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapSearchOut g:( str:1d44c g:, str:1d42e g:, glb:002c g:)
+g:; g:static abi:dnfStep glb:002d g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec
+g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAccFrm g:( str:1d47d g:, str:1d45f g:, glb:002d g:)
+g:; g:static abi:dnfStep glb:002e g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d48f
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3d:u8:dec g:, str:1d498 g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:4:u8:dec g:, str:1d4a1 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:148:u8:dec g:, str:1d4a9 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:8:u8:dec g:, str:1d4b1
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:631:u8:dec g:, str:1d4ba g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:106:u8:dec g:, str:1d4c5 g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapUsersOn g:( str:1d4ed g:, str:1d4cf g:, glb:002e g:) g:;
+g:static abi:dnfStep glb:002f g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:,
+str:1d4fa g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1d502 g:) g:, abi:dnfStep
+g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAccBot g:(
+str:1d525 g:, str:1d507 g:, glb:002f g:) g:; g:static abi:dnfStep glb:0030 g:[ g:] g:= g:{
+abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d536 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:3d:u8:dec g:, str:1d53e g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:;
+abi:dnfMap abi:mapAccCls g:( str:1d564 g:, str:1d546 g:, glb:0030 g:) g:; g:static abi:dnfStep
+glb:0031 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:, str:1d572 g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1d57b g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:4:u8:dec g:, str:1d587 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:148:u8:dec g:, str:1d593
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:8:u8:dec g:, str:1d59f g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:631:u8:dec g:, str:1d5ac g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:106:u8:dec g:, str:1d5b9 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:a81:u8:dec g:, str:1d5c4
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:185:u8:dec g:, str:1d5d1 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:46:u8:dec g:, str:1d5dd g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75:u8:dec
+g:, str:1d5e9 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:118:u8:dec g:, str:1d5f5 g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:719:u8:dec g:, str:1d602 g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:74:u8:dec g:, str:1d60e g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:43:u8:dec g:, str:1d61a
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:a:u8:dec g:, str:1d625 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:41:u8:dec g:, str:1d632 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:1491:u8:dec g:, str:1d63e g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:cf5:u8:dec g:, str:1d649
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75f:u8:dec g:, str:1d655 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:71c:u8:dec g:, str:1d660 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:672:u8:dec g:, str:1d66b g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:66e:u8:dec g:, str:1d676
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:12f8:u8:dec g:, str:1d682 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:6f3:u8:dec g:, str:1d68c g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:11b:u8:dec g:, str:1d697 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:1a:u8:dec g:, str:1d6a3
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:737:u8:dec g:, str:1d6af g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:2d1:u8:dec g:, str:1d6bd g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:18b4:u8:dec g:, str:1d6c7 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:658:u8:dec g:, str:1d6d2
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:44:u8:dec g:, str:1d6dd g:) g:, abi:dnfStep g:(
+abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAccOp g:( str:1d704
+g:, str:1d6e6 g:, glb:0031 g:) g:; g:static abi:dnfStep glb:0032 g:[ g:] g:= g:{ abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:3:u8:dec g:, str:1d885 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec
+g:, str:1d88c g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1d8b5 g:) g:,
+abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap
+abi:mapAccKey g:( str:1d8df g:, str:1d8c1 g:, glb:0032 g:) g:; g:static abi:dnfStep glb:0033 g:[ g:]
+g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d8f1 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:3d:u8:dec g:, str:1d8fa g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:4:u8:dec g:, str:1d901
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:148:u8:dec g:, str:1d908 g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:8:u8:dec g:, str:1d90f g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:631:u8:dec g:, str:1d916 g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:;
+abi:dnfMap abi:mapDemog g:( str:1d970 g:, str:1d952 g:, glb:0033 g:) g:; g:static abi:dnfStep
+glb:0034 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:)
+g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d97d g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:3d:u8:dec g:, str:1d986 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:4:u8:dec g:, str:1d98f g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:148:u8:dec g:, str:1d99a
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:8:u8:dec g:, str:1d9a3 g:) g:, abi:dnfStep g:(
+abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapClsStats g:( str:1d9cf g:, str:1d9b1
+g:, glb:0034 g:) g:; g:static abi:dnfStep glb:0035 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:,
+g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:,
+str:1d9e0 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3d:u8:dec g:, str:1d9e9 g:) g:, abi:dnfStep
+g:( abi:DNF_COLUMN g:, imm:4:u8:dec g:, str:1d9f2 g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:148:u8:dec g:, str:1d9fb g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:8:u8:dec g:, str:1da05
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:631:u8:dec g:, str:1da11 g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:106:u8:dec g:, str:1da1f g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:a81:u8:dec g:, str:1da2c g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:185:u8:dec g:, str:1da36
+g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:46:u8:dec g:, str:1da41 g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:75:u8:dec g:, str:1da4e g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapMiscStats g:( str:1da79 g:, str:1da5b g:, glb:0035 g:)
+g:; g:static abi:dnfStep glb:0036 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:,
+str:1da92 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1da9a g:) g:, abi:dnfStep
+g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1daa4 g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapAccCpy g:( str:1dacd g:, str:1daaf g:,
+glb:0036 g:) g:; g:static abi:dnfStep glb:0037 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:3:u8:dec g:, str:1dae1 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1dae8 g:)
+g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1daf5 g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:148:u8:dec g:, str:1db02 g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapPostAcc g:( str:1db2d g:, str:1db0f g:, glb:0037 g:) g:;
+g:static abi:dnfStep glb:0038 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec
+g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d313 g:) g:,
+abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3d:u8:dec g:, str:1db47 g:) g:, abi:dnfStep g:(
+abi:DNF_COLUMN g:, imm:4:u8:dec g:, str:1db4d g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:,
+imm:148:u8:dec g:, str:1db54 g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:;
+abi:dnfMap abi:mapMonitor g:( str:1db79 g:, str:1db5b g:, glb:0038 g:) g:; g:static abi:dnfStep
+glb:0039 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:)
+g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d1a2 g:) g:, abi:dnfStep g:(
+abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_END g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapEditCls g:( str:1dba6 g:, str:1db88 g:,
+glb:0039 g:) g:; g:static abi:dnfStep glb:003a g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_TABLE g:, g:-
+imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep g:( abi:DNF_COLUMN g:, imm:3:u8:dec g:, str:1d1a2
+g:) g:, abi:dnfStep g:( abi:DNF_TABLEEND g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:, abi:dnfStep
+g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapDelCls g:(
+str:1dbd6 g:, str:1dbb8 g:, glb:003a g:) g:; g:static abi:dnfStep glb:003b g:[ g:] g:= g:{
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:3:u8:dec g:, str:1dbea g:) g:, abi:dnfStep g:( abi:DNF_END g:,
+g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap abi:mapMsg2U g:( str:1dc11 g:, str:1dbf3
+g:, glb:003b g:) g:; g:static abi:dnfStep glb:003c g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:3:u8:dec g:, str:1dc26 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:3d:u8:dec g:, str:1dc31 g:)
+g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:4:u8:dec g:, str:1dc3c g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:148:u8:dec g:, str:1dc4b g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:8:u8:dec g:, str:1dc5d
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:631:u8:dec g:, str:1dc6b g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:106:u8:dec g:, str:1dc7c g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:a81:u8:dec g:, str:1dc89 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:185:u8:dec g:, str:1dc9a
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:46:u8:dec g:, str:1dcb2 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:75:u8:dec g:, str:1dcc4 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:118:u8:dec
+g:, str:1dcd2 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:719:u8:dec g:, str:1dcdc g:) g:,
+abi:dnfStep g:( abi:DNF_NEXT g:, imm:74:u8:dec g:, str:1dcea g:) g:, abi:dnfStep g:( abi:DNF_NEXT
+g:, imm:43:u8:dec g:, str:1dcfb g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:a:u8:dec g:, str:1dd06
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:41:u8:dec g:, str:1dd18 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:1491:u8:dec g:, str:1dd2a g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:cf5:u8:dec g:, str:1dd3c g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:75f:u8:dec g:, str:1dd4e
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:71c:u8:dec g:, str:1dd5a g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:672:u8:dec g:, str:1dd6a g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:,
+imm:66e:u8:dec g:, str:1dd78 g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:12f8:u8:dec g:, str:1dd86
+g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:6f3:u8:dec g:, str:1dca3 g:) g:, abi:dnfStep g:(
+abi:DNF_NEXT g:, imm:11b:u8:dec g:, str:1ddcc g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:1a:u8:dec
+g:, str:1ddcc g:) g:, abi:dnfStep g:( abi:DNF_NEXT g:, imm:737:u8:dec g:, str:1dddc g:) g:,
+abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap
+abi:mapClsCreate g:( str:1de09 g:, str:1ddeb g:, glb:003c g:) g:; abi:dnfMap abi:mapClsEdit g:(
+str:1de36 g:, str:1de18 g:, glb:003c g:) g:;
+endpreamble
+preamble
+abi:rsyAgent g::: abi:rsyAgent g:( g:const g:char g:* abi:app g:, g:const g:char g:* abi:pfx g:) g::
+abi:acthAgent g:( abi:app g:, abi:pfx g:) g:{ g:}
+endpreamble
+preamble
+abi:rsyAgent g::: g:~ abi:rsyAgent g:( g:) g:{ abi:galfree g:( abi:rsyKey g:) g:; g:}
+endpreamble
+preamble
+abi:acthSynthesis g:* abi:rsyAgent g::: abi:synthesize g:( abi:acthSession g:* abi:s g:) g:{
+g:return g:new abi:rsySynthesis g:( abi:s g:) g:; g:}
+endpreamble
+preamble
+g:static abi:rsyAgent glb:003d g:( str:2081a g:, str:1eaaa g:) g:;
+endpreamble
+func fn_13 addr 00401120 ghidra_tokens_sha256 1bee62bbb66547e6
+g:static g:void fn:13 c:3 r:12,2 c:478 abi:line c:74 imm:3c:u16:dec c:76 r:66,2 abi:line r:77,3
+g:switch c:3 abi:status r:12,2 g:case imm:148:u8:dec g:: r:52,2 c:1 abi:input c:12 abi:stzcpy c:3
+abi:line c:6 str:9e48 c:6 g:sizeof c:3 abi:line c:12 r:40,2 g:break c:17 g:case imm:106:u8:dec g::
+abi:stlcpy c:3 abi:line c:6 str:1f6c4 c:6 g:sizeof c:3 abi:line c:12 r:40,2 g:break c:17 g:case
+imm:118:u8:dec g:: abi:stlcpy c:3 abi:line c:6 str:1f6da c:6 g:sizeof c:3 abi:line c:12 r:40,2
+g:break c:17 g:case imm:74:u8:dec g:: abi:stlcpy c:3 abi:line c:6 str:1f6e9 c:6 g:sizeof c:3
+abi:line c:12 r:40,2 g:break c:17 g:case imm:3408:u8:dec g:: abi:stlcpy c:3 abi:line c:6 str:1f6fb
+c:6 g:sizeof c:3 abi:line c:12 r:40,2 g:break c:17 g:case imm:666:u8:dec g:: abi:stlcpy c:3 abi:line
+c:6 str:1f718 c:6 g:sizeof c:3 abi:line c:12 r:40,2 g:break c:17 g:case imm:bb8:u8:dec g::
+abi:stlcpy c:3 abi:line c:6 str:1f736 c:6 g:sizeof c:3 abi:line c:12 r:40,2 g:break c:17 g:case
+imm:645:u8:dec g:: abi:stlcpy c:3 abi:line c:6 str:1f754 c:6 g:sizeof c:3 abi:line c:12 r:40,2
+g:break c:17 g:case imm:c:u8:dec g:: abi:stlcpy c:3 abi:line c:6 str:1f773 c:6 g:sizeof c:3 abi:line
+c:12 r:40,2 g:break r:206,2 r:52,2 c:1 abi:line g:&& abi:usrnum g:>= c:78 g:&& abi:usrnum g:<
+abi:nterms r:12,2 g:struct abi:usracc c:1 abi:ua c:43 abi:uacoff c:3 abi:usrnum r:40,2
+abi:remoteCache g:. abi:rsyCacheAddDir c:3 abi:ua g:&& c:1 abi:ua g:-> abi:userid g:? abi:ua g:->
+abi:userid g:: str:9e48 c:6 abi:line c:6 abi:channel c:74 abi:usrnum c:76 c:6 abi:status r:40,2
+abi:remoteCache g:. abi:rsyCacheTrimDir r:49,3 c:207 r:52,2 glb:0022 c:12 glb:0022 r:49,3 c:207
+endfunc
+preamble
+g:static g:void fn:14 g:( g:) g:{ g:if g:( abi:sv2 g:. abi:lstzer g:== imm:3:u8:dec g:) g:{ abi:sv2
+g:. abi:lstzer g:= abi:today g:( g:) g:; abi:numDays g:= imm:3d:u8:dec g:; g:} g:else g:{
+abi:numDays g:= g:( g:short g:) g:( abi:cofdat g:( abi:today g:( g:) g:) g:- abi:cofdat g:( abi:sv2
+g:. abi:lstzer g:) g:) g:; g:if g:( abi:numDays g:== imm:3:u8:dec g:) abi:numDays g:= imm:3d:u8:dec
+g:; g:} abi:setmbk g:( g:( abi:HMCVFILE g:) abi:rsymb g:) g:; abi:rsyKey g:= abi:stgopt g:(
+abi:RSMAHKEY g:) g:; abi:rstmbk g:( g:) g:; g:}
+endpreamble
+preamble
+g:static g:void abi:initRsyAgent g:( g:) g:{ glb:003d g:. abi:registerAgent g:( str:20838 g:) g:;
+glb:0022 g:= abi:shomal_hook g:; abi:shomal_hook g:= fn:13 g:; fn:14 g:( g:) g:; g:}
+endpreamble
+preamble
+pp:#include%20"rsystart.h"
+endpreamble
+preamble
+abi:rsySynthesis g::: abi:rsySynthesis g:( abi:acthSession g:* abi:s g:) g:: abi:acthSynthesis g:(
+abi:s g:) g:{ abi:handler g:= imm:3:u8:dec g:; abi:user g:= imm:3:u8:dec g:; abi:curEntry g:= g:new
+abi:rsyEntry g:( g:) g:; abi:resv964 g:= imm:3:u8:dec g:; abi:resv968 g:= imm:3:u8:dec g:;
+abi:resv96A g:= imm:3:u8:dec g:; abi:resv96C g:= imm:3:u8:dec g:; abi:resv96E g:= imm:3:u8:dec g:;
+abi:resv970 g:= imm:3:u8:dec g:; abi:resv972 g:= imm:3:u8:dec g:; abi:resv994 g:= imm:3:u8:dec g:;
+abi:cls g:= imm:3:u8:dec g:; abi:resv99C g:= imm:3:u8:dec g:; abi:uap g:= imm:3:u8:dec g:; abi:xrf
+g:= imm:3:u8:dec g:; abi:resv9A8 g:= imm:3:u8:dec g:; abi:resv9BC g:= imm:3:u8:dec g:; abi:resv9C0
+g:= imm:3:u8:dec g:; abi:resv1934 g:= imm:3:u8:dec g:; abi:resv1938 g:= imm:3:u8:dec g:;
+abi:resv193C g:= imm:3:u8:dec g:; abi:resv193E g:= imm:3:u8:dec g:; abi:resv1940 g:= imm:3:u8:dec
+g:; abi:resv1944 g:= imm:3:u8:dec g:; abi:resv1948 g:= imm:3:u8:dec g:; abi:demogRow g:=
+imm:3:u8:dec g:; abi:memset g:( abi:demogSums g:, imm:3:u8:dec g:, g:sizeof g:( abi:demogSums g:)
+g:) g:; abi:memset g:( abi:demogCol g:, imm:3:u8:dec g:, g:sizeof g:( abi:demogCol g:) g:) g:;
+abi:uidBuf g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:strcpy g:( abi:target g:, str:1de44 g:)
+g:; abi:bufA34 g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:bufC3E g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:char g:; abi:bufD43 g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:bufE48 g:[ imm:3:u8:dec
+g:] g:= imm:3:u8:char g:; abi:bufF4D g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:dirPath g:[
+imm:3:u8:dec g:] g:= abi:fileName g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:}
+endpreamble
+preamble
+abi:rsySynthesis g::: g:~ abi:rsySynthesis g:( g:) g:{ g:if g:( abi:handler g:) g:{ g:delete
+abi:handler g:; abi:handler g:= imm:3:u8:dec g:; g:} g:if g:( abi:curEntry g:) g:{ g:delete
+abi:curEntry g:; abi:curEntry g:= imm:3:u8:dec g:; g:} g:if g:( abi:xrf g:) g:{ g:delete abi:xrf g:;
+abi:xrf g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:initRsyUser g:( g:) g:{ g:if g:( abi:onsysn g:( abi:user g:->
+abi:name g:( g:) g:, imm:3d:u8:dec g:) g:) g:{ abi:uap g:= abi:uacoff g:( abi:othusn g:) g:; g:}
+g:else g:{ abi:dfaSetBlk g:( abi:accbb g:) g:; abi:dfaAcqLock g:( g:& abi:curUacc g:, abi:user g:->
+abi:name g:( g:) g:, imm:3:u8:dec g:, imm:631:u8:dec g:, imm:3:u8:dec g:) g:; abi:uap g:= g:&
+abi:curUacc g:; abi:dfaRstBlk g:( g:) g:; g:} g:}
+endpreamble
+preamble
+g:char g:* fn:15 g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, g:unsigned g:int abi:size
+g:) g:{ g:if g:( abi:size g:> imm:3:u8:dec g:) g:{ g:unsigned g:int abi:n g:= imm:3:u8:dec g:;
+g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:src g:++ g:) g:!= imm:3:u8:char g:&& abi:n g:<
+abi:size g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:c g:== imm:664:u8:char g:) abi:c g:= imm:54:u8:char
+g:; g:else g:if g:( abi:c g:== imm:62b:u8:char g:&& abi:isxdigit g:( g:( g:unsigned g:char g:)
+abi:src g:[ imm:3:u8:dec g:] g:) g:&& abi:isxdigit g:( g:( g:unsigned g:char g:) abi:src g:[
+imm:3d:u8:dec g:] g:) g:) g:{ abi:c g:= g:( g:char g:) g:( abi:hexval g:( g:* abi:src g:++ g:) g:<<
+imm:8:u8:dec g:) g:; abi:c g:|= abi:hexval g:( g:* abi:src g:++ g:) g:; g:} abi:dst g:[ abi:n g:++
+g:] g:= abi:c g:; g:} abi:dst g:[ abi:n g:] g:= imm:3:u8:char g:; g:} g:return abi:dst g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:parseUrlPath g:( g:) g:{ g:int abi:argc g:= abi:sess g:->
+abi:urlargc g:( g:) g:; abi:dirPath g:[ imm:3:u8:dec g:] g:= abi:fileName g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:char g:; g:for g:( g:int abi:i g:= imm:3d:u8:dec g:; abi:i g:< abi:argc g:; abi:i g:++ g:)
+g:{ g:char abi:part g:[ abi:GCMAXPTH g:] g:; fn:15 g:( abi:part g:, abi:sess g:-> abi:urlargv g:(
+abi:i g:) g:, g:sizeof g:( abi:part g:) g:) g:; abi:stlcat g:( abi:dirPath g:, abi:part g:, g:sizeof
+g:( abi:dirPath g:) g:) g:; g:if g:( abi:i g:< abi:argc g:- imm:3d:u8:dec g:) abi:stlcat g:(
+abi:dirPath g:, str:1357 g:, g:sizeof g:( abi:dirPath g:) g:) g:; g:} fn:15 g:( abi:fileName g:,
+abi:sess g:-> abi:urlargv g:( abi:argc g:- imm:3d:u8:dec g:) g:, g:sizeof g:( abi:fileName g:) g:)
+g:; g:}
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:proceed g:( g:) g:{ g:int abi:result g:; g:if g:( g:( abi:user g:=
+abi:sess g:-> abi:getUser g:( g:) g:) g:== abi:NULL g:) g:return g:- imm:3d:u8:dec g:; g:if g:(
+abi:user g:-> abi:hasKey g:( abi:rsyKey g:) g:) g:{ abi:initRsyUser g:( g:) g:; g:if g:( abi:sameas
+g:( abi:sess g:-> abi:method g:( g:) g:, str:1de59 g:) g:) abi:result g:= abi:handleGet g:( g:) g:;
+g:else g:if g:( abi:sameas g:( abi:sess g:-> abi:method g:( g:) g:, str:1de5d g:) g:) abi:result g:=
+abi:handlePost g:( g:) g:; g:else g:{ abi:sess g:-> abi:setStatus g:( str:1de62 g:) g:; abi:result
+g:= imm:3:u8:dec g:; g:} g:} g:else g:{ g:* abi:out g:<< str:1de76 g:; abi:result g:= imm:3:u8:dec
+g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:handleGet g:( g:) g:{ g:char abi:pbuf g:[ imm:3c:u16:dec g:] g:;
+g:int abi:argc g:= abi:sess g:-> abi:urlargc g:( g:) g:; g:if g:( abi:argc g:== imm:3:u8:dec g:) g:{
+g:if g:( abi:sess g:-> abi:forceDir g:( g:) g:) g:return imm:3:u8:dec g:; g:if g:( abi:sess g:->
+abi:param g:( str:1deaa g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:) g:{ abi:noFrameError g:( g:) g:;
+g:return imm:3:u8:dec g:; g:} abi:redirectFrame g:( g:) g:; g:return imm:3:u8:dec g:; g:} g:if g:(
+abi:sess g:-> abi:param g:( str:1deb2 g:, abi:pbuf g:, g:sizeof g:( abi:pbuf g:) g:) g:) g:{ g:char
+abi:path g:[ imm:3c:u16:dec g:] g:; abi:ostrstream abi:os g:; abi:os g:<< str:1deb7 g:<< abi:pbuf
+g:<< abi:ends g:; g:char g:* v:17 g:= abi:os g:. abi:str g:( g:) g:; abi:stlcpy g:( abi:path g:,
+v:17 g:, g:sizeof g:( abi:path g:) g:) g:; abi:os g:. fld:1 g:( g:) g:-> fld:2 g:( imm:3:u8:dec g:)
+g:; abi:sess g:-> abi:sndfile g:( abi:path g:) g:; g:return imm:3:u8:dec g:; g:} g:const g:char g:*
+abi:cmd g:= abi:sess g:-> abi:urlargv g:( imm:3:u8:dec g:) g:; g:if g:( g:! abi:uap g:|| g:!
+abi:sameas g:( abi:uap g:-> abi:userid g:, abi:user g:-> abi:name g:( g:) g:) g:) g:return
+imm:3:u8:dec g:; g:if g:( g:( abi:sameas g:( abi:cmd g:, str:1ea5d g:) g:|| abi:sameas g:( abi:cmd
+g:, str:1ea55 g:) g:|| abi:sameas g:( abi:cmd g:, str:1ea6f g:) g:|| abi:sameas g:( abi:cmd g:,
+str:1ea1a g:) g:|| abi:sameas g:( abi:cmd g:, str:1ea4c g:) g:|| abi:sameas g:( abi:cmd g:,
+str:1eaa7 g:) g:|| abi:sameas g:( abi:cmd g:, str:1eab1 g:) g:|| abi:sameas g:( abi:cmd g:,
+str:1eab9 g:) g:|| abi:sameas g:( abi:cmd g:, str:1eac1 g:) g:) g:&& g:! abi:hasRsyAccess g:(
+abi:uap g:, imm:bf0:u8:hex g:) g:&& g:! abi:hasRsyAccess g:( abi:uap g:, imm:66e:u8:hex g:) g:) g:{
+g:* abi:out g:<< str:1e174 g:; g:return imm:3:u8:dec g:; g:} g:if g:( abi:sameas g:( abi:cmd g:,
+str:1e4f1 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:) g:) g:{ g:if g:(
+g:! abi:handler g:) abi:handler g:= g:new abi:dnfHandler g:( abi:mapAbout g:, g:* abi:out g:) g:;
+g:return abi:doAbout g:( g:) g:; g:} g:* abi:out g:<< str:1e4f7 g:; g:} g:else g:if g:( abi:sameas
+g:( abi:cmd g:, str:1e4bc g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:)
+g:) g:{ g:if g:( g:! abi:handler g:) g:{ abi:handler g:= g:new abi:dnfHandler g:( abi:mapVari g:,
+g:* abi:out g:) g:; g:return imm:3d:u8:dec g:; g:} g:return abi:doVariables g:( g:) g:; g:} g:*
+abi:out g:<< str:1e4c6 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e3b5 g:) g:) g:{ g:if
+g:( abi:hasRsyAccess g:( abi:uap g:, imm:664:u8:hex g:) g:) g:{ abi:handler g:= g:new abi:dnfHandler
+g:( abi:mapDemog g:, g:* abi:out g:) g:; g:return abi:doDemog g:( g:) g:; g:} g:* abi:out g:<<
+str:1e3bf g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e3ed g:) g:) g:{ g:if g:(
+abi:hasRsyAccess g:( abi:uap g:, imm:2d5:u8:hex g:) g:) g:{ abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapClsStats g:, g:* abi:out g:) g:; g:return abi:doClsStats g:( g:) g:; g:} g:* abi:out g:<<
+str:1e3f7 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e422 g:) g:) g:{ g:if g:(
+abi:hasRsyAccess g:( abi:uap g:, imm:2ad:u8:hex g:) g:) g:{ abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapMiscStats g:, g:* abi:out g:) g:; g:return abi:doMiscStats g:( g:) g:; g:} g:* abi:out g:<<
+str:1e42c g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e55a g:) g:) g:{ g:if g:(
+abi:hasRsyAccess g:( abi:uap g:, imm:6f3:u8:hex g:) g:) g:{ g:if g:( g:! abi:handler g:) g:{
+abi:handler g:= g:new abi:dnfHandler g:( abi:mapUsersOn g:, g:* abi:out g:) g:; g:return
+imm:3d:u8:dec g:; g:} g:return abi:doUsersOn g:( g:) g:; g:} g:* abi:out g:<< str:1e562 g:; g:}
+g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e522 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:(
+abi:uap g:, imm:74:u8:hex g:) g:) g:{ g:if g:( g:! abi:handler g:) abi:handler g:= g:new
+abi:dnfHandler g:( abi:mapLogAnno g:, g:* abi:out g:) g:; g:return abi:doLogAnno g:( g:) g:; g:} g:*
+abi:out g:<< str:1e52a g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e1ec g:) g:) g:{ g:if
+g:( abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:) g:) g:{ g:if g:( g:! abi:handler g:)
+abi:handler g:= g:new abi:dnfHandler g:( abi:mapAudit g:, g:* abi:out g:) g:; g:return abi:doAudit
+g:( abi:bufA34 g:) g:; g:} g:* abi:out g:<< str:1e1f5 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd
+g:, str:1e21f g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:) g:) g:{ g:if
+g:( g:! abi:handler g:) abi:handler g:= g:new abi:dnfHandler g:( abi:mapAudEnd g:, g:* abi:out g:)
+g:; g:return abi:doAuditEnd g:( g:) g:; g:} g:* abi:out g:<< str:1e1f5 g:; g:} g:else g:if g:(
+abi:sameas g:( abi:cmd g:, str:1e11a g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:,
+imm:68c:u8:hex g:) g:) g:{ abi:sess g:-> abi:sndfile g:( str:1e121 g:) g:; g:return imm:3:u8:dec g:;
+g:} g:* abi:out g:<< str:1e13d g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e458 g:) g:)
+g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:68c:u8:hex g:) g:) g:* abi:out g:<<
+abi:remoteCache g:. abi:rsyCacheDirCount g:( g:) g:<< v:18 g:; g:} g:else g:if g:( abi:sameas g:(
+abi:cmd g:, str:1e461 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:68c:u8:hex g:) g:)
+g:{ g:return abi:doMonitor g:( g:) g:; g:} g:* abi:out g:<< str:1e13d g:; g:} g:else g:if g:(
+abi:sameas g:( abi:cmd g:, str:1e967 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:,
+imm:12f8:u8:hex g:) g:) g:{ g:if g:( g:! abi:handler g:) abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapLegend g:, g:* abi:out g:) g:; g:return abi:doLegend g:( g:) g:; g:} g:* abi:out g:<<
+str:1e976 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1defa g:) g:) g:{ g:if g:(
+abi:hasRsyAccess g:( abi:uap g:, imm:ccd:u8:hex g:) g:|| abi:hasRsyAccess g:( abi:uap g:,
+imm:44:u8:hex g:) g:) g:{ abi:sess g:-> abi:sndfile g:( str:1df01 g:) g:; g:return imm:3:u8:dec g:;
+g:} g:* abi:out g:<< str:1df1f g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1df4c g:) g:)
+g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:bf0:u8:hex g:) g:) g:{ abi:sess g:-> abi:sndfile
+g:( str:1df58 g:) g:; g:return imm:3:u8:dec g:; g:} g:* abi:out g:<< str:1df76 g:; g:} g:else g:if
+g:( abi:sameas g:( abi:cmd g:, str:1dec9 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:,
+imm:bf0:u8:hex g:) g:) g:{ g:if g:( g:! abi:clshead g:) g:return imm:3:u8:dec g:; g:if g:( g:!
+abi:handler g:) abi:handler g:= g:new abi:dnfHandler g:( abi:mapEditCls g:, g:* abi:out g:) g:;
+g:return abi:doEditCls g:( g:) g:; g:} g:* abi:out g:<< str:1ded3 g:; g:} g:else g:if g:( abi:sameas
+g:( abi:cmd g:, str:1e0e5 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:bf0:u8:hex g:)
+g:) g:{ g:if g:( g:! abi:clshead g:) g:return imm:3:u8:dec g:; g:if g:( g:! abi:handler g:)
+abi:handler g:= g:new abi:dnfHandler g:( abi:mapDelCls g:, g:* abi:out g:) g:; g:return abi:doDelCls
+g:( g:) g:; g:} g:* abi:out g:<< str:1e0f1 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:,
+str:1df9f g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:11b:u8:hex g:) g:) g:{ abi:sess
+g:-> abi:sndfile g:( str:1dfa9 g:) g:; g:return imm:3:u8:dec g:; g:} g:* abi:out g:<< str:1dfc6 g:;
+g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1dfe7 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:(
+abi:uap g:, imm:76:u8:hex g:) g:) g:{ abi:sess g:-> abi:sndfile g:( str:1dff0 g:) g:; g:return
+imm:3:u8:dec g:; g:} g:* abi:out g:<< str:1e00e g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:,
+str:1e037 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:ba7:u8:hex g:) g:) g:{ abi:sess
+g:-> abi:sndfile g:( str:1e041 g:) g:; g:return imm:3:u8:dec g:; g:} g:* abi:out g:<< str:1e05f g:;
+g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e089 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:(
+abi:uap g:, imm:118:u8:hex g:) g:) g:{ abi:sess g:-> abi:sndfile g:( str:1e092 g:) g:; g:return
+imm:3:u8:dec g:; g:} g:* abi:out g:<< str:1e0b0 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:,
+str:1e166 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:bf0:u8:hex g:) g:||
+abi:hasRsyAccess g:( abi:uap g:, imm:66e:u8:hex g:) g:) g:{ g:if g:( g:! abi:handler g:) abi:handler
+g:= g:new abi:dnfHandler g:( abi:mapAccFrm g:, g:* abi:out g:) g:; g:return abi:doAccFrm g:(
+abi:uidBuf g:) g:; g:} g:* abi:out g:<< str:1e174 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:,
+str:1e1a0 g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:bf0:u8:hex g:) g:||
+abi:hasRsyAccess g:( abi:uap g:, imm:66e:u8:hex g:) g:) g:{ abi:sess g:-> abi:sndfile g:( str:1e1a8
+g:) g:; g:return imm:3:u8:dec g:; g:} g:* abi:out g:<< str:1e1c6 g:; g:} g:else g:if g:( abi:sameas
+g:( abi:cmd g:, str:1e46b g:) g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:)
+g:) g:{ abi:sess g:-> abi:sndfile g:( str:1e477 g:) g:; g:return imm:3:u8:dec g:; g:} g:* abi:out
+g:<< str:1e495 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e354 g:) g:|| abi:sameas g:(
+abi:cmd g:, str:1e375 g:) g:|| abi:sameas g:( abi:cmd g:, str:1e364 g:) g:|| abi:sameas g:( abi:cmd
+g:, str:1e38b g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:a1a:u8:hex g:) g:)
+g:return imm:3:u8:dec g:; g:int v:19 g:= abi:sameas g:( abi:cmd g:, str:1e364 g:) g:|| abi:sameas
+g:( abi:cmd g:, str:1e38b g:) g:; g:long g:( g:* abi:values g:) g:[ imm:6f3:u8:dec g:] g:=
+abi:sameas g:( abi:cmd g:, str:1e354 g:) g:|| abi:sameas g:( abi:cmd g:, str:1e364 g:) g:? abi:sv3
+g:. abi:secghr g:: abi:sv3 g:. abi:crdghr g:; g:long v:20 g:[ imm:6f3:u8:dec g:] g:; abi:memset g:(
+v:20 g:, imm:3:u8:dec g:, g:sizeof g:( v:20 g:) g:) g:; g:for g:( g:int abi:i g:= imm:3:u8:dec g:;
+abi:i g:< abi:NUMGRPS g:- imm:3d:u8:dec g:; abi:i g:++ g:) g:{ g:for g:( g:int abi:j g:=
+imm:3:u8:dec g:; abi:j g:< imm:6f3:u8:dec g:; abi:j g:++ g:) v:20 g:[ v:19 g:? abi:i g:: abi:j g:]
+g:+= abi:values g:[ abi:i g:] g:[ abi:j g:] g:; g:} g:for g:( g:int abi:k g:= imm:3:u8:dec g:; abi:k
+g:< g:( v:19 g:? abi:NUMGRPS g:- imm:3d:u8:dec g:: imm:6f3:u8:dec g:) g:; abi:k g:++ g:) g:* abi:out
+g:<< v:20 g:[ abi:k g:] g:<< v:18 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e226 g:)
+g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:) g:) g:return imm:3:u8:dec
+g:; g:* abi:out g:<< g:( g:( abi:now g:( g:) g:>> imm:631:u8:dec g:) g:& imm:a69:u8:hex g:) g:<<
+v:18 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e22e g:) g:) g:{ g:if g:( g:!
+abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:) g:) g:return imm:3:u8:dec g:; g:for g:( g:int
+abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:831:u8:dec g:; abi:i g:++ g:) g:* abi:out g:<< abi:sysload
+g:[ abi:i g:] g:<< v:18 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e236 g:) g:) g:{
+g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:12f8:u8:hex g:) g:) g:return imm:3:u8:dec g:; g:*
+abi:out g:<< abi:nterms g:<< v:18 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e240 g:)
+g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:a1a:u8:hex g:) g:) g:return imm:3:u8:dec
+g:; abi:sess g:-> abi:sndfile g:( str:1e246 g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:,
+str:1e289 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:a1a:u8:hex g:) g:) g:return
+imm:3:u8:dec g:; abi:sess g:-> abi:sndfile g:( str:1e28f g:) g:; g:} g:else g:if g:( abi:sameas g:(
+abi:cmd g:, str:1e2ad g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:a1a:u8:hex g:)
+g:) g:return imm:3:u8:dec g:; abi:sess g:-> abi:sndfile g:( str:1e2b3 g:) g:; g:} g:else g:if g:(
+abi:sameas g:( abi:cmd g:, str:1e2d1 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:,
+imm:a1a:u8:hex g:) g:) g:return imm:3:u8:dec g:; abi:sess g:-> abi:sndfile g:( str:1e2d7 g:) g:; g:}
+g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e2f5 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:(
+abi:uap g:, imm:a1a:u8:hex g:) g:) g:return imm:3:u8:dec g:; abi:sess g:-> abi:sndfile g:( str:1e2fa
+g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e317 g:) g:) g:{ g:if g:( g:!
+abi:hasRsyAccess g:( abi:uap g:, imm:a1a:u8:hex g:) g:) g:return imm:3:u8:dec g:; abi:sess g:->
+abi:sndfile g:( str:1e31d g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e9a0 g:) g:)
+g:{ g:if g:( abi:hasRsyAccess g:( abi:uap g:, imm:719:u8:hex g:) g:) g:{ g:if g:( abi:argc g:>
+imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:) abi:sess g:->
+abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; g:if g:( abi:uidxst g:( abi:uidBuf g:)
+g:>= imm:3:u8:dec g:) g:{ abi:handler g:= g:new abi:dnfHandler g:( abi:mapMsg2U g:, g:* abi:out g:)
+g:; g:return abi:doMsg2U g:( g:) g:; g:} g:* abi:out g:<< str:1e9a9 g:; g:} g:else g:{ g:* abi:out
+g:<< str:1e9bd g:; g:} g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ea1a g:) g:) g:{ g:if g:(
+abi:argc g:> imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:)
+abi:sess g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; abi:handler g:= g:new
+abi:dnfHandler g:( abi:mapAccnt g:, g:* abi:out g:) g:; g:return abi:doClassEdit g:( imm:3:u8:dec
+g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ea4c g:) g:) g:{ g:if g:( abi:argc g:>
+imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:) abi:sess g:->
+abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; g:if g:( g:! abi:handler g:)
+abi:handler g:= g:new abi:dnfHandler g:( abi:mapAccBot g:, g:* abi:out g:) g:; g:return abi:doAccBot
+g:( abi:uidBuf g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ea55 g:) g:) g:{ g:if g:(
+abi:argc g:> imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:)
+abi:sess g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; g:return abi:doAccBack
+g:( abi:uidBuf g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ea5d g:) g:) g:{ g:if g:(
+abi:argc g:> imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:)
+abi:sess g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; g:return abi:doAccNext
+g:( abi:uidBuf g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ea6f g:) g:) g:{ g:if g:(
+abi:argc g:> imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:)
+abi:sess g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; g:if g:( g:! abi:handler
+g:) abi:handler g:= g:new abi:dnfHandler g:( abi:mapAccFrm g:, g:* abi:out g:) g:; g:return
+abi:doAccFrm g:( abi:uidBuf g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1eaa7 g:) g:)
+g:{ g:if g:( abi:argc g:> imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:(
+g:char g:* g:) abi:sess g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:;
+abi:handler g:= g:new abi:dnfHandler g:( abi:mapAccOp g:, g:* abi:out g:) g:; g:return abi:doAccOp
+g:( g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1eab1 g:) g:) g:{ g:if g:( abi:argc
+g:> imm:3d:u8:dec g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:) abi:sess
+g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; abi:handler g:= g:new
+abi:dnfHandler g:( abi:mapAccKey g:, g:* abi:out g:) g:; g:return abi:doAccKey g:( g:) g:; g:}
+g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1eab9 g:) g:) g:{ g:if g:( abi:argc g:> imm:3d:u8:dec
+g:) abi:stzcpy g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:) abi:sess g:-> abi:urlargv
+g:( imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapPostAcc g:, g:* abi:out g:) g:; g:return abi:doPostAcc g:( g:) g:; g:} g:else g:if g:(
+abi:sameas g:( abi:cmd g:, str:1eac1 g:) g:) g:{ g:if g:( abi:argc g:> imm:3d:u8:dec g:) abi:stzcpy
+g:( abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:) abi:sess g:-> abi:urlargv g:(
+imm:3d:u8:dec g:) g:) g:, abi:UIDSIZ g:) g:; abi:handler g:= g:new abi:dnfHandler g:( abi:mapAccCpy
+g:, g:* abi:out g:) g:; g:return abi:doCopyAcc g:( g:) g:; g:} g:else g:if g:( abi:sameas g:(
+abi:cmd g:, str:1e5b1 g:) g:) g:{ g:return abi:systemCommand g:( g:) g:; g:} g:else g:if g:(
+abi:sameas g:( abi:cmd g:, str:1eac8 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:,
+imm:18:u8:hex g:) g:) g:return imm:3:u8:dec g:; abi:parseUrlPath g:( g:) g:; g:if g:( abi:isfile g:(
+abi:dirPath g:) g:) g:{ abi:logRsyAction g:( imm:a:u8:dec g:, abi:dirPath g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:) g:; abi:sess g:-> abi:sndfile g:( abi:dirPath g:) g:; g:} g:else g:{ g:if g:( g:!
+abi:handler g:) g:{ g:if g:( g:* abi:dirPath g:) abi:stzcpy g:( abi:bufE48 g:, abi:dirPath g:,
+g:sizeof g:( abi:bufE48 g:) g:) g:; g:else g:{ g:char g:* v:21 g:= g:( g:char g:* g:)
+abi:remoteCache g:. abi:rsyCacheFindCwd g:( abi:user g:-> abi:name g:( g:) g:) g:; g:if g:( v:21 g:)
+abi:stzcpy g:( abi:bufE48 g:, v:21 g:, g:sizeof g:( abi:bufE48 g:) g:) g:; g:else g:{ g:if g:( g:!
+abi:getcwd g:( abi:bufE48 g:, g:sizeof g:( abi:bufE48 g:) g:) g:) g:return imm:3:u8:dec g:;
+abi:remoteCache g:. abi:rsyCacheAddCwd g:( abi:user g:-> abi:name g:( g:) g:, abi:bufE48 g:) g:; g:}
+g:} g:if g:( g:! abi:beginListing g:( g:) g:) g:return imm:3:u8:dec g:; abi:remoteCache g:.
+abi:rsyCacheSetCwd g:( abi:user g:-> abi:name g:( g:) g:, abi:bufB39 g:) g:; abi:handler g:= g:new
+abi:dnfHandler g:( abi:mapDirList g:, g:* abi:out g:) g:; g:} g:return abi:doDirList g:( g:) g:; g:}
+g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:char g:* abi:rsySynthesis g::: abi:trimStart g:( g:char g:* abi:s g:) g:{ g:while g:( g:* abi:s
+g:== imm:54:u8:char g:|| g:* abi:s g:== imm:75:u8:char g:|| g:* abi:s g:== imm:74:u8:char g:|| g:*
+abi:s g:== imm:74:u8:char g:) g:++ abi:s g:; g:return abi:s g:; g:}
+endpreamble
+preamble
+g:char g:* abi:rsySynthesis g::: abi:trimEnd g:( g:char g:* abi:s g:) g:{ g:char g:* abi:p g:= abi:s
+g:+ abi:strlen g:( abi:s g:) g:; g:while g:( abi:p g:> abi:s g:&& g:( abi:p g:[ g:- imm:3d:u8:dec
+g:] g:== imm:54:u8:char g:|| abi:p g:[ g:- imm:3d:u8:dec g:] g:== imm:75:u8:char g:|| abi:p g:[ g:-
+imm:3d:u8:dec g:] g:== imm:74:u8:char g:|| abi:p g:[ g:- imm:3d:u8:dec g:] g:== imm:46:u8:char g:)
+g:) g:-- abi:p g:; g:* abi:p g:= imm:3:u8:dec g:; g:return abi:s g:; g:}
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:handlePost g:( g:) g:{ g:char abi:val g:[ imm:3c:u16:dec g:] g:;
+g:if g:( abi:sess g:-> abi:urlargc g:( g:) g:== imm:3:u8:dec g:|| g:! abi:uap g:|| g:! abi:sameas
+g:( abi:uap g:-> abi:userid g:, abi:user g:-> abi:name g:( g:) g:) g:) g:return imm:3:u8:dec g:;
+g:const g:char g:* abi:cmd g:= abi:sess g:-> abi:urlargv g:( imm:3:u8:dec g:) g:; g:if g:(
+abi:sameas g:( abi:cmd g:, str:1dfa2 g:) g:) g:{ g:char abi:field g:[ imm:148:u8:dec g:] g:, abi:key
+g:[ imm:971:u8:dec g:] g:, abi:relation g:[ imm:4:u8:dec g:] g:; g:if g:( g:! abi:hasRsyAccess g:(
+abi:uap g:, imm:11b:u8:hex g:) g:) g:return imm:3:u8:dec g:; g:if g:( g:! abi:sess g:-> abi:param
+g:( str:1ef3d g:, abi:field g:, imm:148:u8:dec g:) g:|| g:! abi:sess g:-> abi:param g:( str:1ef47
+g:, abi:key g:, g:sizeof g:( abi:key g:) g:) g:|| g:! abi:sess g:-> abi:param g:( str:1ef4f g:,
+abi:relation g:, imm:4:u8:dec g:) g:|| g:! g:* abi:field g:|| g:! abi:alldgs g:( abi:field g:) g:||
+abi:atol g:( abi:field g:) g:> imm:1491:u8:dec g:|| g:! abi:alldgs g:( abi:relation g:) g:||
+abi:atol g:( abi:relation g:) g:< imm:3d:u8:dec g:|| abi:atol g:( abi:relation g:) g:>
+imm:631:u8:dec g:|| g:! g:* abi:key g:) g:{ g:* abi:out g:<< str:1ef5a g:<< str:1ef82 g:; g:return
+imm:3:u8:dec g:; g:} g:if g:( g:! abi:handler g:) g:{ abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapSearchOut g:, g:* abi:out g:) g:; g:return imm:3d:u8:dec g:; g:} g:return abi:doSearchOut g:(
+abi:key g:, abi:field g:, abi:relation g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:,
+str:1ef91 g:) g:|| abi:sameas g:( abi:cmd g:, str:1f057 g:) g:|| abi:sameas g:( abi:cmd g:,
+str:1f0b2 g:) g:) g:{ abi:classPost g:( abi:cmd g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd
+g:, str:1eb3e g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:719:u8:hex g:) g:) g:{
+g:* abi:out g:<< str:1ebac g:; g:return imm:3:u8:dec g:; g:} g:char abi:uid g:[ abi:UIDSIZ g:] g:;
+abi:sess g:-> abi:param g:( str:1eb48 g:, abi:uid g:, g:sizeof g:( abi:uid g:) g:) g:; g:if g:( g:!
+abi:sess g:-> abi:param g:( str:1eb51 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:|| g:! abi:val
+g:[ imm:3:u8:dec g:] g:) g:{ g:* abi:out g:<< str:1eb78 g:; g:return imm:3:u8:dec g:; g:} g:if g:(
+abi:onsysn g:( abi:uid g:, imm:3d:u8:dec g:) g:) g:{ abi:snd2ch g:( abi:othusn g:, abi:val g:) g:;
+abi:logRsyAction g:( imm:106:u8:dec g:, abi:uid g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:*
+abi:out g:<< str:1eb5e g:<< abi:uid g:; g:} g:else g:{ g:* abi:out g:<< abi:uid g:<< str:1eb92 g:;
+g:} g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1e089 g:) g:) g:{ g:if g:( g:!
+abi:hasRsyAccess g:( abi:uap g:, imm:118:u8:hex g:) g:) g:{ g:* abi:out g:<< str:1ef07 g:; g:return
+imm:3:u8:dec g:; g:} g:if g:( g:! abi:sess g:-> abi:param g:( str:1eee3 g:, abi:val g:, g:sizeof g:(
+abi:val g:) g:) g:|| g:! abi:val g:[ imm:3:u8:dec g:] g:) g:{ g:* abi:out g:<< str:1eb78 g:;
+g:return imm:3:u8:dec g:; g:} abi:snd2al g:( abi:val g:) g:; abi:logRsyAction g:( imm:a81:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:* abi:out g:<< str:1eef0 g:; g:} g:else
+g:if g:( abi:sameas g:( abi:cmd g:, str:1e522 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap
+g:, imm:74:u8:hex g:) g:) g:{ g:* abi:out g:<< str:1eeae g:; g:return imm:3:u8:dec g:; g:} g:if g:(
+abi:sess g:-> abi:param g:( str:1ee6d g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{
+abi:stzcpy g:( abi:sv g:. abi:lonmsg g:, abi:trimStart g:( abi:trimEnd g:( abi:val g:) g:) g:,
+g:sizeof g:( abi:sv g:. abi:lonmsg g:) g:) g:; abi:logRsyAction g:( imm:631:u8:dec g:, imm:3:u8:dec
+g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:* abi:out g:<< g:( abi:val g:[ imm:3:u8:dec g:] g:?
+str:1ee98 g:: str:1ee78 g:) g:; g:} g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ec07 g:)
+g:|| abi:sameas g:( abi:cmd g:, str:1ec92 g:) g:|| abi:sameas g:( abi:cmd g:, str:1ecc5 g:) g:||
+abi:sameas g:( abi:cmd g:, str:1ecd7 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:,
+abi:sameas g:( abi:cmd g:, str:1ecd7 g:) g:? imm:44:u8:hex g:: imm:ccd:u8:hex g:) g:) g:{ g:*
+abi:out g:<< str:1ec69 g:; g:return imm:3:u8:dec g:; g:} g:const g:char g:* abi:pname g:= abi:sameas
+g:( abi:cmd g:, str:1ec07 g:) g:? str:1ec0f g:: abi:sameas g:( abi:cmd g:, str:1ec92 g:) g:?
+str:1ec9b g:: abi:sameas g:( abi:cmd g:, str:1ecc5 g:) g:? str:1eccc g:: str:1ecde g:; g:if g:( g:!
+abi:sess g:-> abi:param g:( abi:pname g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:|| g:!
+abi:allhex g:( abi:val g:) g:) g:{ g:* abi:out g:<< g:( abi:sameas g:( abi:cmd g:, str:1ec07 g:) g:?
+str:1ec36 g:: str:1eca8 g:) g:; g:return imm:3:u8:dec g:; g:} g:int abi:chn g:= abi:hexToInt g:(
+abi:val g:) g:; g:int abi:op g:= abi:sameas g:( abi:cmd g:, str:1ec07 g:) g:? imm:3:u8:dec g::
+abi:sameas g:( abi:cmd g:, str:1ec92 g:) g:? imm:3d:u8:dec g:: abi:sameas g:( abi:cmd g:, str:1ecc5
+g:) g:? imm:4:u8:dec g:: imm:148:u8:dec g:; abi:doChanOp g:( abi:chn g:, abi:op g:) g:; g:} g:else
+g:if g:( abi:sameas g:( abi:cmd g:, str:1e037 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap
+g:, imm:ba7:u8:hex g:) g:) g:{ g:* abi:out g:<< str:1ee43 g:; g:return imm:3:u8:dec g:; g:} g:if g:(
+abi:sess g:-> abi:param g:( str:1edf1 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ g:if g:(
+abi:sameas g:( abi:val g:, str:1edf9 g:) g:) abi:kilctr g:= imm:3d:u8:dec g:; g:else g:if g:(
+abi:sameas g:( abi:val g:, str:1edfe g:) g:) abi:kilctr g:= imm:4:u8:dec g:; g:else g:if g:(
+abi:sameas g:( abi:val g:, str:1ee03 g:) g:) abi:kilctr g:= imm:631:u8:dec g:; g:else g:if g:(
+abi:sameas g:( abi:val g:, str:1ee08 g:) g:) abi:kilctr g:= imm:75:u8:dec g:; g:else g:{ g:* abi:out
+g:<< str:1ee0e g:; g:return imm:3:u8:dec g:; g:} abi:kilsrc g:= abi:usrnum g:; abi:errcod g:=
+imm:185:u8:dec g:; abi:fupkil g:( g:) g:; abi:logRsyAction g:( imm:148:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:* abi:out g:<< str:1ee2b g:; g:} g:} g:else g:if g:(
+abi:sameas g:( abi:cmd g:, str:1dfe7 g:) g:) g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:,
+imm:76:u8:hex g:) g:) g:{ g:* abi:out g:<< str:1edc0 g:; g:return imm:3:u8:dec g:; g:} g:if g:(
+abi:sess g:-> abi:param g:( str:1ed38 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ g:char
+abi:delay g:[ imm:8:u8:dec g:] g:; g:short abi:code g:= g:- imm:3d:u8:dec g:; g:if g:( abi:sameas
+g:( abi:val g:, str:1ed44 g:) g:) abi:code g:= imm:118:u8:dec g:; g:else g:if g:( abi:sameas g:(
+abi:val g:, str:1ed4b g:) g:) abi:code g:= imm:719:u8:dec g:; g:else g:if g:( abi:sameas g:( abi:val
+g:, str:1ed52 g:) g:) abi:code g:= imm:74:u8:dec g:; g:else g:if g:( abi:sameas g:( abi:val g:,
+str:1ed59 g:) g:) abi:code g:= imm:43:u8:dec g:; g:else g:if g:( abi:sameas g:( abi:val g:,
+str:1ed3c g:) g:) abi:code g:= imm:3:u8:dec g:; g:if g:( abi:code g:== g:- imm:3d:u8:dec g:) g:{ g:*
+abi:out g:<< str:1ed60 g:; g:return imm:3:u8:dec g:; g:} g:if g:( g:! abi:sess g:-> abi:param g:(
+str:1ed73 g:, abi:delay g:, imm:148:u8:dec g:) g:|| g:! abi:alldgs g:( abi:delay g:) g:|| abi:atol
+g:( abi:delay g:) g:< imm:3d:u8:dec g:|| abi:atol g:( abi:delay g:) g:> imm:75:u8:dec g:) g:{ g:*
+abi:out g:<< str:1ed94 g:; g:return imm:3:u8:dec g:; g:} g:int abi:save g:= abi:usrnum g:;
+abi:errcod g:= abi:code g:; abi:rsykil g:= abi:atol g:( abi:delay g:) g:+ imm:3d:u8:dec g:;
+abi:rsmode g:= abi:rsetop g:; abi:prepff g:( g:) g:; abi:curusr g:( abi:save g:) g:; abi:rsyevt g:(
+g:) g:; abi:logRsyAction g:( imm:4:u8:dec g:, str:2061d g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:;
+g:* abi:out g:<< str:1ed7e g:; g:} g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ebdf g:) g:)
+g:{ g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:66e:u8:hex g:) g:&& g:! abi:hasRsyAccess g:(
+abi:uap g:, imm:bf0:u8:hex g:) g:) g:return imm:3:u8:dec g:; g:if g:( abi:sess g:-> abi:param g:(
+str:1eb48 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:&& abi:val g:[ imm:3:u8:dec g:] g:) g:{
+abi:stzcpy g:( abi:uidBuf g:, abi:val g:, abi:UIDSIZ g:) g:; abi:handler g:= g:new abi:dnfHandler
+g:( abi:mapAccnt g:, g:* abi:out g:) g:; g:return abi:doClassEdit g:( imm:3:u8:dec g:) g:; g:} g:*
+abi:out g:<< str:1ebe8 g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1ea1a g:) g:||
+abi:sameas g:( abi:cmd g:, str:1eaa7 g:) g:|| abi:sameas g:( abi:cmd g:, str:1eab1 g:) g:||
+abi:sameas g:( abi:cmd g:, str:1eab9 g:) g:|| abi:sameas g:( abi:cmd g:, str:1eac1 g:) g:) g:{ g:if
+g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:bf0:u8:hex g:) g:) g:return imm:3:u8:dec g:; g:if g:(
+abi:sess g:-> abi:urlargc g:( g:) g:< imm:4:u8:dec g:) g:return imm:3:u8:dec g:; abi:stzcpy g:(
+abi:uidBuf g:, abi:plusToSpace g:( g:( g:char g:* g:) abi:sess g:-> abi:urlargv g:( imm:3d:u8:dec
+g:) g:) g:, abi:UIDSIZ g:) g:; g:if g:( abi:sameas g:( abi:cmd g:, str:1ea1a g:) g:) abi:doSaveAcc
+g:( g:) g:; g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1eaa7 g:) g:) abi:doSaveAccOp g:( g:) g:;
+g:else g:if g:( abi:sameas g:( abi:cmd g:, str:1eab1 g:) g:) g:{ g:if g:( abi:sess g:-> abi:param
+g:( str:1fb72 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) abi:doAddImpKey g:( g:) g:; g:else
+g:if g:( abi:sess g:-> abi:param g:( str:1fbcf g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:)
+abi:doAddKey g:( g:) g:; g:else abi:doRemKey g:( g:) g:; g:} g:else g:if g:( abi:sameas g:( abi:cmd
+g:, str:1eab9 g:) g:) g:{ g:if g:( abi:sess g:-> abi:param g:( str:1fc0f g:, abi:val g:, g:sizeof
+g:( abi:val g:) g:) g:) abi:doPostCred g:( g:) g:; g:else abi:doPostDay g:( g:) g:; g:} g:else g:if
+g:( abi:sameas g:( abi:cmd g:, str:1eac1 g:) g:) g:{ abi:doCopyUser g:( g:) g:; g:} g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+endunit
+unit rsy_actions.cpp
+preamble
+pp:#include%20<windows.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20<ctype.h> pp:#include%20<direct.h> pp:#include%20<dos.h> pp:#include%20<io.h>
+pp:#include%20"galrsyah.h"
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:hasRsyAccess g:( g:struct abi:usracc g:* abi:u g:, g:int abi:bit g:)
+g:{ g:if g:( abi:sameas g:( abi:u g:-> abi:userid g:, str:1e16e g:) g:|| g:( g:( abi:u g:->
+abi:access g:[ imm:106:u8:dec g:] g:& imm:185:u8:dec g:) g:&& g:( abi:u g:-> abi:flags g:&
+abi:HASMST g:) g:) g:) g:return imm:3d:u8:dec g:; g:return abi:u g:-> abi:access g:[ abi:bit g:>>
+imm:8:u8:dec g:] g:& g:( imm:3d:u8:dec g:<< g:( abi:bit g:% imm:41:u8:dec g:) g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:logRsyAction g:( g:int abi:kind g:, g:const g:char g:* abi:a1 g:,
+g:const g:char g:* abi:a2 g:, g:const g:char g:* abi:a3 g:) g:{ g:switch g:( abi:kind g:) g:{ g:case
+imm:3:u8:dec g:: g:if g:( abi:trkflgs g:& imm:3d:u8:hex g:) abi:shocst g:( str:2057d g:, str:20596
+g:, abi:usaptr g:-> abi:userid g:, abi:a1 g:, abi:a2 g:) g:; g:break g:; g:case imm:3d:u8:dec g::
+g:if g:( abi:trkflgs g:& imm:4:u8:hex g:) abi:shocst g:( str:205b7 g:, str:205d1 g:, abi:usaptr g:->
+abi:userid g:, abi:a1 g:) g:; g:break g:; g:case imm:4:u8:dec g:: g:if g:( abi:trkflgs g:&
+imm:8:u8:hex g:) abi:shocst g:( str:205ec g:, str:2060a g:, abi:usaptr g:-> abi:userid g:, abi:a1
+g:) g:; g:break g:; g:case imm:148:u8:dec g:: g:if g:( abi:trkflgs g:& imm:185:u8:hex g:) abi:shocst
+g:( str:2063b g:, str:20655 g:, abi:usaptr g:-> abi:userid g:) g:; g:break g:; g:case imm:8:u8:dec
+g:: g:if g:( abi:trkflgs g:& imm:41:u8:hex g:) abi:shocst g:( str:2065d g:, str:20677 g:, abi:usaptr
+g:-> abi:userid g:, abi:a1 g:) g:; g:break g:; g:case imm:631:u8:dec g:: g:if g:( abi:trkflgs g:&
+imm:54:u8:hex g:) abi:shocst g:( str:20691 g:, str:20655 g:, abi:usaptr g:-> abi:userid g:) g:;
+g:break g:; g:case imm:106:u8:dec g:: g:if g:( abi:trkflgs g:& imm:18:u8:hex g:) abi:shocst g:(
+str:206ae g:, str:206ca g:, abi:usaptr g:-> abi:userid g:, abi:a1 g:) g:; g:break g:; g:case
+imm:a81:u8:dec g:: g:if g:( abi:trkflgs g:& imm:201:u8:hex g:) abi:shocst g:( str:206e5 g:,
+str:20655 g:, abi:usaptr g:-> abi:userid g:) g:; g:break g:; g:case imm:185:u8:dec g:: g:if g:(
+abi:trkflgs g:& imm:3c:u16:hex g:) abi:shocst g:( str:20700 g:, str:20718 g:, abi:usaptr g:->
+abi:userid g:, abi:a1 g:) g:; g:break g:; g:case imm:46:u8:dec g:: g:if g:( abi:trkflgs g:&
+imm:3:u16:hex g:) abi:shocst g:( str:2072c g:, str:20745 g:, abi:usaptr g:-> abi:userid g:, abi:a1
+g:, abi:a2 g:) g:; g:break g:; g:case imm:75:u8:dec g:: g:if g:( abi:trkflgs g:& imm:7:u16:hex g:)
+abi:shocst g:( str:20765 g:, str:2077d g:, abi:usaptr g:-> abi:userid g:, abi:a1 g:) g:; g:break g:;
+g:case imm:118:u8:dec g:: g:if g:( abi:trkflgs g:& imm:940c:u16:hex g:) abi:shocst g:( str:20790 g:,
+str:2077d g:, abi:usaptr g:-> abi:userid g:, abi:a1 g:) g:; g:break g:; g:case imm:719:u8:dec g::
+g:if g:( abi:trkflgs g:& imm:128:u16:hex g:) abi:shocst g:( str:207a9 g:, str:2077d g:, abi:usaptr
+g:-> abi:userid g:, abi:a1 g:) g:; g:break g:; g:case imm:74:u8:dec g:: g:if g:( abi:trkflgs g:&
+imm:21b:u16:hex g:) abi:shocst g:( str:207c0 g:, str:2077d g:, abi:usaptr g:-> abi:userid g:, abi:a1
+g:) g:; g:break g:; g:case imm:43:u8:dec g:: g:if g:( abi:trkflgs g:& imm:17:u16:hex g:) abi:shocst
+g:( str:207d7 g:, str:20745 g:, abi:usaptr g:-> abi:userid g:, abi:a1 g:, abi:a2 g:) g:; g:break g:;
+g:case imm:a:u8:dec g:: g:if g:( abi:trkflgs g:& imm:200:u16:hex g:) abi:shocst g:( str:207f2 g:,
+str:2077d g:, abi:usaptr g:-> abi:userid g:, abi:a1 g:) g:; g:break g:; g:} g:( g:void g:) abi:a3
+g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:saveAccount g:( g:struct abi:usracc g:* abi:ua g:) g:{
+abi:dfaSetBlk g:( abi:accbb g:) g:; g:if g:( abi:dfaAcqLock g:( abi:NULL g:, abi:ua g:, imm:3:u8:dec
+g:, imm:631:u8:dec g:, imm:3:u8:dec g:) g:) abi:dfaUpdate g:( abi:ua g:) g:; g:else g:* abi:out g:<<
+str:1fb18 g:; abi:dfaRstBlk g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:setClass g:( g:struct abi:usracc g:* abi:ua g:) g:{ g:char abi:name
+g:[ abi:KEYSIZ g:] g:; abi:sess g:-> abi:param g:( str:1f8b4 g:, abi:name g:, g:sizeof g:( abi:name
+g:) g:) g:; g:if g:( g:! abi:sameas g:( abi:name g:, abi:ua g:-> abi:curcls g:) g:&& abi:fndcls g:(
+abi:name g:) g:) abi:swtcls g:( abi:ua g:, imm:3d:u8:dec g:, abi:name g:, imm:148:u8:dec g:,
+imm:3:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkBirthday g:( g:) g:{ abi:stripb g:( abi:target g:+
+imm:43:u8:dec g:) g:; g:if g:( g:! abi:sameas g:( abi:strBirthdate g:( abi:selected g:. abi:birthd
+g:) g:, abi:target g:+ imm:43:u8:dec g:) g:) g:{ g:if g:( g:! abi:okbday g:( abi:target g:+
+imm:43:u8:dec g:) g:) g:{ g:* abi:out g:<< str:1fa8c g:; g:return imm:3:u8:dec g:; g:} abi:stlcpy
+g:( abi:selected g:. abi:birthd g:, abi:target g:+ imm:43:u8:dec g:, abi:DATSIZ g:) g:; g:} g:return
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkField g:( g:char g:* abi:field g:, g:unsigned g:int abi:min
+g:, g:unsigned g:int abi:max g:, g:const g:char g:* abi:label g:) g:{ abi:setpfn g:( abi:field g:)
+g:; g:if g:( abi:pfnlvl g:> imm:3d:u8:dec g:) g:* abi:out g:<< str:1f992 g:<< abi:label g:<<
+str:1f99f g:; g:else g:if g:( abi:strlen g:( abi:field g:) g:< abi:min g:) g:{ g:if g:( g:!
+abi:strlen g:( abi:field g:) g:) g:* abi:out g:<< str:1f9b4 g:<< abi:label g:<< str:186c g:; g:else
+g:* abi:out g:<< str:1f992 g:<< abi:label g:<< str:1f92e g:; g:} g:else g:if g:( abi:strlen g:(
+abi:field g:) g:> abi:max g:) g:* abi:out g:<< str:1f992 g:<< abi:label g:<< str:1f951 g:; g:else
+g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkName g:( g:) g:{ g:return abi:checkField g:( abi:selected g:.
+abi:usrnam g:, abi:namdft g:== imm:3d:u8:dec g:|| abi:namdft g:== imm:4:u8:dec g:? abi:minuid g::
+imm:631:u8:dec g:, g:sizeof g:( abi:selected g:. abi:usrnam g:) g:, str:1deb2 g:) g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkCompany g:( g:) g:{ g:return abi:checkField g:( abi:selected
+g:. abi:usrad1 g:, imm:3:u8:dec g:, g:sizeof g:( abi:selected g:. abi:usrad1 g:) g:, str:1f8be g:)
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkAddress1 g:( g:) g:{ g:return abi:checkField g:( abi:selected
+g:. abi:usrad2 g:, imm:631:u8:dec g:, g:sizeof g:( abi:selected g:. abi:usrad2 g:) g:, str:1f8cb g:)
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkAddress2 g:( g:) g:{ g:return abi:checkField g:( abi:selected
+g:. abi:usrad3 g:, imm:631:u8:dec g:, g:sizeof g:( abi:selected g:. abi:usrad3 g:) g:, str:1f8da g:)
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkCountry g:( g:) g:{ g:return abi:checkField g:( abi:selected
+g:. abi:usrad4 g:, imm:3:u8:dec g:, g:sizeof g:( abi:selected g:. abi:usrad4 g:) g:, str:1f8e9 g:)
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkPhone g:( g:) g:{ g:return abi:checkField g:( abi:selected
+g:. abi:usrpho g:, imm:a81:u8:dec g:, g:sizeof g:( abi:selected g:. abi:usrpho g:) g:, str:1f8f1 g:)
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkPassword g:( g:) g:{ g:short abi:ok g:= imm:3:u8:dec g:; g:if
+g:( g:! abi:strlen g:( abi:selected g:. abi:psword g:) g:) g:* abi:out g:<< str:1f8fe g:; g:else
+g:if g:( abi:strlen g:( abi:selected g:. abi:psword g:) g:< g:( g:unsigned g:) abi:minpwd g:) g:*
+abi:out g:<< str:1f91a g:; g:else g:if g:( abi:strlen g:( abi:selected g:. abi:psword g:) g:>
+abi:PSWSIZ g:- imm:3d:u8:dec g:) g:* abi:out g:<< str:1f93d g:; g:else g:if g:( g:! abi:safpsw g:&&
+g:( abi:sameas g:( abi:selected g:. abi:userid g:, abi:selected g:. abi:psword g:) g:|| abi:sameas
+g:( str:1f95f g:, abi:selected g:. abi:psword g:) g:) g:) g:* abi:out g:<< str:1f968 g:; g:else
+abi:ok g:= imm:3d:u8:dec g:; g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:setSex g:( g:) g:{ g:char abi:val g:[ imm:54:u8:dec g:] g:;
+abi:sess g:-> abi:param g:( str:1f8a2 g:, abi:val g:, imm:4:u8:dec g:) g:; abi:val g:[ imm:3:u8:dec
+g:] g:= abi:toupper g:( abi:val g:[ imm:3:u8:dec g:] g:) g:; g:if g:( abi:val g:[ imm:3:u8:dec g:]
+g:== imm:0:u8:char g:|| abi:val g:[ imm:3:u8:dec g:] g:== imm:157f:u8:char g:) abi:selected g:.
+abi:sex g:= abi:val g:[ imm:3:u8:dec g:] g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:setEditor g:( g:) g:{ g:char abi:val g:[ imm:54:u8:dec g:] g:;
+abi:sess g:-> abi:param g:( str:1f8aa g:, abi:val g:, imm:4:u8:dec g:) g:; abi:toupper g:( abi:val
+g:[ imm:3:u8:dec g:] g:) g:; g:if g:( abi:val g:[ imm:3:u8:dec g:] g:== imm:157f:u8:char g:)
+abi:selected g:. abi:usrprf g:&= g:~ imm:3d:u8:dec g:; g:else abi:selected g:. abi:usrprf g:|=
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkDimensions g:( g:) g:{ g:char abi:val g:[ imm:55:u8:dec g:]
+g:; abi:sess g:-> abi:param g:( str:1f9cd g:, abi:val g:, imm:148:u8:dec g:) g:; g:long abi:value
+g:= abi:atol g:( abi:val g:) g:; g:if g:( abi:value g:== abi:selected g:. abi:scnwid g:) g:return
+imm:3d:u8:dec g:; g:if g:( abi:value g:> imm:6ac:u8:dec g:&& abi:value g:< imm:671:u8:dec g:)
+abi:selected g:. abi:scnwid g:= abi:value g:; g:else g:{ g:* abi:out g:<< str:1f9d9 g:; g:return
+imm:3:u8:dec g:; g:} abi:sess g:-> abi:param g:( str:1fa10 g:, abi:val g:, imm:8:u8:dec g:) g:;
+abi:value g:= abi:atol g:( abi:val g:) g:; g:if g:( abi:value g:> imm:4:u8:dec g:&& abi:value g:<
+imm:c:u8:dec g:) g:{ abi:selected g:. abi:scnfse g:= abi:value g:; g:return imm:3d:u8:dec g:; g:}
+g:* abi:out g:<< str:1fa1a g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:checkPage g:( g:) g:{ g:char abi:val g:[ imm:55:u8:dec g:] g:;
+abi:sess g:-> abi:param g:( str:1fa4d g:, abi:val g:, imm:8:u8:dec g:) g:; g:long abi:value g:=
+abi:atol g:( abi:val g:) g:; g:if g:( abi:value g:== abi:selected g:. abi:scnbrk g:) g:return
+imm:3d:u8:dec g:; g:if g:( abi:value g:> imm:4:u8:dec g:&& abi:value g:< imm:c:u8:dec g:) g:{
+abi:selected g:. abi:scnbrk g:= abi:value g:; g:return imm:3d:u8:dec g:; g:} g:* abi:out g:<<
+str:1fa58 g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doSaveAcc g:( g:) g:{ g:char abi:val g:[ imm:3c:u16:dec g:] g:;
+g:struct abi:usracc g:* abi:record g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:struct
+abi:usracc g:* abi:ua g:= abi:record g:; g:if g:( g:! abi:ua g:) g:{ g:* abi:out g:<< str:1fb18 g:;
+g:return g:; g:} abi:selected g:= g:* abi:record g:; abi:ua g:= g:& abi:selected g:; g:if g:(
+abi:sess g:-> abi:param g:( str:1f7e6 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{
+abi:stzcpy g:( abi:ua g:-> abi:usrnam g:, abi:val g:, abi:NADSIZ g:) g:; g:if g:( g:! abi:checkName
+g:( g:) g:) g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:( str:1f7ef g:, abi:val g:, g:sizeof
+g:( abi:val g:) g:) g:) g:{ abi:stzcpy g:( abi:ua g:-> abi:usrad1 g:, abi:val g:, abi:NADSIZ g:) g:;
+g:if g:( g:! abi:checkCompany g:( g:) g:) g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:(
+str:1f7f9 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ abi:stzcpy g:( abi:ua g:-> abi:usrad2
+g:, abi:val g:, abi:NADSIZ g:) g:; g:if g:( g:! abi:checkAddress1 g:( g:) g:) g:return g:; g:} g:if
+g:( abi:sess g:-> abi:param g:( str:1f803 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{
+abi:stzcpy g:( abi:ua g:-> abi:usrad3 g:, abi:val g:, abi:NADSIZ g:) g:; g:if g:( g:!
+abi:checkAddress2 g:( g:) g:) g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:( str:1f80d g:,
+abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ abi:stzcpy g:( abi:ua g:-> abi:usrad4 g:, abi:val
+g:, abi:NADSIZ g:) g:; g:if g:( g:! abi:checkCountry g:( g:) g:) g:return g:; g:} g:if g:( abi:sess
+g:-> abi:param g:( str:1f817 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ abi:stzcpy g:(
+abi:ua g:-> abi:usrpho g:, abi:val g:, abi:PHOSIZ g:) g:; g:if g:( g:! abi:checkPhone g:( g:) g:)
+g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:( str:1f821 g:, abi:val g:, g:sizeof g:( abi:val
+g:) g:) g:) g:{ abi:stzcpy g:( abi:ua g:-> abi:psword g:, abi:val g:, abi:PSWSIZ g:) g:; g:if g:(
+g:! abi:checkPassword g:( g:) g:) g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:( str:1f895
+g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) abi:ua g:-> abi:systyp g:= g:( g:char g:) abi:atol
+g:( abi:val g:) g:; g:if g:( abi:sess g:-> abi:param g:( str:1f8a2 g:, abi:val g:, g:sizeof g:(
+abi:val g:) g:) g:) abi:setSex g:( g:) g:; g:if g:( abi:sess g:-> abi:param g:( str:1f8aa g:,
+abi:val g:, g:sizeof g:( abi:val g:) g:) g:) abi:setEditor g:( g:) g:; g:if g:( abi:sess g:->
+abi:param g:( str:1f9cd g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:&& g:! abi:checkDimensions
+g:( g:) g:) g:return g:; g:if g:( abi:sess g:-> abi:param g:( str:1fa4d g:, abi:val g:, g:sizeof g:(
+abi:val g:) g:) g:&& g:! abi:checkPage g:( g:) g:) g:return g:; g:if g:( abi:sess g:-> abi:param g:(
+str:1f829 g:, abi:target g:+ imm:43:u8:dec g:, abi:DATSIZ g:) g:) g:{ g:if g:( g:! abi:checkBirthday
+g:( g:) g:) g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:( str:1f8b4 g:, abi:val g:, g:sizeof
+g:( abi:val g:) g:) g:) abi:setClass g:( abi:ua g:) g:; g:if g:( abi:hasRsyAccess g:( abi:uap g:,
+imm:24a:u8:hex g:) g:) g:{ g:if g:( abi:sess g:-> abi:param g:( str:1fae8 g:, abi:val g:, g:sizeof
+g:( abi:val g:) g:) g:) abi:ua g:-> abi:flags g:|= abi:HASMST g:; g:else abi:ua g:-> abi:flags g:&=
+g:~ abi:HASMST g:; g:if g:( abi:sess g:-> abi:param g:( str:1faf4 g:, abi:val g:, g:sizeof g:(
+abi:val g:) g:) g:) abi:ua g:-> abi:flags g:|= abi:SUSPEN g:; g:else abi:ua g:-> abi:flags g:&= g:~
+abi:SUSPEN g:; g:if g:( abi:sess g:-> abi:param g:( str:1fb00 g:, abi:val g:, g:sizeof g:( abi:val
+g:) g:) g:) abi:ua g:-> abi:flags g:|= abi:DELTAG g:; g:else abi:ua g:-> abi:flags g:&= g:~
+abi:DELTAG g:; g:if g:( abi:sess g:-> abi:param g:( str:1fb0c g:, abi:val g:, g:sizeof g:( abi:val
+g:) g:) g:) abi:ua g:-> abi:flags g:|= abi:UNDAXS g:; g:else abi:ua g:-> abi:flags g:&= g:~
+abi:UNDAXS g:; g:} g:if g:( abi:sess g:-> abi:param g:( str:1fadb g:, abi:val g:, g:sizeof g:(
+abi:val g:) g:) g:) abi:setLanguage g:( abi:uidBuf g:) g:; g:* abi:record g:= abi:selected g:; g:if
+g:( g:! abi:onsysn g:( abi:uidBuf g:, imm:3d:u8:dec g:) g:) abi:saveAccount g:( abi:record g:) g:;
+g:* abi:out g:<< str:1f832 g:<< str:1f84d g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doSaveAccOp g:( g:) g:{ g:char abi:val g:[ imm:18:u8:dec g:] g:;
+g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:if g:( g:! abi:ua
+g:) g:{ g:* abi:out g:<< str:1fb18 g:; g:return g:; g:} g:if g:( abi:sameas g:( abi:uidBuf g:,
+str:1e16e g:) g:) g:{ g:* abi:out g:<< str:1f0f8 g:; g:return g:; g:} g:static g:const g:char g:*
+v:22 g:[ imm:44:u8:dec g:] g:= g:{ str:1d71a g:, str:1d726 g:, str:1d732 g:, str:1d73e g:, str:1d74b
+g:, str:1d758 g:, str:1d763 g:, str:1d770 g:, str:1d77c g:, str:1d788 g:, str:1d794 g:, str:1d7a1
+g:, str:1d7ad g:, str:1d7b9 g:, str:1d7c4 g:, str:1d7d1 g:, str:1d7dd g:, str:1d7e8 g:, str:1d7f4
+g:, str:1d7ff g:, str:1d80a g:, str:1d815 g:, str:1d821 g:, str:1d82b g:, str:1d836 g:, str:1d842
+g:, str:1d84e g:, str:1d85c g:, str:1d866 g:, str:1d871 g:, str:1d87c g:} g:; g:for g:( g:int abi:i
+g:= imm:3:u8:dec g:; abi:i g:< imm:44:u8:dec g:; abi:i g:++ g:) g:{ g:int abi:bit g:= abi:i g:+
+imm:221:u8:hex g:; g:if g:( abi:sess g:-> abi:param g:( v:22 g:[ abi:i g:] g:, abi:val g:, g:sizeof
+g:( abi:val g:) g:) g:) abi:ua g:-> abi:access g:[ abi:bit g:>> imm:8:u8:dec g:] g:|= g:( g:short
+g:) g:( imm:3d:u8:dec g:<< g:( abi:bit g:% imm:41:u8:dec g:) g:) g:; g:else abi:ua g:-> abi:access
+g:[ abi:bit g:>> imm:8:u8:dec g:] g:&= g:( g:short g:) g:~ g:( imm:3d:u8:dec g:<< g:( abi:bit g:%
+imm:41:u8:dec g:) g:) g:; g:} g:if g:( g:! abi:onsysn g:( abi:uidBuf g:, imm:3d:u8:dec g:) g:)
+abi:saveAccount g:( abi:ua g:) g:; g:* abi:out g:<< str:1f832 g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doAddImpKey g:( g:) g:{ g:char abi:val g:[ imm:18:u8:dec g:] g:;
+g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:if g:( g:! abi:ua
+g:) g:{ g:* abi:out g:<< str:1fb18 g:; g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:(
+str:1fb72 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ g:if g:( g:! abi:givkey g:( abi:ua
+g:-> abi:userid g:, abi:val g:) g:) g:* abi:out g:<< str:1fba3 g:; g:} abi:handler g:= g:new
+abi:dnfHandler g:( abi:mapAccKey g:, g:* abi:out g:) g:; abi:doAccKey g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doAddKey g:( g:) g:{ g:char abi:val g:[ imm:18:u8:dec g:] g:;
+g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:if g:( g:! abi:ua
+g:) g:{ g:* abi:out g:<< str:1fb18 g:; g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:(
+str:1fbcf g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ g:if g:( g:! abi:keynam g:( abi:val
+g:) g:) g:* abi:out g:<< str:1fbda g:; g:else g:if g:( g:! abi:givkey g:( abi:ua g:-> abi:userid g:,
+abi:val g:) g:) g:* abi:out g:<< str:1fba3 g:; g:} abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapAccKey g:, g:* abi:out g:) g:; abi:doAccKey g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doRemKey g:( g:) g:{ g:char abi:val g:[ imm:18:u8:dec g:] g:;
+g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:if g:( g:! abi:ua
+g:) g:{ g:* abi:out g:<< str:1fb18 g:; g:return g:; g:} g:if g:( abi:sess g:-> abi:param g:(
+str:1fc03 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:) g:{ abi:rmvkey g:( abi:ua g:-> abi:userid
+g:, abi:val g:) g:; g:} abi:handler g:= g:new abi:dnfHandler g:( abi:mapAccKey g:, g:* abi:out g:)
+g:; abi:doAccKey g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doPostCred g:( g:) g:{ g:char abi:val g:[ imm:18:u8:dec g:] g:,
+abi:ctype g:[ imm:54:u8:dec g:] g:; g:if g:( g:! abi:sess g:-> abi:param g:( str:1fc0f g:, abi:val
+g:, g:sizeof g:( abi:val g:) g:) g:|| g:! abi:val g:[ imm:3:u8:dec g:] g:) g:{ g:* abi:out g:<<
+str:1fc59 g:; g:return g:; g:} g:if g:( g:! abi:alldgs g:( abi:val g:) g:) g:{ g:* abi:out g:<<
+str:1fc1c g:; g:return g:; g:} abi:sess g:-> abi:param g:( str:1fc32 g:, abi:ctype g:, g:sizeof g:(
+abi:ctype g:) g:) g:; g:int abi:real g:= abi:sameas g:( abi:ctype g:, str:1d211 g:) g:?
+imm:3d:u8:dec g:: imm:3:u8:dec g:; abi:addcrd g:( abi:uidBuf g:, abi:val g:, abi:real g:) g:;
+abi:logRsyAction g:( imm:8:u8:dec g:, abi:uidBuf g:, abi:val g:, imm:3:u8:dec g:) g:; g:* abi:out
+g:<< str:1fc3f g:<< str:1fd61 g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doPostDay g:( g:) g:{ g:char abi:val g:[ imm:18:u8:dec g:] g:;
+g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:if g:( g:! abi:ua
+g:) g:{ g:* abi:out g:<< str:1fb18 g:; g:return g:; g:} g:if g:( g:! abi:sess g:-> abi:param g:(
+str:1fc7a g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:|| g:! abi:alldgs g:( abi:val g:) g:) g:{
+g:* abi:out g:<< str:1fc86 g:; g:return g:; g:} g:if g:( abi:ua g:-> abi:daystt g:== imm:c:u16:hex
+g:) g:{ g:* abi:out g:<< str:1fca2 g:; g:return g:; g:} g:long abi:d g:= abi:atol g:( abi:val g:)
+g:; g:if g:( abi:d g:< imm:3:u8:dec g:) g:{ g:* abi:out g:<< str:1fd93 g:; g:return g:; g:} abi:ua
+g:-> abi:daystt g:+= g:( g:unsigned g:short g:) abi:d g:; g:if g:( g:! abi:onsysn g:( abi:uidBuf g:,
+imm:3d:u8:dec g:) g:) abi:saveAccount g:( abi:ua g:) g:; g:* abi:out g:<< str:1fd1a g:<< str:1fd61
+g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doCopyUser g:( g:) g:{ g:char v:23 g:[ abi:UIDSIZ g:] g:, v:24 g:[
+abi:PSWSIZ g:] g:; g:if g:( g:! abi:sess g:-> abi:param g:( str:1fdbc g:, v:23 g:, g:sizeof g:( v:23
+g:) g:) g:|| g:! abi:sess g:-> abi:param g:( str:1fdc8 g:, v:24 g:, g:sizeof g:( v:24 g:) g:) g:||
+g:! v:23 g:[ imm:3:u8:dec g:] g:|| g:! v:24 g:[ imm:3:u8:dec g:] g:) g:{ g:* abi:out g:<< str:1fded
+g:; g:return g:; g:} g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:;
+g:if g:( abi:ua g:&& abi:copyuser g:( abi:uidBuf g:, v:23 g:, imm:3:u8:dec g:, abi:ua g:) g:) g:*
+abi:out g:<< str:1fdd3 g:; g:else g:* abi:out g:<< str:1fded g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:doChanOp g:( g:int abi:chn g:, g:int abi:op g:) g:{ g:int abi:u g:=
+abi:usridx g:( abi:chn g:) g:; g:if g:( abi:u g:< imm:3:u8:dec g:) g:{ g:* abi:out g:<< str:1fe0e
+g:; g:return g:; g:} g:struct abi:user g:* abi:up g:= abi:usroff g:( abi:u g:) g:; g:struct
+abi:usracc g:* abi:ua g:= abi:uacoff g:( abi:u g:) g:; g:switch g:( abi:op g:) g:{ g:case
+imm:3:u8:dec g:: abi:rsmodes g:[ abi:u g:] g:= imm:26f:u8:char g:; abi:logRsyAction g:( imm:3:u8:dec
+g:, g:( g:const g:char g:* g:) abi:chn g:, str:1ec07 g:, imm:3:u8:dec g:) g:; g:* abi:out g:<<
+str:1fe43 g:; abi:kilchn g:( abi:u g:) g:; g:break g:; g:case imm:3d:u8:dec g:: abi:rsmodes g:[
+abi:u g:] g:= imm:24a:u8:char g:; abi:logRsyAction g:( imm:3:u8:dec g:, g:( g:const g:char g:* g:)
+abi:chn g:, str:1ec92 g:, imm:3:u8:dec g:) g:; g:* abi:out g:<< str:1fe43 g:; abi:kilchn g:( abi:u
+g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:rsmodes g:[ abi:u g:] g:= imm:3:u8:dec g:;
+abi:logRsyAction g:( imm:3:u8:dec g:, g:( g:const g:char g:* g:) abi:chn g:, str:1ecc5 g:,
+imm:3:u8:dec g:) g:; g:* abi:out g:<< str:1fe43 g:; abi:kilchn g:( abi:u g:) g:; g:break g:; g:case
+imm:148:u8:dec g:: g:if g:( abi:up g:&& abi:ua g:) g:{ abi:btuinj g:( abi:chn g:, imm:3d:u8:dec g:)
+g:; abi:logRsyAction g:( imm:3d:u8:dec g:, abi:ua g:-> abi:userid g:, imm:3:u8:dec g:, imm:3:u8:dec
+g:) g:; g:* abi:out g:<< str:1fe35 g:<< abi:ua g:-> abi:userid g:; g:} g:break g:; g:} g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:beginDelete g:( g:) g:{ g:if g:( abi:iswild g:( abi:bufA34 g:) g:)
+abi:resv193C g:= imm:3d:u8:dec g:; g:else g:if g:( abi:isdir g:( abi:bufA34 g:) g:) g:{ abi:stlcat
+g:( abi:bufA34 g:, str:1fe69 g:, abi:GCMAXPTH g:) g:; abi:resv193C g:= imm:3d:u8:dec g:; g:} g:if
+g:( abi:resv193C g:) abi:stzcpy g:( abi:bufD43 g:, abi:stppath g:( abi:bufA34 g:) g:, abi:GCMAXPTH
+g:) g:; g:if g:( abi:fnd1st g:( g:( g:struct abi:ffblk g:* g:) g:& abi:dirItem g:, abi:bufA34 g:,
+imm:3:u8:dec g:) g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:deleteItem g:( g:) g:{ g:if g:( abi:resv193C g:) g:{ abi:stzcpy
+g:( abi:bufA34 g:, abi:bufD43 g:, abi:GCMAXPTH g:) g:; abi:stlcat g:( abi:bufA34 g:, abi:dirItem g:.
+abi:name g:, abi:GCMAXPTH g:) g:; g:} g:if g:( g:! abi:unlink g:( abi:bufA34 g:) g:) g:{ abi:listing
+g:. abi:count g:++ g:; g:* abi:out g:<< abi:bufA34 g:<< str:1fe6e g:; g:} g:else g:* abi:out g:<<
+str:1fe7c g:<< abi:bufA34 g:; g:if g:( abi:resv193C g:&& abi:fndnxt g:( g:( g:struct abi:ffblk g:*
+g:) g:& abi:dirItem g:) g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:hasDrive g:( g:const g:char g:* abi:drive g:) g:{ g:static g:const
+g:char v:25 g:[ g:] g:[ imm:1a:u8:dec g:] g:= g:{ str:3 g:, str:18104 g:, str:1811e g:, str:18138
+g:, str:18152 g:, str:1816c g:, str:18186 g:, str:181a0 g:, str:181ba g:, str:181d4 g:, str:181ee
+g:, str:18208 g:, str:18222 g:, str:1823c g:, str:18256 g:, str:18270 g:, str:1828a g:, str:182a4
+g:, str:182be g:, str:182d8 g:, str:182f2 g:, str:1830c g:, str:18326 g:, str:18340 g:, str:1835a
+g:, str:18374 g:, str:1838e g:} g:; g:char v:21 g:[ abi:GCMAXPTH g:] g:; abi:getcwd g:( v:21 g:,
+abi:GCMAXPTH g:) g:; g:for g:( g:int abi:i g:= imm:3d:u8:dec g:; abi:i g:< imm:1a:u8:dec g:; abi:i
+g:++ g:) g:{ g:if g:( abi:sameas g:( v:25 g:[ abi:i g:] g:, abi:drive g:) g:) g:{ g:if g:( g:! v:26
+g:( abi:i g:) g:) g:{ abi:chdir g:( v:21 g:) g:; g:return imm:3d:u8:dec g:; g:} abi:chdir g:( v:21
+g:) g:; g:break g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:beginCopy g:( g:) g:{ g:if g:( g:( abi:resv193C g:= abi:iswild g:(
+abi:bufE48 g:) g:) g:!= imm:3:u8:dec g:) g:{ g:if g:( abi:bufF4D g:[ abi:strlen g:( abi:bufF4D g:)
+g:- imm:3d:u8:dec g:] g:== imm:1357:u8:char g:) abi:bufF4D g:[ abi:strlen g:( abi:bufF4D g:) g:-
+imm:3d:u8:dec g:] g:= imm:3:u8:dec g:; g:if g:( g:! abi:isdir g:( abi:bufF4D g:) g:) g:{ abi:bufF4D
+g:[ imm:4:u8:dec g:] g:= imm:3:u8:dec g:; g:if g:( g:! abi:hasDrive g:( abi:spr g:( str:1fe93 g:,
+abi:bufF4D g:) g:) g:) g:return imm:3:u8:dec g:; g:} g:} g:else g:if g:( g:( abi:resv193C g:=
+abi:isdir g:( abi:bufE48 g:) g:) g:!= imm:3:u8:dec g:) g:{ abi:stlcat g:( abi:bufE48 g:, str:1fe69
+g:, abi:GCMAXPTH g:) g:; g:if g:( abi:bufF4D g:[ abi:strlen g:( abi:bufF4D g:) g:- imm:3d:u8:dec g:]
+g:== imm:1357:u8:char g:) abi:bufF4D g:[ abi:strlen g:( abi:bufF4D g:) g:- imm:3d:u8:dec g:] g:=
+imm:3:u8:dec g:; g:if g:( g:! abi:isdir g:( abi:bufF4D g:) g:) g:{ abi:bufF4D g:[ imm:4:u8:dec g:]
+g:= imm:3:u8:dec g:; g:if g:( g:! abi:hasDrive g:( abi:spr g:( str:1fe93 g:, abi:bufF4D g:) g:) g:)
+g:return imm:3:u8:dec g:; g:} g:} g:else abi:resv193C g:= abi:iswild g:( abi:fixfil g:( abi:bufE48
+g:) g:) g:; g:if g:( abi:resv193C g:|| abi:isdir g:( abi:bufF4D g:) g:|| abi:isdir g:( abi:spr g:(
+str:1fe97 g:, abi:bufF4D g:) g:) g:|| abi:isdir g:( abi:spr g:( str:1fe9d g:, abi:bufF4D g:) g:) g:)
+g:{ abi:stzcpy g:( abi:bufC3E g:, abi:stppath g:( abi:bufE48 g:) g:, abi:GCMAXPTH g:) g:; abi:stzcpy
+g:( abi:bufD43 g:, abi:makpath g:( abi:bufF4D g:) g:, abi:GCMAXPTH g:) g:; g:if g:( g:! abi:resv193C
+g:) g:{ abi:stzcpy g:( abi:bufF4D g:, abi:bufD43 g:, abi:GCMAXPTH g:) g:; abi:stlcat g:( abi:bufF4D
+g:, abi:stpname g:( abi:bufE48 g:) g:, abi:GCMAXPTH g:) g:; g:} g:} g:if g:( abi:fnd1st g:( g:(
+g:struct abi:ffblk g:* g:) g:& abi:dirItem g:, abi:bufE48 g:, imm:3:u8:dec g:) g:) g:return
+imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:openCopy g:( g:) g:{ g:if g:( g:! abi:resv193E g:) g:{ g:if g:(
+abi:resv193C g:) g:{ abi:stzcpy g:( abi:bufF4D g:, abi:bufD43 g:, abi:GCMAXPTH g:) g:; abi:stlcat
+g:( abi:bufF4D g:, abi:dirItem g:. abi:name g:, abi:GCMAXPTH g:) g:; abi:stzcpy g:( abi:bufE48 g:,
+abi:bufC3E g:, abi:GCMAXPTH g:) g:; abi:stlcat g:( abi:bufE48 g:, abi:dirItem g:. abi:name g:,
+abi:GCMAXPTH g:) g:; g:} g:if g:( abi:rsvnam g:( abi:bufE48 g:) g:|| abi:rsvnam g:( abi:bufF4D g:)
+g:) g:{ abi:resv1934 g:= imm:3:u8:dec g:; abi:resv1938 g:= imm:3:u8:dec g:; g:return imm:3:u8:dec
+g:; g:} abi:resv1934 g:= abi:fopen g:( abi:bufE48 g:, str:1fea4 g:) g:; abi:resv1938 g:= abi:fopen
+g:( abi:bufF4D g:, str:1fea7 g:) g:; g:if g:( g:! abi:resv1934 g:|| g:! abi:resv1938 g:) g:{ g:if
+g:( abi:resv1934 g:) abi:fclose g:( abi:resv1934 g:) g:; g:if g:( abi:resv1938 g:) abi:fclose g:(
+abi:resv1938 g:) g:; g:return imm:3:u8:dec g:; g:} g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:copyItem g:( g:) g:{ g:int abi:n g:; g:short abi:result g:=
+imm:3d:u8:dec g:; g:if g:( abi:openCopy g:( g:) g:) g:{ g:if g:( abi:resv1934 g:&& abi:resv1938 g:)
+g:{ abi:resv193E g:= imm:3d:u8:dec g:; abi:n g:= abi:fread g:( abi:ffb g:, imm:3d:u8:dec g:,
+g:sizeof g:( abi:ffb g:) g:, abi:resv1934 g:) g:; g:if g:( abi:n g:> imm:3:u8:dec g:) abi:fwrite g:(
+abi:ffb g:, imm:3d:u8:dec g:, abi:n g:, abi:resv1938 g:) g:; g:if g:( abi:n g:<= imm:3:u8:dec g:)
+g:{ abi:resv193E g:= imm:3:u8:dec g:; abi:listing g:. abi:count g:++ g:; g:* abi:out g:<< abi:bufE48
+g:<< str:1feaa g:<< abi:bufF4D g:<< str:1e86e g:; g:if g:( abi:resv1934 g:) g:{ g:unsigned g:long
+abi:stamp g:= abi:getFileGMT g:( abi:bufE48 g:) g:; abi:fclose g:( abi:resv1934 g:) g:; abi:resv1934
+g:= imm:3:u8:dec g:; abi:setFileGMT g:( abi:bufF4D g:, abi:stamp g:) g:; g:} g:if g:( abi:resv1938
+g:) g:{ abi:fclose g:( abi:resv1938 g:) g:; abi:resv1938 g:= imm:3:u8:dec g:; g:} g:if g:(
+abi:resv193C g:) g:{ g:if g:( g:! abi:fndnxt g:( g:( g:struct abi:ffblk g:* g:) g:& abi:dirItem g:)
+g:) abi:result g:= imm:3:u8:dec g:; g:} g:else abi:result g:= imm:3:u8:dec g:; g:} g:} g:} g:else
+g:if g:( abi:resv193C g:) g:{ g:if g:( g:! abi:fndnxt g:( g:( g:struct abi:ffblk g:* g:) g:&
+abi:dirItem g:) g:) abi:result g:= imm:3:u8:dec g:; g:} g:else abi:result g:= imm:3:u8:dec g:;
+g:return abi:result g:; g:}
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:systemCommand g:( g:) g:{ g:char v:27 g:[ abi:GCMAXPTH g:*
+imm:4:u8:dec g:] g:, v:21 g:[ abi:GCMAXPTH g:] g:, abi:path g:[ abi:GCMAXPTH g:] g:; g:if g:( g:!
+abi:sess g:-> abi:param g:( str:1e5b8 g:, v:27 g:, g:sizeof g:( v:27 g:) g:) g:|| g:! g:* v:27 g:)
+g:{ g:* abi:out g:<< str:1e94d g:; g:return imm:3:u8:dec g:; g:} abi:cmdParse v:28 g:; g:const
+g:char g:* abi:verb g:= v:28 g:. abi:parse g:( v:27 g:) g:; g:int abi:access g:= abi:sameas g:(
+abi:verb g:, str:1e5c3 g:) g:? imm:619:u8:dec g:: abi:sameas g:( abi:verb g:, str:1e60e g:) g:?
+imm:828:u8:dec g:: abi:sameas g:( abi:verb g:, str:1e6b9 g:) g:|| abi:sameas g:( abi:verb g:,
+str:1e6c0 g:) g:? imm:a69:u8:dec g:: abi:sameas g:( abi:verb g:, str:1e5c0 g:) g:? imm:221:u8:dec
+g:: abi:sameas g:( abi:verb g:, str:1e776 g:) g:? imm:26f:u8:dec g:: abi:sameas g:( abi:verb g:,
+str:1e7a2 g:) g:? imm:1f8:u8:dec g:: imm:18:u8:dec g:; g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:,
+abi:access g:) g:) g:{ g:* abi:out g:<< str:1ec69 g:; g:return imm:3:u8:dec g:; g:} g:if g:(
+abi:sameas g:( abi:verb g:, str:1e85b g:) g:) g:{ g:* abi:out g:<< str:1e860 g:<< abi:crlf g:<<
+str:1e873 g:<< abi:crlf g:<< str:1e887 g:<< abi:crlf g:<< str:1e8a6 g:<< abi:crlf g:<< str:1e8c7
+g:<< abi:crlf g:<< str:1e8d8 g:<< abi:crlf g:<< str:1e8e9 g:<< abi:crlf g:<< str:1e8fc g:<< abi:crlf
+g:<< str:1e90d g:<< abi:crlf g:; g:return imm:3:u8:dec g:; g:} g:if g:( abi:handler g:) g:{ g:if g:(
+abi:access g:== imm:828:u8:dec g:) g:return abi:doCycleCopy g:( g:) g:; g:if g:( abi:access g:==
+imm:1f8:u8:dec g:) g:return abi:doCycleDel g:( g:) g:; g:return abi:doDirList g:( g:) g:; g:}
+g:const g:char g:* abi:current g:= g:( g:char g:* g:) abi:remoteCache g:. abi:rsyCacheFindCwd g:(
+abi:user g:-> abi:name g:( g:) g:) g:; g:if g:( g:! abi:current g:) g:{ g:if g:( g:! abi:getcwd g:(
+v:21 g:, g:sizeof g:( v:21 g:) g:) g:) g:return imm:3:u8:dec g:; abi:remoteCache g:.
+abi:rsyCacheAddCwd g:( abi:user g:-> abi:name g:( g:) g:, v:21 g:) g:; g:} g:else abi:stzcpy g:(
+v:21 g:, abi:current g:, g:sizeof g:( v:21 g:) g:) g:; g:if g:( abi:sameas g:( abi:verb g:,
+str:1e80e g:) g:) g:{ g:* abi:out g:<< str:1e812 g:<< v:21 g:; g:return imm:3:u8:dec g:; g:} g:const
+g:char g:* abi:arg g:= v:28 g:. abi:next g:( g:) g:; g:if g:( g:! g:* abi:arg g:&& g:! abi:sameas
+g:( abi:verb g:, str:1d38c g:) g:) g:{ g:* abi:out g:<< str:1e62d g:; g:return imm:3:u8:dec g:; g:}
+abi:path g:[ imm:3:u8:dec g:] g:= imm:3:u8:dec g:; g:if g:( g:! abi:strchr g:( abi:arg g:,
+imm:c1e:u8:char g:) g:&& g:* abi:arg g:!= imm:1357:u8:char g:) abi:stzcpy g:( abi:path g:,
+abi:makpath g:( v:21 g:) g:, g:sizeof g:( abi:path g:) g:) g:; abi:stlcat g:( abi:path g:, abi:arg
+g:, g:sizeof g:( abi:path g:) g:) g:; abi:normspec g:( abi:bufE48 g:, abi:path g:) g:; abi:listing
+g:. abi:count g:= imm:3:u8:dec g:; g:if g:( abi:access g:== imm:619:u8:dec g:) g:{ g:if g:(
+abi:samend g:( abi:bufE48 g:, str:1e5c8 g:) g:&& abi:isfile g:( abi:bufE48 g:) g:) g:{
+abi:logRsyAction g:( imm:118:u8:dec g:, abi:bufE48 g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:;
+abi:sess g:-> abi:sndfile g:( abi:bufE48 g:) g:; g:} g:else g:* abi:out g:<< str:1ff67 g:; g:}
+g:else g:if g:( abi:access g:== imm:828:u8:dec g:|| abi:access g:== imm:a69:u8:dec g:) g:{ abi:arg
+g:= v:28 g:. abi:next g:( g:) g:; g:if g:( g:! g:* abi:arg g:&& abi:access g:== imm:a69:u8:dec g:)
+g:{ g:* abi:out g:<< str:1e6c4 g:; g:return imm:3:u8:dec g:; g:} abi:path g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:dec g:; g:if g:( g:! abi:strchr g:( abi:arg g:, imm:c1e:u8:char g:) g:&& g:* abi:arg g:!=
+imm:1357:u8:char g:) abi:stzcpy g:( abi:path g:, abi:makpath g:( v:21 g:) g:, g:sizeof g:( abi:path
+g:) g:) g:; abi:stlcat g:( abi:path g:, abi:arg g:, g:sizeof g:( abi:path g:) g:) g:; abi:normspec
+g:( abi:bufF4D g:, abi:path g:) g:; g:if g:( abi:access g:== imm:828:u8:dec g:) g:{ g:if g:(
+abi:sameas g:( abi:bufE48 g:, abi:bufF4D g:) g:|| g:! abi:beginCopy g:( g:) g:) g:* abi:out g:<<
+str:1f3ba g:; g:else g:{ abi:handler g:= g:new abi:dnfHandler g:( abi:mapCycle g:, g:* abi:out g:)
+g:; abi:logRsyAction g:( imm:46:u8:dec g:, abi:bufE48 g:, abi:bufF4D g:, imm:3:u8:dec g:) g:;
+g:return imm:3d:u8:dec g:; g:} g:} g:else g:if g:( abi:isfile g:( abi:bufE48 g:) g:&& g:! abi:rename
+g:( abi:bufE48 g:, abi:bufF4D g:) g:) g:{ g:* abi:out g:<< abi:bufE48 g:<< str:1ffcf g:<< abi:bufF4D
+g:; abi:logRsyAction g:( imm:43:u8:dec g:, abi:bufE48 g:, abi:bufF4D g:, imm:3:u8:dec g:) g:; g:}
+g:else g:* abi:out g:<< str:1e6e4 g:; g:} g:else g:if g:( abi:access g:== imm:1f8:u8:dec g:) g:{
+abi:stzcpy g:( abi:bufA34 g:, abi:bufE48 g:, abi:GCMAXPTH g:) g:; g:if g:( g:! abi:beginDelete g:(
+g:) g:) g:* abi:out g:<< str:1e7a6 g:; g:else g:{ abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapCycle g:, g:* abi:out g:) g:; abi:logRsyAction g:( imm:75:u8:dec g:, abi:bufA34 g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:return imm:3d:u8:dec g:; g:} g:} g:else g:if g:( abi:access
+g:== imm:221:u8:dec g:|| abi:access g:== imm:26f:u8:dec g:) g:{ g:if g:( g:! g:( abi:access g:==
+imm:221:u8:dec g:? abi:mkdir g:( abi:bufE48 g:) g:: abi:rmdir g:( abi:bufE48 g:) g:) g:) g:{ g:*
+abi:out g:<< abi:bufE48 g:<< g:( abi:access g:== imm:221:u8:dec g:? str:1ffbb g:: str:1ff78 g:) g:;
+abi:logRsyAction g:( abi:access g:== imm:221:u8:dec g:? imm:719:u8:dec g:: imm:74:u8:dec g:,
+abi:bufE48 g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:} g:else g:* abi:out g:<< str:1ff9f g:; g:}
+g:else g:if g:( abi:sameas g:( abi:verb g:, str:1d38c g:) g:) g:{ g:if g:( abi:beginListing g:( g:)
+g:) g:{ abi:logRsyAction g:( imm:185:u8:dec g:, abi:bufE48 g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:;
+abi:handler g:= g:new abi:dnfHandler g:( abi:mapDirList g:, g:* abi:out g:) g:; g:return
+imm:3d:u8:dec g:; g:} g:* abi:out g:<< str:1ff43 g:; g:} g:else g:if g:( abi:sameas g:( abi:verb g:,
+str:1e7e2 g:) g:) g:{ g:if g:( abi:isdir g:( abi:bufE48 g:) g:) abi:remoteCache g:.
+abi:rsyCacheSetCwd g:( abi:user g:-> abi:name g:( g:) g:, abi:bufE48 g:) g:; g:* abi:out g:<<
+str:1feb9 g:<< str:1fed3 g:<< g:( g:char g:* g:) abi:remoteCache g:. abi:rsyCacheFindCwd g:(
+abi:user g:-> abi:name g:( g:) g:) g:; g:} g:else g:* abi:out g:<< str:1e935 g:; g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:updateKeys g:( g:) g:{ g:char abi:keys g:[ imm:6b:u8:dec g:] g:;
+g:char g:* abi:key g:; abi:memset g:( abi:keys g:, imm:3:u8:dec g:, g:sizeof g:( abi:keys g:) g:)
+g:; g:if g:( abi:sess g:-> abi:param g:( str:1fbcf g:, abi:keys g:, g:sizeof g:( abi:keys g:) g:)
+g:&& g:* abi:keys g:) g:{ abi:key g:= abi:firstwd g:( abi:keys g:) g:; g:if g:( g:* abi:key g:) g:{
+g:if g:( g:! abi:givkey g:( abi:spr g:( str:20537 g:, abi:editCls g:. abi:clname g:) g:, abi:strupr
+g:( abi:key g:) g:) g:) g:{ g:* abi:out g:<< str:2053b g:<< abi:key g:; g:return imm:3:u8:dec g:;
+g:} abi:key g:= abi:nextwd g:( g:) g:; g:while g:( g:* abi:key g:) g:{ g:if g:( g:! abi:givkey g:(
+abi:spr g:( str:20537 g:, abi:editCls g:. abi:clname g:) g:, abi:strupr g:( abi:key g:) g:) g:) g:{
+g:* abi:out g:<< str:2053b g:<< abi:key g:<< str:2054f g:; g:return imm:3:u8:dec g:; g:} abi:key g:=
+abi:nextwd g:( g:) g:; g:} g:} g:} g:if g:( abi:sess g:-> abi:param g:( str:20571 g:, abi:keys g:,
+g:sizeof g:( abi:keys g:) g:) g:&& g:* abi:keys g:) g:{ abi:key g:= abi:firstwd g:( abi:keys g:) g:;
+g:if g:( g:* abi:key g:) g:{ abi:rmvkey g:( abi:strupr g:( abi:spr g:( str:20537 g:, abi:editCls g:.
+abi:clname g:) g:) g:, abi:key g:) g:; abi:key g:= abi:nextwd g:( g:) g:; g:while g:( g:* abi:key
+g:) g:{ abi:rmvkey g:( abi:strupr g:( abi:spr g:( str:20537 g:, abi:editCls g:. abi:clname g:) g:)
+g:, abi:key g:) g:; abi:key g:= abi:nextwd g:( g:) g:; g:} g:} g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:char g:* abi:rsySynthesis g::: abi:nextKey g:( g:const g:char g:* abi:name g:, g:int abi:classKeys
+g:) g:{ g:char abi:id g:[ imm:54:u8:dec g:] g:; g:int abi:index g:= imm:3:u8:dec g:; g:if g:(
+abi:classKeys g:) g:{ g:* abi:id g:= imm:109:u8:char g:; abi:strcpy g:( abi:id g:+ imm:3d:u8:dec g:,
+abi:name g:) g:; g:if g:( g:! abi:namacls g:( abi:id g:+ imm:3d:u8:dec g:) g:) g:{ g:* abi:out g:<<
+str:1fb2d g:; abi:resv994 g:= g:- imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:} g:} g:else
+abi:strcpy g:( abi:id g:, abi:name g:) g:; g:if g:( g:! abi:getlst g:( abi:id g:, imm:3:u8:dec g:)
+g:) g:{ g:* abi:out g:<< str:1fb49 g:; abi:resv994 g:= g:- imm:3d:u8:dec g:; g:return imm:3:u8:dec
+g:; g:} g:char g:* abi:p g:= abi:kysbuf g:+ abi:UIDSIZ g:; g:char g:* abi:start g:= abi:p g:;
+g:while g:( g:* abi:p g:) g:{ g:if g:( g:* abi:p g:++ g:== imm:54:u8:char g:|| g:! g:* abi:p g:) g:{
+g:if g:( g:! g:* abi:p g:) g:{ abi:resv994 g:= g:- imm:3d:u8:dec g:; g:return abi:start g:; g:} g:if
+g:( abi:index g:== abi:resv994 g:) g:{ g:++ abi:resv994 g:; abi:p g:[ g:- imm:3d:u8:dec g:] g:=
+imm:3:u8:dec g:; g:return abi:start g:; g:} abi:index g:++ g:; abi:start g:= abi:p g:; g:} g:}
+abi:resv994 g:= g:- imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:setLanguage g:( g:const g:char g:* abi:uid g:) g:{ g:char abi:index
+g:[ imm:148:u8:dec g:] g:, abi:names g:[ imm:63:u8:dec g:] g:[ imm:43:u8:dec g:] g:; abi:sess g:->
+abi:param g:( str:1fadb g:, abi:index g:, imm:148:u8:dec g:) g:; abi:getgen g:( abi:pad90C g:,
+abi:uid g:) g:; g:int abi:choice g:= abi:atol g:( abi:index g:) g:; g:if g:( abi:choice g:>
+imm:3:u8:dec g:&& abi:choice g:<= abi:nlingo g:&& abi:nlingo g:<= imm:6b:u8:dec g:) g:{ g:char g:*
+v:29 g:= abi:pad90C g:+ imm:77:u8:dec g:; abi:stzcpy g:( abi:names g:[ imm:3:u8:dec g:] g:, g:* v:29
+g:? v:29 g:: str:1f4e9 g:, imm:43:u8:dec g:) g:; g:for g:( g:short abi:i g:= imm:3d:u8:dec g:; abi:i
+g:<= abi:nlingo g:; abi:i g:++ g:) g:{ abi:stzcpy g:( abi:names g:[ abi:i g:] g:, abi:sameas g:(
+abi:names g:[ imm:3:u8:dec g:] g:, abi:languages g:[ abi:i g:- imm:3d:u8:dec g:] g:) g:? str:1f4e9
+g:: abi:languages g:[ abi:i g:- imm:3d:u8:dec g:] g:, imm:43:u8:dec g:) g:; g:} g:if g:( abi:sameas
+g:( abi:names g:[ abi:choice g:] g:, str:1f4e9 g:) g:) g:* v:29 g:= imm:3:u8:dec g:; g:else
+abi:strcpy g:( v:29 g:, abi:names g:[ abi:choice g:] g:) g:; abi:setgen g:( abi:pad90C g:) g:; g:}
+g:}
+endpreamble
+preamble
+g:void abi:rsySynthesis g::: abi:classPost g:( g:const g:char g:* abi:cmd g:) g:{ g:char abi:name
+g:[ abi:KEYSIZ g:] g:, abi:key g:[ abi:KEYSIZ g:+ imm:4:u8:dec g:] g:, abi:val g:[ imm:54:u8:dec g:]
+g:; g:if g:( g:! abi:hasRsyAccess g:( abi:uap g:, imm:bf0:u8:hex g:) g:) g:return g:; g:if g:(
+abi:sameas g:( abi:cmd g:, str:1ef91 g:) g:) g:{ g:if g:( abi:sess g:-> abi:param g:( str:1ef9f g:,
+abi:name g:, abi:KEYSIZ g:) g:&& g:( abi:cls g:= abi:fndcls g:( abi:name g:) g:) g:!= imm:3:u8:dec
+g:) g:{ abi:dltcls g:( abi:cls g:) g:; g:* abi:out g:<< str:1efac g:<< abi:name g:<< str:1efb1 g:;
+g:} g:else g:* abi:out g:<< str:1efca g:; g:return g:; g:} g:if g:( g:! abi:sess g:-> abi:param g:(
+str:1f069 g:, abi:name g:, abi:KEYSIZ g:) g:|| g:! abi:namacls g:( abi:name g:) g:) g:{ g:* abi:out
+g:<< str:1f0db g:; g:return g:; g:} g:int abi:creating g:= abi:sameas g:( abi:cmd g:, str:1f057 g:)
+g:; abi:cls g:= abi:fndcls g:( abi:name g:) g:; g:if g:( abi:creating g:&& abi:cls g:) g:{ g:*
+abi:out g:<< str:1f025 g:; g:return g:; g:} g:if g:( g:! abi:creating g:&& g:! abi:cls g:) g:{ g:*
+abi:out g:<< str:1effa g:; g:return g:; g:} g:if g:( abi:creating g:) g:{ abi:memset g:( g:&
+abi:editCls g:, imm:3:u8:dec g:, g:sizeof g:( abi:editCls g:) g:) g:; abi:stlcpy g:( abi:editCls g:.
+abi:clname g:, abi:name g:, abi:KEYSIZ g:) g:; g:} g:else g:{ abi:dfaSetBlk g:( abi:clsbb g:) g:;
+abi:dfaGetEQ g:( g:& abi:editCls g:, abi:name g:, imm:3:u8:dec g:) g:; g:} g:if g:( abi:sess g:->
+abi:param g:( str:1ffee g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:&& abi:alldgs g:( abi:val g:)
+g:) abi:editCls g:. abi:limcal g:= abi:atol g:( abi:val g:) g:; g:if g:( abi:sess g:-> abi:param g:(
+str:20046 g:, abi:val g:, g:sizeof g:( abi:val g:) g:) g:&& abi:alldgs g:( abi:val g:) g:)
+abi:editCls g:. abi:limday g:= abi:atol g:( abi:val g:) g:; g:if g:( abi:creating g:) g:{ g:if g:(
+g:! abi:crtclass g:( g:& abi:editCls g:) g:) g:{ g:* abi:out g:<< str:1f084 g:; g:return g:; g:} g:*
+abi:out g:<< abi:name g:<< str:1f074 g:<< v:18 g:; abi:strcpy g:( abi:key g:, str:207e g:) g:;
+abi:stlcat g:( abi:key g:, abi:name g:, g:sizeof g:( abi:key g:) g:) g:; abi:nkyrec g:( abi:key g:)
+g:; g:} g:else g:{ abi:memmove g:( abi:cls g:, g:& abi:editCls g:, g:sizeof g:( g:struct abi:clstab
+g:) g:- g:sizeof g:( abi:cls g:-> abi:next g:) g:) g:; abi:dfaUpdate g:( g:& abi:editCls g:) g:;
+abi:dfaRstBlk g:( g:) g:; g:* abi:out g:<< abi:name g:<< str:1f0c2 g:<< v:18 g:; g:} abi:updateKeys
+g:( g:) g:; g:}
+endpreamble
+endunit
+unit rsy_screens.cpp
+preamble
+pp:#include%20<windows.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20<ctype.h> pp:#include%20<direct.h> pp:#include%20<dos.h> pp:#include%20<io.h>
+pp:#include%20"galrsyah.h"
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:noFrameError g:( g:) g:{ g:* abi:out g:<< str:1f15f g:<< str:1f183
+g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:redirectFrame g:( g:) g:{ abi:sess g:-> abi:redirect g:( str:1f1a5
+g:) g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAbout g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case imm:3:u8:dec g:: g:* abi:out g:<<
+str:1f1ba g:<< str:1f1e7 g:<< str:1f211 g:; g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<<
+g:( g:char g:* g:) g:& abi:bturno g:; g:break g:; g:case imm:4:u8:dec g:: g:* abi:out g:<< str:1f228
+g:; g:break g:; g:case imm:148:u8:dec g:: g:* abi:out g:<< abi:version g:<< abi:subvers g:; g:break
+g:; g:case imm:8:u8:dec g:: g:* abi:out g:<< abi:dbytes g:( abi:dskfre g:( str:186c g:) g:) g:;
+g:break g:; g:case imm:631:u8:dec g:: g:* abi:out g:<< abi:nterms g:; g:break g:; g:case
+imm:106:u8:dec g:: g:* abi:out g:<< abi:curdlls g:; g:break g:; g:case imm:a81:u8:dec g::
+abi:doOsInfo g:( g:) g:; g:break g:; g:case imm:185:u8:dec g:: g:* abi:out g:<< str:1f23e g:;
+g:break g:; g:case imm:46:u8:dec g:: g:* abi:out g:<< str:1f246 g:<< str:1f251 g:<< str:1f261 g:<<
+str:1f29a g:; g:break g:; g:case imm:75:u8:dec g:: g:* abi:out g:<< str:1f2d3 g:<< str:1f301 g:;
+g:break g:; g:case g:- imm:8:u8:dec g:: abi:result g:= imm:3:u8:dec g:; g:break g:; g:} g:return
+abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAuditEnd g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:unsigned g:short abi:date g:, abi:time g:; g:char abi:line g:[ imm:114:u8:dec g:] g:; g:struct g:{
+g:char abi:stamp g:[ imm:41:u8:dec g:] g:, abi:brief g:[ imm:48:u8:dec g:] g:, abi:detail g:[
+imm:87b:u8:dec g:] g:; g:} abi:entry g:; g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{
+g:case g:- imm:4:u8:dec g:: abi:resv964 g:= abi:audfNumRecs g:( abi:hAuditTrail g:) g:; g:if g:(
+abi:resv964 g:< imm:75:u8:dec g:) abi:resv964 g:= imm:3:u8:dec g:; g:else abi:resv964 g:-=
+imm:75:u8:dec g:; g:break g:; g:case imm:3:u8:dec g:: abi:memset g:( g:& abi:entry g:, imm:3:u8:dec
+g:, g:sizeof g:( abi:entry g:) g:) g:; abi:audfReadEntry g:( abi:hAuditTrail g:, abi:resv964 g:, g:&
+abi:entry g:, g:sizeof g:( abi:entry g:) g:) g:; abi:entry g:. abi:detail g:[ g:sizeof g:( abi:entry
+g:. abi:detail g:) g:- imm:3d:u8:dec g:] g:= imm:3:u8:dec g:; abi:sDecodeDTDOS g:( g:& abi:entry g:,
+g:& abi:date g:, g:& abi:time g:) g:; abi:sprintf g:( abi:line g:, str:1f569 g:, abi:prntim g:(
+imm:75:u8:dec g:, abi:time g:) g:, abi:prndat g:( imm:71c:u8:dec g:, abi:date g:, imm:3:u8:dec g:)
+g:, abi:entry g:. abi:brief g:, abi:entry g:. abi:detail g:) g:; g:* abi:out g:<< abi:line g:;
+abi:dfaRstBlk g:( g:) g:; g:break g:; g:case g:- imm:106:u8:dec g:: g:if g:( abi:audfNumRecs g:(
+abi:hAuditTrail g:) g:<= g:++ abi:resv964 g:|| abi:handler g:-> abi:rowNumber g:( g:) g:>=
+imm:46:u8:dec g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:case g:- imm:8:u8:dec g::
+abi:result g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAudit g:( g:char g:* abi:value g:) g:{ g:int abi:result g:=
+imm:3d:u8:dec g:; g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case imm:3:u8:dec g::
+g:* abi:out g:<< abi:plusToSpace g:( abi:value g:) g:; g:break g:; g:case g:- imm:8:u8:dec g::
+abi:result g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doLogAnno g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case imm:3:u8:dec g:: g:* abi:out g:<<
+abi:sv g:. abi:lonmsg g:; g:break g:; g:case g:- imm:8:u8:dec g:: abi:result g:= imm:3:u8:dec g:;
+g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccount g:( g:const g:char g:* abi:clsName g:, g:int abi:mode
+g:) g:{ g:short abi:step g:; g:struct abi:clstab g:* abi:ct g:; g:struct abi:acclass g:* abi:ac g:;
+g:( g:void g:) abi:mode g:; g:if g:( abi:clsName g:&& abi:clsName g:[ imm:3:u8:dec g:] g:) g:{
+abi:ct g:= abi:fndcls g:( abi:clsName g:) g:; g:if g:( g:! abi:ct g:) g:return imm:3:u8:dec g:;
+abi:ac g:= g:( g:struct abi:acclass g:* g:) abi:ct g:; g:} g:else g:{ abi:ac g:= g:& abi:editCls g:;
+g:} g:while g:( g:( abi:step g:= abi:handler g:-> abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:)
+g:{ g:switch g:( abi:step g:) g:{ g:case imm:3:u8:dec g:: g:* abi:out g:<< abi:ac g:-> abi:clname
+g:; g:break g:; g:case imm:3d:u8:dec g:: g:if g:( abi:ac g:-> abi:flags g:& imm:3c:u16:hex g:) g:*
+abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:4:u8:dec g:: g:if g:( abi:ac g:-> abi:limcal g:!=
+imm:3:u8:dec g:) g:* abi:out g:<< g:( abi:ac g:-> abi:limcal g:/ imm:831:u8:dec g:) g:; g:break g:;
+g:case imm:148:u8:dec g:: g:if g:( abi:ac g:-> abi:limcal g:!= imm:3:u8:dec g:) g:* abi:out g:<<
+str:1dc55 g:; g:break g:; g:case imm:8:u8:dec g:: g:if g:( abi:ac g:-> abi:limday g:!= imm:3:u8:dec
+g:) g:* abi:out g:<< g:( abi:ac g:-> abi:limday g:/ imm:831:u8:dec g:) g:; g:break g:; g:case
+imm:631:u8:dec g:: g:if g:( abi:ac g:-> abi:limday g:!= imm:3:u8:dec g:) g:* abi:out g:<< str:1dc55
+g:; g:break g:; g:case imm:106:u8:dec g:: g:if g:( abi:ac g:-> abi:flags g:& imm:3d:u8:hex g:) g:*
+abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:a81:u8:dec g:: g:if g:( abi:ac g:-> abi:flags g:&
+imm:4:u8:hex g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:185:u8:dec g:: g:* abi:out
+g:<< abi:ac g:-> abi:nxtcls g:[ imm:3:u8:dec g:] g:; g:break g:; g:case imm:46:u8:dec g:: g:if g:(
+abi:ac g:-> abi:flags g:& imm:8:u8:hex g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case
+imm:75:u8:dec g:: g:if g:( abi:ac g:-> abi:flags g:& imm:185:u8:hex g:) g:* abi:out g:<< str:1dc55
+g:; g:break g:; g:case imm:118:u8:dec g:: g:if g:( g:! g:( abi:ac g:-> abi:flags g:& imm:719:u8:hex
+g:) g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:719:u8:dec g:: g:if g:( abi:ac g:->
+abi:dbtlmt g:> imm:3:u8:dec g:) g:* abi:out g:<< abi:ac g:-> abi:dbtlmt g:; g:break g:; g:case
+imm:74:u8:dec g:: g:if g:( abi:ac g:-> abi:dbtlmt g:> imm:3:u8:dec g:) g:* abi:out g:<< str:1dc55
+g:; g:break g:; g:case imm:43:u8:dec g:: g:if g:( abi:ac g:-> abi:fgvday g:> imm:3:u8:dec g:) g:*
+abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:a:u8:dec g:: g:if g:( g:( abi:ac g:-> abi:flags
+g:& imm:11bd:u8:hex g:) g:== imm:3:u8:hex g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case
+imm:41:u8:dec g:: g:if g:( g:( abi:ac g:-> abi:flags g:& imm:11bd:u8:hex g:) g:== imm:41:u8:hex g:)
+g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:1491:u8:dec g:: g:if g:( g:( abi:ac g:->
+abi:flags g:& imm:11bd:u8:hex g:) g:== imm:54:u8:hex g:) g:* abi:out g:<< str:1dc55 g:; g:break g:;
+g:case imm:cf5:u8:dec g:: g:if g:( g:( abi:ac g:-> abi:flags g:& imm:11bd:u8:hex g:) g:==
+imm:11bd:u8:hex g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:75f:u8:dec g:: g:* abi:out
+g:<< abi:ac g:-> abi:fgvday g:; g:break g:; g:case imm:71c:u8:dec g:: g:if g:( abi:ac g:->
+abi:idlday g:> imm:3:u8:dec g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:672:u8:dec g::
+g:* abi:out g:<< abi:ac g:-> abi:idlday g:; g:break g:; g:case imm:66e:u8:dec g:: g:if g:( abi:ac
+g:-> abi:dftday g:> imm:3:u8:dec g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case
+imm:12f8:u8:dec g:: g:* abi:out g:<< abi:ac g:-> abi:dftday g:; g:break g:; g:case imm:6f3:u8:dec
+g:: g:* abi:out g:<< abi:ac g:-> abi:nxtcls g:[ imm:3d:u8:dec g:] g:; g:break g:; g:case
+imm:11b:u8:dec g:: g:* abi:out g:<< abi:ac g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:; g:break g:;
+g:case imm:1a:u8:dec g:: g:* abi:out g:<< abi:ac g:-> abi:nxtcls g:[ imm:148:u8:dec g:] g:; g:break
+g:; g:case imm:737:u8:dec g:: g:* abi:out g:<< str:3 g:; g:break g:; g:default g:: g:break g:; g:}
+g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:beginListing g:( g:) g:{ g:if g:( g:! abi:iswild g:( abi:bufE48
+g:) g:) g:{ g:if g:( abi:isdir g:( abi:bufE48 g:) g:) abi:stlcat g:( abi:bufE48 g:, str:1fe69 g:,
+abi:GCMAXPTH g:) g:; g:else abi:fixfil g:( abi:bufE48 g:) g:; g:} g:char g:* abi:p g:= abi:bufE48
+g:; g:char g:* abi:name g:= abi:p g:; g:while g:( g:( abi:p g:= abi:strchr g:( abi:p g:,
+imm:1357:u8:char g:) g:) g:!= abi:NULL g:) abi:name g:= g:++ abi:p g:; g:if g:( abi:name g:!=
+abi:bufE48 g:) abi:stzcpy g:( abi:bufB39 g:, abi:bufE48 g:, abi:name g:- abi:bufE48 g:+
+imm:3d:u8:dec g:) g:; g:else abi:stzcpy g:( abi:bufB39 g:, str:1feb6 g:, abi:GCMAXPTH g:) g:; g:if
+g:( abi:fnd1st g:( g:( g:struct abi:ffblk g:* g:) g:& abi:dirItem g:, abi:bufE48 g:, imm:41:u8:dec
+g:) g:) g:return imm:3d:u8:dec g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:char g:* abi:rsySynthesis g::: abi:shortName g:( g:char g:* abi:name g:) g:{ g:static g:char
+abi:buf g:[ imm:18:u8:dec g:] g:; abi:memset g:( abi:buf g:, imm:3:u8:dec g:, g:sizeof g:( abi:buf
+g:) g:) g:; abi:stzcpy g:( abi:bufF4D g:, abi:bufB39 g:, abi:GCMAXPTH g:) g:; abi:stzcat g:(
+abi:bufF4D g:, abi:name g:, abi:GCMAXPTH g:) g:; g:if g:( abi:getShortName g:( abi:buf g:,
+abi:bufF4D g:, g:sizeof g:( abi:buf g:) g:) g:) g:return abi:buf g:; g:else g:return abi:name g:;
+g:}
+endpreamble
+preamble
+g:bool abi:rsySynthesis g::: abi:isRoot g:( g:const g:char g:* abi:path g:) g:{ g:return abi:strlen
+g:( abi:path g:) g:== imm:148:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:16 g:( g:const g:char g:* abi:name g:) g:{ g:return abi:strchr g:( abi:name g:,
+imm:1357:u8:char g:) g:|| abi:strchr g:( abi:name g:, imm:c1e:u8:char g:) g:; g:}
+endpreamble
+preamble
+g:short fn:17 g:( g:char abi:c g:) g:{ g:return abi:c g:<= imm:54:u8:char g:|| abi:c g:>
+imm:f24:u8:char g:|| abi:strchr g:( str:2080a g:, abi:c g:) g:; g:}
+endpreamble
+preamble
+g:char g:* fn:18 g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, g:unsigned g:int abi:size
+g:) g:{ g:if g:( abi:size g:> imm:3:u8:dec g:) g:{ g:unsigned g:int abi:n g:= imm:3:u8:dec g:;
+g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:src g:++ g:) g:!= imm:3:u8:char g:&& abi:n g:<
+abi:size g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:c g:== imm:54:u8:char g:) abi:dst g:[ abi:n g:++ g:]
+g:= imm:664:u8:char g:; g:else g:if g:( fn:17 g:( abi:c g:) g:) g:{ g:if g:( abi:n g:>= abi:size g:-
+imm:148:u8:dec g:) g:break g:; abi:dst g:[ abi:n g:++ g:] g:= imm:62b:u8:char g:; abi:dst g:[ abi:n
+g:++ g:] g:= abi:hexdig g:( g:( abi:c g:>> imm:8:u8:dec g:) g:& imm:a:u8:dec g:) g:; abi:dst g:[
+abi:n g:++ g:] g:= abi:hexdig g:( abi:c g:& imm:a:u8:dec g:) g:; g:} g:else abi:dst g:[ abi:n g:++
+g:] g:= abi:c g:; g:} abi:dst g:[ abi:n g:] g:= imm:3:u8:char g:; g:} g:return abi:dst g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doDirList g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:char abi:path g:[ abi:GCMAXPTH g:] g:; g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{
+g:case g:- imm:631:u8:dec g:: g:if g:( abi:resv96E g:) abi:resv96E g:= imm:3:u8:dec g:; g:else g:if
+g:( abi:resv970 g:&& g:! abi:fndnxt g:( g:( g:struct abi:ffblk g:* g:) g:& abi:dirItem g:) g:)
+abi:handler g:-> abi:tableDone g:( g:) g:; abi:resv970 g:= imm:3d:u8:dec g:; g:break g:; g:case g:-
+imm:4:u8:dec g:: g:if g:( abi:isRoot g:( abi:bufB39 g:) g:&& abi:bufB39 g:[ imm:3d:u8:dec g:] g:==
+imm:c1e:u8:char g:) abi:resv96E g:= imm:3d:u8:dec g:; g:break g:; g:case imm:3:u8:dec g:: g:*
+abi:out g:<< abi:bufB39 g:; g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<< str:20a78 g:<<
+abi:sess g:-> abi:host g:( g:) g:<< strc:1f1a5:8+1eac8:8+1776:1 g:; g:break g:; g:case imm:4:u8:dec
+g:: abi:stzcpy g:( abi:path g:, abi:bufB39 g:, g:sizeof g:( abi:path g:) g:) g:; abi:strrpl g:(
+abi:path g:, imm:1357:u8:char g:, imm:1776:u8:char g:) g:; g:* abi:out g:<< fn:18 g:( abi:bufA34 g:,
+abi:path g:, g:sizeof g:( abi:bufA34 g:) g:) g:; g:break g:; g:case imm:148:u8:dec g:: g:if g:(
+abi:resv96E g:) g:* abi:out g:<< str:1f35d g:; g:else g:* abi:out g:<< abi:shortName g:( abi:dirItem
+g:. abi:name g:) g:; g:break g:; g:case imm:8:u8:dec g:: g:* abi:out g:<< abi:spr g:( strn:1f390:5
+g:, g:( abi:dirItem g:. abi:attr g:& imm:41:u8:dec g:) g:? str:1f397 g:: abi:l2as g:( abi:dirItem
+g:. abi:size g:) g:) g:; g:break g:; g:case imm:631:u8:dec g:: g:* abi:out g:<< abi:spr g:(
+strn:1f390:5 g:, abi:ncdate g:( abi:dirItem g:. abi:date g:) g:) g:; g:break g:; g:case
+imm:106:u8:dec g:: g:* abi:out g:<< abi:prntim g:( imm:75:u8:dec g:, abi:dirItem g:. abi:time g:)
+g:; g:break g:; g:case imm:a81:u8:dec g:: g:* abi:out g:<< fn:18 g:( abi:bufA34 g:, abi:dirItem g:.
+abi:name g:, g:sizeof g:( abi:bufA34 g:) g:) g:; g:break g:; g:case g:- imm:8:u8:dec g:: abi:result
+g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doCycleCopy g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case g:- imm:631:u8:dec g:: g:if g:( g:!
+abi:copyItem g:( g:) g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:case g:-
+imm:8:u8:dec g:: g:if g:( abi:listing g:. abi:count g:> imm:3:u8:dec g:) g:* abi:out g:<< g:( g:int
+g:) abi:listing g:. abi:count g:<< str:1f3aa g:; g:else g:* abi:out g:<< str:1f3ba g:; abi:result
+g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doCycleDel g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case g:- imm:631:u8:dec g:: g:if g:( g:!
+abi:deleteItem g:( g:) g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:case g:-
+imm:8:u8:dec g:: g:if g:( abi:listing g:. abi:count g:> imm:3:u8:dec g:) g:* abi:out g:<< g:( g:int
+g:) abi:listing g:. abi:count g:<< str:1f3dd g:; g:else g:* abi:out g:<< str:1f3ef g:; abi:result
+g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:static g:int glb:003e g:[ g:] g:[ imm:148:u8:dec g:] g:= g:{ g:{ imm:3:u8:dec g:, imm:3:u8:dec g:,
+imm:3:u8:dec g:} g:, g:{ imm:3:u8:dec g:, imm:3d:u8:dec g:, imm:3:u8:dec g:} g:, g:{ imm:3:u8:dec
+g:, imm:3:u8:dec g:, imm:3d:u8:dec g:} g:, g:{ imm:3d:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:}
+g:, g:{ imm:3:u8:dec g:, imm:3d:u8:dec g:, imm:3d:u8:dec g:} g:, g:{ imm:3d:u8:dec g:, imm:3d:u8:dec
+g:, imm:3:u8:dec g:} g:} g:;
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:compareLong g:( g:char g:* abi:value g:, g:long abi:number g:,
+g:int abi:relation g:) g:{ g:long abi:n g:= abi:atol g:( abi:value g:) g:; g:if g:( abi:relation
+g:>= imm:3d:u8:dec g:&& abi:relation g:<= imm:631:u8:dec g:) g:return glb:003e g:[ abi:relation g:]
+g:[ g:( abi:n g:<= abi:number g:) g:+ g:( abi:n g:< abi:number g:) g:] g:; g:return imm:3:u8:dec g:;
+g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:compareDate g:( g:char g:* abi:value g:, g:int abi:number g:,
+g:int abi:relation g:) g:{ g:int abi:n g:= abi:dcdate g:( abi:value g:) g:; g:if g:( abi:relation
+g:>= imm:3d:u8:dec g:&& abi:relation g:<= imm:631:u8:dec g:) g:return glb:003e g:[ abi:relation g:]
+g:[ g:( abi:n g:<= abi:number g:) g:+ g:( abi:n g:< abi:number g:) g:] g:; g:return imm:3:u8:dec g:;
+g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:compareNumber g:( g:char g:* abi:value g:, g:int abi:number g:,
+g:int abi:relation g:) g:{ g:int abi:n g:= abi:atol g:( abi:value g:) g:; g:if g:( abi:relation g:>=
+imm:3d:u8:dec g:&& abi:relation g:<= imm:631:u8:dec g:) g:return glb:003e g:[ abi:relation g:] g:[
+g:( abi:n g:<= abi:number g:) g:+ g:( abi:n g:< abi:number g:) g:] g:; g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:searchMatch g:( g:char g:* abi:key g:, g:char g:* abi:field g:,
+g:char g:* abi:relation g:) g:{ g:switch g:( abi:atol g:( abi:field g:) g:) g:{ g:case imm:3:u8:dec
+g:: g:return abi:findstg g:( abi:key g:, abi:searchAccount g:. abi:userid g:) g:; g:case
+imm:3d:u8:dec g:: g:return abi:findstg g:( abi:key g:, abi:searchAccount g:. abi:usrnam g:) g:;
+g:case imm:4:u8:dec g:: g:return abi:findstg g:( abi:key g:, abi:searchAccount g:. abi:psword g:)
+g:; g:case imm:148:u8:dec g:: g:return abi:findstg g:( abi:key g:, abi:searchAccount g:. abi:usrad1
+g:) g:; g:case imm:8:u8:dec g:: g:return abi:findstg g:( abi:key g:, abi:searchAccount g:.
+abi:usrad2 g:) g:; g:case imm:631:u8:dec g:: g:return abi:findstg g:( abi:key g:, abi:searchAccount
+g:. abi:usrad3 g:) g:; g:case imm:106:u8:dec g:: g:return abi:findstg g:( abi:key g:,
+abi:searchAccount g:. abi:usrad4 g:) g:; g:case imm:a81:u8:dec g:: g:return abi:findstg g:( abi:key
+g:, abi:searchAccount g:. abi:usrpho g:) g:; g:case imm:185:u8:dec g:: g:return abi:findstg g:(
+abi:key g:, abi:sysstg g:[ abi:searchAccount g:. abi:systyp g:] g:) g:; g:case imm:46:u8:dec g::
+g:return abi:compareNumber g:( abi:key g:, abi:searchAccount g:. abi:age g:, abi:atol g:(
+abi:relation g:) g:) g:; g:case imm:75:u8:dec g:: g:return abi:toupper g:( g:* abi:key g:) g:==
+abi:searchAccount g:. abi:sex g:; g:case imm:118:u8:dec g:: g:return abi:findstg g:( abi:key g:,
+abi:searchAccount g:. abi:curcls g:) g:; g:case imm:719:u8:dec g:: g:return abi:compareLong g:(
+abi:key g:, abi:searchAccount g:. abi:totcreds g:, abi:atol g:( abi:relation g:) g:) g:; g:case
+imm:74:u8:dec g:: g:return abi:compareLong g:( abi:key g:, abi:searchAccount g:. abi:totpaid g:,
+abi:atol g:( abi:relation g:) g:) g:; g:case imm:43:u8:dec g:: g:return abi:compareLong g:( abi:key
+g:, abi:searchAccount g:. abi:creds g:, abi:atol g:( abi:relation g:) g:) g:; g:case imm:a:u8:dec
+g:: g:return abi:compareDate g:( abi:key g:, abi:searchAccount g:. abi:credat g:, abi:atol g:(
+abi:relation g:) g:) g:; g:case imm:41:u8:dec g:: g:return abi:compareDate g:( abi:key g:,
+abi:searchAccount g:. abi:usedat g:, abi:atol g:( abi:relation g:) g:) g:; g:case imm:1491:u8:dec
+g:: g:return abi:compareNumber g:( abi:key g:, abi:searchAccount g:. abi:daystt g:, abi:atol g:(
+abi:relation g:) g:) g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doSearchOut g:( g:char g:* abi:key g:, g:char g:* abi:field g:,
+g:char g:* abi:relation g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:; g:switch g:( abi:handler g:->
+abi:process g:( g:) g:) g:{ g:case g:- imm:4:u8:dec g:: abi:dfaSetBlk g:( abi:accbb g:) g:;
+abi:dfaStepLO g:( imm:3:u8:dec g:) g:; abi:resv964 g:= abi:dfaAbs g:( g:) g:; abi:dfaRstBlk g:( g:)
+g:; g:break g:; g:case g:- imm:631:u8:dec g:: abi:dfaSetBlk g:( abi:accbb g:) g:; abi:dfaGetAbsLock
+g:( g:& abi:searchAccount g:, abi:resv964 g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:if g:( g:!
+abi:searchMatch g:( abi:key g:, abi:field g:, abi:relation g:) g:) g:{ g:if g:( abi:dfaStepNX g:(
+g:& abi:searchAccount g:) g:) abi:resv964 g:= abi:dfaAbs g:( g:) g:; g:else g:{ abi:handler g:->
+abi:tableDone g:( g:) g:; abi:dfaRstBlk g:( g:) g:; g:break g:; g:} abi:handler g:-> abi:sayAgain
+g:( g:) g:; g:} abi:dfaRstBlk g:( g:) g:; g:break g:; g:case imm:3:u8:dec g:: abi:resv9C0 g:++ g:;
+g:* abi:out g:<< abi:searchAccount g:. abi:userid g:; g:break g:; g:case imm:3d:u8:dec g:: g:*
+abi:out g:<< abi:spaceToPlus g:( abi:searchAccount g:. abi:userid g:) g:; g:break g:; g:case
+imm:4:u8:dec g:: g:* abi:out g:<< abi:searchAccount g:. abi:usrnam g:; g:break g:; g:case g:-
+imm:106:u8:dec g:: abi:dfaSetBlk g:( abi:accbb g:) g:; abi:dfaGetAbsLock g:( imm:3:u8:dec g:,
+abi:resv964 g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; g:if g:( abi:dfaStepNX g:( g:&
+abi:searchAccount g:) g:) abi:resv964 g:= abi:dfaAbs g:( g:) g:; g:else abi:handler g:->
+abi:tableDone g:( g:) g:; abi:dfaRstBlk g:( g:) g:; g:break g:; g:case g:- imm:8:u8:dec g:: g:if g:(
+g:! abi:resv9C0 g:) g:* abi:out g:<< str:1f414 g:; abi:result g:= imm:3:u8:dec g:; g:break g:; g:}
+g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doUsersOn g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case g:- imm:631:u8:dec g:: abi:online
+g:. abi:hidden g:[ imm:3:u8:dec g:] g:= abi:online g:. abi:minutes g:[ imm:3:u8:dec g:] g:=
+abi:online g:. abi:credit g:[ imm:3:u8:dec g:] g:= abi:online g:. abi:cls g:[ imm:3:u8:dec g:] g:=
+abi:online g:. abi:location g:[ imm:3:u8:dec g:] g:= abi:online g:. abi:chan g:[ imm:3:u8:dec g:]
+g:= abi:online g:. abi:uid g:[ imm:3:u8:dec g:] g:= imm:3:u8:dec g:; g:if g:( abi:resv1940 g:<
+abi:nterms g:) g:{ abi:othuap g:= abi:uacoff g:( abi:resv1940 g:) g:; abi:othusp g:= abi:usroff g:(
+abi:resv1940 g:) g:; g:switch g:( abi:incusr g:( abi:resv1940 g:, imm:3d:u8:dec g:, imm:3d:u8:dec
+g:) g:) g:{ g:case imm:3d:u8:dec g:: abi:stzcpy g:( abi:online g:. abi:uid g:, str:1f435 g:,
+imm:658:u8:dec g:) g:; abi:stzcpy g:( abi:online g:. abi:chan g:, abi:spr g:( str:1f448 g:,
+abi:channel g:[ abi:resv1940 g:] g:) g:, imm:148:u8:dec g:) g:; g:break g:; g:case imm:4:u8:dec g::
+abi:stzcpy g:( abi:online g:. abi:chan g:, abi:spr g:( str:1f448 g:, abi:channel g:[ abi:resv1940
+g:] g:) g:, imm:148:u8:dec g:) g:; abi:stzcpy g:( abi:online g:. abi:uid g:, abi:othuap g:->
+abi:userid g:, imm:658:u8:dec g:) g:; abi:stzcpy g:( abi:online g:. abi:minutes g:, abi:spr g:(
+str:1f44c g:, g:( abi:othusp g:-> abi:minut4 g:+ imm:4:u8:dec g:) g:>> imm:4:u8:dec g:) g:,
+imm:75:u8:dec g:) g:; abi:stzcpy g:( abi:online g:. abi:location g:, abi:module g:[ abi:othusp g:->
+abi:state g:] g:-> abi:descrp g:, imm:11b:u8:dec g:) g:; g:break g:; g:case imm:148:u8:dec g::
+abi:stzcpy g:( abi:online g:. abi:uid g:, str:1f44f g:, imm:658:u8:dec g:) g:; abi:stzcpy g:(
+abi:online g:. abi:chan g:, abi:spr g:( str:1f448 g:, abi:channel g:[ abi:resv1940 g:] g:) g:,
+imm:148:u8:dec g:) g:; g:break g:; g:case imm:8:u8:dec g:: g:case imm:631:u8:dec g:: g:case
+imm:106:u8:dec g:: abi:stzcpy g:( abi:online g:. abi:uid g:, abi:othuap g:-> abi:userid g:,
+imm:658:u8:dec g:) g:; abi:stzcpy g:( abi:online g:. abi:chan g:, abi:spr g:( str:1f448 g:,
+abi:channel g:[ abi:resv1940 g:] g:) g:, imm:148:u8:dec g:) g:; abi:stzcpy g:( abi:online g:.
+abi:credit g:, abi:l2as g:( abi:othuap g:-> abi:creds g:) g:, imm:75:u8:dec g:) g:; abi:stzcpy g:(
+abi:online g:. abi:minutes g:, abi:spr g:( str:1f44c g:, g:( abi:othusp g:-> abi:minut4 g:+
+imm:4:u8:dec g:) g:>> imm:4:u8:dec g:) g:, imm:75:u8:dec g:) g:; abi:stzcpy g:( abi:online g:.
+abi:location g:, abi:module g:[ abi:othusp g:-> abi:state g:] g:-> abi:descrp g:, imm:11b:u8:dec g:)
+g:; abi:stzcpy g:( abi:online g:. abi:cls g:, abi:othuap g:-> abi:curcls g:, imm:41:u8:dec g:) g:;
+g:if g:( abi:othuap g:-> abi:flags g:& imm:17:u16:hex g:) abi:stzcpy g:( abi:online g:. abi:hidden
+g:, str:c6d g:, imm:4:u8:dec g:) g:; g:else abi:stzcpy g:( abi:online g:. abi:hidden g:, str:3f05
+g:, imm:4:u8:dec g:) g:; g:break g:; g:case g:- imm:4:u8:dec g:: g:case imm:3:u8:dec g:: abi:handler
+g:-> abi:sayAgain g:( g:) g:; g:break g:; g:default g:: abi:handler g:-> abi:sayAgain g:( g:) g:;
+g:break g:; g:} abi:resv1940 g:++ g:; g:} g:else abi:handler g:-> abi:tableDone g:( g:) g:; g:break
+g:; g:case imm:3:u8:dec g:: g:if g:( g:! abi:online g:. abi:uid g:[ imm:3:u8:dec g:] g:) g:* abi:out
+g:<< str:9e48 g:; g:else g:if g:( g:! abi:uidxst g:( abi:online g:. abi:uid g:) g:) g:* abi:out g:<<
+abi:online g:. abi:uid g:; g:else g:if g:( g:! abi:onsysn g:( abi:online g:. abi:uid g:,
+imm:3d:u8:dec g:) g:) g:* abi:out g:<< abi:online g:. abi:uid g:; g:else g:* abi:out g:<< str:1f467
+g:<< abi:spaceToPlus g:( abi:online g:. abi:uid g:) g:<< str:1f482 g:<< abi:online g:. abi:uid g:<<
+str:1f497 g:; g:break g:; g:case imm:3d:u8:dec g:: g:if g:( g:! abi:online g:. abi:chan g:[
+imm:3:u8:dec g:] g:) g:* abi:out g:<< str:9e48 g:; g:* abi:out g:<< abi:online g:. abi:chan g:;
+g:break g:; g:case imm:4:u8:dec g:: g:if g:( g:! abi:online g:. abi:location g:[ imm:3:u8:dec g:]
+g:) g:* abi:out g:<< str:9e48 g:; g:* abi:out g:<< abi:online g:. abi:location g:; g:break g:;
+g:case imm:148:u8:dec g:: g:if g:( g:! abi:online g:. abi:cls g:[ imm:3:u8:dec g:] g:) g:* abi:out
+g:<< str:9e48 g:; g:* abi:out g:<< abi:online g:. abi:cls g:; g:break g:; g:case imm:8:u8:dec g::
+g:if g:( g:! abi:online g:. abi:credit g:[ imm:3:u8:dec g:] g:) g:* abi:out g:<< str:9e48 g:; g:*
+abi:out g:<< abi:online g:. abi:credit g:; g:break g:; g:case imm:631:u8:dec g:: g:if g:( g:!
+abi:online g:. abi:minutes g:[ imm:3:u8:dec g:] g:) g:* abi:out g:<< str:9e48 g:; g:* abi:out g:<<
+abi:online g:. abi:minutes g:; g:break g:; g:case imm:106:u8:dec g:: g:if g:( g:! abi:online g:.
+abi:hidden g:[ imm:3:u8:dec g:] g:) g:* abi:out g:<< str:9e48 g:; g:* abi:out g:<< abi:online g:.
+abi:hidden g:; g:break g:; g:case g:- imm:8:u8:dec g:: abi:result g:= imm:3:u8:dec g:; g:break g:;
+g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccCls g:( g:) g:{ g:short abi:step g:; g:while g:( g:( abi:step
+g:= abi:handler g:-> abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:step g:==
+imm:3:u8:dec g:) g:{ g:* abi:out g:<< str:1f49c g:<< abi:spaceToPlus g:( abi:uidBuf g:) g:<<
+str:1f4b6 g:; g:} g:else g:if g:( abi:step g:== imm:3d:u8:dec g:) g:{ g:* abi:out g:<< abi:uidBuf
+g:<< str:1f497 g:; abi:handler g:-> abi:tableDone g:( g:) g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccBot g:( g:char g:* abi:uid g:) g:{ g:int abi:result g:=
+imm:3d:u8:dec g:; g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case imm:3:u8:dec g::
+g:* abi:out g:<< abi:uid g:; g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<< abi:spaceToPlus
+g:( abi:uid g:) g:; g:break g:; g:case g:- imm:8:u8:dec g:: abi:result g:= imm:3:u8:dec g:; g:break
+g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:int abi:rsySynthesis g::: abi:doAccFrm g:( g:char g:* abi:uid g:) g:{ g:int abi:result g:=
+imm:3d:u8:dec g:; g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case imm:3:u8:dec g::
+g:* abi:out g:<< abi:uid g:; g:break g:; g:case g:- imm:8:u8:dec g:: abi:result g:= imm:3:u8:dec g:;
+g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doClassEdit g:( g:int abi:isEdit g:) g:{ g:short abi:step g:;
+g:struct abi:usracc g:* abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:if g:( g:! abi:ua
+g:) g:return imm:3:u8:dec g:; g:( g:void g:) abi:isEdit g:; g:while g:( g:( abi:step g:= abi:handler
+g:-> abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:switch g:( abi:step g:) g:{ g:case
+imm:3:u8:dec g:: g:* abi:out g:<< abi:spaceToPlus g:( abi:ua g:-> abi:userid g:) g:; g:break g:;
+g:case imm:3d:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:userid g:; g:break g:; g:case imm:4:u8:dec
+g:: g:* abi:out g:<< abi:ncdate g:( abi:ua g:-> abi:credat g:) g:; g:break g:; g:case imm:148:u8:dec
+g:: g:* abi:out g:<< abi:ua g:-> abi:usrnam g:; g:break g:; g:case imm:8:u8:dec g:: g:if g:( abi:ua
+g:-> abi:daystt g:== imm:c:u16:hex g:) g:* abi:out g:<< str:1f4d1 g:; g:else g:* abi:out g:<< abi:ua
+g:-> abi:daystt g:; g:break g:; g:case imm:631:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:usrad1
+g:; g:break g:; g:case imm:106:u8:dec g:: g:* abi:out g:<< abi:ncdate g:( abi:ua g:-> abi:usedat g:)
+g:; g:break g:; g:case imm:a81:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:usrad2 g:; g:break g:;
+g:case imm:185:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:csicnt g:; g:break g:; g:case
+imm:46:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:usrad3 g:; g:break g:; g:case imm:75:u8:dec g::
+g:* abi:out g:<< g:( g:int g:) g:( g:unsigned g:char g:) abi:ua g:-> abi:scnwid g:; g:break g:;
+g:case imm:118:u8:dec g:: g:* abi:out g:<< g:( g:int g:) g:( g:unsigned g:char g:) abi:ua g:->
+abi:scnbrk g:; g:break g:; g:case imm:719:u8:dec g:: g:* abi:out g:<< g:( g:int g:) g:( g:unsigned
+g:char g:) abi:ua g:-> abi:scnfse g:; g:break g:; g:case imm:74:u8:dec g:: g:* abi:out g:<< abi:ua
+g:-> abi:usrad4 g:; g:break g:; g:case imm:43:u8:dec g:: g:* abi:out g:<< g:( abi:vispsw g:?
+str:1f4db g:: str:1f4e0 g:) g:; g:break g:; g:case imm:a:u8:dec g:: g:* abi:out g:<< abi:ua g:->
+abi:psword g:; g:break g:; g:case imm:41:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:usrpho g:;
+g:break g:; g:case imm:1491:u8:dec g:: g:* abi:out g:<< abi:ncdate g:( abi:ua g:-> abi:age g:) g:;
+g:break g:; g:case imm:cf5:u8:dec g:: g:if g:( abi:ua g:-> abi:systyp g:== imm:3:u8:dec g:) g:*
+abi:out g:<< strc:20062:3+1d200:3+1cfd3:2 g:; g:break g:; g:case imm:75f:u8:dec g:: g:if g:( abi:ua
+g:-> abi:systyp g:== imm:3d:u8:dec g:) g:* abi:out g:<< strc:20062:3+1d200:3+1cfd3:2 g:; g:break g:;
+g:case imm:71c:u8:dec g:: g:if g:( abi:ua g:-> abi:systyp g:== imm:4:u8:dec g:) g:* abi:out g:<<
+strc:20062:3+1d200:3+1cfd3:2 g:; g:break g:; g:case imm:672:u8:dec g:: g:if g:( abi:ua g:->
+abi:systyp g:== imm:148:u8:dec g:) g:* abi:out g:<< strc:20062:3+1d200:3+1cfd3:2 g:; g:break g:;
+g:case imm:66e:u8:dec g:: g:if g:( abi:ua g:-> abi:usrprf g:& imm:3d:u8:dec g:) g:* abi:out g:<<
+str:1dc55 g:; g:break g:; g:case imm:12f8:u8:dec g:: g:if g:( g:! g:( abi:ua g:-> abi:usrprf g:&
+imm:3d:u8:dec g:) g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:6f3:u8:dec g:: g:*
+abi:out g:<< g:( g:int g:) g:( g:unsigned g:char g:) abi:ua g:-> abi:usrprf g:; g:break g:; g:case
+imm:11b:u8:dec g:: g:* abi:out g:<< str:3 g:; g:break g:; g:case imm:1a:u8:dec g:: g:if g:( abi:ua
+g:-> abi:sex g:== imm:0:u8:char g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:737:u8:dec
+g:: g:if g:( abi:ua g:-> abi:sex g:== imm:157f:u8:char g:) g:* abi:out g:<< str:1dc55 g:; g:break
+g:; g:case imm:2d1:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:prmcls g:; g:break g:; g:case
+imm:18b4:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:creds g:; g:break g:; g:case imm:658:u8:dec g::
+g:if g:( abi:ua g:-> abi:flags g:& abi:HASMST g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case
+imm:44:u8:dec g:: g:if g:( abi:ua g:-> abi:flags g:& abi:SUSPEN g:) g:* abi:out g:<< str:1dc55 g:;
+g:break g:; g:case imm:54:u8:dec g:: g:* abi:out g:<< abi:ua g:-> abi:totcreds g:; g:break g:;
+g:case imm:48:u8:dec g:: g:if g:( abi:ua g:-> abi:flags g:& abi:DELTAG g:) g:* abi:out g:<<
+str:1dc55 g:; g:break g:; g:case imm:1080:u8:dec g:: g:if g:( abi:ua g:-> abi:flags g:& abi:UNDAXS
+g:) g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:ba7:u8:dec g:: g:* abi:out g:<< abi:ua
+g:-> abi:totpaid g:; g:break g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccOp g:( g:) g:{ g:short abi:step g:; g:struct abi:usracc g:*
+abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:while g:( g:( abi:step g:= abi:handler g:->
+abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:step g:== imm:3:u8:dec g:) g:{
+g:* abi:out g:<< abi:spaceToPlus g:( abi:uidBuf g:) g:; g:} g:else g:if g:( abi:ua g:&& abi:step
+g:>= imm:3d:u8:dec g:&& abi:step g:<= imm:44:u8:dec g:) g:{ g:if g:( abi:hasRsyAccess g:( abi:ua g:,
+abi:step g:+ imm:18:u8:hex g:) g:) g:* abi:out g:<< str:1dc55 g:; g:} g:} g:return imm:3:u8:dec g:;
+g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccKey g:( g:) g:{ g:short abi:step g:; g:struct abi:usracc g:*
+abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:while g:( g:( abi:step g:= abi:handler g:->
+abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:step g:== imm:3:u8:dec g:) g:{
+g:* abi:out g:<< abi:spaceToPlus g:( abi:uidBuf g:) g:; g:} g:else g:if g:( abi:step g:==
+imm:3d:u8:dec g:&& abi:ua g:) g:{ g:* abi:out g:<< abi:ua g:-> abi:prmcls g:; g:} g:else g:if g:(
+abi:step g:== imm:4:u8:dec g:&& abi:ua g:) g:{ abi:resv994 g:= imm:3:u8:dec g:; g:while g:(
+abi:resv994 g:>= imm:3:u8:dec g:) g:{ g:char g:* abi:key g:= abi:nextKey g:( abi:ua g:-> abi:userid
+g:, imm:3:u8:dec g:) g:; g:if g:( abi:key g:) g:* abi:out g:<< abi:key g:<< v:18 g:; g:} g:} g:}
+g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccBack g:( g:const g:char g:* abi:uid g:) g:{ g:int abi:result
+g:= imm:3d:u8:dec g:; abi:dfaSetBlk g:( abi:accbb g:) g:; g:if g:( abi:dfaAcqLock g:( abi:NULL g:,
+abi:uid g:, imm:3:u8:dec g:, imm:631:u8:dec g:, imm:3:u8:dec g:) g:) g:{ g:if g:( abi:dfaQueryNP g:(
+imm:da5:u8:dec g:) g:) g:{ g:if g:( g:! abi:handler g:) abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapAccFrm g:, g:* abi:out g:) g:; g:else g:{ abi:dfaGetAbsLock g:( g:& abi:selected g:,
+abi:dfaAbs g:( g:) g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; abi:result g:= abi:doAccFrm g:(
+abi:spaceToPlus g:( abi:selected g:. abi:userid g:) g:) g:; g:} g:} g:else g:{ g:* abi:out g:<<
+str:1f513 g:; abi:result g:= imm:3:u8:dec g:; g:} g:} g:else g:{ g:* abi:out g:<< str:1f530 g:;
+abi:result g:= imm:3:u8:dec g:; g:} abi:dfaRstBlk g:( g:) g:; g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doAccNext g:( g:const g:char g:* abi:uid g:) g:{ g:int abi:result
+g:= imm:3d:u8:dec g:; abi:dfaSetBlk g:( abi:accbb g:) g:; g:if g:( abi:dfaAcqLock g:( abi:NULL g:,
+abi:uid g:, imm:3:u8:dec g:, imm:631:u8:dec g:, imm:3:u8:dec g:) g:) g:{ g:if g:( abi:dfaQueryNP g:(
+imm:65c:u8:dec g:) g:) g:{ g:if g:( g:! abi:handler g:) abi:handler g:= g:new abi:dnfHandler g:(
+abi:mapAccFrm g:, g:* abi:out g:) g:; g:else g:{ abi:dfaGetAbsLock g:( g:& abi:selected g:,
+abi:dfaAbs g:( g:) g:, imm:3:u8:dec g:, imm:3:u8:dec g:) g:; abi:result g:= abi:doAccFrm g:(
+abi:spaceToPlus g:( abi:selected g:. abi:userid g:) g:) g:; g:} g:} g:else g:{ g:* abi:out g:<<
+str:1f543 g:; abi:result g:= imm:3:u8:dec g:; g:} g:} g:else g:{ g:* abi:out g:<< str:1f530 g:;
+abi:result g:= imm:3:u8:dec g:; g:} abi:dfaRstBlk g:( g:) g:; g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doDemog g:( g:) g:{ g:static g:const g:char g:* v:30 g:[
+imm:631:u8:dec g:] g:= g:{ str:1f59a g:, str:1f5a1 g:, str:1f5ab g:, str:1f5b1 g:, str:1f5b7 g:} g:;
+g:short abi:step g:; abi:demogRow g:= imm:3:u8:dec g:; abi:memset g:( abi:demogCol g:, imm:3:u8:dec
+g:, g:sizeof g:( abi:demogCol g:) g:) g:; g:while g:( g:( abi:step g:= abi:handler g:-> abi:process
+g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:int v:31 g:= abi:handler g:-> abi:rowNumber g:( g:) g:;
+g:switch g:( abi:step g:) g:{ g:case imm:3:u8:dec g:: g:if g:( v:31 g:< imm:631:u8:dec g:) g:*
+abi:out g:<< v:30 g:[ v:31 g:] g:; g:break g:; g:case imm:3d:u8:dec g:: g:case imm:4:u8:dec g::
+g:case imm:148:u8:dec g:: g:case imm:8:u8:dec g:: g:case imm:631:u8:dec g:: g:{ g:int abi:col g:=
+abi:step g:- imm:3d:u8:dec g:; g:if g:( v:31 g:< imm:8:u8:dec g:) g:{ g:unsigned g:short abi:v g:=
+imm:3:u8:dec g:; g:* abi:out g:<< g:( g:unsigned g:long g:) abi:v g:; abi:demogCol g:[ abi:col g:]
+g:+= abi:v g:; g:} g:else g:{ g:* abi:out g:<< g:( g:long g:) abi:demogCol g:[ abi:col g:] g:; g:}
+g:break g:; g:} g:default g:: g:if g:( v:31 g:>= imm:8:u8:dec g:) abi:handler g:-> abi:tableDone g:(
+g:) g:; g:break g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doClsStats g:( g:) g:{ g:short abi:step g:; g:struct abi:clstab
+g:* abi:ct g:= abi:clshead g:; g:while g:( g:( abi:step g:= abi:handler g:-> abi:process g:( g:) g:)
+g:!= g:- imm:3d:u8:dec g:) g:{ g:if g:( g:! abi:ct g:) g:{ abi:handler g:-> abi:tableDone g:( g:)
+g:; g:continue g:; g:} g:switch g:( abi:step g:) g:{ g:case imm:3:u8:dec g:: g:* abi:out g:<< abi:ct
+g:-> abi:clname g:; g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<< abi:ct g:-> abi:seconds
+g:; g:break g:; g:case imm:4:u8:dec g:: g:* abi:out g:<< g:( abi:dtrack g:? g:( abi:ct g:->
+abi:seconds g:/ imm:1cdc:u16:dec g:* imm:6f3:u8:dec g:+ abi:dtrack g:/ imm:4:u8:dec g:) g:/
+abi:dtrack g:: imm:3:u8:dec g:) g:; g:break g:; g:case imm:148:u8:dec g:: g:* abi:out g:<< abi:ct
+g:-> abi:users g:; g:break g:; g:case imm:8:u8:dec g:: g:* abi:out g:<< g:( abi:ct g:-> abi:users
+g:&& abi:dtrack g:? g:( abi:ct g:-> abi:seconds g:* imm:6f3:u8:dec g:+ abi:dtrack g:/ imm:4:u8:dec
+g:) g:/ abi:dtrack g:/ abi:ct g:-> abi:users g:: imm:3:u8:dec g:) g:; abi:ct g:= abi:ct g:->
+abi:next g:; g:if g:( g:! abi:ct g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:} g:}
+g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doMiscStats g:( g:) g:{ g:short abi:step g:; g:int abi:idx g:=
+imm:3:u8:dec g:; g:while g:( g:( abi:step g:= abi:handler g:-> abi:process g:( g:) g:) g:!= g:-
+imm:3d:u8:dec g:) g:{ g:if g:( abi:idx g:>= abi:nmods g:) g:{ abi:handler g:-> abi:tableDone g:( g:)
+g:; g:continue g:; g:} g:switch g:( abi:step g:) g:{ g:case imm:3:u8:dec g:: g:* abi:out g:<<
+abi:module g:[ abi:idx g:] g:-> abi:descrp g:; g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<<
+abi:mdstats g:[ abi:idx g:] g:. abi:seconds g:; g:break g:; g:case imm:4:u8:dec g:: g:* abi:out g:<<
+abi:mdstats g:[ abi:idx g:] g:. abi:creds g:; g:break g:; g:case imm:148:u8:dec g:: g:* abi:out g:<<
+imm:3:u8:dec g:; g:break g:; g:case imm:8:u8:dec g:: g:* abi:out g:<< imm:3:u8:dec g:; g:break g:;
+g:case imm:631:u8:dec g:: g:* abi:out g:<< imm:3:u8:dec g:; g:break g:; g:case imm:106:u8:dec g::
+g:* abi:out g:<< imm:3:u8:dec g:; g:break g:; g:case imm:a81:u8:dec g:: g:* abi:out g:<<
+imm:3:u8:dec g:; g:break g:; g:case imm:185:u8:dec g:: g:* abi:out g:<< imm:3:u8:dec g:; g:break g:;
+g:case imm:46:u8:dec g:: g:* abi:out g:<< imm:3:u8:dec g:; g:break g:; g:case imm:75:u8:dec g:: g:*
+abi:out g:<< imm:3:u8:dec g:; abi:idx g:++ g:; g:if g:( abi:idx g:>= abi:nmods g:) abi:handler g:->
+abi:tableDone g:( g:) g:; g:break g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doOsInfo g:( g:) g:{ v:32 v:33 g:; v:34 v:35 g:; v:33 g:. fld:3
+g:= g:sizeof g:( v:33 g:) g:; v:36 g:( g:& v:33 g:) g:; v:37 g:( g:& v:35 g:) g:; g:if g:( v:33 g:.
+fld:4 g:== v:38 g:) g:{ g:* abi:out g:<< abi:spr g:( str:1f5bd g:, v:33 g:. fld:5 g:, v:33 g:. fld:6
+g:, v:33 g:. fld:7 g:) g:; g:* abi:out g:<< str:1f5de g:; abi:WORD v:39 g:= v:40 g:( v:35 g:. fld:8
+g:) g:; g:if g:( v:39 g:== imm:3:u8:dec g:) g:{ g:* abi:out g:<< str:1f5ef g:; g:if g:( v:35 g:.
+fld:9 g:== v:41 g:) g:* abi:out g:<< str:1f5f6 g:; g:else g:if g:( v:35 g:. fld:9 g:== v:42 g:) g:*
+abi:out g:<< str:1f5fc g:; g:else g:if g:( v:35 g:. fld:9 g:== v:43 g:) g:* abi:out g:<< str:1f602
+g:; g:else g:* abi:out g:<< str:1f60a g:; g:} g:else g:if g:( v:39 g:== imm:3d:u8:dec g:) g:{ g:*
+abi:out g:<< str:1f617 g:; g:} g:else g:if g:( v:39 g:== imm:4:u8:dec g:) g:{ g:* abi:out g:<<
+str:1f61c g:; g:} g:else g:if g:( v:39 g:== imm:148:u8:dec g:) g:{ g:* abi:out g:<< str:1f622 g:;
+g:} g:else g:{ g:* abi:out g:<< str:1f627 g:; g:} g:* abi:out g:<< abi:spr g:( str:1f62f g:, v:35
+g:. fld:10 g:, v:35 g:. fld:10 g:> imm:3d:u8:dec g:? str:553d g:: str:3 g:) g:; g:* abi:out g:<<
+str:1f645 g:<< abi:spr g:( str:1f656 g:, abi:isRunAsService g:( g:) g:? str:1f65c g:: str:1f664 g:)
+g:; g:} g:else g:{ g:* abi:out g:<< abi:spr g:( str:1f670 g:, v:33 g:. fld:5 g:, v:33 g:. fld:6 g:,
+v:40 g:( v:33 g:. fld:7 g:) g:) g:; g:* abi:out g:<< strc:1f5de:16+1f5ef:6 g:; g:if g:( v:35 g:.
+fld:9 g:== v:41 g:) g:* abi:out g:<< str:1f691 g:; g:else g:if g:( v:35 g:. fld:9 g:== v:42 g:) g:*
+abi:out g:<< str:1f698 g:; g:else g:if g:( v:35 g:. fld:9 g:== v:43 g:) g:* abi:out g:<< str:1f69f
+g:; g:else g:* abi:out g:<< str:1f6a8 g:; g:* abi:out g:<< str:1f6b6 g:; g:} g:return imm:3:u8:dec
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doVariables g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case g:- imm:8:u8:dec g:: abi:result g:=
+imm:3:u8:dec g:; g:break g:; g:case imm:3:u8:dec g:: g:* abi:out g:<< abi:nctime g:( abi:now g:( g:)
+g:) g:; g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<< abi:prndat g:( imm:71c:u8:dec g:,
+abi:today g:( g:) g:, imm:3:u8:dec g:) g:; g:break g:; g:case imm:4:u8:dec g:: g:* abi:out g:<<
+str:1f4cd g:; g:break g:; g:case imm:148:u8:dec g:: g:* abi:out g:<< abi:rtmfmt g:( abi:rsptim g:)
+g:; g:break g:; g:case imm:8:u8:dec g:: g:* abi:out g:<< abi:dbytes g:( abi:dskfre g:( str:186c g:)
+g:) g:; g:break g:; g:case imm:631:u8:dec g:: g:* abi:out g:<< g:( g:unsigned g:long g:) abi:sv g:.
+abi:emlopn g:; g:break g:; g:case imm:106:u8:dec g:: g:* abi:out g:<< g:( g:unsigned g:long g:)
+abi:sv g:. abi:sigopn g:; g:break g:; g:case imm:a81:u8:dec g:: g:* abi:out g:<< abi:sv g:.
+abi:msgtot g:; g:break g:; g:case imm:185:u8:dec g:: g:* abi:out g:<< abi:sv2 g:. abi:numact g:;
+g:break g:; g:case imm:46:u8:dec g:: g:* abi:out g:<< abi:sv2 g:. abi:totcalls g:; g:break g:;
+g:case imm:75:u8:dec g:: g:* abi:out g:<< abi:sv g:. abi:uplds g:; g:break g:; g:case imm:118:u8:dec
+g:: g:* abi:out g:<< abi:sv g:. abi:dwnlds g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doLegend g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case g:- imm:4:u8:dec g:: abi:listing
+g:. abi:count g:= abi:remoteCache g:. abi:rsyCacheGetPage g:( abi:user g:-> abi:name g:( g:) g:) g:;
+g:if g:( abi:listing g:. abi:count g:== imm:41:u8:dec g:) abi:listing g:. abi:count g:= imm:3:u8:dec
+g:; abi:resv1944 g:= abi:listing g:. abi:count g:* imm:41:u8:dec g:+ imm:41:u8:dec g:; abi:listing
+g:. abi:count g:<<= imm:8:u8:dec g:; g:break g:; g:case g:- imm:631:u8:dec g:: g:if g:( abi:listing
+g:. abi:count g:>= abi:resv1944 g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:case
+g:- imm:106:u8:dec g:: abi:listing g:. abi:count g:++ g:; g:break g:; g:case imm:3:u8:dec g:: g:*
+abi:out g:<< abi:spr g:( str:1f4ca g:, abi:listing g:. abi:count g:) g:; g:break g:; g:case
+imm:3d:u8:dec g:: g:{ g:int abi:u g:= abi:usridx g:( abi:listing g:. abi:count g:) g:; g:if g:(
+abi:u g:== g:- imm:3d:u8:dec g:) g:* abi:out g:<< str:9e48 g:; g:else g:{ g:int abi:status g:= g:-
+imm:3d:u8:dec g:; g:if g:( g:! abi:listing g:. abi:count g:|| g:( abi:status g:= abi:incusr g:(
+abi:u g:, imm:3d:u8:dec g:, imm:3d:u8:dec g:) g:) g:< imm:148:u8:dec g:) g:{ g:char g:* abi:label
+g:= abi:uidarr g:[ abi:listing g:. abi:count g:] g:. abi:labl g:; g:if g:( abi:status g:==
+imm:4:u8:dec g:&& g:* abi:label g:== imm:971:u8:char g:) g:{ g:char abi:name g:[ abi:LGNSIZ g:] g:;
+abi:stzcpy g:( abi:name g:, abi:label g:, g:sizeof g:( abi:name g:) g:) g:; abi:depad g:( abi:name
+g:) g:; g:int abi:len g:= abi:strlen g:( abi:name g:) g:; g:if g:( abi:len g:> imm:3d:u8:dec g:)
+abi:name g:[ abi:len g:- imm:3d:u8:dec g:] g:= imm:3:u8:dec g:; g:if g:( abi:len g:> imm:4:u8:dec
+g:&& abi:len g:<= abi:UIDSIZ g:+ imm:3d:u8:dec g:&& abi:uidxst g:( abi:name g:+ imm:3d:u8:dec g:)
+g:) g:* abi:out g:<< str:1f49c g:<< abi:spaceToPlus g:( abi:name g:+ imm:3d:u8:dec g:) g:<<
+str:1f4b6 g:<< abi:label g:<< str:1f497 g:; g:else g:* abi:out g:<< abi:label g:; g:} g:else g:*
+abi:out g:<< abi:label g:; g:} g:else g:{ g:int v:3 g:= abi:usrnum g:; abi:curusr g:( abi:u g:) g:;
+g:* abi:out g:<< str:1f49c g:<< abi:spaceToPlus g:( abi:usaptr g:-> abi:userid g:) g:<< str:1f4b6
+g:<< abi:usaptr g:-> abi:userid g:<< str:1f497 g:; abi:curusr g:( v:3 g:) g:; g:} g:} g:break g:;
+g:} g:case g:- imm:8:u8:dec g:: abi:result g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doMonitor g:( g:) g:{ abi:rsyEntry g:* abi:entry g:; g:while g:(
+g:( abi:entry g:= abi:remoteCache g:. abi:rsyCacheFirstDir g:( g:) g:) g:!= abi:NULL g:) g:{ g:*
+abi:out g:<< abi:entry g:-> abi:getUserId g:( g:) g:<< str:1027 g:<< abi:entry g:-> abi:getFlags g:(
+g:) g:<< str:1027 g:<< abi:entry g:-> abi:getSelection g:( g:) g:<< str:1027 g:<< abi:entry g:->
+abi:path g:<< v:18 g:; abi:remoteCache g:. abi:rsyCachePopDir g:( g:) g:; g:} g:return imm:3:u8:dec
+g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doSysUsage g:( g:) g:{ g:while g:( abi:handler g:-> abi:process
+g:( g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doCopyAcc g:( g:) g:{ g:short abi:step g:; g:while g:( g:(
+abi:step g:= abi:handler g:-> abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:switch g:(
+abi:step g:) g:{ g:case imm:3:u8:dec g:: g:* abi:out g:<< abi:spaceToPlus g:( abi:uidBuf g:) g:;
+g:break g:; g:case imm:3d:u8:dec g:: g:* abi:out g:<< g:( abi:vispsw g:? str:1f4db g:: str:1f4e0 g:)
+g:; g:break g:; g:case imm:4:u8:dec g:: g:* abi:out g:<< str:3 g:; g:break g:; g:} g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doPostAcc g:( g:) g:{ g:short abi:step g:; g:struct abi:usracc g:*
+abi:ua g:= abi:findUserAccount g:( abi:uidBuf g:) g:; g:while g:( g:( abi:step g:= abi:handler g:->
+abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:switch g:( abi:step g:) g:{ g:case
+imm:3:u8:dec g:: g:* abi:out g:<< abi:spaceToPlus g:( abi:uidBuf g:) g:; g:break g:; g:case
+imm:3d:u8:dec g:: g:* abi:out g:<< str:1dc55 g:; g:break g:; g:case imm:4:u8:dec g:: g:* abi:out
+g:<< str:3 g:; g:break g:; g:case imm:148:u8:dec g:: g:if g:( abi:ua g:&& abi:ua g:-> abi:daystt
+g:== imm:c:u16:hex g:) g:* abi:out g:<< str:1f55f g:; g:else g:if g:( abi:ua g:) g:* abi:out g:<<
+abi:ua g:-> abi:daystt g:; g:break g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doMsg2U g:( g:) g:{ g:short abi:step g:; g:while g:( g:( abi:step
+g:= abi:handler g:-> abi:process g:( g:) g:) g:!= g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:step g:==
+imm:3:u8:dec g:) g:* abi:out g:<< abi:uidBuf g:; g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:struct abi:clstab g:* abi:rsySynthesis g::: abi:nextClass g:( g:struct abi:clstab g:* abi:current
+g:) g:{ g:while g:( abi:current g:) g:{ abi:current g:= abi:current g:-> abi:next g:; g:if g:( g:!
+abi:current g:|| g:! g:( abi:current g:-> abi:flags g:& imm:41:u8:dec g:) g:|| g:! g:( abi:current
+g:-> abi:flags g:& imm:8:u8:dec g:) g:) g:break g:; g:} g:return abi:current g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doEditCls g:( g:) g:{ g:int abi:result g:= imm:3d:u8:dec g:;
+g:switch g:( abi:handler g:-> abi:process g:( g:) g:) g:{ g:case g:- imm:631:u8:dec g:: g:if g:( g:!
+abi:handler g:-> abi:rowNumber g:( g:) g:) g:{ abi:cls g:= abi:clshead g:; g:if g:( g:( abi:cls g:->
+abi:flags g:& imm:41:u8:dec g:) g:&& g:( abi:cls g:-> abi:flags g:& imm:8:u8:dec g:) g:) abi:cls g:=
+abi:nextClass g:( abi:cls g:) g:; g:} g:if g:( g:! abi:cls g:|| g:! abi:strlen g:( abi:cls g:->
+abi:clname g:) g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:case imm:3:u8:dec g::
+g:* abi:out g:<< abi:cls g:-> abi:clname g:; abi:cls g:= abi:nextClass g:( abi:cls g:) g:; g:break
+g:; g:case g:- imm:106:u8:dec g:: g:if g:( g:! abi:cls g:|| g:! abi:strlen g:( abi:cls g:->
+abi:clname g:) g:) abi:handler g:-> abi:tableDone g:( g:) g:; g:break g:; g:case g:- imm:8:u8:dec
+g:: abi:result g:= imm:3:u8:dec g:; g:break g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:short abi:rsySynthesis g::: abi:doDelCls g:( g:) g:{ g:return abi:doEditCls g:( g:) g:; g:}
+endpreamble
+endunit
+unit rsycache.cpp
+preamble
+pp:#include%20<stdcomp.h> pp:#define%20RWSTD_NO_BOOL pp:#include%20<vector> g:using g:namespace
+abi:std g:; pp:#include%20"galrsyah.h" abi:rsyCache abi:remoteCache g:; g:static abi:std g:::
+abi:vector g:< abi:rsyEntry g:* g:> glb:003f g:; g:static abi:std g::: abi:vector g:< abi:rsyEntry
+g:* g:> glb:0040 g:; g:static abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> glb:0041 g:;
+endpreamble
+preamble
+abi:rsyEntry g::: abi:rsyEntry g:( g:const g:char g:* abi:u g:, g:const g:char g:* abi:p g:, g:short
+abi:flg g:, g:short abi:s g:) g:{ abi:stzcpy g:( abi:userid g:, abi:u g:, abi:UIDSIZ g:) g:;
+abi:stzcpy g:( abi:path g:, abi:p g:, g:sizeof g:( abi:path g:) g:) g:; abi:flags g:= abi:flg g:;
+abi:sel g:= abi:s g:; g:}
+endpreamble
+preamble
+abi:rsyEntry g::: abi:rsyEntry g:( g:const g:char g:* abi:u g:, g:const g:char g:* abi:d g:) g:{
+abi:stzcpy g:( abi:userid g:, abi:u g:, abi:UIDSIZ g:) g:; abi:stzcpy g:( abi:dir g:, abi:d g:,
+abi:GCMAXPTH g:) g:; g:}
+endpreamble
+preamble
+abi:rsyEntry g::: abi:rsyEntry g:( g:const g:char g:* abi:u g:, g:int abi:v g:) g:{ abi:stzcpy g:(
+abi:userid g:, abi:u g:, abi:UIDSIZ g:) g:; abi:val g:= abi:v g:; g:}
+endpreamble
+preamble
+abi:rsyEntry g::: g:~ abi:rsyEntry g:( g:) g:{ g:}
+endpreamble
+preamble
+g:void g:* abi:rsyCache g::: abi:rsyCacheFindCwd g:( g:const g:char g:* abi:uid g:) g:{ g:for g:(
+abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it g:= glb:0040 g:. abi:begin
+g:( g:) g:; abi:it g:!= glb:0040 g:. abi:end g:( g:) g:; g:++ abi:it g:) g:{ g:if g:( abi:sameas g:(
+abi:uid g:, g:( g:* abi:it g:) g:-> abi:userid g:) g:) g:return g:( g:* abi:it g:) g:-> abi:dir g:;
+g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:int abi:rsyCache g::: abi:rsyCacheGetPage g:( g:const g:char g:* abi:uid g:) g:{ g:for g:( abi:std
+g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it g:= glb:0041 g:. abi:begin g:( g:)
+g:; abi:it g:!= glb:0041 g:. abi:end g:( g:) g:; g:++ abi:it g:) g:{ g:if g:( abi:sameas g:( abi:uid
+g:, g:( g:* abi:it g:) g:-> abi:userid g:) g:) g:return g:( g:* abi:it g:) g:-> abi:val g:; g:}
+g:return imm:41:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCacheSetCwd g:( g:const g:char g:* abi:uid g:, g:const g:char g:*
+abi:d g:) g:{ g:for g:( abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it
+g:= glb:0040 g:. abi:begin g:( g:) g:; abi:it g:!= glb:0040 g:. abi:end g:( g:) g:; g:++ abi:it g:)
+g:{ g:if g:( abi:sameas g:( abi:uid g:, g:( g:* abi:it g:) g:-> abi:userid g:) g:&& g:( g:* abi:it
+g:) g:-> abi:dir g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:) abi:stlcpy g:( g:( g:* abi:it g:) g:->
+abi:dir g:, abi:d g:, abi:GCMAXPTH g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCacheSetPage g:( g:const g:char g:* abi:uid g:, g:int abi:v g:) g:{
+g:for g:( abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it g:= glb:0041 g:.
+abi:begin g:( g:) g:; abi:it g:!= glb:0041 g:. abi:end g:( g:) g:; g:++ abi:it g:) g:{ g:if g:(
+abi:sameas g:( abi:uid g:, g:( g:* abi:it g:) g:-> abi:userid g:) g:) g:( g:* abi:it g:) g:->
+abi:val g:= abi:v g:; g:} g:}
+endpreamble
+preamble
+g:short abi:rsyEntry g::: abi:getFlags g:( g:) g:{ g:return abi:flags g:; g:}
+endpreamble
+preamble
+g:short abi:rsyEntry g::: abi:getSelection g:( g:) g:{ g:return abi:sel g:; g:}
+endpreamble
+preamble
+g:char g:* abi:rsyEntry g::: abi:getUserId g:( g:) g:{ g:return abi:userid g:; g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCacheAddDir g:( g:const g:char g:* abi:u g:, g:const g:char g:*
+abi:p g:, g:short abi:flg g:, g:short abi:s g:) g:{ abi:rsyEntry g:* abi:entry g:; abi:entry g:=
+g:new abi:rsyEntry g:( abi:u g:, abi:p g:, abi:flg g:, abi:s g:) g:; glb:003f g:. fld:11 g:(
+abi:entry g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCacheAddCwd g:( g:const g:char g:* abi:u g:, g:const g:char g:*
+abi:d g:) g:{ abi:rsyEntry g:* abi:entry g:; abi:entry g:= g:new abi:rsyEntry g:( abi:u g:, abi:d
+g:) g:; glb:0040 g:. fld:11 g:( abi:entry g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCacheAddPage g:( g:const g:char g:* abi:u g:, g:int abi:v g:) g:{
+abi:rsyEntry g:* abi:entry g:; abi:entry g:= g:new abi:rsyEntry g:( abi:u g:, abi:v g:) g:; glb:0041
+g:. fld:11 g:( abi:entry g:) g:; g:}
+endpreamble
+preamble
+g:int abi:rsyCache g::: abi:rsyCacheDirCount g:( g:) g:{ g:int abi:n g:= imm:3:u8:dec g:; g:for g:(
+abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it g:= glb:003f g:. abi:begin
+g:( g:) g:; abi:it g:!= glb:003f g:. abi:end g:( g:) g:; g:++ abi:it g:) abi:n g:++ g:; g:return
+abi:n g:; g:}
+endpreamble
+preamble
+abi:rsyEntry g:* abi:rsyCache g::: abi:rsyCacheFirstDir g:( g:) g:{ g:if g:( glb:003f g:. abi:begin
+g:( g:) g:!= glb:003f g:. abi:end g:( g:) g:) g:{ abi:std g::: abi:vector g:< abi:rsyEntry g:* g:>
+g::: abi:iterator abi:it g:= glb:003f g:. abi:begin g:( g:) g:; g:return g:* abi:it g:; g:} g:return
+imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCachePopDir g:( g:) g:{ abi:std g::: abi:vector g:< abi:rsyEntry g:*
+g:> g::: abi:iterator abi:it g:= glb:003f g:. abi:begin g:( g:) g:; g:delete g:* abi:it g:; glb:003f
+g:. abi:erase g:( abi:it g:) g:; g:}
+endpreamble
+preamble
+g:void abi:rsyCache g::: abi:rsyCacheTrimDir g:( g:) g:{ g:int abi:n g:= imm:3:u8:dec g:; g:for g:(
+abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it g:= glb:003f g:. abi:begin
+g:( g:) g:; abi:it g:!= glb:003f g:. abi:end g:( g:) g:; g:++ abi:it g:) abi:n g:++ g:; g:for g:(
+g:short abi:i g:= imm:3:u8:dec g:; abi:i g:< g:( g:short g:) abi:n g:- imm:831:u8:dec g:; abi:i g:++
+g:) g:{ abi:std g::: abi:vector g:< abi:rsyEntry g:* g:> g::: abi:iterator abi:it g:= glb:003f g:.
+abi:begin g:( g:) g:; g:delete g:* abi:it g:; glb:003f g:. abi:erase g:( abi:it g:) g:; g:} g:}
+endpreamble
+endunit
+end

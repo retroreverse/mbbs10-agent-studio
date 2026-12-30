@@ -1,0 +1,100 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "cleanup_vid",
+    "fn_1": "rebuild_keywords",
+    "fn_2": "extract_keywords",
+    "fn_3": "parse_kw_buf",
+    "fn_4": "process_keywords",
+    "fn_5": "parse_kw_chars",
+    "fn_6": "rplc_char",
+    "fn_7": "check_disk_space",
+    "fn_8": "set_null_dacl"
+  },
+  "globals": {
+    "g_0000": "put2scn",
+    "g_0001": "STOP_WORDS",
+    "g_0002": "winx",
+    "g_0003": "winy",
+    "g_0004": "savscn",
+    "g_0005": "filfbb",
+    "g_0006": "filkbb",
+    "g_0007": "kw_buf",
+    "g_0008": "kw_ptrs",
+    "g_0009": "kw_count",
+    "g_000a": "evtGroup",
+    "g_000b": "evtUtil"
+  },
+  "structs": {},
+  "fields": {
+    "f0": "kw"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "dx",
+      "v1": "dy",
+      "v2": "err",
+      "v3": "maxkw",
+      "v4": "oldc",
+      "v5": "newc"
+    },
+    "preamble_1": {
+      "v2": "err",
+      "v6": "MessageBoxA",
+      "v7": "MB_ICONSTOP",
+      "v8": "MB_OK",
+      "v9": "MB_TASKMODAL",
+      "v10": "MB_SETFOREGROUND"
+    },
+    "fn_0": {
+      "v2": "err"
+    },
+    "fn_1": {
+      "v11": "record"
+    },
+    "fn_2": {
+      "v12": "fnbuf",
+      "v13": "dot"
+    },
+    "fn_3": {
+      "v3": "maxkw"
+    },
+    "fn_4": {
+      "v14": "cand"
+    },
+    "fn_6": {
+      "v4": "oldc",
+      "v5": "newc"
+    },
+    "fn_7": {
+      "v15": "free_kb",
+      "v16": "req_bytes",
+      "v17": "_kbhit",
+      "v18": "_getch"
+    },
+    "preamble_3": {
+      "v19": "hObj"
+    },
+    "preamble_4": {
+      "v20": "OpenEventA",
+      "v21": "EVENT_ALL_ACCESS",
+      "v22": "CreateEventA",
+      "v23": "ERROR_ALREADY_EXISTS"
+    },
+    "fn_8": {
+      "v19": "hObj",
+      "v24": "PSECURITY_DESCRIPTOR",
+      "v25": "pSD",
+      "v26": "LocalAlloc",
+      "v27": "LPTR",
+      "v28": "SECURITY_DESCRIPTOR_MIN_LENGTH",
+      "v29": "InitializeSecurityDescriptor",
+      "v30": "SECURITY_DESCRIPTOR_REVISION",
+      "v31": "SetSecurityDescriptorDacl",
+      "v32": "SetKernelObjectSecurity",
+      "v33": "DACL_SECURITY_INFORMATION",
+      "v34": "LocalFree"
+    }
+  },
+  "labels": {}
+}

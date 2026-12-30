@@ -1,0 +1,380 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "gettag",
+    "fn_1": "InternalRegister",
+    "fn_2": "StartConversion",
+    "fn_3": "Cleanup",
+    "fn_4": "PickConversionFile",
+    "fn_5": "FindPlatform",
+    "fn_6": "PlatformInList",
+    "fn_7": "FindLastFile",
+    "fn_8": "CountConvertFrom",
+    "fn_9": "PathDAT",
+    "fn_10": "PathCVT",
+    "fn_11": "PathVIR",
+    "fn_12": "ConvertFile",
+    "fn_13": "DisplayWindow",
+    "fn_14": "DisplayStats",
+    "fn_15": "FileInfoFree",
+    "fn_16": "FileInfoCreate",
+    "fn_17": "NewGlobalFdef",
+    "fn_18": "NewFdefEntry",
+    "fn_19": "CountFields",
+    "fn_20": "NewGlobalField",
+    "fn_21": "AddLength",
+    "fn_22": "LargestField",
+    "fn_23": "AdjustOffset",
+    "fn_24": "CallConvertPlatform",
+    "fn_25": "CallConvertFunction",
+    "fn_26": "CaptureScreen",
+    "fn_27": "ReleaseScreen",
+    "fn_28": "AskAndWrite",
+    "fn_29": "FileVerify",
+    "fn_30": "GetBackupDir",
+    "fn_31": "HasBackupDir",
+    "fn_32": "GetFirstRecord",
+    "fn_33": "GetNextRecord",
+    "fn_34": "ConvertGeneric",
+    "fn_35": "IsVariableField",
+    "fn_36": "TrimLine",
+    "fn_37": "ReadLine",
+    "fn_38": "PlatformNumber",
+    "fn_39": "TypeNumber",
+    "fn_40": "ConvertToVariable",
+    "fn_41": "AddToList",
+    "fn_42": "SaveFileFields",
+    "fn_43": "ReadDataFields",
+    "fn_44": "FreeDataFields",
+    "fn_45": "ConversionFunction",
+    "fn_46": "oldinit",
+    "fn_47": "docvt",
+    "fn_48": "rencvt",
+    "fn_49": "xit",
+    "fn_50": "RunCustomConvert",
+    "fn_51": "SetConversionFunction",
+    "fn_52": "IsNewFile",
+    "fn_53": "newinit",
+    "fn_54": "cvtdir",
+    "fn_55": "InitVideo",
+    "fn_56": "set_null_dacl",
+    "fn_57": "wgs_canRunUtil",
+    "fn_58": "WinMain"
+  },
+  "globals": {
+    "g_0000": "UpdType",
+    "g_0001": "HasUpdType",
+    "g_0002": "srcfil",
+    "g_0003": "dstfil",
+    "g_0004": "dfaFrom",
+    "g_0005": "dfaTo",
+    "g_0006": "DfcList",
+    "g_0007": "PfConvert",
+    "g_0008": "ToFileList",
+    "g_0009": "FromList",
+    "g_000a": "FromAmount",
+    "g_000b": "Converted",
+    "g_000c": "BackupDirectory",
+    "g_000d": "CurrentPlatform",
+    "g_000e": "GenericModule",
+    "g_000f": "DfaKey",
+    "g_0010": "DfaDirection",
+    "g_0011": "InProgress",
+    "g_0012": "RecordsTotal",
+    "g_0013": "RecordsDone",
+    "g_0014": "LastPercent",
+    "g_0015": "DisplayInit",
+    "g_0016": "AskBackupDone",
+    "g_0017": "SavedScreen",
+    "g_0018": "PathBuf1",
+    "g_0019": "PathBuf2",
+    "g_001a": "PathBuf3",
+    "g_001b": "GlobalFields",
+    "g_001c": "GlobalFieldsN",
+    "g_001d": "GlobalFdefs",
+    "g_001e": "GlobalFdefsN",
+    "g_001f": "PFType",
+    "g_0020": "DFC2CVT",
+    "g_0021": "ff",
+    "g_0022": "fdefCount",
+    "g_0023": "VerifInit",
+    "g_0024": "FILEFIELDS",
+    "g_0025": "pFILEFIELDS",
+    "g_0026": "FileFieldsList",
+    "g_0027": "FileFieldsN",
+    "g_0028": "CurFieldInfo",
+    "g_0029": "CurFieldInfoN",
+    "g_002a": "CurDataFields",
+    "g_002b": "CurDataFieldsN",
+    "g_002c": "CurPlatform",
+    "g_002d": "CurFileName",
+    "g_002e": "ConversionTypes",
+    "g_002f": "Platforms",
+    "g_0030": "ErrorStrings",
+    "g_0031": "outFields",
+    "g_0032": "savscn",
+    "g_0033": "olddatdir",
+    "g_0034": "cvtdsclst",
+    "g_0035": "savcur",
+    "g_0036": "ncvt",
+    "g_0037": "cvtlst",
+    "g_0038": "vidinit",
+    "g_0039": "PlatformFunctions",
+    "g_003a": "g_eventNames"
+  },
+  "structs": {
+    "s0": "tagFILEFIELDS",
+    "s1": "cvtlent"
+  },
+  "fields": {
+    "f0": "FilesN",
+    "f1": "Assigned",
+    "f2": "Files",
+    "f3": "cnvType",
+    "f4": "hProcess",
+    "f5": "hThread"
+  },
+  "locals": {
+    "preamble_1": {
+      "v0": "taglen",
+      "v1": "nl"
+    },
+    "preamble_2": {
+      "v2": "hKey",
+      "v3": "cb",
+      "v4": "RegOpenKeyExA",
+      "v5": "HKEY_LOCAL_MACHINE",
+      "v6": "KEY_ALL_ACCESS",
+      "v7": "ERROR_SUCCESS",
+      "v8": "RegQueryValueExA",
+      "v9": "RegCloseKey",
+      "v66": "rem"
+    },
+    "preamble_3": {
+      "v2": "hKey",
+      "v10": "disp",
+      "v11": "upd",
+      "v12": "RegCreateKeyExA",
+      "v5": "HKEY_LOCAL_MACHINE",
+      "v6": "KEY_ALL_ACCESS",
+      "v7": "ERROR_SUCCESS",
+      "v13": "RegSetValueExA",
+      "v14": "REG_SZ",
+      "v9": "RegCloseKey"
+    },
+    "preamble_5": {
+      "v15": "tagbuf",
+      "v16": "d_t",
+      "v17": "virpath",
+      "v18": "fnam",
+      "v19": "srcPacked",
+      "v20": "dstPacked",
+      "v21": "plat"
+    },
+    "preamble": {
+      "v22": "isTmp",
+      "v23": "finf",
+      "v24": "DataType",
+      "v25": "addEnd",
+      "v26": "isFirst",
+      "v27": "fdefIdx",
+      "v28": "align",
+      "v29": "finf1",
+      "v30": "finf2",
+      "v31": "func",
+      "v81": "xitcod"
+    },
+    "preamble_7": {
+      "v32": "bakpath",
+      "v21": "plat",
+      "v82": "hObj"
+    },
+    "preamble_8": {
+      "v33": "latestDate",
+      "v34": "latestIdx",
+      "v69": "inStruct",
+      "v67": "flds",
+      "v70": "sawVar",
+      "v71": "tok",
+      "v72": "fld",
+      "v73": "fi",
+      "v74": "hasType",
+      "v75": "hasElems",
+      "v76": "hasTrunc",
+      "v77": "hasJust",
+      "v78": "eq"
+    },
+    "preamble_12": {
+      "v35": "dl",
+      "v81": "xitcod",
+      "v106": "clrscr",
+      "v107": "FreeConsole"
+    },
+    "preamble_13": {
+      "v36": "ver"
+    },
+    "preamble_14": {
+      "v22": "isTmp"
+    },
+    "preamble_17": {
+      "v37": "infofrom",
+      "v38": "infoto",
+      "v39": "i1",
+      "v40": "i2",
+      "v41": "fromPlat",
+      "v42": "toPlat",
+      "v43": "diffPlat",
+      "v44": "curf",
+      "v45": "res",
+      "v46": "dummy",
+      "v47": "_kbhit",
+      "v48": "_getch"
+    },
+    "preamble_20": {
+      "v23": "finf",
+      "v120": "STARTUPINFOA",
+      "v121": "si",
+      "v122": "PROCESS_INFORMATION",
+      "v123": "pi",
+      "v124": "procrc",
+      "v3": "cb",
+      "v125": "CreateProcessA",
+      "v126": "CREATE_DEFAULT_ERROR_MODE",
+      "v127": "WaitForSingleObject",
+      "v128": "INFINITE",
+      "v129": "GetExitCodeProcess"
+    },
+    "preamble_21": {
+      "v23": "finf",
+      "v130": "AllocConsole"
+    },
+    "preamble_24": {
+      "v24": "DataType",
+      "v25": "addEnd",
+      "v49": "startOffset",
+      "v50": "curFdefIdx",
+      "v82": "hObj",
+      "v135": "PSECURITY_DESCRIPTOR",
+      "v136": "pSD",
+      "v137": "LocalAlloc",
+      "v138": "LPTR",
+      "v139": "SECURITY_DESCRIPTOR_MIN_LENGTH",
+      "v140": "InitializeSecurityDescriptor",
+      "v141": "SECURITY_DESCRIPTOR_REVISION",
+      "v142": "SetSecurityDescriptorDacl",
+      "v143": "SetKernelObjectSecurity",
+      "v144": "DACL_SECURITY_INFORMATION",
+      "v145": "LocalFree"
+    },
+    "preamble_26": {
+      "v24": "DataType",
+      "v26": "isFirst",
+      "v27": "fdefIdx",
+      "v51": "subCount",
+      "v52": "curFdef",
+      "v53": "curFldIdx",
+      "v54": "isVar",
+      "v55": "elemSize"
+    },
+    "preamble_27": {
+      "v56": "maxsz"
+    },
+    "preamble_29": {
+      "v28": "align"
+    },
+    "preamble_30": {
+      "v29": "finf1",
+      "v30": "finf2",
+      "v31": "func"
+    },
+    "preamble_31": {
+      "v29": "finf1",
+      "v30": "finf2",
+      "v31": "func"
+    },
+    "preamble_33": {
+      "v57": "ap",
+      "v58": "va_start",
+      "v59": "va_end"
+    },
+    "preamble_35": {
+      "v60": "pct",
+      "v61": "bar",
+      "v62": "fill"
+    },
+    "preamble_47": {
+      "v63": "hasStruct",
+      "v64": "vstructSize",
+      "v65": "avail"
+    },
+    "preamble_6": {
+      "v21": "plat",
+      "v67": "flds",
+      "v68": "fl"
+    },
+    "preamble_9": {
+      "v79": "platStr",
+      "v80": "fileStr",
+      "v67": "flds",
+      "v92": "cvtfb",
+      "v93": "morecvt",
+      "v94": "cvtfildir",
+      "v95": "cvtfilspec"
+    },
+    "preamble_10": {
+      "v67": "flds",
+      "v96": "dirchkd",
+      "v97": "cwdir",
+      "v98": "savspc",
+      "v99": "srcnam",
+      "v100": "srcdrv",
+      "v101": "savdrv",
+      "v102": "srcptr",
+      "v103": "cfgfp"
+    },
+    "preamble_11": {
+      "v68": "fl",
+      "v104": "renspc",
+      "v105": "cvtnam"
+    },
+    "fn_58": {
+      "v83": "hInstance",
+      "v84": "hPrevInstance",
+      "v85": "pCmdLine",
+      "v86": "nCmdShow",
+      "v87": "MessageBoxA",
+      "v88": "MB_ICONSTOP",
+      "v89": "MB_OK",
+      "v90": "MB_TASKMODAL",
+      "v91": "MB_SETFOREGROUND"
+    },
+    "preamble_15": {
+      "v108": "fb2",
+      "v109": "newname",
+      "v110": "_rtl_chmod"
+    },
+    "preamble_16": {
+      "v111": "FullFile"
+    },
+    "preamble_18": {
+      "v112": "foff",
+      "v113": "toff",
+      "v114": "elems",
+      "v115": "telems",
+      "v116": "felems",
+      "v23": "finf",
+      "v117": "VariableStruct",
+      "v118": "VariableSize"
+    },
+    "preamble_19": {
+      "v119": "lptr"
+    },
+    "preamble_23": {
+      "v131": "OpenEventA",
+      "v132": "EVENT_ALL_ACCESS",
+      "v133": "CreateEventA",
+      "v134": "ERROR_ALREADY_EXISTS"
+    }
+  },
+  "labels": {}
+}

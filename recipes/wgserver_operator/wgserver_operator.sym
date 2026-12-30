@@ -1,0 +1,255 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "sup_chkuid",
+    "fn_1": "asknxt",
+    "fn_2": "supout",
+    "fn_3": "chkend",
+    "fn_4": "getbday",
+    "fn_5": "getsup",
+    "fn_6": "prot_serial_queue_tx",
+    "fn_7": "glopage",
+    "fn_8": "hdlPageCmd",
+    "fn_9": "pageHowmny",
+    "fn_10": "ignorePage",
+    "fn_11": "pageGetInfo",
+    "fn_12": "pageIgnored",
+    "fn_13": "pageOutput",
+    "fn_14": "pageShow",
+    "fn_15": "pagtck",
+    "fn_16": "parsePageCmd",
+    "fn_17": "pagePrspow",
+    "fn_18": "pager",
+    "fn_19": "pagerUid",
+    "fn_20": "setPageInt",
+    "fn_21": "spgset",
+    "fn_22": "spgsetUid",
+    "fn_23": "stripParens",
+    "fn_24": "inipag",
+    "fn_25": "prot_init_serial_groups",
+    "fn_26": "signup_process_state"
+  },
+  "globals": {
+    "g_0000": "uidmsg",
+    "g_0001": "supaud",
+    "g_0002": "supbel",
+    "g_0003": "supadr",
+    "g_0004": "supfse",
+    "g_0005": "supans",
+    "g_0006": "supcrd",
+    "g_0007": "bdaybuf",
+    "g_0008": "supfp",
+    "g_0009": "screenLimit",
+    "g_000a": "bdate",
+    "g_000b": "dbytes_buf"
+  },
+  "structs": {
+    "s0": "supvda",
+    "s1": "serchan"
+  },
+  "fields": {
+    "f0": "morsup_stt",
+    "f1": "aborted",
+    "f2": "txBuf",
+    "f3": "srcstm",
+    "f4": "ovRead",
+    "f5": "tick",
+    "f6": "hComm",
+    "f7": "chnnum",
+    "f8": "cd",
+    "f9": "dtr",
+    "f10": "portname",
+    "f11": "rcvbuf",
+    "f12": "dwMaxTxQueue",
+    "f13": "tx",
+    "f14": "BaudRate",
+    "f15": "fBinary",
+    "f16": "fParity",
+    "f17": "fOutxCtsFlow",
+    "f18": "fOutxDsrFlow",
+    "f19": "fDtrControl",
+    "f20": "fDsrSensitivity",
+    "f21": "fOutX",
+    "f22": "fInX",
+    "f23": "fNull",
+    "f24": "fRtsControl",
+    "f25": "ByteSize",
+    "f26": "Parity",
+    "f27": "StopBits",
+    "f28": "ReadIntervalTimeout",
+    "f29": "ReadTotalTimeoutMultiplier",
+    "f30": "ReadTotalTimeoutConstant",
+    "f31": "hEvent"
+  },
+  "locals": {
+    "addr:00435a00": {
+      "v0": "nowtick"
+    },
+    "addr:00435b20": {
+      "v1": "opr_vsrc_buf",
+      "v2": "opr_vdst_buf"
+    },
+    "fn_9": {
+      "v3": "matches",
+      "v4": "matched"
+    },
+    "addr:00437480": {
+      "v5": "q"
+    },
+    "fn_17": {
+      "v6": "colon"
+    },
+    "preamble": {
+      "v7": "OVERLAPPED"
+    },
+    "fn_0": {
+      "v8": "nwritten",
+      "v9": "commErr",
+      "v10": "COMSTAT",
+      "v11": "comstat",
+      "v12": "errtxt",
+      "v13": "slot",
+      "v14": "ClearCommError",
+      "v15": "WriteFile",
+      "v16": "ERROR_IO_PENDING",
+      "v66": "err"
+    },
+    "fn_2": {
+      "v12": "errtxt",
+      "v17": "DCB",
+      "v18": "dcb",
+      "v19": "COMMTIMEOUTS",
+      "v20": "cto",
+      "v21": "COMMPROP",
+      "v22": "CreateFileA",
+      "v23": "GENERIC_READ",
+      "v24": "GENERIC_WRITE",
+      "v25": "OPEN_EXISTING",
+      "v26": "FILE_FLAG_OVERLAPPED",
+      "v27": "GetCommState",
+      "v28": "SetCommState",
+      "v29": "GetCommTimeouts",
+      "v30": "MAXDWORD",
+      "v31": "SetCommTimeouts",
+      "v32": "SetupComm",
+      "v33": "GetCommProperties",
+      "v34": "CreateEventA",
+      "v88": "saved"
+    },
+    "preamble_2": {
+      "v35": "startchn",
+      "v36": "baseport",
+      "v12": "errtxt",
+      "v37": "chidx",
+      "v38": "rem",
+      "v39": "IsCharAlphaA",
+      "v40": "HeapCreate",
+      "v41": "HEAP_NO_SERIALIZE"
+    },
+    "fn_3": {
+      "v17": "DCB",
+      "v18": "dcb",
+      "v27": "GetCommState",
+      "v28": "SetCommState",
+      "v87": "vda"
+    },
+    "fn_4": {
+      "v12": "errtxt",
+      "v42": "PurgeComm",
+      "v43": "PURGE_TXABORT",
+      "v44": "PURGE_RXABORT",
+      "v45": "PURGE_TXCLEAR",
+      "v46": "PURGE_RXCLEAR",
+      "v47": "EscapeCommFunction",
+      "v48": "CLRDTR",
+      "v71": "dbuf",
+      "v72": "ybuf",
+      "v63": "mo",
+      "v64": "dy"
+    },
+    "fn_5": {
+      "v49": "mstat",
+      "v9": "commErr",
+      "v10": "COMSTAT",
+      "v11": "comstat",
+      "v50": "nread",
+      "v12": "errtxt",
+      "v47": "EscapeCommFunction",
+      "v51": "SETDTR",
+      "v52": "GetCommModemStatus",
+      "v53": "MS_RLSD_ON",
+      "v14": "ClearCommError",
+      "v54": "ReadFile"
+    },
+    "fn_6": {
+      "v8": "nwritten",
+      "v55": "allocsz",
+      "v56": "cursz",
+      "v12": "errtxt",
+      "v57": "HeapAlloc",
+      "v58": "GetOverlappedResult",
+      "v59": "ERROR_IO_INCOMPLETE",
+      "v60": "HeapSize",
+      "v61": "HeapReAlloc",
+      "v62": "HeapFree"
+    },
+    "addr:00438ef0": {
+      "v63": "mo",
+      "v64": "dy",
+      "v65": "td"
+    },
+    "addr:00439070": {
+      "v63": "mo",
+      "v64": "dy"
+    },
+    "addr:004397f0": {
+      "v67": "all_case",
+      "v68": "cap_next"
+    },
+    "fn_1": {
+      "v69": "next_msg",
+      "v70": "saved_prfptr"
+    },
+    "addr:00439df0": {
+      "v71": "dbuf",
+      "v72": "ybuf",
+      "v63": "mo",
+      "v64": "dy"
+    },
+    "addr:0043a350": {
+      "v73": "linc",
+      "v74": "crduse",
+      "v75": "fse",
+      "v76": "dlim",
+      "v77": "xmt",
+      "v78": "sexc",
+      "v79": "dayl",
+      "v80": "limc",
+      "v81": "limd"
+    },
+    "addr:0043a6e0": {
+      "v82": "psw2",
+      "v83": "lng",
+      "v84": "saved_ask",
+      "v85": "syst",
+      "v63": "mo",
+      "v64": "dy",
+      "v65": "td",
+      "v86": "bbuf",
+      "v78": "sexc",
+      "v87": "vda"
+    },
+    "addr:0043b0e0": {
+      "v63": "mo",
+      "v64": "dy"
+    },
+    "preamble_1": {
+      "v87": "vda"
+    }
+  },
+  "labels": {
+    "addr:00439930": {
+      "L0": "skip_cls"
+    }
+  }
+}

@@ -1,0 +1,741 @@
+{
+  "schema": "byo-cmt-v1",
+  "total_comments": 105,
+  "comments": [
+    {
+      "file": "filtcp.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - TCP file transfers\n * Drive per-terminal disk and socket I/O through asynchronous callbacks. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "addr:10001000",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Count active sends and receives separately and return their sum. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "fn_0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Notify the transfer owner, release file and socket resources and\n * clear the terminal slot. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "addr:10001050",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Terminate the current transfer with the user-abort result. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "fn_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Write received blocks to disk and update progress or finish with an I/O result. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "fn_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Finish any current transfer with reset status before chaining the old hook. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "fn_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Refill and drain the outgoing file buffer, tracking bytes and completion. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Allocate one transfer pointer per terminal and install the reset handler. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "addr:100015f0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Open the source and register writable notifications, returning whether sending started. */"
+    },
+    {
+      "file": "filtcp.c",
+      "fn": "addr:10001500",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Create the destination and register read notifications,\n * returning whether receiving started. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - TCP/IP server transport\n * Manage Winsock events, queued calls, channel buffers and connection lifetimes. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_5",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Detach and replay a pending event batch so callbacks can queue more work. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_6",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Route deferred connect and write events to their respective queues. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_7",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Append a socket once, growing the deferred event array as needed. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_8",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Replay deferred connections before pending writes. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100019a0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Forward the completed byte count to the channel buffer mover. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_9",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reject an exact address in the configured deny file and allow other hosts. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001b20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Track Winsock startup and cleanup over the DLL lifetime and return TRUE. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Translate Winsock readiness into channel callbacks and defer\n * events requiring another pass. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Dispatch a socket event through the shared handler from a separate call site. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001bf0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return a neutral saved interrupt state for the Win32 compatibility interface. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001c10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return zero without masking interrupts on this platform. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001c20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Ignore the saved interrupt flags on this platform. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001c30",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reuse or reserve a socket table slot and return its index or -1. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001d80",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Forward the message number and three arguments to the disconnect routine. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001e80",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Test whether the network mask leaves a power-of-two address block of at least four. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Cancel notifications and clear socket bookkeeping before returning close success. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001eb0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Unregister the socket, reset its options and report whether Winsock closed it. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001f70",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Close a server connection and retrieve the Winsock error on failure. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001f90",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Derive a class-based default network mask and report whether the address is supported. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100021b0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the socket at a valid table index or -1. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100021d0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the first slot containing this socket or -1. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002200",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return one after reading the terminal socket's local port and\n * peer IPv4 address, or zero on failure. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_14",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Run the selected notification callback in its user's channel context. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100023c0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Start the shared TCP/IP subsystem from the module entry. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100023d0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Load TCP options, allocate per-channel tables and initialize\n * file transfer and event services once. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002820",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Use the common TCP/IP startup path for client mode. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002830",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Leave socket interrupt state unchanged on Win32. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002840",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return a neutral token for the socket interrupt compatibility API. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_3",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Require Winsock initialization before resolving the server's IP address. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_4",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Resolve local interfaces and select the configured or detected address for the server. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_12",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return whether a call can be dispatched now, supplying its channel or rejection reason. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_15",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Bind and listen on a nonblocking port and report whether accept\n * notification was installed. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_5",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Append a copy of an incoming call to the waiting queue. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_6",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Remove the oldest waiting call and shift remaining entries forward. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_7",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return whether the waiting call count is zero or less. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_8",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Report whether the queued call count has reached the server limit. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_9",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Accept and configure a peer socket and return whether a new call is available. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_13",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reject an ineligible caller or bind the connection to a channel and invoke its server. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_11",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Notify the service of rejection, close the peer and optionally log the reason. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_16",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Accept a connection and dispatch or queue it according to capacity and waiting order. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002ba0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Switch the socket to nonblocking mode. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002bc0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Request delivery of urgent bytes in the normal receive stream. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_17",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Count terminal connections assigned to this server instance. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002c30",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return zero for the unsupported socket receive bandwidth query. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002c40",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Allocate and link a listening service and report whether registration succeeded. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002cb0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Log the rejected peer address, port and reason when auditing is enabled. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002d10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Vacate matching socket table slots by replacing their handles with -1. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_10",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Disable inline expansion for the terminal transmit callback. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100018f0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Send adapter bytes and return the accepted count, scheduling\n * writable notification if needed. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_11",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Restore inline depth and declare the shared socket error format helper. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003d70",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Submit completed output and report socket errors or unexpected partial sends. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10004040",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Fill the terminal input sink while space remains and disconnect closed peers. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10001c90",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Log client address, online duration and transferred byte count. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002dc0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Report an unsupported send-capacity query as fatal with a zero fallback. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002d40",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Grow the recorded receive window past hysteresis or at full\n * capacity and report a change. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002d90",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Shrink the tracked receive window to the available nonnegative buffer space. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002dd0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Accept the requested receive size without changing socket options and return success. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002de0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Accept the requested send size without changing socket options and return success. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002df0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Clear the event handler and tracking bit and refresh asynchronous selection. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10002e70",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Reserve a socket slot, associate callback and user data and enable the requested event. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_12",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Disable automatic inlining for the separately callable send manager. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003000",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Compact unsent bytes and return one if pending, zero when drained or -1 on failure. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_13",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Restore automatic inlining after the send manager. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003090",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Append a block to the terminal output sink if it fits and return success. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003120",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Set the latest server's waiting limit and allocate its incoming call queue. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003150",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Limit simultaneous sessions on the most recently registered server. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003160",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Raise a fatal listener diagnostic with operation, port and Winsock details. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_14",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the shared format string for socket failure reports. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003190",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Pass the latest Winsock error, operation and port to the channel failure handler. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003c20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Start a nonblocking outbound connection and return connected,\n * pending or setup error status. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10003e00",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Format the connection failure, notify or disconnect the channel and log the error. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_15",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Close every tracked socket owned by the specified terminal. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_16",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Detach the channel, close its sockets and audit the session before chaining reset. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_17",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Close service listeners and release Winsock before invoking the old shutdown callback. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100031c0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return a shared description of the socket error with an unknown-code fallback. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_18",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Register and create the hidden window that receives TCP notifications. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:10004270",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Expose the send buffer and return the lesser of socket capacity\n * and the configured window. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_19",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Send buffered data in place and return pending, drained or fatal error status. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100042c0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Drain terminal output and rearm writable events or disconnect on closure. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Dispatch waiting calls as each registered server becomes ready. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "fn_20",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Guard against reentry while replaying notifications, dispatching\n * messages and servicing calls. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_21",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Apply the tracked event mask to Winsock and include close events while active. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_22",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Decode window notifications, route socket events and return\n * default processing for other messages. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_23",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the current client's IPv4 address as dotted text. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_24",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the server IP string selected at initialization. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "addr:100046d0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Create and bind a nonblocking datagram socket and return ready or setup error status. */"
+    },
+    {
+      "file": "socklst.c",
+      "fn": "preamble",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* MajorBBS v10 - TCP socket event registry\n * Track the notification mask requested for each socket. */"
+    },
+    {
+      "file": "socklst.c",
+      "fn": "addr:100017d0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Empty entry point for the event registry object. */"
+    },
+    {
+      "file": "socklst.c",
+      "fn": "preamble_1",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the socket's tracking entry or NULL when absent. */"
+    },
+    {
+      "file": "socklst.c",
+      "fn": "addr:10001810",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Return the current event mask or zero for an untracked socket. */"
+    },
+    {
+      "file": "socklst.c",
+      "fn": "addr:100018b0",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Find or allocate a tracking slot and add the requested event bit. */"
+    },
+    {
+      "file": "socklst.c",
+      "fn": "preamble_2",
+      "line_offset": 0,
+      "pos": "above",
+      "text": "/* Remove the event bit if the socket has a tracking entry. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble",
+      "line_offset": 101,
+      "pos": "above",
+      "text": "/* Keep the socket and file transfer globals together. LINK allocates common\n   symbols in reverse declaration order in this object. */"
+    },
+    {
+      "file": "galtcpip.c",
+      "fn": "preamble_11",
+      "line_offset": 1,
+      "pos": "above",
+      "text": "/* Pool the shared format with svrfail, after the other transfer messages. */"
+    }
+  ]
+}

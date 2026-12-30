@@ -1,0 +1,39 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 501125b2391850776a6600a6c5a512ecc289cfc008c5f11e65092a1dde9c20ba
+min_engine_version byo-replay>=1.1.0
+unit galxit.c
+preamble
+pp:#include%20<stddef.h> pp:#include%20"wgserver.h" pp:#include%20"galgsbl.h" g:short fn:0 g:(
+g:void g:) g:; g:short fn:1 g:( g:void g:) g:; g:static g:struct abi:module glb:0000 g:= g:{ str:3
+g:, abi:NULL g:, fn:0 g:, abi:dfsthn g:, abi:NULL g:, fn:1 g:, abi:NULL g:, abi:NULL g:, abi:NULL
+g:, abi:NULL g:} g:;
+endpreamble
+preamble
+g:short fn:0 g:( g:void g:) g:{ abi:bgnlof g:( g:) g:; g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:short fn:1 g:( g:void g:) g:{ g:short abi:rc g:= imm:3d:u8:dec g:; abi:setmbk g:( abi:mjrmb g:)
+g:; g:if g:( abi:usrptr g:-> abi:substt g:== imm:3:u8:dec g:|| abi:margc g:== imm:3:u8:dec g:) g:{
+g:if g:( abi:usrptr g:-> abi:flags g:& abi:WSGCSU g:) g:{ abi:prfmsg g:( abi:RUSXITC g:) g:; g:}
+g:else g:{ abi:prfmsg g:( abi:hasmkey g:( abi:RLGKEY g:) g:? abi:RUSXITL g:: abi:RUSXITN g:) g:; g:}
+abi:outprf g:( abi:usrnum g:) g:; abi:usrptr g:-> abi:substt g:= imm:3d:u8:dec g:; g:} g:else g:if
+g:( abi:usrptr g:-> abi:flags g:& abi:WSGCSU g:) g:{ g:switch g:( abi:lingyn g:( abi:margv g:[
+imm:3:u8:dec g:] g:[ imm:3:u8:dec g:] g:) g:) g:{ g:case imm:45c:u8:char g:: abi:gcs2cs g:( g:) g:;
+g:break g:; g:default g:: abi:rc g:= imm:3:u8:dec g:; g:break g:; g:} g:} g:else g:{ g:switch g:(
+abi:lingyn g:( abi:margv g:[ imm:3:u8:dec g:] g:[ imm:3:u8:dec g:] g:) g:) g:{ g:case
+imm:45c:u8:char g:: abi:byenow g:( abi:SEEYA g:) g:; g:break g:; g:case imm:f8:u8:char g:: g:if g:(
+abi:hasmkey g:( abi:RLGKEY g:) g:) g:{ abi:btuinj g:( abi:usrnum g:, abi:RELOG g:) g:; g:break g:;
+g:} g:default g:: abi:rc g:= imm:3:u8:dec g:; g:break g:; g:} g:} g:return abi:rc g:; g:}
+endpreamble
+func addr:10001110 addr 10001110 ghidra_tokens_sha256 a7fc90c9d4cb28d0
+c:0 r:2,5 abi:stzcpy c:3 glb:0000 g:. abi:descrp c:15 abi:gmdnam r:13,2 c:5 c:15 abi:MNMSIZ r:17,2
+abi:register_module r:20,2 glb:0000 c:5 r:34,2
+endfunc
+func addr:10001140 addr 10001140 ghidra_tokens_sha256 025b89139c013e26
+c:0 r:2,5 abi:init__galxit c:3 c:5 r:34,2
+endfunc
+endunit
+end

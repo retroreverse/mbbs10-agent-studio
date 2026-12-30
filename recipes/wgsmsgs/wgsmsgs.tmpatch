@@ -1,0 +1,16 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 14be54c4cb5206e2da7039e10375549120e7316a118548a3a8c771bb274df933
+min_engine_version byo-replay>=1.1.0
+unit wgsmsgs.c
+preamble
+pp:#include%20<windows.h>
+endpreamble
+preamble
+abi:BOOL abi:WINAPI abi:DllMain g:( abi:HINSTANCE v:0 g:, abi:DWORD v:1 g:, abi:LPVOID v:2 g:) g:{
+g:( g:void g:) v:0 g:; g:( g:void g:) v:1 g:; g:( g:void g:) v:2 g:; g:return abi:TRUE g:; g:}
+endpreamble
+endunit
+end

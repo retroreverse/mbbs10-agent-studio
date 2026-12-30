@@ -1,0 +1,353 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "get_hwnd",
+    "fn_1": "wnd_show",
+    "fn_2": "wnd_update",
+    "fn_3": "wnd_set_text",
+    "fn_4": "pbm_set_range",
+    "fn_5": "pbm_set_step",
+    "fn_6": "pbm_set_pos",
+    "fn_7": "pbm_step_it",
+    "fn_8": "convert_all_msgs",
+    "fn_9": "convert_msg_path",
+    "fn_10": "convert_msg_file",
+    "fn_11": "xmalloc",
+    "fn_12": "xcalloc",
+    "fn_13": "xstrdup",
+    "fn_14": "safe_strncpy",
+    "fn_15": "safe_strncat",
+    "fn_16": "skip_spaces",
+    "fn_17": "begins",
+    "fn_18": "rtrim_len",
+    "fn_19": "rtrim",
+    "fn_20": "split_part",
+    "fn_21": "tfs_init",
+    "fn_22": "tfs_close",
+    "fn_23": "tfs_step",
+    "fn_24": "tfs_first",
+    "fn_25": "tfs_next",
+    "fn_26": "get_file_dos_time",
+    "fn_27": "set_file_dos_time",
+    "fn_28": "free_parse_bufs",
+    "fn_29": "err_exit",
+    "fn_30": "free_cache_bufs",
+    "fn_31": "ensure_parse_bufs",
+    "fn_32": "tf_open",
+    "fn_33": "tf_next",
+    "fn_34": "tf_match",
+    "fn_35": "add_msg_file",
+    "fn_36": "process_batch_file",
+    "fn_37": "reset_caches",
+    "fn_38": "flush_cache_entry",
+    "fn_39": "write_cache2_to_mcv",
+    "fn_40": "write_cache3_to_mcv",
+    "fn_41": "next_cached_opt_name",
+    "fn_42": "read_braced_value",
+    "fn_43": "next_option",
+    "fn_44": "parse_lang_variants",
+    "fn_45": "skip_rest_of_line",
+    "fn_46": "load_lang_text",
+    "fn_47": "compile_msg_file",
+    "fn_48": "wgsmulti",
+    "fn_49": "wgsmsx"
+  },
+  "globals": {
+    "g_0000": "CDialog",
+    "g_0001": "CStatic",
+    "g_0002": "CProgressCtrl",
+    "g_0003": "wnd",
+    "g_0004": "prog",
+    "g_0005": "g_max_langs",
+    "g_0006": "g_num_msg_files",
+    "g_0007": "g_iobuf",
+    "g_0008": "g_multi_flag",
+    "g_0009": "g_outdir",
+    "g_000a": "g_cache1_buf",
+    "g_000b": "g_cache3_buf",
+    "g_000c": "g_cache2_buf",
+    "g_000d": "g_tmp_copy_buf",
+    "g_000e": "g_touch_mcv",
+    "g_000f": "g_touch_h",
+    "g_0010": "g_err_cb",
+    "g_0011": "g_init_done",
+    "g_0012": "g_cache3_fp",
+    "g_0013": "g_spr_idx",
+    "g_0014": "g_spr_buf",
+    "g_0015": "g_cur_msg_label",
+    "g_0016": "g_msg_buf",
+    "g_0017": "g_langs",
+    "g_0018": "g_langs_cap",
+    "g_0019": "g_msg_buf_size",
+    "g_001a": "g_msg_overflow",
+    "g_001b": "g_strip_tilde",
+    "g_001c": "g_err_reenter",
+    "g_001d": "g_msg_list_head",
+    "g_001e": "g_msg_list_tail",
+    "g_001f": "g_err_buf",
+    "g_0020": "g_total_bytes",
+    "g_0021": "g_done_bytes",
+    "g_0022": "g_max_bytes",
+    "g_0023": "g_opt_state",
+    "g_0024": "g_cache3_count",
+    "g_0025": "g_num_langs",
+    "g_0026": "g_h_fp",
+    "g_0027": "g_cache1_count",
+    "g_0028": "g_cache2_count",
+    "g_0029": "g_cache1_read_idx",
+    "g_002a": "g_mcv_fp",
+    "g_002b": "g_msg_count",
+    "g_002c": "g_tf_state",
+    "g_002d": "g_tf_dir",
+    "g_002e": "g_tf_line",
+    "g_002f": "g_tf_arg",
+    "g_0030": "g_tf_tfs",
+    "g_0031": "g_tf_inc_name",
+    "g_0032": "g_tf_fp",
+    "g_0033": "g_tf_inc_ptr",
+    "g_0034": "g_cur_opt_name",
+    "g_0035": "g_num_cur_langs",
+    "g_0036": "g_cur_line",
+    "g_0037": "g_in_fp",
+    "g_0038": "g_unget_ch",
+    "g_0039": "g_cur_val_len",
+    "g_003a": "g_line_pos",
+    "g_003b": "g_lead_spaces",
+    "g_003c": "g_opt_start_pos",
+    "g_003d": "g_wgs_major_hdr",
+    "g_003e": "dlg",
+    "g_003f": "st1",
+    "g_0040": "st2",
+    "g_0041": "msg_path",
+    "g_0042": "msg_file",
+    "g_0043": "mcv_file",
+    "g_0044": "h_file",
+    "g_0045": "tfs",
+    "g_0046": "pattern",
+    "g_0047": "dos_date",
+    "g_0048": "dos_time",
+    "g_0049": "batch_path",
+    "g_004a": "le",
+    "g_004b": "err_cb"
+  },
+  "structs": {
+    "s0": "CWndMfc42",
+    "s1": "tfs_t",
+    "s2": "msg_node_t",
+    "s3": "lang_entry_t",
+    "s4": "cache1_entry_t",
+    "s5": "opt_state_t"
+  },
+  "fields": {
+    "f0": "m_hWnd",
+    "f1": "hFind",
+    "f2": "attr_mask",
+    "f3": "attr_byte",
+    "f4": "fat_time",
+    "f5": "fat_date",
+    "f6": "mcv_pos",
+    "f7": "lens",
+    "f8": "dwFileAttributes",
+    "f9": "cFileName",
+    "f10": "nFileSizeLow",
+    "f11": "nFileSizeHigh",
+    "f12": "ftLastWriteTime",
+    "f13": "ftCreationTime"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "pad2",
+      "v1": "m_pCtrlSite"
+    },
+    "preamble_2": {
+      "v2": "nCmdShow",
+      "v3": "hwnd",
+      "v4": "ShowWindow"
+    },
+    "preamble_3": {
+      "v3": "hwnd",
+      "v5": "UpdateWindow"
+    },
+    "preamble_4": {
+      "v3": "hwnd",
+      "v6": "SetWindowTextA"
+    },
+    "preamble_5": {
+      "v7": "lo",
+      "v8": "hi",
+      "v3": "hwnd",
+      "v9": "SendMessageA",
+      "v10": "PBM_SETRANGE",
+      "v11": "MAKELPARAM"
+    },
+    "preamble_6": {
+      "v3": "hwnd",
+      "v9": "SendMessageA",
+      "v12": "PBM_SETSTEP"
+    },
+    "preamble_7": {
+      "v3": "hwnd",
+      "v9": "SendMessageA",
+      "v13": "PBM_SETPOS"
+    },
+    "preamble_8": {
+      "v3": "hwnd",
+      "v9": "SendMessageA",
+      "v14": "PBM_STEPIT"
+    },
+    "preamble_9": {
+      "v15": "WIN32_FIND_DATAA"
+    },
+    "preamble_10": {
+      "v16": "ap",
+      "v17": "MessageBeep",
+      "v18": "MB_ICONHAND",
+      "v19": "MessageBoxA",
+      "v20": "MB_SYSTEMMODAL",
+      "v21": "va_start",
+      "v22": "va_end"
+    },
+    "preamble_11": {
+      "v23": "sz",
+      "v17": "MessageBeep",
+      "v18": "MB_ICONHAND",
+      "v19": "MessageBoxA",
+      "v20": "MB_SYSTEMMODAL"
+    },
+    "preamble_12": {
+      "v23": "sz"
+    },
+    "preamble_14": {
+      "v24": "max_bytes"
+    },
+    "preamble_15": {
+      "v24": "max_bytes",
+      "v25": "dlen",
+      "v26": "rem"
+    },
+    "preamble_21": {
+      "v16": "ap",
+      "v21": "va_start",
+      "v22": "va_end"
+    },
+    "preamble_22": {
+      "v27": "drive",
+      "v28": "_splitpath"
+    },
+    "preamble_24": {
+      "v29": "FindClose"
+    },
+    "preamble_25": {
+      "v30": "FindFirstFileA",
+      "v31": "FindNextFileA",
+      "v32": "FILETIME",
+      "v33": "lft",
+      "v34": "FileTimeToLocalFileTime",
+      "v35": "FileTimeToDosDateTime"
+    },
+    "preamble_28": {
+      "v15": "WIN32_FIND_DATAA",
+      "v30": "FindFirstFileA",
+      "v32": "FILETIME",
+      "v33": "lft",
+      "v34": "FileTimeToLocalFileTime",
+      "v35": "FileTimeToDosDateTime",
+      "v29": "FindClose"
+    },
+    "preamble_29": {
+      "v15": "WIN32_FIND_DATAA",
+      "v30": "FindFirstFileA",
+      "v32": "FILETIME",
+      "v33": "lft",
+      "v36": "DosDateTimeToFileTime",
+      "v37": "LocalFileTimeToFileTime",
+      "v29": "FindClose",
+      "v38": "res",
+      "v39": "hFile",
+      "v40": "CreateFileA",
+      "v41": "GENERIC_WRITE",
+      "v42": "FILE_SHARE_READ",
+      "v43": "FILE_SHARE_WRITE",
+      "v44": "OPEN_EXISTING",
+      "v45": "FILE_ATTRIBUTE_NORMAL",
+      "v46": "SetFileTime"
+    },
+    "preamble_31": {
+      "v16": "ap",
+      "v21": "va_start",
+      "v22": "va_end"
+    },
+    "preamble_33": {
+      "v47": "msg_buf_sz",
+      "v48": "cap"
+    },
+    "preamble_34": {
+      "v25": "dlen"
+    },
+    "preamble_38": {
+      "v49": "pat"
+    },
+    "preamble_43": {
+      "v50": "cur_name"
+    },
+    "preamble_44": {
+      "v51": "esc"
+    },
+    "preamble_45": {
+      "v52": "optbuf",
+      "v53": "trailing_ws",
+      "v54": "llen"
+    },
+    "preamble_46": {
+      "v55": "need_comma"
+    },
+    "preamble_47": {
+      "v56": "rest_line"
+    },
+    "preamble_49": {
+      "v57": "msg_dup",
+      "v58": "mcv_dup",
+      "v59": "h_dup",
+      "v60": "msg_fname",
+      "v61": "setvbuf",
+      "v62": "_IOFBF",
+      "v63": "first_opt",
+      "v64": "lang_idx",
+      "v65": "in_pos",
+      "v66": "hdr_pos",
+      "v67": "nx",
+      "v68": "cur_pos",
+      "v69": "opt_tbl_pos",
+      "v70": "len_tbl_pos",
+      "v71": "pos_tbl_pos"
+    },
+    "fn_8": {
+      "v72": "mcv",
+      "v73": "SW_SHOW"
+    },
+    "addr:100027f0": {
+      "v74": "tfs1",
+      "v75": "tfs2",
+      "v73": "SW_SHOW",
+      "v76": "FILE_ATTRIBUTE_READONLY",
+      "v77": "SetFileAttributesA",
+      "v45": "FILE_ATTRIBUTE_NORMAL",
+      "v78": "DeleteFileA",
+      "v79": "MoveFileA"
+    },
+    "preamble_50": {
+      "v74": "tfs1",
+      "v75": "tfs2",
+      "v80": "ret",
+      "v72": "mcv",
+      "v67": "nx"
+    },
+    "preamble_51": {
+      "v73": "SW_SHOW",
+      "v19": "MessageBoxA",
+      "v81": "MB_OK",
+      "v67": "nx"
+    }
+  },
+  "labels": {}
+}

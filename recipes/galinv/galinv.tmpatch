@@ -1,0 +1,37 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 e69f37afaf096ed7af2032bfc898428c5aa83c0c2be242aadcc3a374519c2ba6
+min_engine_version byo-replay>=1.1.0
+unit galinv.c
+preamble
+pp:#include%20<stddef.h> pp:#include%20"wgserver.h" g:static g:void g:( g:* glb:0000 g:) g:( g:int
+abi:unum g:) g:= abi:NULL g:; g:static g:unsigned g:short g:* glb:0001 g:= abi:NULL g:;
+endpreamble
+func fn_0 addr 10001020 ghidra_tokens_sha256 def2f8fcac09b654
+c:0 fn:0 c:3 c:0 r:6,2 r:41,2 glb:0001 c:44 abi:NULL r:6,2 abi:galfree c:3 glb:0001 r:21,2 glb:0001
+c:13 abi:NULL r:59,2 c:60
+endfunc
+preamble
+g:void fn:1 g:( g:int abi:unum g:) g:{ glb:0001 g:[ abi:unum g:] g:= g:( g:unsigned g:short g:) g:(
+abi:usroff g:( abi:unum g:) g:-> abi:flags g:& abi:INVISB g:) g:; g:if g:( glb:0000 g:!= abi:NULL
+g:) g:{ g:( g:* glb:0000 g:) g:( abi:unum g:) g:; g:} g:}
+endpreamble
+preamble
+g:void fn:2 g:( g:void g:) g:{ g:int abi:idx g:; g:for g:( abi:idx g:= imm:3:u8:dec g:; abi:idx g:<
+abi:nterms g:; abi:idx g:++ g:) g:{ g:if g:( abi:usroff g:( abi:idx g:) g:-> abi:usrcls g:==
+abi:ACTUSR g:&& glb:0001 g:[ abi:idx g:] g:!= g:( abi:usroff g:( abi:idx g:) g:-> abi:flags g:&
+abi:INVISB g:) g:) g:{ g:if g:( abi:tlcInvisRou g:!= abi:NULL g:) g:{ g:( g:* abi:tlcInvisRou g:)
+g:( abi:idx g:) g:; g:} g:} g:} abi:rtkick g:( imm:3d:u8:dec g:, fn:2 g:) g:; g:}
+endpreamble
+func addr:100010d0 addr 100010d0 ghidra_tokens_sha256 3543c8cbabf6c2c1
+c:0 g:__stdcall abi:__galinv r:2,4 c:8
+endfunc
+func addr:100010e0 addr 100010e0 ghidra_tokens_sha256 e3733ffeace8da92
+c:0 r:2,5 glb:0001 c:8 c:3 g:unsigned g:short r:14,2 abi:alczer c:3 abi:nterms c:11 g:sizeof c:3
+g:unsigned g:short c:5 r:19,2 abi:hook_shutdown c:3 fn:0 r:19,2 glb:0000 c:8 abi:tlcInvisRou c:20
+abi:tlcInvisRou c:8 fn:1 c:20 abi:rtkick r:47,3 fn:2 c:5 r:55,2
+endfunc
+endunit
+end

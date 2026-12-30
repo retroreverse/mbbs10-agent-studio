@@ -1,0 +1,1251 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 9fdb7d64e71c40f06d00d26302e4b3df6fad8edb0d2ce72f9ab55ca68105361a
+min_engine_version byo-replay>=1.1.0
+unit galgsbl.c
+preamble
+pp:#include%20<stdint.h> pp:#include%20<string.h> pp:#include%20<windows.h>
+endpreamble
+func addr:10001000 addr 10001000 ghidra_tokens_sha256 29a175672f24bd67
+abi:BOOL abi:WINAPI abi:DllMain c:2 abi:HINSTANCE abi:module c:5 abi:DWORD abi:reason c:5 abi:LPVOID
+abi:reserved r:8,2 c:2 g:void c:8 abi:reserved c:21 r:10,2 abi:reason c:13 abi:DLL_PROCESS_ATTACH
+r:8,2 v:0 c:2 abi:module r:20,4 abi:TRUE r:21,2
+endfunc
+preamble
+g:struct st:0 g:; g:void g:* abi:alczer g:( g:unsigned abi:nbytes g:) g:; g:unsigned g:short
+abi:mviad g:( g:struct st:0 g:* abi:v g:, g:char g:* abi:buf g:, g:unsigned g:short abi:n g:) g:;
+g:void abi:hviad g:( g:struct st:0 g:* abi:v g:, g:char abi:c g:) g:; g:struct st:0 g:{ g:unsigned
+g:short g:( g:* fld:0 g:) g:( g:struct st:0 g:* abi:v g:) g:; g:void g:( g:* fld:1 g:) g:( g:struct
+st:0 g:* abi:v g:, g:char abi:c g:) g:; g:unsigned g:short g:( g:* fld:2 g:) g:( g:struct st:0 g:*
+abi:v g:, g:char g:* abi:buf g:, g:unsigned g:short abi:n g:) g:; g:void g:( g:* fld:3 g:) g:(
+g:struct st:0 g:* abi:v g:, g:unsigned g:short abi:n g:) g:; g:char g:* fld:4 g:; g:unsigned g:short
+fld:5 g:; g:unsigned g:short fld:6 g:; g:} g:; g:struct abi:chan g:{ g:struct st:0 abi:v g:;
+g:struct st:0 g:* fld:7 g:; g:int fld:8 g:; g:int fld:9 g:; g:char g:* fld:10 g:; g:int fld:11 g:;
+abi:DWORD abi:until g:; g:void g:( g:* abi:state g:) g:( g:int abi:chn g:) g:; g:void g:( g:* fld:12
+g:) g:( g:int abi:chn g:) g:; g:int fld:13 g:, fld:14 g:; g:int fld:15 g:, fld:16 g:; g:int fld:17
+g:, fld:18 g:; g:int fld:19 g:, fld:20 g:; g:int fld:21 g:, fld:22 g:; g:int fld:23 g:[
+imm:10e:u8:dec g:] g:; g:int fld:24 g:; g:int fld:25 g:; g:int fld:26 g:; g:int fld:27 g:; g:int
+fld:28 g:; g:int fld:29 g:; g:int fld:30 g:; g:int abi:width g:; g:int abi:maxinl g:; g:unsigned
+abi:flags g:; g:unsigned abi:flags2 g:; g:int abi:type g:; g:int fld:31 g:; g:int abi:chn g:; g:int
+fld:32 g:; g:char g:( g:* fld:33 g:) g:( g:int abi:chn g:, g:int abi:c g:) g:; g:char g:* fld:34 g:;
+g:char g:( g:* abi:hpkrou g:) g:( g:int abi:chn g:, g:char abi:c g:) g:; g:int abi:baud g:; g:int
+fld:35 g:; g:int fld:36 g:; g:int fld:37 g:; g:int abi:bytcnt g:; g:void g:( g:* fld:38 g:) g:(
+g:int abi:chn g:) g:; g:char abi:pmchar g:; g:char abi:bschar g:; g:char abi:crchar g:; g:char
+abi:lfchar g:; g:char abi:softcr g:; g:char abi:hardcr g:; g:char abi:xon g:; g:char abi:xoff g:;
+g:int fld:39 g:; g:int fld:40 g:; g:char fld:41 g:; g:char abi:pausch g:; g:char abi:trunch g:;
+g:char fld:42 g:; g:char fld:43 g:; g:char fld:44 g:[ imm:43e:u16:hex g:+ imm:3d:u8:dec g:] g:;
+g:char fld:45 g:[ imm:ad8:u8:hex g:+ imm:3d:u8:dec g:] g:; g:unsigned g:char fld:46 g:[
+imm:43e:u16:hex g:+ imm:3d:u8:dec g:] g:; g:char g:* abi:buf g:; g:char fld:47 g:; g:} g:;
+pp:#pragma%20pack(push,%201) g:struct st:1 g:{ g:int fld:48 g:; g:short fld:49 g:; g:short fld:50
+g:; g:short fld:51 g:; g:short fld:52 g:; g:short fld:53 g:; g:short fld:54 g:; g:short fld:5 g:;
+g:char fld:55 g:[ imm:135:u8:dec g:] g:; g:short fld:56 g:; g:short fld:57 g:; g:short fld:58 g:;
+g:short fld:59 g:; g:char fld:60 g:[ imm:135:u8:dec g:] g:; g:char abi:regno g:[ imm:46:u8:dec g:]
+g:; g:char fld:61 g:[ imm:13fc:u16:hex g:+ imm:3d:u8:dec g:] g:; g:char v:1 g:; g:} g:;
+pp:#pragma%20pack(pop) g:char abi:btuver g:[ imm:3c:u8:dec g:] g:= str:6400 g:; g:int abi:lanecb g:=
+imm:11e:u8:dec g:; g:char abi:bturno g:[ imm:446:u8:dec g:] g:= str:640c g:; g:short abi:ictact g:=
+imm:3:u8:dec g:; g:char glb:0000 g:= imm:3:u8:dec g:; g:char glb:0001 g:= imm:3:u8:dec g:; g:int
+abi:btusrs g:= imm:3:u8:dec g:; g:int abi:btux25 g:= imm:3:u8:dec g:; g:int abi:btulan g:=
+imm:3:u8:dec g:; g:int abi:btuicx g:; g:static g:unsigned g:char glb:0002 g:[ imm:e6e:u16:dec g:]
+g:= g:{ imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:,
+imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3c:u8:hex g:, imm:3:u8:hex g:, imm:75:u8:hex
+g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:75:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:,
+imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex
+g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:,
+imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:52:u8:hex
+g:, imm:48:u8:hex g:, imm:90:u8:hex g:, imm:973:u8:hex g:, imm:78:u8:hex g:, imm:85:u8:hex g:,
+imm:6bd:u8:hex g:, imm:db3:u8:hex g:, imm:c4:u8:hex g:, imm:94:u8:hex g:, imm:a4:u8:hex g:,
+imm:84:u8:hex g:, imm:123:u8:hex g:, imm:f63:u8:hex g:, imm:74:u8:hex g:, imm:1863:u8:hex g:,
+imm:42c:u8:hex g:, imm:da9:u8:hex g:, imm:b2:u8:hex g:, imm:aa:u8:hex g:, imm:a2:u8:hex g:,
+imm:ea:u8:hex g:, imm:9a:u8:hex g:, imm:86:u8:hex g:, imm:62c:u8:hex g:, imm:4a3:u8:hex g:,
+imm:230:u8:hex g:, imm:442:u8:hex g:, imm:437:u8:hex g:, imm:8e9:u8:hex g:, imm:7fe:u8:hex g:,
+imm:ad8:u8:hex g:, imm:18:u8:hex g:, imm:703:u8:hex g:, imm:2c7:u8:hex g:, imm:499:u8:hex g:,
+imm:6c:u8:hex g:, imm:109:u8:hex g:, imm:61e:u8:hex g:, imm:618:u8:hex g:, imm:208:u8:hex g:,
+imm:69c:u8:hex g:, imm:9bc:u8:hex g:, imm:6f9:u8:hex g:, imm:4b:u8:hex g:, imm:0:u8:hex g:,
+imm:209:u8:hex g:, imm:6d:u8:hex g:, imm:108:u8:hex g:, imm:1043:u8:hex g:, imm:b8:u8:hex g:,
+imm:6e:u8:hex g:, imm:4e:u8:hex g:, imm:130:u8:hex g:, imm:434:u8:hex g:, imm:435:u8:hex g:,
+imm:433:u8:hex g:, imm:82:u8:hex g:, imm:1:u8:hex g:, imm:629:u8:hex g:, imm:444:u8:hex g:,
+imm:91:u8:hex g:, imm:450:u8:hex g:, imm:44f:u8:hex g:, imm:139:u8:hex g:, imm:58:u8:hex g:,
+imm:62:u8:hex g:, imm:5b:u8:hex g:, imm:72:u8:hex g:, imm:63:u8:hex g:, imm:482:u8:hex g:,
+imm:56:u8:hex g:, imm:4f:u8:hex g:, imm:50:u8:hex g:, imm:28d:u8:hex g:, imm:113:u8:hex g:,
+imm:2a3:u8:hex g:, imm:59:u8:hex g:, imm:5d:u8:hex g:, imm:55:u8:hex g:, imm:53:u8:hex g:,
+imm:5ff:u8:hex g:, imm:54:u8:hex g:, imm:51:u8:hex g:, imm:60:u8:hex g:, imm:66:u8:hex g:,
+imm:10d9:u8:hex g:, imm:42d:u8:hex g:, imm:203:u8:hex g:, imm:1477:u8:hex g:, imm:2ca0:u8:hex g:,
+imm:f68:u8:hex g:, imm:615:u8:hex g:, imm:404:u8:hex g:, imm:61b:u8:hex g:, imm:3c:u8:hex g:,
+imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex
+g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3c:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:,
+imm:3:u8:hex g:, imm:3:u8:hex g:, imm:75:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex
+g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:,
+imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex
+g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:3:u8:hex g:, imm:52:u8:hex g:,
+imm:48:u8:hex g:, imm:90:u8:hex g:, imm:973:u8:hex g:, imm:78:u8:hex g:, imm:85:u8:hex g:,
+imm:6bd:u8:hex g:, imm:db3:u8:hex g:, imm:c4:u8:hex g:, imm:94:u8:hex g:, imm:a4:u8:hex g:,
+imm:84:u8:hex g:, imm:123:u8:hex g:, imm:f63:u8:hex g:, imm:74:u8:hex g:, imm:1863:u8:hex g:,
+imm:42c:u8:hex g:, imm:da9:u8:hex g:, imm:b2:u8:hex g:, imm:aa:u8:hex g:, imm:a2:u8:hex g:,
+imm:ea:u8:hex g:, imm:9a:u8:hex g:, imm:86:u8:hex g:, imm:62c:u8:hex g:, imm:4a3:u8:hex g:,
+imm:230:u8:hex g:, imm:442:u8:hex g:, imm:437:u8:hex g:, imm:8e9:u8:hex g:, imm:7fe:u8:hex g:,
+imm:ad8:u8:hex g:, imm:18:u8:hex g:, imm:703:u8:hex g:, imm:2c7:u8:hex g:, imm:499:u8:hex g:,
+imm:6c:u8:hex g:, imm:109:u8:hex g:, imm:61e:u8:hex g:, imm:618:u8:hex g:, imm:208:u8:hex g:,
+imm:69c:u8:hex g:, imm:9bc:u8:hex g:, imm:6f9:u8:hex g:, imm:4b:u8:hex g:, imm:0:u8:hex g:,
+imm:209:u8:hex g:, imm:6d:u8:hex g:, imm:108:u8:hex g:, imm:1043:u8:hex g:, imm:b8:u8:hex g:,
+imm:6e:u8:hex g:, imm:4e:u8:hex g:, imm:130:u8:hex g:, imm:434:u8:hex g:, imm:435:u8:hex g:,
+imm:433:u8:hex g:, imm:82:u8:hex g:, imm:1:u8:hex g:, imm:629:u8:hex g:, imm:444:u8:hex g:,
+imm:91:u8:hex g:, imm:450:u8:hex g:, imm:44f:u8:hex g:, imm:139:u8:hex g:, imm:58:u8:hex g:,
+imm:62:u8:hex g:, imm:5b:u8:hex g:, imm:72:u8:hex g:, imm:63:u8:hex g:, imm:482:u8:hex g:,
+imm:56:u8:hex g:, imm:4f:u8:hex g:, imm:50:u8:hex g:, imm:28d:u8:hex g:, imm:113:u8:hex g:,
+imm:2a3:u8:hex g:, imm:59:u8:hex g:, imm:5d:u8:hex g:, imm:55:u8:hex g:, imm:53:u8:hex g:,
+imm:5ff:u8:hex g:, imm:54:u8:hex g:, imm:51:u8:hex g:, imm:60:u8:hex g:, imm:66:u8:hex g:,
+imm:10d9:u8:hex g:, imm:42d:u8:hex g:, imm:203:u8:hex g:, imm:1477:u8:hex g:, imm:2ca0:u8:hex g:,
+imm:f68:u8:hex g:, imm:615:u8:hex g:, imm:404:u8:hex g:, imm:61b:u8:hex g:, imm:3c:u8:hex g:, g:}
+g:; g:static g:union g:{ g:unsigned g:char v:2 g:[ g:sizeof g:( g:struct st:1 g:) g:] g:; g:struct
+st:1 abi:s g:; g:} glb:0003 g:= g:{ g:. abi:s g:= g:{ g:. fld:48 g:= imm:6520:u32:hex g:, g:. fld:49
+g:= imm:629:u8:hex g:, g:. fld:50 g:= imm:3:u8:dec g:, g:. fld:51 g:= imm:3:u8:dec g:, g:. fld:52
+g:= g:( g:short g:) imm:652a:u16:hex g:, g:. fld:53 g:= imm:652c:u16:hex g:, g:. fld:54 g:=
+imm:652e:u16:hex g:, g:. fld:5 g:= g:( g:short g:) imm:6530:u16:hex g:, g:. fld:55 g:= strn:6532:16
+g:, g:. fld:56 g:= imm:447f:u16:hex g:, g:. fld:57 g:= imm:3:u8:dec g:, g:. fld:58 g:=
+imm:207:u16:hex g:, g:. fld:59 g:= imm:1198:u16:hex g:, g:. fld:60 g:= strn:654a:16 g:, g:.
+abi:regno g:= str:655a g:, g:. fld:61 g:= strn:6563:128 g:, g:} g:} g:; g:static g:int glb:0004 g:=
+g:- imm:3d:u8:dec g:; g:static g:int glb:0005 g:= g:- imm:3d:u8:dec g:; g:static g:short glb:0006
+g:= imm:3c:u8:dec g:; g:static g:int glb:0007 g:; g:static g:int glb:0008 g:; g:static g:int
+glb:0009 g:; g:static g:int glb:000a g:; g:static g:struct g:{ g:void g:( g:* fld:62 g:) g:( g:int
+abi:chn g:, g:char g:* abi:buf g:) g:; g:char abi:flag g:; g:} glb:000b g:; g:static g:int glb:000c
+g:; g:static g:struct st:0 glb:000d g:; g:static g:struct g:{ g:char g:* abi:ptr g:; g:int abi:siz
+g:; g:int abi:cnt g:; g:} glb:000e g:; g:static g:char glb:000f g:[ imm:e6e:u16:dec g:] g:; g:static
+g:struct abi:chan g:* glb:0010 g:; g:static g:int abi:nchans g:; g:static g:void g:( g:* abi:rtirou
+g:) g:( g:void g:) g:; g:static g:unsigned g:char glb:0011 g:[ imm:13fc:u16:hex g:+ imm:3d:u8:dec
+g:] g:; g:static g:int glb:0012 g:, glb:0013 g:; g:static g:int glb:0014 g:, glb:0015 g:; g:char
+abi:scratch g:[ imm:52:u8:dec g:] g:; g:__declspec g:( g:noinline g:) g:void fn:0 g:( g:int abi:chn
+g:, g:unsigned g:char abi:c g:) g:; g:__declspec g:( g:noinline g:) g:int fn:1 g:( g:unsigned abi:n
+g:) g:; g:__declspec g:( g:noinline g:) g:void fn:2 g:( g:int abi:chn g:) g:; g:__declspec g:(
+g:noinline g:) g:unsigned g:short fn:3 g:( g:struct st:0 g:* abi:v g:) g:; g:__declspec g:(
+g:noinline g:) g:void fn:4 g:( g:struct st:0 g:* abi:v g:, g:char abi:c g:) g:; g:__declspec g:(
+g:noinline g:) g:void fn:5 g:( g:struct st:0 g:* abi:v g:, g:unsigned g:short abi:n g:) g:;
+g:__declspec g:( g:noinline g:) g:void fn:6 g:( g:int abi:chn g:, g:char abi:c g:) g:; g:__declspec
+g:( g:noinline g:) g:void fn:7 g:( g:int abi:chn g:, g:char abi:c g:) g:; g:void fn:8 g:( g:int
+abi:chn g:, g:char g:* abi:buf g:) g:; g:__declspec g:( g:noinline g:) g:void fn:9 g:( g:int abi:chn
+g:) g:; g:__declspec g:( g:noinline g:) g:void fn:10 g:( g:int abi:chn g:) g:; g:__declspec g:(
+g:noinline g:) g:int fn:11 g:( g:int abi:chn g:) g:; g:__declspec g:( g:noinline g:) g:void
+abi:rstchn g:( g:int abi:chn g:, g:int abi:type g:) g:; g:__declspec g:( g:noinline g:) g:void fn:12
+g:( g:int abi:chn g:) g:; g:__declspec g:( g:noinline g:) g:void fn:13 g:( g:int abi:chn g:, g:char
+abi:c g:) g:; g:__declspec g:( g:noinline g:) g:void fn:14 g:( g:int abi:chn g:) g:; g:__declspec
+g:( g:noinline g:) g:void fn:15 g:( g:struct st:0 g:* abi:v g:, g:unsigned g:short abi:n g:) g:;
+g:__declspec g:( g:noinline g:) g:unsigned g:short fn:16 g:( g:struct st:0 g:* abi:v g:) g:;
+g:__declspec g:( g:noinline g:) g:unsigned g:short fn:17 g:( g:struct st:0 g:* abi:v g:, g:char g:*
+abi:buf g:, g:unsigned g:short abi:n g:) g:; g:__declspec g:( g:noinline g:) g:void fn:18 g:( g:int
+abi:chn g:) g:; g:__declspec g:( g:noinline g:) g:void fn:19 g:( g:int abi:chn g:) g:; g:__declspec
+g:( g:noinline g:) g:void fn:20 g:( g:int abi:chn g:) g:; g:__declspec g:( g:noinline g:) g:void
+fn:21 g:( g:int abi:chn g:) g:; g:__declspec g:( g:noinline g:) g:void fn:22 g:( g:int abi:chn g:)
+g:; g:__declspec g:( g:noinline g:) g:void fn:23 g:( g:int abi:chn g:, g:unsigned g:char abi:c g:)
+g:; g:__declspec g:( g:noinline g:) g:void fn:24 g:( g:int abi:chn g:, g:char abi:c g:) g:;
+g:__declspec g:( g:noinline g:) g:void fn:25 g:( g:int abi:chn g:, g:char abi:c g:) g:; g:__declspec
+g:( g:noinline g:) g:int fn:26 g:( g:int abi:chn g:) g:; g:__declspec g:( g:noinline g:) g:void
+fn:27 g:( g:int abi:chn g:) g:;
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:28 g:( g:int abi:chn g:, g:unsigned g:char abi:c g:) g:{ g:int
+v:3 g:; v:3 g:= g:( glb:0010 g:[ abi:chn g:] g:. fld:21 g:+ imm:3d:u8:dec g:) g:& imm:43e:u16:hex
+g:; g:if g:( v:3 g:== glb:0010 g:[ abi:chn g:] g:. fld:22 g:) g:{ glb:0010 g:[ abi:chn g:] g:.
+fld:46 g:[ g:( glb:0010 g:[ abi:chn g:] g:. fld:21 g:- imm:3d:u8:dec g:) g:& imm:43e:u16:hex g:] g:=
+imm:458:u8:hex g:; g:} g:else g:{ glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ glb:0010 g:[ abi:chn g:]
+g:. fld:21 g:] g:= abi:c g:; glb:0010 g:[ abi:chn g:] g:. fld:21 g:= v:3 g:; g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:29 g:( g:int abi:chn g:, g:char abi:c g:) g:{ g:int v:3 g:; v:3
+g:= g:( glb:0010 g:[ abi:chn g:] g:. fld:15 g:+ imm:3d:u8:dec g:) g:& imm:43e:u16:hex g:; g:if g:(
+v:3 g:== glb:0010 g:[ abi:chn g:] g:. fld:16 g:) g:{ fn:28 g:( abi:chn g:, imm:99e:u8:hex g:) g:;
+g:} g:else g:{ glb:0010 g:[ abi:chn g:] g:. fld:44 g:[ glb:0010 g:[ abi:chn g:] g:. fld:15 g:] g:=
+abi:c g:; glb:0010 g:[ abi:chn g:] g:. fld:15 g:= v:3 g:; g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:int fn:30 g:( g:unsigned abi:n g:) g:{ g:int v:4 g:= imm:3:u8:dec g:;
+g:do g:{ g:if g:( abi:n g:& imm:3d:u8:dec g:) g:{ v:4 g:++ g:; g:} g:} g:while g:( g:( abi:n g:>>=
+imm:3d:u8:dec g:) g:!= imm:3:u8:dec g:) g:; g:return g:( v:4 g:== imm:3d:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:int fn:31 g:( g:int abi:chn g:) g:{ g:struct abi:chan g:* abi:cp g:= g:&
+glb:0010 g:[ abi:chn g:] g:; g:int abi:n g:; g:if g:( abi:cp g:-> fld:11 g:== imm:3:u8:dec g:) g:{
+abi:n g:= abi:cp g:-> fld:7 g:-> fld:0 g:( abi:cp g:-> fld:7 g:) g:; abi:cp g:= g:& glb:0010 g:[
+abi:chn g:] g:; abi:cp g:-> fld:11 g:= abi:n g:; g:if g:( abi:n g:!= imm:3:u8:dec g:) g:{ abi:cp
+g:-> fld:10 g:= abi:cp g:-> fld:7 g:-> fld:4 g:; g:return g:( imm:3d:u8:dec g:) g:; g:} g:( glb:000b
+g:. abi:flag g:) g:= imm:3d:u8:dec g:; abi:cp g:-> fld:10 g:= abi:NULL g:; g:return g:( imm:3:u8:dec
+g:) g:; g:} g:return g:( imm:3d:u8:dec g:) g:; g:}
+endpreamble
+preamble
+g:static g:__forceinline g:void fn:32 g:( g:int abi:chn g:, g:char abi:c g:) g:{ g:struct abi:chan
+g:* abi:cp g:= g:& glb:0010 g:[ abi:chn g:] g:; g:* abi:cp g:-> fld:10 g:= abi:c g:; abi:cp g:->
+fld:10 g:++ g:; g:if g:( g:-- abi:cp g:-> fld:11 g:== imm:3:u8:dec g:) g:{ fn:10 g:( abi:chn g:) g:;
+glb:0010 g:[ abi:chn g:] g:. fld:11 g:= imm:3:u8:dec g:; glb:0010 g:[ abi:chn g:] g:. fld:10 g:=
+abi:NULL g:; g:} g:}
+endpreamble
+preamble
+g:static g:__forceinline g:int fn:33 g:( g:int abi:chn g:) g:{ g:if g:( g:! g:( g:( abi:chn g:) g:>=
+imm:3:u8:dec g:&& g:( abi:chn g:) g:<= abi:nchans g:- imm:3d:u8:dec g:) g:) g:{ g:return g:( g:-
+imm:120:u8:dec g:) g:; g:} g:if g:( g:! g:( glb:0010 g:[ abi:chn g:] g:. abi:flags g:& imm:3c:u8:hex
+g:) g:) g:{ g:return g:( g:- imm:77:u8:dec g:) g:; g:} g:return g:( imm:3:u8:dec g:) g:; g:}
+endpreamble
+func fn_0 addr 10001020 ghidra_tokens_sha256 aa203e77c144280b
+c:0 fn:0 r:3,2 abi:chn c:6 g:unsigned g:char abi:c r:9,3 v:3 c:13 v:3 c:24 c:3 glb:0010 g:[ abi:chn
+g:] g:. fld:21 c:38 f:54:dec c:9 c:55 imm:43e:u16:hex r:57,3 v:3 c:61 glb:0010 g:[ abi:chn g:] g:.
+fld:22 r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ c:3 glb:0010 g:[ abi:chn g:] g:. fld:21 c:82
+f:54:dec c:9 c:55 imm:43e:u16:hex g:] c:24 imm:458:u8:hex r:98,2 g:else c:10 glb:0010 g:[ abi:chn
+g:] g:. fld:46 g:[ glb:0010 g:[ abi:chn g:] g:. fld:21 g:] c:24 abi:c c:13 glb:0010 g:[ abi:chn g:]
+g:. fld:21 c:24 v:3 r:98,2 c:99
+endfunc
+func addr:10001070 addr 10001070 ghidra_tokens_sha256 2e16e30473425bc3
+c:20 r:2,5 c:16 r:18,5 r:12,3 r:38,6
+endfunc
+func addr:10001090 addr 10001090 ghidra_tokens_sha256 c0ebf2d16d06ace3
+c:4 r:2,3 abi:chn c:6 c:4 abi:bdrate r:9,2 r:14,2 g:! r:15,2 abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn
+c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec r:118,3 r:14,2 g:! c:3 glb:0010 g:[
+abi:chn g:] g:. abi:flags c:57 imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec r:118,3 glb:0010 g:[
+abi:chn g:] g:. abi:baud c:37 abi:bdrate r:13,3 glb:0010 g:[ abi:chn g:] g:. fld:38 c:94 abi:NULL
+r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:38 c:3 abi:chn r:118,4 c:3 c:19 r:118,3
+endfunc
+func addr:100010f0 addr 100010f0 ghidra_tokens_sha256 3416636ec1f30e3f
+c:4 r:2,3 abi:chn c:6 c:4 abi:bdrate r:9,2 r:14,2 g:! r:15,2 abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn
+c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec r:118,3 r:14,2 g:! c:3 glb:0010 g:[
+abi:chn g:] g:. abi:flags c:57 imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec r:118,3 glb:0010 g:[
+abi:chn g:] g:. abi:baud c:37 abi:bdrate r:13,3 glb:0010 g:[ abi:chn g:] g:. fld:38 c:94 abi:NULL
+r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:38 c:3 abi:chn r:118,4 c:3 c:19 r:118,3
+endfunc
+func addr:10001150 addr 10001150 ghidra_tokens_sha256 4b3786252764f94e
+c:4 r:2,3 abi:chn c:6 g:char abi:bschar r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:bschar c:37 abi:bschar r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:100011a0 addr 100011a0 ghidra_tokens_sha256 816a95463a6b9b36
+c:4 r:2,3 abi:chn c:6 c:4 abi:isiz c:6 c:4 abi:osiz r:12,2 g:struct abi:chan c:51 abi:cp r:25,3 g:!
+r:27,2 abi:chn c:12 g:>= c:31 r:118,2 abi:chn r:127,2 abi:nchans r:37,2 r:41,4 c:3 c:37
+imm:120:u8:dec c:12 r:46,2 abi:cp c:49 c:69 glb:0010 g:[ abi:chn g:] r:25,3 g:! c:3 abi:cp g:->
+abi:flags c:69 imm:3c:u8:hex r:41,4 c:3 c:37 imm:77:u8:dec c:12 r:46,2 r:26,2 g:! fn:1 c:3 abi:isiz
+r:32,2 g:! fn:1 c:3 abi:osiz r:32,2 abi:isiz c:36 abi:osiz g:> glb:0003 g:. abi:s g:. fld:54 c:36
+glb:0003 g:. abi:s g:. fld:5 r:42,3 c:3 c:37 imm:10e:u8:dec c:12 r:46,2 abi:cp g:-> fld:26 c:49
+abi:isiz c:16 abi:cp g:-> fld:24 c:49 abi:isiz r:166,3 abi:cp g:-> fld:25 c:49 abi:osiz r:166,3
+abi:cp g:-> fld:13 r:194,3 abi:cp g:-> fld:14 r:194,3 abi:cp g:-> fld:17 r:194,3 abi:cp g:-> fld:18
+r:194,3 abi:cp g:-> fld:28 c:49 r:166,3 abi:cp g:-> fld:30 r:194,3 abi:cp g:-> fld:39 r:194,3 abi:cp
+g:-> fld:40 r:285,4 c:3 r:31,2 r:46,2
+endfunc
+func addr:10001290 addr 10001290 ghidra_tokens_sha256 5c4d949cecd5e22c
+g:struct st:0 c:29 r:2,3 abi:chn c:6 g:struct st:0 c:29 abi:v r:9,2 g:struct abi:chan c:29 abi:cp
+r:13,3 abi:chn c:17 abi:nchans r:20,4 abi:cp c:25 c:92 glb:0010 g:[ abi:chn g:] c:13 c:135 lbl:0
+r:49,4 g:! r:52,2 abi:chn c:9 g:>= r:116,3 abi:chn c:9 c:62 abi:nchans r:65,5 c:47 abi:NULL r:49,2
+abi:cp c:25 c:92 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:92 imm:3c:u8:hex
+r:67,3 c:47 abi:NULL r:49,4 g:! c:3 abi:cp g:-> abi:flags c:92 imm:135:u8:hex r:67,3 c:47 abi:NULL
+r:49,4 abi:cp g:-> abi:type c:95 c:3 c:93 c:19 c:93 r:67,3 c:47 abi:NULL r:49,2 lbl:0 c:33 abi:cp
+g:-> fld:7 c:25 abi:v r:46,2 c:92 abi:cp g:-> abi:v r:49,2
+endfunc
+func addr:100012f0 addr 100012f0 ghidra_tokens_sha256 351a452ca4b1fca0
+c:4 r:2,3 abi:chn r:6,2 abi:onoff r:9,2 g:struct abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9
+g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:37,2
+abi:cp c:40 c:64 glb:0010 g:[ abi:chn g:] r:16,3 g:! c:3 abi:cp g:-> abi:flags c:64 imm:3c:u8:hex
+r:32,4 c:3 c:28 imm:77:u8:dec c:9 r:73,4 abi:onoff r:9,2 abi:cp g:-> abi:flags g:|= imm:7:u16:hex
+r:37,2 g:else c:10 abi:cp g:-> abi:flags g:&= g:~ imm:7:u16:hex r:37,2 c:35 c:3 r:22,2 r:37,2
+endfunc
+func addr:10001350 addr 10001350 ghidra_tokens_sha256 d390e67121f5ab63
+c:4 r:2,3 abi:chn c:6 g:char c:3 c:42 abi:rouadr c:9 r:3,2 abi:chn r:6,2 abi:c r:32,3 g:struct
+abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9 g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans
+r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:37,2 abi:cp c:40 c:64 glb:0010 g:[ abi:chn g:] r:16,3
+g:! c:3 abi:cp g:-> abi:flags c:64 imm:3c:u8:hex r:32,4 c:3 c:28 imm:77:u8:dec c:9 r:73,4 abi:rouadr
+g:!= abi:NULL r:9,2 abi:cp g:-> fld:33 c:40 abi:rouadr c:13 abi:cp g:-> abi:flags g:|=
+imm:11d:u16:hex r:37,2 g:else c:10 abi:cp g:-> abi:flags g:&= g:~ imm:11d:u16:hex r:37,2 c:35 c:3
+r:22,2 r:37,2
+endfunc
+func addr:100013c0 addr 100013c0 ghidra_tokens_sha256 0459211b57946883
+c:4 r:2,3 abi:chn r:6,2 g:struct abi:chan c:38 abi:cp r:10,3 g:! r:12,2 abi:chn c:6 g:>= c:16 g:&&
+c:3 abi:chn c:6 g:<= abi:nchans r:22,2 r:26,4 c:3 c:22 imm:120:u8:dec c:6 r:63,4 g:! c:3 glb:0010
+g:[ abi:chn g:] g:. abi:flags c:54 imm:3c:u8:hex r:26,4 c:3 c:22 imm:77:u8:dec c:6 r:31,2 abi:cp
+c:34 c:54 glb:0010 g:[ abi:chn g:] r:10,3 abi:cp g:-> abi:type c:57 c:3 c:55 c:21 c:55 r:26,3 fn:2
+c:3 abi:chn r:84,3 c:3 r:16,2 r:31,2 abi:cp g:-> fld:19 r:100,3 abi:cp g:-> fld:20 r:100,3 abi:cp
+g:-> abi:flags g:&= g:~ imm:52:u8:hex c:10 abi:cp g:-> abi:state c:34 fn:12 r:85,2 c:3 r:16,2 r:31,2
+endfunc
+func addr:10001440 addr 10001440 ghidra_tokens_sha256 87c6e37cdff55e33
+c:4 r:2,3 abi:chn r:6,2 g:struct abi:chan c:38 abi:cp r:10,3 g:! r:12,2 abi:chn c:6 g:>= c:16 g:&&
+c:3 abi:chn c:6 g:<= abi:nchans r:22,2 r:26,4 c:3 c:22 imm:120:u8:dec c:6 r:31,2 r:11,2 g:! c:3
+glb:0010 g:[ abi:chn g:] g:. abi:flags c:54 imm:3c:u8:hex r:26,4 c:3 c:22 imm:77:u8:dec c:6 r:31,2
+abi:cp c:34 c:54 glb:0010 g:[ abi:chn g:] c:10 abi:cp g:-> fld:13 r:75,3 abi:cp g:-> fld:14 r:75,3
+abi:cp g:-> fld:30 r:75,3 abi:cp g:-> fld:15 r:75,3 abi:cp g:-> fld:16 r:127,5 abi:cp g:-> abi:state
+c:57 fn:14 r:6,2 abi:cp g:-> abi:state c:34 fn:12 r:161,3 c:3 r:16,2 r:31,2
+endfunc
+func addr:100014c0 addr 100014c0 ghidra_tokens_sha256 d601b85567434da5
+c:4 r:2,3 abi:chn r:6,2 g:unsigned abi:f r:14,2 abi:head g:, abi:p r:17,2 abi:c r:33,3 g:! r:35,2
+abi:chn c:6 g:>= c:39 r:212,2 abi:chn c:6 g:<= abi:nchans r:45,2 r:49,4 c:3 c:45 imm:120:u8:dec
+r:398,3 abi:f c:31 glb:0010 g:[ abi:chn g:] g:. abi:flags r:33,3 g:! c:3 abi:f c:81 imm:3c:u8:hex
+r:49,4 c:3 c:45 imm:77:u8:dec r:398,3 glb:0010 g:[ abi:chn g:] g:. abi:flags2 g:&= g:~ imm:8:u8:hex
+c:11 abi:f g:|= imm:3b:u16:hex c:11 glb:0010 g:[ abi:chn g:] g:. fld:39 r:126,3 glb:0010 g:[ abi:chn
+g:] g:. fld:40 r:126,3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:31 abi:f r:33,3 abi:f c:81
+imm:3d:u8:hex r:6,2 glb:0010 g:[ abi:chn g:] g:. fld:18 r:126,3 abi:head r:126,3 r:457,3 abi:head
+c:31 glb:0010 g:[ abi:chn g:] g:. fld:17 c:11 abi:c r:126,3 abi:p c:31 glb:0010 g:[ abi:chn g:] g:.
+fld:18 r:205,3 abi:p c:210 abi:head c:212 abi:c c:210 c:46 r:6,2 abi:c c:31 glb:0010 g:[ abi:chn g:]
+g:. abi:buf g:[ glb:0010 g:[ abi:chn g:] g:. fld:26 c:44 abi:p g:] c:11 abi:p r:93,2 abi:p r:261,2
+r:432,2 glb:0010 g:[ abi:chn g:] g:. fld:25 r:33,3 abi:c r:84,4 glb:0010 g:[ abi:chn g:] g:. fld:18
+c:31 abi:p r:298,3 abi:c r:126,3 r:206,2 abi:head c:210 glb:0010 g:[ abi:chn g:] g:. fld:18 c:212
+abi:c c:210 c:46 r:6,2 abi:head r:93,2 abi:head r:45,2 r:432,2 glb:0010 g:[ abi:chn g:] g:. fld:25
+c:11 abi:c c:31 glb:0010 g:[ abi:chn g:] g:. abi:buf g:[ glb:0010 g:[ abi:chn g:] g:. fld:26 c:44
+abi:head g:] r:54,2 r:34,2 abi:c c:84 c:46 r:6,2 abi:head r:93,2 abi:head r:261,2 r:432,2 glb:0010
+g:[ abi:chn g:] g:. fld:25 r:298,3 abi:f g:&= g:~ imm:3d:u8:hex c:11 glb:0010 g:[ abi:chn g:] g:.
+fld:17 c:31 abi:head c:11 glb:0010 g:[ abi:chn g:] g:. abi:flags c:31 abi:f r:33,3 abi:f c:81
+imm:190:u16:hex r:6,2 abi:f g:&= g:~ imm:190:u16:hex c:11 glb:0010 g:[ abi:chn g:] g:. abi:state
+c:31 fn:12 c:11 glb:0010 g:[ abi:chn g:] g:. abi:flags c:31 abi:f r:561,3 c:3 c:39 r:398,3
+endfunc
+func addr:10001640 addr 10001640 ghidra_tokens_sha256 da143f681903e9b9
+c:4 r:2,3 abi:chn r:6,2 r:18,2 g:! r:19,2 abi:chn c:6 g:>= c:23 g:&& c:3 abi:chn c:6 g:<= abi:nchans
+r:29,2 r:33,4 c:3 c:29 imm:120:u8:dec c:6 r:38,2 r:18,2 g:! c:3 glb:0010 g:[ abi:chn g:] g:.
+abi:flags c:61 imm:3c:u8:hex r:33,4 c:3 c:29 imm:77:u8:dec c:6 r:38,2 glb:0010 g:[ abi:chn g:] g:.
+fld:21 r:84,3 glb:0010 g:[ abi:chn g:] g:. fld:22 r:99,4 c:3 r:23,2 r:38,2
+endfunc
+func addr:10001690 addr 10001690 ghidra_tokens_sha256 17593a7c956d1bdd
+c:4 r:2,3 abi:chn c:6 g:char c:8 abi:cmdstg r:10,2 g:struct abi:chan c:8 abi:cp c:14 c:4 abi:h c:6
+v:3 c:14 g:char abi:c r:27,3 g:! r:29,2 abi:chn c:10 g:>= c:33 g:&& c:3 abi:chn c:10 g:<= abi:nchans
+r:39,2 r:43,4 c:3 c:39 imm:120:u8:dec c:10 r:48,2 abi:cp c:51 c:71 glb:0010 g:[ abi:chn g:] r:27,3
+g:! c:3 abi:cp g:-> abi:flags c:71 imm:3c:u8:hex r:43,4 c:3 c:39 imm:77:u8:dec c:10 r:48,2 abi:h
+c:51 abi:cp g:-> fld:19 r:94,3 v:3 c:51 c:3 abi:h r:100,2 r:70,2 imm:ad8:u8:hex r:27,3 v:3 c:74
+abi:cp g:-> fld:20 r:10,2 fn:0 c:3 abi:chn c:6 imm:c:u8:hex r:130,3 c:3 r:276,3 c:49 g:for c:3 c:14
+c:14 r:10,2 abi:c r:83,2 abi:cmdstg g:++ r:27,3 abi:c c:74 f:161:char r:10,2 abi:cp g:-> abi:flags
+g:&= g:~ imm:134:u16:hex r:48,2 g:else r:28,2 abi:c c:74 f:198:char r:10,2 abi:cp g:-> abi:flags
+g:|= imm:134:u16:hex r:48,2 g:else c:11 c:163 r:48,2 r:193,3 abi:c c:74 f:235:char r:10,2 abi:c
+r:83,2 abi:cmdstg g:++ c:71 imm:41:u8:hex r:48,2 abi:cp g:-> fld:45 g:[ abi:h g:] c:51 abi:c c:14
+abi:h c:51 v:3 r:134,4 abi:c c:160 f:33:char r:93,2 abi:cp g:-> fld:19 c:51 abi:h r:27,3 abi:cp g:->
+abi:state c:74 fn:14 r:10,2 abi:cp g:-> abi:state c:51 fn:12 r:48,2 c:46 c:3 r:276,3 c:49
+endfunc
+func addr:10001750 addr 10001750 ghidra_tokens_sha256 db182ade6e7e7120
+c:4 r:2,3 abi:chn c:6 g:char fld:41 r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2 abi:chn
+c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9 r:34,2
+abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57 imm:3c:u8:hex
+r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> fld:41 c:37 fld:41 r:80,2 c:3 r:19,2 r:34,2
+endfunc
+preamble
+g:int abi:btusdf g:( g:int abi:chn g:, g:int abi:n g:, g:int abi:type g:) g:;
+endpreamble
+func addr:100017a0 addr 100017a0 ghidra_tokens_sha256 6ff53fa55093500f
+c:4 r:2,3 abi:schan r:9,2 abi:sport r:9,2 abi:n r:12,2 c:3 c:0 c:12 abi:sport r:23,2 c:3 r:14,2
+abi:schan c:6 abi:n r:19,4 c:12 r:25,2
+endfunc
+func addr:100017c0 addr 100017c0 ghidra_tokens_sha256 ed1c30db42b7981d
+c:4 r:2,3 abi:chn r:6,2 g:struct abi:chan c:36 abi:cp r:10,3 g:! r:12,2 abi:chn c:6 g:>= c:16 g:&&
+c:3 abi:chn c:6 g:<= abi:nchans r:22,2 r:26,4 c:3 c:22 imm:120:u8:dec c:6 r:31,2 abi:cp c:34 c:54
+glb:0010 g:[ abi:chn g:] r:10,3 g:! c:3 abi:cp g:-> abi:flags c:54 imm:3c:u8:hex r:26,4 c:3 c:22
+imm:77:u8:dec c:6 r:63,4 c:3 abi:cp g:-> fld:16 c:22 abi:cp g:-> fld:15 r:22,2 r:53,2
+imm:43e:u16:hex c:6 r:31,2
+endfunc
+func addr:10001810 addr 10001810 ghidra_tokens_sha256 1dbe44193caf7397
+c:4 r:2,3 abi:chn r:6,2 abi:mode r:9,2 g:struct abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9
+g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:37,2
+abi:cp c:40 c:64 glb:0010 g:[ abi:chn g:] r:16,3 g:! c:3 abi:cp g:-> abi:flags c:64 imm:3c:u8:hex
+r:32,4 c:3 c:28 imm:77:u8:dec c:9 r:73,4 abi:mode r:9,2 abi:cp g:-> abi:flags g:|= imm:223:u16:hex
+r:37,2 g:else c:10 abi:cp g:-> abi:flags g:&= g:~ imm:223:u16:hex r:37,2 c:35 c:3 r:22,2 r:37,2
+endfunc
+func addr:10001870 addr 10001870 ghidra_tokens_sha256 1e254f9e2c5a0e7e
+c:0 r:2,5 c:9
+endfunc
+func addr:10001880 addr 10001880 ghidra_tokens_sha256 60757f5545eb26cc
+g:int r:2,2 g:int abi:chn g:, g:int abi:onoff r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:10001890 addr 10001890 ghidra_tokens_sha256 b539a4fc8dbf5705
+g:int r:2,2 g:int abi:chn g:, g:int abi:onoff r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:100018a0 addr 100018a0 ghidra_tokens_sha256 63e78121c507c548
+c:0 r:2,4 abi:dst r:7,2 abi:what r:10,4 abi:what r:15,6 abi:dst r:22,2 glb:0003 c:7 g:sizeof c:3
+glb:0003 c:10 r:27,3 c:29
+endfunc
+func addr:100018d0 addr 100018d0 ghidra_tokens_sha256 b91149d8c577d2a4
+c:4 r:2,3 abi:chn c:6 g:char abi:hardcr r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:hardcr c:37 abi:hardcr r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:10001920 addr 10001920 ghidra_tokens_sha256 3399b976d043678b
+g:int r:2,2 g:int abi:chn g:, g:int abi:nbytes g:, g:char g:* abi:buffer r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:10001930 addr 10001930 ghidra_tokens_sha256 cc2f9543e301471c
+g:int r:2,2 g:int v:5 r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:10001940 addr 10001940 ghidra_tokens_sha256 04bf3cadbbc08c7b
+c:4 r:2,3 abi:chn c:6 g:char r:46,2 abi:hpkrou c:9 r:3,2 abi:chn c:6 g:char abi:c r:29,3 g:struct
+abi:chan c:39 abi:cp r:13,3 g:! r:15,2 abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans
+r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9 r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3
+g:! c:3 abi:cp g:-> abi:flags c:57 imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp
+g:-> abi:hpkrou c:37 abi:hpkrou r:80,2 c:3 r:19,2 r:34,2
+endfunc
+func addr:10001990 addr 10001990 ghidra_tokens_sha256 9ec115436c1ed1db
+g:int r:2,2 g:int abi:chn g:, g:char abi:inpcut r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:100019a0 addr 100019a0 ghidra_tokens_sha256 6cbc054437b732ae
+c:4 r:2,3 abi:chn r:6,2 g:struct abi:chan c:36 abi:cp r:10,3 g:! r:12,2 abi:chn c:6 g:>= c:16 g:&&
+c:3 abi:chn c:6 g:<= abi:nchans r:22,2 r:26,4 c:3 c:22 imm:120:u8:dec r:97,3 abi:cp c:34 c:54
+glb:0010 g:[ abi:chn g:] r:10,3 g:! c:3 abi:cp g:-> abi:flags c:54 imm:3c:u8:hex r:26,4 c:3 c:22
+imm:77:u8:dec c:6 r:63,3 r:12,2 abi:cp g:-> fld:13 c:22 abi:cp g:-> fld:14 r:53,2 abi:cp g:-> fld:24
+r:97,3
+endfunc
+func addr:100019f0 addr 100019f0 ghidra_tokens_sha256 2d5afc4ac83e1c85
+c:4 r:2,3 abi:chn c:6 g:char c:8 glb:0016 c:6 c:4 abi:siz r:13,2 g:struct abi:chan c:8 abi:cp r:17,2
+abi:n c:6 v:6 r:32,3 g:! r:34,2 abi:chn c:13 g:>= c:38 g:&& c:3 abi:chn r:393,2 abi:nchans r:44,2
+r:48,4 c:3 c:44 imm:120:u8:dec r:412,3 abi:cp c:56 c:76 glb:0010 g:[ abi:chn g:] r:32,3 g:! c:3
+abi:cp g:-> abi:flags c:76 imm:3c:u8:hex r:48,4 c:3 c:44 imm:77:u8:dec c:13 r:135,4 abi:cp g:->
+fld:13 c:79 abi:cp g:-> fld:14 r:13,2 abi:cp g:-> fld:30 r:130,4 c:3 r:38,2 r:135,4 abi:cp g:->
+fld:13 g:> abi:cp g:-> fld:14 r:13,2 abi:n c:56 abi:cp g:-> fld:13 c:44 abi:cp g:-> fld:14 r:32,3
+abi:siz c:37 abi:n r:13,2 abi:n c:56 abi:siz r:165,4 glb:0016 c:6 abi:cp g:-> abi:buf c:43 abi:cp
+g:-> fld:14 c:6 abi:n r:98,2 abi:cp g:-> fld:30 r:130,3 abi:cp g:-> fld:14 g:+= abi:n r:132,2 c:3
+abi:n r:412,3 abi:n c:56 abi:cp g:-> fld:24 c:44 abi:cp g:-> fld:14 r:250,5 abi:siz c:37 abi:n
+r:13,2 abi:n c:56 abi:siz r:165,4 glb:0016 c:6 abi:cp g:-> abi:buf c:43 abi:cp g:-> fld:14 c:6 abi:n
+r:98,2 abi:cp g:-> fld:14 g:+= abi:n c:17 v:6 c:56 abi:siz c:44 abi:n r:32,3 v:6 g:> r:80,3 r:33,2
+v:6 g:>= abi:cp g:-> fld:13 r:13,2 v:6 c:56 abi:cp g:-> fld:13 r:165,4 glb:0016 c:43 abi:n c:6
+abi:cp g:-> abi:buf c:6 v:6 r:98,2 abi:n g:+= v:6 c:17 abi:cp g:-> fld:14 c:56 v:6 r:53,2 g:else
+c:14 abi:cp g:-> fld:14 g:&= abi:cp g:-> fld:24 r:53,2 abi:cp g:-> fld:30 r:130,4 c:3 abi:n r:412,3
+endfunc
+func addr:10001b00 addr 10001b00 ghidra_tokens_sha256 ecfd778d87a6e94b
+c:0 r:2,3 abi:chn c:6 g:char c:8 glb:0016 r:10,2 g:struct abi:chan c:8 abi:cp r:17,2 v:7 c:6 abi:cnt
+r:20,3 g:! r:22,2 abi:chn c:10 g:>= c:26 g:&& c:3 abi:chn c:10 g:<= abi:nchans r:32,2 r:36,4 c:3
+c:32 f:41:dec c:10 r:42,2 abi:cp c:45 c:65 glb:0010 g:[ abi:chn g:] r:20,3 g:! c:3 abi:cp g:->
+abi:flags c:65 imm:3c:u8:hex r:36,4 c:3 r:73,2 c:10 r:42,2 abi:ictact c:45 r:117,3 r:22,2 abi:cp
+g:-> fld:13 c:32 abi:cp g:-> fld:14 r:64,2 abi:cp g:-> fld:24 r:110,4 abi:ictact c:25 abi:cp g:->
+fld:29 r:10,2 v:7 c:45 abi:cp g:-> fld:14 c:14 abi:cnt c:45 abi:cp g:-> fld:30 r:159,3 abi:chn c:6
+glb:0016 c:6 abi:ictact r:110,2 abi:cp g:-> fld:14 c:45 v:7 c:14 abi:cp g:-> fld:30 c:45 abi:cnt
+r:236,3 r:202,2 c:10 r:42,2 abi:ictact c:45 r:117,3 abi:cp g:-> fld:29 r:159,3 abi:chn c:6 glb:0016
+c:6 abi:ictact r:235,4 abi:ictact c:10 r:42,2
+endfunc
+func addr:10001bc0 addr 10001bc0 ghidra_tokens_sha256 5d86d99041ba2270
+c:4 r:2,3 abi:chn c:6 g:unsigned g:char abi:status r:9,3 v:3 r:26,3 g:! r:28,2 abi:chn c:9 g:>= c:32
+g:&& c:3 abi:chn c:9 g:<= abi:nchans r:38,2 r:42,4 c:3 c:38 imm:120:u8:dec c:9 r:47,2 r:27,2 g:! c:3
+glb:0010 g:[ abi:chn g:] g:. abi:flags c:70 imm:3c:u8:hex r:42,4 c:3 c:38 imm:77:u8:dec c:9 r:47,2
+v:3 c:24 c:3 glb:0010 g:[ abi:chn g:] g:. fld:21 c:37 c:39 r:69,2 imm:43e:u16:hex r:26,3 v:3 c:73
+glb:0010 g:[ abi:chn g:] g:. fld:22 r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ glb:0010 g:[
+abi:chn g:] g:. fld:21 g:] c:24 imm:458:u8:hex r:142,2 c:3 r:32,2 r:47,2 glb:0010 g:[ abi:chn g:]
+g:. fld:46 g:[ glb:0010 g:[ abi:chn g:] g:. fld:21 g:] c:24 abi:status c:13 glb:0010 g:[ abi:chn g:]
+g:. fld:21 c:24 v:3 r:142,2 c:3 r:32,2 r:47,2
+endfunc
+func addr:10001c40 addr 10001c40 ghidra_tokens_sha256 89db859141b763fe
+c:0 r:2,3 abi:chn r:6,3 glb:0016 r:10,2 g:struct abi:chan c:8 abi:cp r:17,3 abi:dst r:17,2 abi:c
+r:21,2 abi:t c:6 abi:n r:27,3 g:! r:29,2 abi:chn c:10 g:>= c:33 g:&& c:3 abi:chn c:10 g:<=
+abi:nchans r:39,2 r:43,4 c:3 c:39 f:48:dec r:244,3 abi:cp c:52 c:72 glb:0010 g:[ abi:chn g:] r:27,3
+g:! c:3 abi:cp g:-> abi:flags c:72 imm:3c:u8:hex r:43,4 c:3 r:80,2 r:244,3 abi:t c:52 abi:cp g:->
+fld:14 c:14 abi:n r:98,3 abi:dst c:52 glb:0016 c:14 r:230,2 abi:t c:108 abi:cp g:-> fld:28 c:10
+r:122,3 abi:t c:75 abi:cp g:-> fld:13 r:137,3 abi:dst r:141,4 c:3 r:39,2 r:244,3 abi:c c:52 abi:cp
+g:-> abi:buf g:[ abi:t g:] r:170,2 abi:dst g:++ c:52 abi:c c:14 abi:t c:52 c:3 abi:t r:179,2 r:71,2
+abi:cp g:-> fld:24 r:27,3 abi:c r:202,4 abi:cp g:-> fld:14 c:52 abi:t r:218,2 abi:done r:49,2 abi:n
+g:++ r:49,2 abi:cp g:-> fld:28 c:52 r:145,3 c:8 abi:dst r:141,3 abi:cp g:-> fld:14 c:52 abi:t c:14
+abi:done r:279,3 abi:n c:75 f:284:dec r:10,2 glb:000b g:. fld:62 c:3 abi:chn c:6 glb:0016 r:295,4
+c:3 abi:n r:244,3
+endfunc
+func addr:10001d10 addr 10001d10 ghidra_tokens_sha256 bdb7db00cb74b5e0
+g:int r:2,2 g:unsigned abi:comno r:6,3 c:3 abi:comno g:> c:14 g:? c:9 imm:432:u8:dec g::
+imm:3:u8:dec c:6 r:20,2
+endfunc
+func addr:10001d30 addr 10001d30 ghidra_tokens_sha256 562319bf8c454708
+g:int r:2,2 g:char g:* abi:region r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:10001d40 addr 10001d40 ghidra_tokens_sha256 c9d9862ad7997f03
+c:14 r:2,2 c:7 c:11 abi:region r:5,2 g:struct abi:chan c:11 abi:cp r:25,2 abi:tmp r:28,4 c:14 abi:i
+g:, v:8 c:9 glb:0004 c:36 r:254,2 c:9 glb:0003 g:. abi:s g:. fld:56 r:53,3 glb:0003 g:. abi:s g:.
+fld:57 r:53,3 g:for c:3 abi:i r:53,3 abi:i c:207 c:29 c:9 abi:i g:++ r:5,2 glb:0003 g:. abi:s g:.
+fld:55 c:28 abi:i c:30 g:+= imm:19c6:u8:hex r:198,2 glb:0003 g:. abi:s g:. fld:58 r:53,3 glb:0003
+g:. abi:s g:. fld:59 r:53,3 glb:0012 r:53,3 glb:0013 r:53,3 glb:0014 r:53,3 glb:0015 r:53,3 glb:0005
+c:36 r:254,2 c:9 glb:0010 r:212,2 g:struct abi:chan r:222,2 abi:alczer c:3 abi:nchans c:11 g:sizeof
+c:3 g:struct abi:chan r:320,5 glb:0010 c:192 abi:NULL r:194,3 c:3 c:234 imm:231:u8:dec r:371,3 v:8
+r:212,4 r:324,3 g:unsigned g:short c:5 r:324,3 g:unsigned g:short c:5 glb:0003 g:. abi:s g:. fld:53
+r:38,2 g:unsigned g:short c:5 glb:0003 g:. abi:s g:. fld:52 r:311,2 imm:11d7:u16:hex c:5 r:314,3
+glb:0003 g:. abi:s g:. fld:53 c:318 imm:41:u8:hex r:320,3 g:for c:3 abi:i r:53,3 abi:i c:207
+abi:nchans c:9 abi:i g:++ r:5,2 abi:cp c:36 c:318 glb:0010 c:28 abi:i r:30,2 abi:cp g:-> abi:flags2
+r:53,3 abi:cp g:-> fld:31 r:53,3 abi:cp g:-> abi:chn c:36 abi:i c:9 abi:cp g:-> abi:type r:53,3
+abi:cp g:-> fld:47 r:53,3 abi:cp g:-> abi:flags r:53,3 abi:cp g:-> fld:21 r:53,3 abi:cp g:-> fld:22
+r:201,5 v:8 c:207 r:213,3 glb:0006 c:333 abi:i g:>= v:8 r:5,2 abi:cp g:-> abi:flags c:36
+imm:8:u8:hex r:198,2 c:199 abi:strcpy c:3 abi:tmp g:, abi:bturno c:44 c:350 r:46,2 abi:strcpy c:3
+abi:bturno g:, abi:tmp r:46,2 abi:btusrs c:36 v:8 c:9 glb:000b g:. fld:62 c:36 fn:8 r:477,2 r:205,2
+r:371,3
+endfunc
+func addr:10001ec0 addr 10001ec0 ghidra_tokens_sha256 e7ea469f38a88c0a
+c:4 r:2,3 abi:chn c:6 g:char abi:lfchar r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:lfchar c:37 abi:lfchar r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:10001f10 addr 10001f10 ghidra_tokens_sha256 677271873c39eb08
+c:4 r:2,3 abi:chn r:6,2 abi:onoff r:9,2 g:struct abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9
+g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:37,2
+abi:cp c:40 c:64 glb:0010 g:[ abi:chn g:] r:16,3 g:! c:3 abi:cp g:-> abi:flags c:64 imm:3c:u8:hex
+r:32,4 c:3 c:28 imm:77:u8:dec c:9 r:73,4 abi:onoff r:9,2 abi:cp g:-> abi:flags g:|= imm:e6e:u16:hex
+r:37,2 g:else c:10 abi:cp g:-> abi:flags g:&= g:~ imm:e6e:u16:hex r:37,2 c:35 c:3 r:22,2 r:37,2
+endfunc
+func addr:10001f70 addr 10001f70 ghidra_tokens_sha256 662d8ec9dd16d482
+c:14 r:2,2 c:14 abi:nchan c:6 c:14 abi:isiz c:6 c:14 abi:osiz r:12,2 r:39,2 g:! fn:30 c:3 abi:isiz
+c:12 g:|| g:! fn:30 c:3 abi:osiz c:12 r:12,2 c:155 c:3 g:- r:44,2 r:53,2 glb:0003 g:. abi:s g:.
+fld:54 r:138,4 abi:isiz c:16 abi:nchans c:24 abi:nchan c:16 glb:0003 g:. abi:s g:. fld:5 r:138,4
+abi:osiz r:154,2 c:3 f:156:dec c:12 r:53,2
+endfunc
+func addr:10001fe0 addr 10001fe0 ghidra_tokens_sha256 940d2afe3571c8ef
+c:7 r:2,6 abi:c r:9,3 glb:0003 g:. abi:s g:. fld:59 c:13 glb:0003 g:. abi:s g:. fld:58 r:15,3 c:3
+c:18 r:51,3 abi:c c:22 glb:0003 g:. abi:s g:. fld:59 c:9 glb:0003 g:. abi:s g:. fld:59 r:22,2
+glb:0003 g:. abi:s g:. fld:59 r:35,4 imm:13fc:u16:hex r:40,2 c:3 c:3 g:unsigned g:char c:5 glb:0003
+g:. abi:s g:. fld:61 g:[ abi:c g:] r:51,3
+endfunc
+func addr:10002010 addr 10002010 ghidra_tokens_sha256 8d01f88bbc1d45ce
+c:7 r:2,6 abi:c r:13,3 glb:0015 c:17 glb:0014 r:19,3 c:3 c:22 c:5 r:23,2 abi:c c:11 glb:0015 c:9
+glb:0015 c:11 c:3 abi:c r:28,2 c:5 c:30 imm:13fc:u16:hex r:32,3 glb:0011 c:38 abi:c c:40 c:5 r:23,2
+endfunc
+func addr:10002040 addr 10002040 ghidra_tokens_sha256 dde79ee4142e6988
+c:4 r:2,3 abi:chn r:6,2 abi:maxinl r:9,2 g:struct abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9
+g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:73,4 g:!
+c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:64 imm:3c:u8:hex r:32,4 c:3 c:28 imm:77:u8:dec c:9
+r:37,2 abi:cp c:40 c:64 glb:0010 g:[ abi:chn g:] r:16,3 abi:maxinl r:78,4 abi:maxinl r:92,2
+abi:maxinl c:13 abi:cp g:-> abi:flags g:|= imm:191:u8:hex r:37,2 g:else r:17,2 abi:maxinl g:> r:68,3
+abi:cp g:-> abi:flags g:&= g:~ imm:191:u8:hex r:37,2 g:else c:10 abi:maxinl r:132,3 c:38 abi:cp g:->
+abi:maxinl c:40 abi:maxinl r:110,2 c:3 r:22,2 r:37,2
+endfunc
+func addr:100020c0 addr 100020c0 ghidra_tokens_sha256 99dd177b410c1fbb
+c:0 r:2,2 g:char abi:kyschr r:6,4 glb:0004 r:11,3 g:&& glb:0010 g:[ glb:0004 g:] g:. abi:type c:32
+c:3 imm:3c:u8:dec c:27 imm:3c:u8:dec c:6 r:6,4 glb:0010 g:[ glb:0004 g:] g:. abi:state c:32 fn:27
+r:6,2 fn:25 c:3 glb:0004 c:61 abi:kyschr r:63,5 fn:6 c:3 glb:0004 c:61 abi:kyschr r:76,4 glb:0010
+g:[ glb:0004 g:] g:. abi:state c:32 fn:14 r:6,2 glb:0010 g:[ glb:0004 g:] g:. abi:state c:115 fn:12
+r:117,4
+endfunc
+func addr:10002130 addr 10002130 ghidra_tokens_sha256 c3050d2ff304dab7
+c:0 r:2,2 g:char abi:kyschr r:6,4 glb:0005 r:11,3 g:&& glb:0010 g:[ glb:0005 g:] g:. abi:type c:32
+c:3 imm:3c:u8:dec c:27 imm:3c:u8:dec c:6 r:6,4 glb:0010 g:[ glb:0005 g:] g:. abi:state c:32 fn:27
+r:6,2 fn:25 c:3 glb:0005 c:61 abi:kyschr r:63,5 fn:6 c:3 glb:0005 c:61 abi:kyschr r:76,4 glb:0010
+g:[ glb:0005 g:] g:. abi:state c:32 fn:14 r:6,2 glb:0010 g:[ glb:0005 g:] g:. abi:state c:115 fn:12
+r:117,4
+endfunc
+func addr:100021a0 addr 100021a0 ghidra_tokens_sha256 380e50f798ed6bdd
+c:4 r:2,3 abi:chn r:6,2 glb:0004 r:9,6 abi:chn r:16,7 g:! r:22,2 abi:chn c:6 g:>= c:26 g:&& c:3
+abi:chn c:6 g:<= abi:nchans r:10,2 r:36,4 c:3 c:10 imm:120:u8:dec c:6 r:41,4 g:! c:3 glb:0010 g:[
+abi:chn g:] g:. abi:flags c:60 imm:3c:u8:hex r:36,4 c:3 c:10 imm:77:u8:dec c:6 r:41,2 glb:0004 c:9
+abi:chn c:12 glb:0003 g:. abi:s g:. fld:56 r:76,3 glb:0003 g:. abi:s g:. fld:57 r:76,3 glb:0003 g:.
+abi:s g:. fld:58 r:76,3 glb:0003 g:. abi:s g:. fld:59 r:80,5 c:3 r:26,2 r:41,2
+endfunc
+func addr:10002200 addr 10002200 ghidra_tokens_sha256 c23f09dbff7881b0
+c:4 r:2,3 abi:chn r:6,2 glb:0005 r:9,6 abi:chn r:16,7 g:! r:22,2 abi:chn c:6 g:>= c:26 g:&& c:3
+abi:chn c:6 g:<= abi:nchans r:10,2 r:36,4 c:3 c:10 imm:120:u8:dec c:6 r:41,4 g:! c:3 glb:0010 g:[
+abi:chn g:] g:. abi:flags c:60 imm:3c:u8:hex r:36,4 c:3 c:10 imm:77:u8:dec c:6 r:41,2 glb:0012
+r:72,3 glb:0013 r:72,3 glb:0014 r:72,3 glb:0015 r:72,3 glb:0005 c:9 abi:chn r:90,3 c:3 r:26,2 r:41,2
+endfunc
+func addr:10002280 addr 10002280 ghidra_tokens_sha256 699a893dbbe581e5
+c:4 r:2,2 g:unsigned abi:bdrate r:6,3 c:3 abi:bdrate c:15 f:18:dec g:|| abi:bdrate g:>
+imm:546b:u16:dec g:? c:9 imm:4:u8:dec g:: imm:3:u8:dec c:6 r:22,2
+endfunc
+func addr:100022a0 addr 100022a0 ghidra_tokens_sha256 1e211bc2b810dedd
+c:4 r:2,3 abi:chn r:6,2 g:struct abi:chan c:36 abi:cp r:10,3 g:! r:12,2 abi:chn c:6 g:>= c:16 g:&&
+c:3 abi:chn c:6 g:<= abi:nchans r:22,2 r:26,4 c:3 c:22 imm:120:u8:dec r:101,3 abi:cp c:34 c:54
+glb:0010 g:[ abi:chn g:] r:10,3 g:! c:3 abi:cp g:-> abi:flags c:54 imm:3c:u8:hex r:26,4 c:3 c:22
+imm:77:u8:dec c:6 r:63,4 c:3 abi:cp g:-> fld:18 c:22 abi:cp g:-> fld:17 r:22,2 r:53,2 abi:cp g:->
+fld:25 r:101,3
+endfunc
+func addr:100022f0 addr 100022f0 ghidra_tokens_sha256 16582d0b72c77da3
+c:4 r:2,3 abi:chn r:6,2 abi:onoff r:9,2 g:struct abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9
+g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:37,2
+abi:cp c:40 c:64 glb:0010 g:[ abi:chn g:] r:16,3 g:! c:3 abi:cp g:-> abi:flags c:64 imm:3c:u8:hex
+r:32,4 c:3 c:28 imm:77:u8:dec c:9 r:73,4 abi:onoff r:9,2 abi:cp g:-> abi:flags g:|= imm:11e:u8:hex
+r:37,2 g:else c:10 abi:cp g:-> abi:flags g:&= g:~ imm:11e:u8:hex r:37,2 c:35 c:3 r:22,2 r:37,2
+endfunc
+func addr:10002350 addr 10002350 ghidra_tokens_sha256 538646f161f94282
+c:4 r:2,3 abi:chn r:6,2 abi:onoff r:9,2 g:struct abi:chan c:41 abi:cp r:13,3 g:! r:15,2 abi:chn c:9
+g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9 r:34,2
+abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57 imm:3c:u8:hex
+r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:66,4 abi:onoff r:9,2 glb:0010 g:[ abi:chn g:] g:. abi:flags2
+g:|= imm:135:u8:hex r:98,2 c:3 r:19,2 r:34,2 glb:0010 g:[ abi:chn g:] g:. abi:flags2 g:&= g:~
+imm:135:u8:hex r:98,2 c:3 r:19,2 r:34,2
+endfunc
+func addr:100023b0 addr 100023b0 ghidra_tokens_sha256 a6bbfe01d1c55582
+c:4 r:2,3 abi:chn r:6,4 g:! r:9,2 abi:chn c:6 g:>= c:13 g:&& c:3 abi:chn c:6 g:<= abi:nchans r:19,2
+r:23,4 c:3 c:19 imm:120:u8:dec c:6 r:28,4 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:47
+imm:3c:u8:hex r:23,4 c:3 c:19 imm:77:u8:dec c:6 r:28,4 glb:0010 g:[ abi:chn g:] g:. abi:type c:50
+c:3 c:48 c:18 c:48 r:23,3 fn:9 c:3 abi:chn r:81,4 c:3 c:13 r:81,3
+endfunc
+func addr:10002400 addr 10002400 ghidra_tokens_sha256 33c946552843c298
+c:4 r:2,3 abi:chn c:6 g:char abi:pausch r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:pausch c:37 abi:pausch r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:10002450 addr 10002450 ghidra_tokens_sha256 3e778aba168ca394
+c:4 r:2,3 abi:chn c:6 c:4 fld:8 r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2 abi:chn c:9
+g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9 r:34,2
+abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57 imm:3c:u8:hex
+r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:66,4 abi:cp g:-> abi:type c:60 c:3 c:58 c:24 c:58 r:29,3 abi:cp
+g:-> fld:8 c:37 fld:8 r:96,3 c:3 r:19,2 r:34,2
+endfunc
+func addr:100024a0 addr 100024a0 ghidra_tokens_sha256 ddcef8eb6ddfb015
+c:4 r:2,3 abi:chn c:6 g:char abi:pmchar r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:pmchar c:37 abi:pmchar r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:100024f0 addr 100024f0 ghidra_tokens_sha256 f20f2cea1fca54af
+abi:intptr_t r:2,3 abi:chn c:6 c:4 v:9 r:9,2 g:struct abi:chan c:41 abi:cp r:13,3 g:! r:15,2 abi:chn
+c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec r:151,3
+r:14,2 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:57 imm:3c:u8:hex r:29,4 c:3 c:25
+imm:77:u8:dec r:151,3 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] c:13 r:68,2 v:9 r:71,3 c:25
+imm:46:u8:dec r:75,2 c:3 abi:cp g:-> fld:35 r:86,3 c:25 c:58 r:75,2 c:3 abi:cp g:-> fld:36 r:86,3
+c:25 imm:111:u8:dec r:75,2 c:3 abi:cp g:-> fld:37 r:86,3 c:25 imm:148:u8:dec c:75 c:73 c:25
+imm:10e:u8:dec c:75 c:73 c:25 imm:8:u8:dec c:75 c:73 c:25 imm:4:u8:dec r:75,2 c:3 c:19 r:86,3 c:25
+imm:11e:u8:dec r:75,2 c:3 abi:cp g:-> abi:baud r:86,3 r:25,2 r:75,2 r:15,2 abi:intptr_t c:9 abi:cp
+g:-> fld:38 r:116,5 c:3 c:19 r:151,4
+endfunc
+func addr:10002590 addr 10002590 ghidra_tokens_sha256 98a7725254a6b327
+c:4 r:2,3 abi:chn r:6,2 g:struct abi:chan c:39 abi:cp c:10 g:unsigned abi:f r:13,3 g:! r:15,2
+abi:chn c:6 g:>= c:19 g:&& c:3 abi:chn c:6 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:6
+r:34,2 abi:cp c:37 c:61 glb:0010 g:[ abi:chn g:] c:10 abi:f c:37 abi:cp g:-> abi:flags r:13,3 abi:f
+c:61 imm:3c:u8:hex r:6,2 abi:rstchn c:3 abi:chn c:71 abi:cp g:-> abi:type r:55,4 g:! c:3 abi:f c:61
+imm:135:u8:hex r:29,3 abi:cp g:-> abi:flags g:&= g:~ imm:135:u8:hex r:118,4 g:! c:3 abi:cp g:->
+abi:flags c:61 imm:135:u8:hex r:29,3 abi:cp g:-> fld:21 r:154,3 abi:cp g:-> fld:22 r:154,3 c:32 c:3
+c:25 imm:77:u8:dec c:6 r:169,3 c:3 c:141 c:6 r:169,3 c:3 c:25 imm:77:u8:dec c:6 r:34,2
+endfunc
+func addr:10002610 addr 10002610 ghidra_tokens_sha256 4c27b9a35318c2a8
+c:4 r:2,3 v:10 c:6 g:void c:3 c:18 glb:0017 r:15,2 g:void c:9 r:9,2 g:unsigned abi:v c:30 abi:v c:26
+glb:0009 c:18 v:10 c:30 r:11,2 abi:v g:> imm:c:u16:hex r:9,2 c:39 c:3 g:- imm:148:u8:dec c:9 r:41,2
+glb:0008 c:26 abi:v c:30 abi:rtirou c:26 glb:0017 c:30 glb:000a r:36,4 c:3 c:37 c:9 r:41,2
+endfunc
+func addr:10002650 addr 10002650 ghidra_tokens_sha256 a68810fe0187e617
+c:0 r:2,5 g:struct abi:chan c:53 abi:cp r:9,2 abi:i c:22 abi:n c:9 fn:15 c:3 abi:NULL r:22,4 g:for
+c:3 abi:i r:27,3 abi:i c:37 abi:nchans c:9 abi:i g:++ c:5 r:50,3 glb:0010 g:[ abi:i g:] g:. abi:type
+c:65 c:3 imm:3c:u8:dec c:60 imm:3c:u8:dec r:131,3 fn:9 c:3 abi:i c:5 r:192,3 abi:n c:27 abi:nchans
+r:48,5 g:++ glb:0003 g:. abi:s g:. fld:50 g:>= abi:nchans c:126 glb:0003 g:. abi:s g:. fld:50
+r:129,3 c:6 glb:0003 g:. abi:s g:. fld:50 r:135,4 abi:i c:27 glb:0003 g:. abi:s g:. fld:50 c:9
+abi:cp c:27 g:& glb:0010 g:[ abi:i g:] r:33,3 abi:cp g:-> fld:21 c:159 abi:cp g:-> fld:22 r:187,3
+c:3 abi:i r:101,3 r:95,3 g:-- abi:n c:159 r:23,3 r:195,2 r:179,2 r:101,3
+endfunc
+func addr:10002700 addr 10002700 ghidra_tokens_sha256 6bb3f8d1347103b6
+c:4 r:2,3 abi:chn c:6 g:char abi:softcr r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:softcr c:37 abi:softcr r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:10002750 addr 10002750 ghidra_tokens_sha256 ac4039f131a6c0e3
+c:4 r:2,3 abi:schan r:6,2 abi:n r:6,2 abi:chtype r:12,2 c:4 abi:i c:6 abi:end r:44,3 g:! r:46,2
+abi:schan c:12 g:>= c:50 g:&& c:3 abi:schan c:12 c:117 abi:nchans r:56,2 r:60,4 c:3 c:56
+imm:120:u8:dec r:154,3 glb:0007 g:++ c:17 abi:chtype g:<<= r:71,2 abi:end c:42 abi:schan c:55
+abi:chtype c:17 g:for c:3 abi:i c:42 abi:schan c:17 abi:i c:49 abi:end c:17 abi:i g:++ c:12 r:113,3
+abi:i g:>= abi:nchans r:12,2 c:120 r:65,2 glb:0010 c:123 abi:i c:125 g:. fld:31 c:42 glb:0007 c:17
+glb:0010 c:123 abi:i c:125 g:. abi:type c:42 abi:chtype r:65,2 abi:end c:42 abi:schan c:55 abi:n
+c:17 g:for c:3 abi:i c:42 abi:schan c:17 abi:i c:49 abi:end c:17 abi:i g:++ c:12 r:113,3 glb:0010
+c:123 abi:i c:125 g:. abi:flags c:201 imm:135:u8:hex r:61,3 c:3 c:56 f:364:dec r:154,3 c:66 g:for
+c:3 abi:i c:42 abi:schan c:17 abi:i c:49 abi:end c:17 abi:i g:++ r:12,2 glb:0010 c:123 abi:i c:125
+g:. abi:buf r:93,2 g:char r:96,2 abi:alczer c:3 glb:0003 g:. abi:s g:. fld:5 c:55 glb:0003 g:. abi:s
+g:. fld:54 c:12 r:44,3 glb:0010 c:123 abi:i c:125 g:. abi:buf c:271 abi:NULL r:61,3 c:3 c:56
+imm:231:u8:dec c:12 r:277,4 abi:chtype c:271 c:3 c:347 r:346,2 r:60,3 glb:0010 c:123 abi:i c:125 g:.
+abi:flags g:&= g:~ imm:52:u8:hex c:17 glb:0010 c:123 abi:i c:125 g:. abi:v g:. fld:0 c:42 fn:3 c:17
+glb:0010 c:123 abi:i c:125 g:. abi:v g:. fld:1 c:42 fn:4 c:17 glb:0010 c:123 abi:i c:125 g:. abi:v
+g:. fld:2 c:42 abi:mviad c:17 glb:0010 c:123 abi:i c:125 g:. abi:v g:. fld:3 c:42 fn:5 c:17 glb:0010
+c:123 abi:i c:125 g:. fld:8 r:383,3 glb:0010 c:123 abi:i c:125 g:. fld:19 r:383,3 glb:0010 c:123
+abi:i c:125 g:. fld:20 r:383,3 glb:0010 c:123 abi:i c:125 g:. fld:9 r:428,4 abi:rstchn c:3 abi:i c:6
+abi:chtype r:457,4 c:3 c:50 r:154,3
+endfunc
+func addr:100028c0 addr 100028c0 ghidra_tokens_sha256 5475bd28a1189cdf
+abi:intptr_t r:2,3 abi:chn c:6 c:4 v:9 c:6 abi:intptr_t abi:newval r:12,2 g:struct abi:chan c:49
+abi:cp c:16 abi:intptr_t abi:old r:21,5 g:! r:25,2 abi:chn c:12 g:>= c:22 g:&& c:3 abi:chn c:12 g:<=
+abi:nchans r:35,2 r:39,4 c:3 c:35 imm:120:u8:dec c:12 r:44,2 abi:cp c:21 c:67 glb:0010 g:[ abi:chn
+g:] r:23,3 g:! c:3 abi:cp g:-> abi:flags c:67 imm:3c:u8:hex r:39,4 c:3 abi:old r:34,2 imm:77:u8:dec
+c:12 r:76,4 v:9 r:81,3 c:35 imm:46:u8:dec c:85 abi:old c:21 abi:cp g:-> fld:35 c:16 abi:cp g:->
+fld:35 c:21 r:3,2 c:12 abi:newval c:16 g:break r:114,2 c:35 c:68 c:85 abi:old c:21 abi:cp g:->
+fld:36 c:16 abi:cp g:-> fld:36 c:21 r:3,2 c:12 abi:newval c:16 g:break r:114,2 c:35 imm:111:u8:dec
+c:85 abi:old c:21 abi:cp g:-> fld:37 c:16 abi:cp g:-> fld:37 c:21 r:3,2 c:12 abi:newval c:16 g:break
+r:114,2 c:35 imm:11e:u8:dec c:85 abi:old c:21 abi:cp g:-> abi:baud c:16 abi:cp g:-> abi:baud c:21
+r:3,2 c:12 abi:newval c:16 g:break r:114,2 r:35,2 c:85 abi:old c:21 c:3 abi:intptr_t c:12 abi:cp
+g:-> fld:38 c:16 abi:cp g:-> fld:38 c:21 c:3 g:void c:3 r:60,3 c:4 r:39,2 abi:newval c:16 g:break
+r:239,3 c:3 abi:old c:12 r:44,2
+endfunc
+func addr:100029a0 addr 100029a0 ghidra_tokens_sha256 af6d1b1064d67fab
+c:14 r:2,2 c:14 abi:nchan c:6 c:14 abi:isiz c:6 c:14 abi:osiz r:12,2 r:39,2 g:! fn:30 c:3 abi:isiz
+c:12 g:|| g:! fn:30 c:3 abi:osiz c:12 r:12,2 c:155 c:3 g:- r:44,2 r:53,2 glb:0003 g:. abi:s g:.
+fld:54 r:138,4 abi:isiz c:16 abi:nchans c:24 abi:nchan c:16 glb:0003 g:. abi:s g:. fld:5 r:138,4
+abi:osiz r:154,2 c:3 f:156:dec c:12 r:53,2
+endfunc
+func addr:10002a10 addr 10002a10 ghidra_tokens_sha256 c6f5d90034456e9b
+c:4 r:2,3 abi:chn r:6,3 abi:c r:16,3 g:! r:18,2 abi:chn c:6 g:>= c:22 g:&& c:3 abi:chn c:6 g:<=
+abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:6 r:37,2 r:17,2 glb:0010 g:[ abi:chn g:] g:.
+abi:flags c:60 imm:3c:u8:hex r:6,2 r:17,2 glb:0010 g:[ abi:chn g:] g:. fld:21 c:63 glb:0010 g:[
+abi:chn g:] g:. fld:22 r:33,3 c:3 r:22,2 r:37,2 abi:c c:40 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[
+glb:0010 g:[ abi:chn g:] g:. fld:22 g:] c:10 glb:0010 g:[ abi:chn g:] g:. fld:22 r:109,2 glb:0010
+g:[ abi:chn g:] g:. fld:22 c:27 c:29 r:59,2 imm:43e:u16:hex r:16,3 abi:c g:!= imm:4b0:u8:hex r:33,3
+c:3 abi:c c:6 r:37,2 r:158,2 c:3 c:28 imm:77:u8:dec c:6 r:37,2
+endfunc
+func addr:10002a80 addr 10002a80 ghidra_tokens_sha256 acb87afd740a2e29
+c:4 r:2,3 abi:chn r:6,2 abi:nbyt r:9,2 g:struct abi:chan c:53 abi:cp c:13 c:4 abi:p c:6 v:11 c:6
+abi:r r:25,3 g:! r:27,2 abi:chn c:9 g:>= c:31 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:37,2 r:41,4 c:3
+c:37 imm:120:u8:dec c:9 r:78,4 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:69 imm:3c:u8:hex
+r:41,4 c:3 c:37 imm:77:u8:dec r:376,3 abi:cp c:49 c:69 glb:0010 g:[ abi:chn g:] r:25,3 abi:cp g:->
+fld:29 c:72 abi:nbyt r:42,3 c:3 c:31 r:376,3 abi:cp g:-> fld:30 r:106,5 abi:cp g:-> fld:29 r:72,4
+abi:cp g:-> fld:29 c:49 abi:nbyt c:13 abi:cp g:-> fld:13 r:106,3 abi:cp g:-> fld:14 r:106,3 g:for
+c:3 abi:p c:49 abi:cp g:-> fld:22 c:13 abi:p c:92 abi:cp g:-> fld:21 c:13 abi:p c:49 c:3 abi:p
+r:391,2 r:68,2 imm:43e:u16:hex r:123,4 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ abi:p g:] c:72
+f:281:dec r:9,2 g:for c:3 v:11 c:49 abi:p c:13 v:11 c:92 abi:cp g:-> fld:22 c:13 v:11 c:49 abi:r
+r:9,2 abi:r c:49 c:3 v:11 r:37,2 r:68,2 imm:43e:u16:hex c:13 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[
+v:11 g:] c:49 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ abi:r g:] r:46,2 abi:cp g:-> fld:22 c:49 c:3
+v:11 r:391,2 r:68,2 imm:43e:u16:hex r:412,4 c:3 r:31,2 r:78,4 abi:nbyt r:72,4 abi:cp g:-> fld:29
+r:106,3 abi:cp g:-> fld:13 r:106,3 abi:cp g:-> fld:14 r:168,4 c:3 c:31 r:376,3 abi:cp g:-> fld:29
+c:49 abi:nbyt r:170,2 c:3 c:31 r:376,3
+endfunc
+func addr:10002b80 addr 10002b80 ghidra_tokens_sha256 c0a7b4b39717b3be
+c:4 r:2,3 abi:chn c:6 g:char abi:crchar r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:crchar c:37 abi:crchar r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:10002bd0 addr 10002bd0 ghidra_tokens_sha256 9be68b95f1443e80
+c:4 r:2,3 abi:chn r:6,2 abi:onoff r:9,2 g:struct abi:chan c:41 abi:cp r:13,3 g:! r:15,2 abi:chn c:9
+g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9 r:34,2
+abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57 imm:3c:u8:hex
+r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:66,4 abi:onoff r:9,2 glb:0010 g:[ abi:chn g:] g:. abi:flags2
+g:|= imm:52:u8:hex r:98,2 c:3 r:19,2 r:34,2 glb:0010 g:[ abi:chn g:] g:. abi:flags2 g:&= g:~
+imm:52:u8:hex r:98,2 c:3 r:19,2 r:34,2
+endfunc
+func addr:10002c30 addr 10002c30 ghidra_tokens_sha256 459bf94931c798f9
+c:4 r:2,3 abi:chn c:6 g:char abi:trunch r:9,2 g:struct abi:chan c:39 abi:cp r:13,3 g:! r:15,2
+abi:chn c:9 g:>= c:19 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:25,2 r:29,4 c:3 c:25 imm:120:u8:dec c:9
+r:34,2 abi:cp c:37 c:57 glb:0010 g:[ abi:chn g:] r:13,3 g:! c:3 abi:cp g:-> abi:flags c:57
+imm:3c:u8:hex r:29,4 c:3 c:25 imm:77:u8:dec c:9 r:34,2 abi:cp g:-> abi:trunch c:37 abi:trunch r:80,2
+c:3 r:19,2 r:34,2
+endfunc
+func addr:10002c80 addr 10002c80 ghidra_tokens_sha256 b01119acbfe879ad
+c:4 r:2,3 abi:chn r:6,2 abi:width r:9,2 g:struct abi:chan c:42 abi:cp r:16,3 g:! r:18,2 abi:chn c:9
+g:>= c:22 g:&& c:3 abi:chn c:9 g:<= abi:nchans r:28,2 r:32,4 c:3 c:28 imm:120:u8:dec c:9 r:37,2
+abi:cp c:40 c:60 glb:0010 g:[ abi:chn g:] r:16,3 g:! c:3 abi:cp g:-> abi:flags c:60 imm:3c:u8:hex
+r:32,4 c:3 c:28 imm:77:u8:dec c:9 r:37,2 r:17,2 abi:width g:<= r:64,3 abi:width r:72,3 c:38 abi:cp
+g:-> abi:width c:40 abi:width r:99,2 c:3 r:22,2 r:37,2
+endfunc
+func addr:10002cd0 addr 10002cd0 ghidra_tokens_sha256 7636802f5a9ce2f6
+c:4 r:2,3 abi:schan r:6,2 abi:n r:9,2 g:for c:3 c:13 abi:n g:> r:122,2 abi:n g:-- c:6 abi:schan g:++
+c:9 r:46,3 g:! r:48,2 abi:schan c:9 g:>= c:24 g:&& c:3 abi:schan c:9 g:<= abi:nchans r:58,2 r:62,4
+c:3 c:58 imm:120:u8:dec c:9 r:67,4 g:! c:3 glb:0010 g:[ abi:schan g:] g:. abi:flags c:74
+imm:3c:u8:hex r:62,4 c:3 c:58 imm:77:u8:dec r:118,3 glb:0010 g:[ abi:schan g:] g:. abi:flags g:&=
+g:~ imm:135:u8:hex r:119,3 r:23,2 r:118,3
+endfunc
+func addr:10002d40 addr 10002d40 ghidra_tokens_sha256 65cbf150a41177fd
+g:int r:2,2 g:int abi:chn g:, g:int abi:onoff r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:10002d50 addr 10002d50 ghidra_tokens_sha256 786e169bb362670b
+g:int r:2,2 g:int abi:chn g:, g:int abi:nbyt g:, g:char g:* abi:datstg r:5,3 c:3 c:8 c:5 r:9,2
+endfunc
+func addr:10002d60 addr 10002d60 ghidra_tokens_sha256 9cc13a92490e392e
+c:4 r:2,3 abi:chn c:6 c:4 abi:nbyt c:6 g:char c:11 abi:datstg r:13,2 g:struct abi:chan c:11 abi:cp
+r:23,2 v:12 c:6 abi:k r:26,3 g:! r:28,2 abi:chn c:13 g:>= c:32 g:&& c:3 abi:chn c:13 g:<= abi:nchans
+r:38,2 r:42,4 c:3 c:38 imm:120:u8:dec c:13 r:143,4 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags
+c:70 imm:3c:u8:hex r:42,4 c:3 c:38 imm:77:u8:dec r:481,3 abi:cp c:50 c:70 glb:0010 g:[ abi:chn g:]
+c:17 v:12 r:82,2 abi:cp g:-> fld:18 c:38 abi:cp g:-> fld:17 r:38,2 r:69,2 abi:cp g:-> fld:25 r:26,3
+abi:nbyt g:> v:12 r:13,2 abi:nbyt c:50 v:12 c:17 fn:0 c:3 abi:chn c:6 imm:79f:u8:hex c:13 r:143,4
+abi:nbyt g:!= r:74,3 r:27,2 abi:cp g:-> fld:17 c:73 abi:cp g:-> fld:18 r:207,4 abi:cp g:-> abi:buf
+c:37 abi:cp g:-> fld:26 c:6 abi:datstg c:6 abi:nbyt r:118,2 abi:cp g:-> abi:flags g:|= imm:3d:u8:hex
+c:17 abi:cp g:-> fld:18 r:254,3 abi:cp g:-> fld:17 c:50 abi:nbyt r:26,3 abi:cp g:-> abi:state c:73
+fn:14 r:13,2 abi:cp g:-> abi:state c:50 fn:12 r:47,2 c:45 c:3 c:32 r:481,4 r:27,2 abi:cp g:-> fld:17
+c:31 abi:cp g:-> fld:18 r:207,4 abi:cp g:-> abi:buf c:37 abi:cp g:-> fld:26 c:37 abi:cp g:-> fld:17
+c:6 abi:datstg c:6 abi:nbyt r:118,2 abi:cp g:-> abi:flags g:|= imm:3d:u8:hex c:17 abi:cp g:-> fld:17
+g:+= abi:nbyt r:26,3 abi:cp g:-> abi:state c:73 fn:14 r:13,2 abi:cp g:-> abi:state c:50 fn:12 r:47,2
+c:45 c:3 c:32 r:481,5 abi:k c:50 abi:cp g:-> fld:25 c:38 abi:cp g:-> fld:17 r:386,5 abi:nbyt c:31
+abi:k r:13,2 abi:k c:50 abi:nbyt r:405,4 abi:cp g:-> abi:buf c:37 abi:cp g:-> fld:26 c:37 abi:cp
+g:-> fld:17 c:6 abi:datstg c:6 abi:k r:118,2 abi:nbyt g:-= abi:k r:26,3 abi:nbyt g:!= c:32 r:207,4
+abi:cp g:-> abi:buf c:37 abi:cp g:-> fld:26 c:6 abi:datstg c:37 abi:k c:6 abi:nbyt r:481,5 abi:nbyt
+r:82,2 abi:cp g:-> fld:17 c:37 abi:k r:69,2 abi:cp g:-> fld:25 r:47,2 abi:cp g:-> abi:flags g:|=
+imm:3d:u8:hex c:17 abi:cp g:-> fld:17 c:50 abi:nbyt r:26,3 abi:cp g:-> abi:state c:73 fn:14 r:13,2
+abi:cp g:-> abi:state c:50 fn:12 r:47,2 c:45 c:3 c:32 r:530,4 abi:cp g:-> abi:flags g:|=
+imm:3d:u8:hex r:175,2 c:3 c:32 r:481,3
+endfunc
+func addr:10002eb0 addr 10002eb0 ghidra_tokens_sha256 58f03b6a02963a00
+c:0 r:2,2 g:unsigned g:char abi:oldchr c:6 g:unsigned g:char abi:newchr r:9,2 glb:0002 c:15
+abi:oldchr r:17,2 abi:newchr r:22,2
+endfunc
+preamble
+g:int abi:btuxmt g:( g:int abi:chn g:, g:char g:* abi:s g:) g:;
+endpreamble
+func addr:10002ed0 addr 10002ed0 ghidra_tokens_sha256 55d8889b5db45af7
+c:4 r:2,3 abi:chn c:6 g:char c:8 abi:outstg r:10,2 abi:outstg g:[ abi:strlen c:3 abi:outstg c:10 g:]
+c:21 imm:3d:u8:char r:56,2 c:3 r:50,2 abi:chn c:6 abi:outstg c:10 c:10 r:35,2
+endfunc
+func addr:10002f00 addr 10002f00 ghidra_tokens_sha256 c2d0809e0b81831a
+c:4 r:2,3 abi:chn c:6 c:282 c:8 abi:outstg r:10,2 g:struct abi:chan c:8 abi:cp c:15 c:282 c:8 v:13
+c:15 g:unsigned c:282 abi:c c:6 abi:x r:27,2 abi:st c:6 abi:pos c:6 v:3 c:6 abi:col c:6 v:14 c:6
+abi:lines c:6 v:15 r:55,3 g:! r:57,2 abi:chn c:10 g:>= c:61 r:269,2 abi:chn r:265,2 abi:nchans
+r:67,2 r:71,4 r:277,2 imm:120:u8:dec r:596,3 abi:cp c:79 c:99 glb:0010 c:618 abi:chn c:620 r:55,3
+g:! c:3 abi:cp g:-> abi:flags c:99 imm:3c:u8:hex r:71,4 r:277,2 c:982 r:596,3 v:3 r:464,2 abi:cp
+g:-> fld:17 r:130,2 r:98,2 abi:cp g:-> fld:25 c:15 abi:col r:111,3 v:14 r:111,3 abi:lines r:111,3
+v:15 r:111,3 abi:pos c:79 abi:cp g:-> fld:17 r:55,3 v:3 c:155 abi:cp g:-> fld:18 r:10,2 abi:st
+r:464,2 abi:cp g:-> abi:flags c:99 imm:134:u16:hex c:10 g:? imm:11e:u8:hex c:223 c:61 r:204,3
+abi:pos c:79 abi:cp g:-> fld:26 c:66 abi:pos c:15 lbl:1 c:223 abi:c r:119,2 abi:outstg c:15 abi:st
+g:&= g:~ r:394,2 abi:again c:223 v:13 c:79 abi:outstg g:++ r:55,3 abi:col g:>= abi:cp g:-> abi:width
+c:269 v:15 r:186,2 c:269 g:! c:3 abi:st c:99 c:715 r:71,3 abi:cp g:-> abi:buf c:618 v:15 c:620 c:79
+f:308:char c:15 abi:lines g:++ c:15 abi:col c:79 v:14 c:15 abi:st g:|= imm:3d:u8:hex r:325,4 abi:c
+c:102 f:331:char r:548,4 abi:st c:99 r:958,3 c:349 lbl:2 r:76,2 abi:x r:119,2 abi:outstg r:55,3
+abi:x c:102 f:219:char c:63 abi:x c:102 f:369:char c:63 abi:x c:102 abi:c c:63 abi:x c:102
+f:382:char r:10,2 abi:st g:|= r:394,2 abi:c c:79 abi:x r:789,2 abi:again r:76,2 r:975,5 abi:c c:99
+imm:458:u8:hex r:101,5 abi:cp g:-> abi:buf c:618 abi:pos c:620 c:79 abi:c c:15 abi:cp g:-> fld:40
+g:+= abi:lines c:15 abi:cp g:-> fld:17 c:79 v:3 r:55,3 abi:cp g:-> abi:state c:102 fn:14 r:10,2
+abi:cp g:-> abi:state c:79 fn:12 r:76,2 abi:outstg c:618 c:67 r:769,2 c:79 f:61:char r:532,2 c:3
+r:61,2 r:325,4 abi:st r:543,3 c:11 abi:st g:&= g:~ c:544 r:974,6 abi:x c:79 abi:cp g:-> abi:pausch
+r:185,2 f:61:char r:269,2 abi:c c:102 f:570:char r:63,2 abi:c c:102 imm:111b:u8:char c:269
+abi:outstg c:618 c:61 r:620,2 f:612:char c:269 abi:outstg r:768,4 f:622:char c:269 abi:outstg
+r:618,4 f:632:char r:707,4 abi:c c:79 abi:x c:15 abi:st g:|= r:579,2 abi:outstg c:79 v:13 r:325,4
+g:! c:3 abi:st c:99 c:715 r:268,3 abi:x c:79 abi:cp g:-> fld:41 r:185,2 f:61:char c:269 abi:col
+r:102,2 r:269,2 abi:c c:102 f:692:char c:63 abi:c c:102 imm:11e:u8:char r:268,2 c:8 abi:outstg c:102
+f:219:char r:10,2 abi:st g:|= r:715,2 abi:c c:79 abi:x c:15 abi:outstg g:-- r:325,4 abi:c c:102
+imm:111b:u8:char c:269 c:8 abi:outstg c:102 f:612:char r:10,2 abi:st g:|= imm:8:u8:hex r:55,3
+abi:outstg r:768,4 f:612:char r:10,2 abi:st g:&= g:~ imm:8:u8:hex c:15 abi:st g:|= imm:3c:u8:hex
+c:15 abi:outstg g:+= c:190 r:789,2 lbl:1 r:636,3 lbl:2 r:538,3 abi:st c:99 imm:8:u8:hex r:548,4
+abi:c g:>= imm:703:u8:char c:269 abi:c c:155 f:612:char r:10,2 abi:st g:&= g:~ imm:8:u8:hex r:55,3
+abi:st c:99 c:3 c:827 c:319 imm:11e:u8:hex r:71,3 c:349 lbl:1 r:325,4 abi:c c:155 f:1108:char r:10,2
+abi:col r:111,3 abi:st g:&= g:~ c:3 c:715 c:319 imm:3d:u8:hex r:142,2 v:14 r:111,3 v:15 r:111,3
+r:1132,2 lbl:3 r:325,4 abi:st c:99 c:3 c:827 c:319 imm:11e:u8:hex r:71,3 c:349 lbl:1 r:1131,3 lbl:3
+r:325,4 abi:st c:99 imm:3c:u8:hex r:548,4 abi:st r:826,3 r:549,3 abi:c c:102 f:369:char c:269 g:!
+c:3 abi:st r:343,3 r:10,2 abi:st g:&= g:~ c:3 imm:3c:u8:hex r:855,2 c:10 r:789,2 lbl:1 r:325,4 g:!
+c:3 abi:st c:99 imm:11e:u8:hex r:71,3 c:349 lbl:1 r:76,2 r:875,5 abi:c c:102 f:219:char c:269 g:!
+c:3 abi:st r:343,3 r:10,2 abi:st g:|= r:856,3 lbl:1 r:325,4 abi:st c:99 imm:11e:u8:hex r:10,2 c:349
+lbl:1 r:76,2 r:920,4 abi:c c:102 c:3 g:unsigned r:282,2 abi:cp g:-> abi:hardcr r:10,2 abi:st g:&=
+g:~ c:3 c:715 c:319 imm:3d:u8:hex r:142,2 abi:col r:111,3 abi:lines g:++ c:15 abi:c c:79 f:308:char
+c:15 v:14 r:111,3 v:15 r:111,3 r:598,4 abi:c c:102 c:3 g:unsigned r:282,2 abi:cp g:-> abi:softcr
+r:10,2 v:14 r:149,5 abi:st c:99 imm:3d:u8:hex r:10,2 abi:col g:++ c:15 v:15 c:79 abi:pos c:15 abi:c
+c:79 f:344:char r:874,4 abi:col r:111,3 abi:lines g:++ c:15 v:15 r:111,3 abi:st g:&= g:~ c:3 c:715
+c:319 imm:3d:u8:hex r:142,2 abi:c c:79 f:308:char r:76,2 r:598,4 abi:c c:102 f:344:char r:10,2
+abi:col g:++ c:15 v:14 r:111,3 v:15 c:79 abi:pos r:597,5 abi:c c:155 f:982:char c:269 abi:c c:155
+f:988:char r:10,2 abi:col g:++ c:15 v:14 g:++ r:76,2 lbl:3 c:223 abi:cp g:-> abi:buf c:618 abi:pos
+c:620 c:79 abi:c c:15 abi:pos c:79 v:3 c:15 v:3 r:464,2 v:3 r:130,2 r:98,2 abi:cp g:-> fld:25
+r:1195,4 v:3 c:155 abi:cp g:-> fld:18 r:596,3 fn:0 c:3 abi:chn c:6 imm:79f:u8:hex c:10 r:240,3 c:8
+abi:outstg c:99 imm:458:u8:hex r:10,2 abi:outstg g:++ r:526,3 abi:outstg c:79 f:61:char r:532,2 c:3
+c:61 r:596,3
+endfunc
+func addr:10003230 addr 10003230 ghidra_tokens_sha256 a9587bc9144fb24f
+c:4 r:2,3 abi:chn c:6 c:163 abi:xon r:9,2 abi:xoff r:9,2 abi:cnt c:6 r:163,2 abi:stg r:18,2 g:struct
+abi:chan c:48 abi:cp r:22,3 g:! r:24,2 abi:chn c:18 g:>= c:28 g:&& c:3 abi:chn c:18 g:<= abi:nchans
+r:34,2 r:38,4 r:91,2 imm:120:u8:dec c:18 r:43,2 abi:cp c:46 c:66 glb:0010 g:[ abi:chn g:] r:22,3 g:!
+c:3 abi:cp g:-> abi:flags c:66 imm:3c:u8:hex r:38,4 r:91,2 imm:77:u8:dec c:18 r:43,2 abi:cp g:->
+abi:xon c:46 abi:xon r:22,3 abi:xoff c:27 r:70,3 abi:xoff r:284,2 abi:xoff r:22,3 abi:cp g:-> fld:27
+r:69,4 abi:cp g:-> fld:39 r:132,3 abi:cp g:-> fld:40 r:220,4 abi:cp g:-> abi:flags2 g:&= g:~
+imm:8:u8:hex c:22 abi:cp g:-> fld:27 c:46 abi:cnt c:22 abi:cp g:-> fld:34 c:46 abi:stg r:43,2 g:else
+c:19 abi:cp g:-> fld:27 r:132,3 abi:cp g:-> fld:39 r:132,3 abi:cp g:-> fld:40 r:132,3 abi:cp g:->
+abi:flags2 g:&= g:~ imm:8:u8:hex r:43,2 abi:cp g:-> abi:xoff r:171,4 abi:xoff r:176,2 c:3 r:28,2
+r:43,2
+endfunc
+func fn_5 addr 100032f0 ghidra_tokens_sha256 c2234469d55fd59c
+c:0 fn:5 c:3 g:struct st:0 c:21 abi:v c:6 g:unsigned g:short abi:n r:9,2 g:struct abi:chan c:21
+abi:cp r:51,2 g:struct abi:chan r:42,2 abi:v c:13 g:char c:21 abi:p r:13,2 abi:k r:61,3 abi:cp g:->
+fld:29 r:65,6 abi:cp g:-> abi:flags c:74 imm:e6e:u16:hex r:79,7 abi:cp g:-> abi:state c:65 fn:27
+r:9,2 abi:cp g:-> abi:bytcnt g:+= abi:n c:13 abi:cp g:-> fld:13 r:51,2 abi:cp g:-> fld:13 c:46 abi:n
+c:9 c:74 abi:cp g:-> fld:24 c:13 abi:cp g:-> fld:30 g:+= abi:n c:13 r:369,2 abi:cp g:-> fld:30 g:>=
+abi:cp g:-> fld:29 r:9,2 abi:cp g:-> fld:30 g:-= abi:cp g:-> fld:29 c:13 fn:28 c:3 abi:cp g:->
+abi:chn c:6 c:324 c:9 r:703,5 r:83,3 abi:n c:203 f:389:dec r:9,2 abi:k c:38 abi:n c:13 abi:cp g:->
+abi:bytcnt g:+= abi:k r:61,3 abi:k c:268 r:66,3 c:429 abi:done r:82,2 r:306,3 abi:cp g:-> abi:bytcnt
+g:+= f:389:dec c:13 abi:k c:38 f:389:dec r:82,2 abi:p c:38 abi:scratch r:61,3 abi:cp g:-> abi:state
+c:268 fn:27 r:67,4 abi:cp g:-> abi:flags c:74 imm:e6e:u16:hex r:205,7 fn:25 c:3 abi:cp g:-> abi:chn
+c:6 abi:cp g:-> fld:47 r:38,2 abi:p r:48,2 abi:p g:++ c:13 abi:k g:-- r:61,3 abi:cp g:-> fld:12
+c:268 abi:cp g:-> abi:state r:9,2 c:429 abi:inp r:82,2 r:368,3 abi:k g:> c:66 r:374,5 abi:inp c:652
+r:369,2 abi:k g:> r:66,3 fn:6 c:3 abi:cp g:-> abi:chn r:639,2 abi:p r:48,2 abi:k g:-- c:13 abi:p
+g:++ r:82,2 abi:done c:652 r:62,2 glb:0010 g:[ abi:cp g:-> abi:chn g:] g:. abi:state c:268 fn:14
+r:9,2 glb:0010 g:[ abi:cp g:-> abi:chn g:] g:. abi:state c:38 fn:12 r:377,3
+endfunc
+func fn_4 addr 10003470 ghidra_tokens_sha256 71a22689992e8fc1
+c:0 fn:4 c:3 g:struct st:0 c:16 abi:v c:6 g:char abi:c r:9,2 g:struct abi:chan c:16 abi:cp c:50 c:3
+g:struct abi:chan r:19,2 abi:v r:13,3 abi:cp g:-> fld:29 r:26,4 fn:6 c:3 abi:cp g:-> abi:chn c:6
+abi:c c:9 r:13,3 glb:0010 g:[ abi:cp g:-> abi:chn g:] g:. abi:state c:26 fn:14 r:9,2 glb:0010 g:[
+abi:cp g:-> abi:chn g:] g:. abi:state c:50 fn:12 r:99,2 abi:cp g:-> abi:bytcnt g:++ r:99,2 g:else
+r:14,2 g:! c:3 abi:cp g:-> abi:flags c:80 imm:e6e:u16:hex c:9 r:9,2 abi:hviad c:3 abi:v c:6 abi:c
+r:153,3 c:100
+endfunc
+func fn_6 addr 100034e0 ghidra_tokens_sha256 af2affb8c7aea91b
+c:0 fn:6 r:3,2 abi:chn c:6 c:11 abi:c r:9,3 c:36 v:16 c:6 v:13 c:6 abi:x r:13,2 v:3 c:6 abi:t r:40,3
+glb:0010 c:646 abi:chn c:648 g:. abi:flags c:54 imm:e6e:u16:hex r:59,5 v:13 c:30 glb:0010 c:646
+abi:chn c:648 g:. fld:47 c:13 glb:0010 c:646 abi:chn c:648 g:. fld:47 c:30 abi:c r:40,3 abi:c c:94
+f:95:char c:97 v:13 r:100,3 r:104,6 glb:0010 c:646 abi:chn c:648 g:. fld:29 g:> r:58,3 v:3 r:296,2
+glb:0010 c:646 abi:chn c:648 g:. fld:13 r:209,2 r:53,2 glb:0010 c:646 abi:chn c:648 g:. fld:24
+r:40,3 v:3 c:94 glb:0010 c:646 abi:chn c:648 g:. fld:14 r:9,2 fn:22 c:3 abi:chn r:286,5 glb:0010
+c:646 abi:chn c:648 g:. abi:buf c:646 glb:0010 c:646 abi:chn c:648 g:. fld:13 c:648 c:30 abi:c c:13
+glb:0010 c:646 abi:chn c:648 g:. fld:30 g:++ c:13 glb:0010 c:646 abi:chn c:648 g:. fld:13 c:30 v:3
+r:40,3 glb:0010 c:646 abi:chn c:648 g:. fld:30 g:>= glb:0010 c:646 abi:chn c:648 g:. fld:29 r:9,2
+glb:0010 c:646 abi:chn c:648 g:. fld:30 g:-= glb:0010 c:646 abi:chn c:648 g:. fld:29 c:13 fn:23 c:3
+abi:chn r:284,4 r:883,4 abi:x c:30 abi:c c:54 imm:4a2:u8:hex r:40,3 abi:x c:94 glb:0010 c:646
+abi:chn c:648 g:. abi:xoff r:322,4 abi:x r:725,4 glb:0010 c:646 abi:chn c:648 g:. abi:flags2 g:|=
+imm:3c:u8:hex c:13 glb:0010 c:646 abi:chn c:648 g:. fld:12 c:30 glb:0010 c:646 abi:chn c:648 g:.
+abi:state c:13 glb:0010 c:646 abi:chn c:648 g:. abi:state c:30 fn:27 r:391,8 abi:x c:94 glb:0010
+c:646 abi:chn c:648 g:. abi:trunch r:322,4 abi:x r:725,2 c:97 g:! c:3 glb:0010 c:646 abi:chn c:648
+g:. abi:flags c:54 imm:190:u16:hex r:96,3 abi:t c:30 glb:0010 c:646 abi:chn c:648 g:. fld:18 r:56,2
+glb:0010 c:646 abi:chn c:648 g:. fld:17 r:9,2 v:16 c:30 glb:0010 c:646 abi:chn c:648 g:. abi:buf
+c:38 glb:0010 c:646 abi:chn c:648 g:. fld:26 c:13 r:552,3 v:16 c:646 abi:t c:648 c:54 imm:458:u8:hex
+r:56,3 c:97 abi:t c:57 glb:0010 c:646 abi:chn c:648 g:. fld:17 r:9,2 abi:t r:296,2 abi:t r:209,2
+r:53,2 glb:0010 c:646 abi:chn c:648 g:. fld:25 r:62,2 glb:0010 c:646 abi:chn c:648 g:. fld:18 c:30
+abi:t r:40,3 glb:0010 c:646 abi:chn c:648 g:. abi:flags2 c:54 imm:52:u8:hex r:9,2 fn:23 c:3 abi:chn
+r:609,6 abi:c c:30 c:726 r:106,4 glb:0010 c:646 abi:chn c:648 g:. abi:flags c:54 imm:11d:u16:hex
+r:9,2 abi:c c:30 glb:0010 c:646 abi:chn c:648 g:. fld:33 c:3 abi:chn c:6 c:3 g:unsigned c:11 c:9
+abi:c c:9 r:649,4 abi:c c:30 glb:0002 c:646 c:3 g:unsigned c:11 c:9 abi:c c:648 r:106,4 abi:c c:94
+c:726 r:103,7 abi:c r:863,4 r:41,3 abi:x c:30 glb:0010 c:646 abi:chn c:648 g:. abi:bschar r:1398,4
+r:323,3 glb:0010 c:646 abi:chn c:648 g:. fld:30 r:687,7 glb:0010 c:646 abi:chn c:648 g:. fld:13
+r:296,2 glb:0010 c:646 abi:chn c:648 g:. fld:13 r:1235,3 c:54 glb:0010 c:646 abi:chn c:648 g:.
+fld:24 c:13 glb:0010 c:646 abi:chn c:648 g:. fld:30 g:-- r:40,3 glb:0010 c:646 abi:chn c:648 g:.
+abi:flags c:54 imm:223:u16:hex r:9,2 fn:13 c:3 abi:chn c:6 abi:x r:493,4 glb:0010 c:646 abi:chn
+c:648 g:. abi:bschar c:94 abi:c r:9,2 fn:13 c:3 abi:chn c:6 f:600:char r:75,2 fn:13 c:3 abi:chn c:6
+c:864 r:611,4 r:392,7 abi:c c:94 glb:0010 c:646 abi:chn c:648 g:. abi:crchar r:9,2 c:291 lbl:4
+r:106,4 glb:0010 c:646 abi:chn c:648 g:. fld:30 g:>= glb:0010 c:646 abi:chn c:648 g:. abi:maxinl
+r:322,4 g:! c:3 glb:0010 c:646 abi:chn c:648 g:. abi:flags c:54 imm:191:u8:hex r:102,3 c:291 lbl:5
+r:106,4 abi:c c:94 f:600:char r:9,2 abi:c c:30 glb:0010 c:646 abi:chn c:648 g:. abi:crchar r:963,2
+lbl:4 r:106,4 fn:26 c:3 abi:chn r:56,5 c:291 lbl:5 r:393,3 v:3 r:296,2 glb:0010 c:646 abi:chn c:648
+g:. fld:13 r:209,2 r:53,2 glb:0010 c:646 abi:chn c:648 g:. fld:24 r:40,3 v:3 c:94 glb:0010 c:646
+abi:chn c:648 g:. fld:14 r:9,2 c:291 lbl:5 r:62,2 glb:0010 c:646 abi:chn c:648 g:. abi:buf c:646
+glb:0010 c:646 abi:chn c:648 g:. fld:13 c:648 c:30 abi:c c:13 glb:0010 c:646 abi:chn c:648 g:.
+fld:30 g:++ c:13 glb:0010 c:646 abi:chn c:648 g:. fld:13 c:30 v:3 r:40,3 glb:0010 c:646 abi:chn
+c:648 g:. abi:flags c:54 imm:223:u16:hex r:9,2 fn:13 c:3 abi:chn c:6 abi:c c:9 r:882,4 lbl:4 c:888
+v:3 r:296,2 glb:0010 c:646 abi:chn c:648 g:. fld:13 r:209,2 r:53,2 glb:0010 c:646 abi:chn c:648 g:.
+fld:24 r:40,3 v:3 c:94 glb:0010 c:646 abi:chn c:648 g:. fld:14 r:322,4 glb:0010 c:646 abi:chn c:648
+g:. fld:28 r:1234,4 c:10 c:291 lbl:5 r:62,2 glb:0010 c:646 abi:chn c:648 g:. fld:28 c:30 glb:0010
+c:646 abi:chn c:648 g:. fld:13 r:649,4 glb:0010 c:646 abi:chn c:648 g:. abi:buf c:646 glb:0010 c:646
+abi:chn c:648 g:. fld:13 c:648 c:30 c:726 c:13 glb:0010 c:646 abi:chn c:648 g:. fld:13 c:30 v:3
+r:62,2 glb:0010 c:646 abi:chn c:648 g:. abi:flags g:|= imm:3b:u16:hex c:13 glb:0010 c:646 abi:chn
+c:648 g:. abi:flags2 g:&= g:~ imm:8:u8:hex c:13 glb:0010 c:646 abi:chn c:648 g:. fld:30 r:616,3
+glb:0010 c:646 abi:chn c:648 g:. fld:39 r:616,3 fn:24 c:3 abi:chn c:6 abi:c r:493,4 glb:0010 c:646
+abi:chn c:648 g:. abi:lfchar r:725,2 r:97,2 glb:0010 c:646 abi:chn c:648 g:. abi:flags c:54
+imm:223:u16:hex r:102,3 fn:13 c:3 abi:chn c:6 glb:0010 c:646 abi:chn c:648 g:. abi:lfchar r:549,3
+v:3 r:296,2 glb:0010 c:646 abi:chn c:648 g:. fld:21 r:209,2 r:53,2 imm:43e:u16:hex r:40,3 v:3 c:94
+glb:0010 c:646 abi:chn c:648 g:. fld:22 r:9,2 glb:0010 c:646 abi:chn c:648 g:. fld:46 c:646 c:3
+glb:0010 c:646 abi:chn c:648 g:. fld:21 r:1235,3 c:54 imm:43e:u16:hex c:648 c:30 imm:458:u8:hex
+r:649,4 glb:0010 c:646 abi:chn c:648 g:. fld:46 c:646 glb:0010 c:646 abi:chn c:648 g:. fld:21 c:648
+r:1521,3 glb:0010 c:646 abi:chn c:648 g:. fld:21 c:30 v:3 r:882,4 lbl:5 c:888 fn:22 c:3 abi:chn
+r:549,3
+endfunc
+func fn_2 addr 10003840 ghidra_tokens_sha256 dbda60b724c78040
+c:0 fn:2 r:3,2 abi:chn r:6,2 glb:0010 g:[ abi:chn g:] g:. abi:flags g:&= g:~ imm:52:u8:hex c:11
+glb:0010 g:[ abi:chn g:] g:. fld:19 r:62,3 glb:0010 g:[ abi:chn g:] g:. fld:20 r:62,3 glb:0010 g:[
+abi:chn g:] g:. fld:9 r:62,3 c:97
+endfunc
+func fn_3 addr 10003880 ghidra_tokens_sha256 e6e9f01ee911e193
+g:unsigned g:short fn:3 c:3 g:struct st:0 c:19 abi:v r:6,2 g:struct abi:chan c:19 abi:cp r:135,2
+g:struct abi:chan r:22,2 abi:v c:10 c:4 v:17 g:, v:18 r:16,3 abi:cp g:-> fld:29 r:29,6 abi:cp g:->
+abi:flags c:46 imm:e6e:u16:hex r:51,3 c:3 r:30,2 r:55,4 abi:cp g:-> abi:state c:29 fn:27 r:6,2 abi:v
+g:-> fld:4 c:76 abi:cp g:-> abi:buf c:26 abi:cp g:-> fld:13 c:10 abi:v g:-> fld:5 r:135,2 g:unsigned
+g:short c:6 abi:cp g:-> fld:24 c:10 v:17 c:76 abi:cp g:-> fld:24 c:147 abi:cp g:-> fld:13 r:150,3
+v:18 r:135,2 abi:cp g:-> fld:14 c:147 abi:cp g:-> fld:13 c:147 c:151 r:45,2 abi:cp g:-> fld:24
+r:235,2 r:34,2 g:unsigned g:short r:23,2 v:17 c:189 v:18 g:? v:17 g:: v:18 c:6 c:6 r:205,3 abi:v
+g:-> fld:4 c:76 abi:scratch c:10 abi:v g:-> fld:5 c:76 g:sizeof c:3 abi:scratch c:6 r:235,2 c:3
+g:sizeof c:3 abi:scratch c:6 c:6 r:55,2
+endfunc
+func fn_7 addr 100038f0 ghidra_tokens_sha256 4d4485c7b4518d76
+c:0 fn:7 r:3,2 abi:chn c:6 g:char abi:c r:9,2 g:struct abi:chan c:12 abi:cp c:22 g:& glb:0010 g:[
+abi:chn g:] r:32,2 abi:cp g:-> fld:10 c:22 abi:c c:14 abi:cp g:-> fld:10 g:++ r:92,3 g:-- abi:cp
+g:-> fld:11 r:97,4 fn:10 c:3 abi:chn r:82,2 glb:0010 g:[ abi:chn g:] g:. fld:11 r:122,3 glb:0010 g:[
+abi:chn g:] g:. fld:10 c:22 abi:NULL r:139,2 c:140
+endfunc
+func fn_9 addr 10003940 ghidra_tokens_sha256 44a3cc372e8638e3
+c:0 fn:9 r:3,2 abi:chn r:6,2 c:28 v:19 r:14,2 abi:c c:152 abi:ch c:10 abi:btuicx r:55,5 glb:0010 g:[
+abi:chn g:] c:375 abi:state c:74 fn:14 c:78 glb:0010 g:[ abi:chn g:] c:375 fld:7 c:74 abi:NULL r:6,2
+glb:0010 g:[ abi:chn g:] c:375 fld:11 r:109,3 glb:0010 g:[ abi:chn g:] c:375 fld:10 c:41 abi:NULL
+c:10 g:do r:1008,2 glb:000b c:375 abi:flag r:108,4 glb:0010 g:[ abi:chn g:] c:375 abi:state c:3
+abi:chn r:166,3 r:131,2 g:! c:3 glb:000b c:375 abi:flag c:6 r:166,2 fn:10 c:3 abi:chn r:166,5
+glb:0010 g:[ abi:chn g:] c:375 fld:8 c:74 r:184,3 c:398 abi:out r:167,4 glb:0010 g:[ abi:chn g:]
+c:375 fld:9 r:6,2 r:58,2 glb:0010 g:[ abi:chn g:] c:375 abi:until g:> r:230,3 r:6,2 c:398 abi:out
+r:161,2 glb:0010 g:[ abi:chn g:] c:375 fld:9 r:262,4 r:58,2 glb:0010 g:[ abi:chn g:] c:375 fld:20
+c:154 glb:0010 g:[ abi:chn g:] c:375 fld:19 r:6,2 c:398 abi:out r:161,2 r:131,2 glb:0010 g:[ abi:chn
+g:] c:375 fld:45 g:[ glb:0010 g:[ abi:chn g:] c:375 fld:20 g:] r:319,4 abi:c c:41 glb:0010 g:[
+abi:chn g:] c:375 fld:45 g:[ glb:0010 g:[ abi:chn g:] c:375 fld:20 g:] c:75 imm:4a2:u8:hex c:10
+glb:0010 g:[ abi:chn g:] c:375 fld:20 r:1088,2 glb:0010 g:[ abi:chn g:] c:375 fld:20 c:69 c:56
+r:1067,2 imm:ad8:u8:hex c:10 abi:ch c:41 abi:c r:381,3 abi:c r:387,3 c:129 r:391,2 f:393:char
+r:391,2 f:201:char c:391 r:536,3 imm:3d:u8:char c:391 abi:ch c:41 f:408:char r:409,2 lbl:6 r:400,2
+imm:10e:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 fld:36 r:533,3 c:398 lbl:7 r:400,2
+imm:148:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 abi:baud c:41 f:554:dec r:409,2 lbl:7 r:400,2
+f:559:char c:391 glb:0010 g:[ abi:chn g:] c:375 abi:baud c:41 f:574:dec r:409,2 lbl:7 r:400,2
+imm:40:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 fld:37 r:109,3 c:398 lbl:7 r:400,2
+imm:231:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 abi:baud c:41 f:614:dec r:409,2 lbl:7 r:400,2
+imm:11b8:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 fld:36 r:633,3 c:398 lbl:7 r:400,2
+imm:446:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 abi:baud r:653,3 c:398 lbl:7 r:400,2
+imm:19e0:u8:char c:391 glb:0010 g:[ abi:chn g:] c:375 fld:37 r:633,3 c:398 lbl:7 r:400,2 f:739:char
+c:391 glb:0010 g:[ abi:chn g:] c:375 fld:35 r:55,3 c:398 lbl:7 r:400,2 f:759:char c:391 glb:0010 g:[
+abi:chn g:] c:375 fld:35 r:109,3 c:398 lbl:7 r:400,2 f:779:char c:391 glb:0010 g:[ abi:chn g:] c:375
+fld:35 r:633,3 lbl:7 c:391 r:58,2 glb:0010 g:[ abi:chn g:] c:375 fld:38 c:74 abi:NULL r:6,2 glb:0010
+g:[ abi:chn g:] c:375 fld:38 c:3 abi:chn r:166,3 r:536,3 f:799:char c:391 abi:ch c:41 f:718:char
+r:409,2 lbl:6 r:400,2 f:821:char c:391 abi:ch c:41 f:293:char r:409,2 lbl:6 r:400,2 f:833:char c:391
+abi:ch c:41 f:839:char r:409,2 lbl:6 r:400,2 f:679:char r:391,2 f:682:char r:391,2 f:70:char r:391,2
+f:688:char r:391,2 f:691:char r:391,2 f:694:char r:391,2 f:697:char r:391,2 f:700:char r:391,2
+f:703:char r:391,2 f:706:char r:391,2 f:709:char r:391,2 f:712:char r:391,2 f:408:char r:391,2
+f:718:char r:391,2 f:276:char r:391,2 f:724:char r:391,2 f:727:char r:391,2 f:730:char r:391,2
+f:733:char c:391 lbl:6 c:391 r:58,2 g:! c:3 glb:0010 g:[ abi:chn g:] c:375 abi:flags c:75
+imm:52:u8:hex r:94,3 glb:0010 g:[ abi:chn g:] c:375 abi:flags g:|= imm:52:u8:hex c:10 fn:13 c:3
+abi:chn c:152 f:408:char r:166,2 fn:13 c:3 abi:chn c:152 f:276:char r:166,2 fn:13 c:3 abi:chn c:152
+abi:ch c:6 r:478,4 fn:13 c:3 abi:chn c:152 abi:ch r:166,3 r:536,3 f:293:char c:391 v:19 r:814,4
+abi:delay r:400,2 f:915:char c:391 v:19 r:918,4 abi:delay r:400,2 f:925:char c:391 v:19 r:928,3
+abi:delay c:391 glb:0010 g:[ abi:chn g:] c:375 abi:until r:229,4 c:69 v:19 c:10 glb:0010 g:[ abi:chn
+g:] c:375 fld:9 r:55,3 abi:btuicx r:246,5 r:413,2 fn:28 c:3 abi:chn c:152 f:497:dec c:6 r:535,3
+c:162 r:168,3 glb:0010 g:[ abi:chn g:] c:375 abi:flags c:75 imm:52:u8:hex r:6,2 fn:13 c:3 abi:chn
+c:152 f:497:char r:279,4 glb:0010 g:[ abi:chn g:] c:375 abi:state c:154 fn:14 r:6,2 glb:0010 g:[
+abi:chn g:] c:375 abi:state c:41 fn:12 r:161,2 glb:0010 g:[ abi:chn g:] c:375 abi:flags g:&= g:~
+imm:52:u8:hex r:161,2 glb:0010 g:[ abi:chn g:] c:375 fld:20 r:1088,2 glb:0010 g:[ abi:chn g:] c:375
+fld:20 c:69 c:56 r:1067,2 imm:ad8:u8:hex c:10 fn:0 c:3 abi:chn c:152 f:1144:dec r:166,2 abi:out
+c:391 abi:btuicx r:262,4
+endfunc
+func fn_10 addr 10003ce0 ghidra_tokens_sha256 41efdf444645cc83
+c:0 fn:10 r:3,2 abi:chn r:6,2 g:struct abi:chan c:18 abi:cp c:25 c:226 glb:0010 g:[ abi:chn g:] c:10
+g:struct st:0 c:18 abi:v c:10 g:char c:18 abi:p c:10 abi:intptr_t abi:n r:13,2 abi:h c:10 abi:n
+r:182,2 abi:intptr_t c:6 abi:cp g:-> fld:10 c:10 abi:v c:25 abi:cp g:-> fld:7 r:44,3 abi:n r:48,4
+abi:n g:-= c:3 abi:intptr_t c:6 abi:v g:-> fld:4 r:75,2 abi:cp g:-> abi:bytcnt g:+= abi:n c:10 abi:v
+g:-> fld:3 c:3 abi:v c:135 c:3 g:unsigned r:270,2 abi:n r:43,4 abi:chn c:143 glb:0004 c:146 abi:n
+r:48,4 abi:p c:25 glb:0010 g:[ abi:chn g:] g:. fld:7 g:-> fld:4 c:10 abi:h c:25 glb:0003 g:. abi:s
+g:. fld:58 r:187,3 glb:0003 g:. abi:s g:. fld:61 g:[ abi:h g:] r:33,2 abi:p g:++ c:10 abi:n g:--
+c:10 abi:h r:182,2 abi:h r:198,2 c:6 c:226 imm:13fc:u16:hex r:236,4 abi:n g:> c:49 c:146 abi:h c:48
+glb:0003 g:. abi:s g:. fld:59 r:43,4 abi:h c:143 glb:0003 g:. abi:s g:. fld:59 r:6,2 abi:h r:182,2
+abi:h r:218,2 c:6 c:226 imm:13fc:u16:hex r:75,2 glb:0003 g:. abi:s g:. fld:58 r:268,4 abi:h r:75,2
+c:76
+endfunc
+func fn_11 addr 10003d80 ghidra_tokens_sha256 ad6a56b3fe5f935b
+c:4 fn:11 r:3,2 abi:chn r:6,2 c:4 abi:n r:23,3 glb:0010 g:[ abi:chn g:] g:. fld:11 r:38,4 abi:n c:19
+glb:0010 g:[ abi:chn g:] g:. fld:7 g:-> fld:0 c:3 glb:0010 g:[ abi:chn g:] g:. fld:7 r:56,2 glb:0010
+g:[ abi:chn g:] g:. fld:11 c:19 abi:n r:23,3 abi:n g:!= r:39,3 glb:0010 g:[ abi:chn g:] g:. fld:10
+c:19 glb:0010 g:[ abi:chn g:] g:. fld:7 g:-> fld:4 r:121,2 c:3 c:107 r:155,3 c:3 glb:000b g:.
+abi:flag c:6 r:106,3 glb:0010 g:[ abi:chn g:] g:. fld:10 c:19 abi:NULL r:121,2 c:3 c:39 r:155,4 c:3
+c:107 r:155,3
+endfunc
+func addr:10003de0 addr 10003de0 ghidra_tokens_sha256 db7d30d1264c2b05
+c:0 r:2,3 abi:chn c:6 g:unsigned g:char abi:s r:9,3 v:3 c:13 v:3 c:24 c:3 glb:0010 g:[ abi:chn g:]
+g:. fld:21 c:38 f:54:dec c:9 c:55 imm:43e:u16:hex r:57,3 v:3 c:61 glb:0010 g:[ abi:chn g:] g:.
+fld:22 r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ c:3 glb:0010 g:[ abi:chn g:] g:. fld:21 c:82
+f:54:dec c:9 c:55 imm:43e:u16:hex g:] c:24 imm:458:u8:hex r:98,2 g:else c:10 glb:0010 g:[ abi:chn
+g:] g:. fld:46 g:[ glb:0010 g:[ abi:chn g:] g:. fld:21 g:] c:24 abi:s c:13 glb:0010 g:[ abi:chn g:]
+g:. fld:21 c:24 v:3 r:98,2 c:99
+endfunc
+func addr:10003e30 addr 10003e30 ghidra_tokens_sha256 dafb264703f90452
+c:0 r:2,3 abi:chn r:6,2 abi:c r:9,3 v:3 r:40,3 abi:c r:45,2 c:48 glb:0010 g:[ abi:chn g:] g:.
+abi:bschar r:68,3 r:72,3 glb:0010 g:[ abi:chn g:] g:. fld:30 g:> c:302 r:9,2 glb:0010 g:[ abi:chn
+g:] g:. fld:13 r:319,2 glb:0010 g:[ abi:chn g:] g:. fld:13 r:242,3 c:115 glb:0010 g:[ abi:chn g:]
+g:. fld:24 c:13 glb:0010 g:[ abi:chn g:] g:. fld:30 g:-- r:90,2 r:399,5 abi:c c:68 glb:0010 g:[
+abi:chn g:] g:. abi:crchar r:71,4 glb:0010 g:[ abi:chn g:] g:. fld:30 g:> glb:0010 g:[ abi:chn g:]
+g:. abi:maxinl r:71,4 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:115 imm:191:u8:hex r:70,3
+c:245 lbl:5 r:400,4 abi:c r:452,3 c:10 c:245 lbl:4 r:400,4 fn:26 c:3 abi:chn c:9 r:468,4 c:10 c:245
+lbl:5 r:90,2 c:91 v:3 r:319,2 glb:0010 g:[ abi:chn g:] g:. fld:13 r:582,2 r:439,2 glb:0010 g:[
+abi:chn g:] g:. fld:24 r:40,3 v:3 c:45 glb:0010 g:[ abi:chn g:] g:. fld:14 r:9,2 c:245 lbl:5 r:90,2
+glb:0010 g:[ abi:chn g:] g:. abi:buf g:[ glb:0010 g:[ abi:chn g:] g:. fld:13 g:] c:32 abi:c c:13
+glb:0010 g:[ abi:chn g:] g:. fld:30 g:++ c:13 glb:0010 g:[ abi:chn g:] g:. fld:13 c:32 v:3 r:151,4
+lbl:4 c:180 v:3 r:319,2 glb:0010 g:[ abi:chn g:] g:. fld:13 r:582,2 r:439,2 glb:0010 g:[ abi:chn g:]
+g:. fld:24 r:40,3 v:3 c:45 glb:0010 g:[ abi:chn g:] g:. fld:14 r:71,4 glb:0010 g:[ abi:chn g:] g:.
+fld:28 r:468,4 c:10 glb:0010 g:[ abi:chn g:] g:. fld:28 c:32 glb:0010 g:[ abi:chn g:] g:. fld:13
+r:269,4 c:245 lbl:5 r:90,2 r:270,3 glb:0010 g:[ abi:chn g:] g:. abi:buf g:[ glb:0010 g:[ abi:chn g:]
+g:. fld:13 g:] c:32 c:69 c:13 glb:0010 g:[ abi:chn g:] g:. fld:13 c:32 v:3 r:90,2 glb:0010 g:[
+abi:chn g:] g:. abi:flags g:|= imm:3b:u16:hex c:13 glb:0010 g:[ abi:chn g:] g:. abi:flags2 g:&= g:~
+imm:8:u8:hex c:13 glb:0010 g:[ abi:chn g:] g:. fld:30 r:301,3 glb:0010 g:[ abi:chn g:] g:. fld:39
+r:301,3 fn:23 c:3 abi:chn r:395,6 lbl:5 c:180 fn:22 c:3 abi:chn r:268,3
+endfunc
+func addr:10003f70 addr 10003f70 ghidra_tokens_sha256 b933f822f6f54940
+c:0 r:2,3 abi:chn r:6,3 abi:str r:10,2 r:242,2 c:8 abi:str r:48,4 fn:29 c:3 abi:chn c:6 c:8 abi:str
+g:++ r:247,5 glb:0010 g:[ abi:chn g:] g:. abi:state c:80 fn:14 r:10,2 glb:0010 g:[ abi:chn g:] g:.
+abi:state c:31 fn:12 r:185,3
+endfunc
+func addr:10004010 addr 10004010 ghidra_tokens_sha256 2cfab46a2f5aad35
+c:0 r:2,3 abi:chn c:6 g:char abi:c r:9,2 fn:13 c:3 abi:chn c:6 abi:c r:16,4 glb:0010 g:[ abi:chn g:]
+g:. abi:state c:35 fn:14 r:9,2 glb:0010 g:[ abi:chn g:] g:. abi:state c:55 fn:12 r:57,2 c:58
+endfunc
+func addr:10004050 addr 10004050 ghidra_tokens_sha256 4e535aa1952bf7c2
+c:0 abi:rstchn r:3,2 abi:chn r:6,2 abi:type r:9,2 g:struct abi:chan c:23 abi:cp r:640,2 glb:0010 g:[
+abi:chn g:] c:13 abi:cp g:-> abi:flags g:&= imm:8:u8:hex c:13 abi:cp g:-> fld:21 r:53,3 abi:cp g:->
+fld:22 r:53,3 abi:cp g:-> fld:13 r:53,3 abi:cp g:-> fld:14 r:53,3 abi:cp g:-> fld:15 r:53,3 abi:cp
+g:-> fld:16 r:53,3 abi:cp g:-> fld:17 r:53,3 abi:cp g:-> fld:18 r:53,3 abi:cp g:-> fld:19 r:53,3
+abi:cp g:-> fld:20 r:53,3 abi:cp g:-> fld:24 c:21 glb:0003 g:. abi:s g:. fld:54 r:205,3 abi:cp g:->
+fld:25 c:21 glb:0003 g:. abi:s g:. fld:5 r:205,3 abi:cp g:-> fld:26 c:21 glb:0003 g:. abi:s g:.
+fld:54 c:13 abi:cp g:-> fld:28 c:21 r:205,3 abi:cp g:-> fld:29 r:53,3 abi:cp g:-> fld:30 r:53,3
+abi:cp g:-> abi:width c:21 imm:c:u16:hex c:13 abi:cp g:-> abi:maxinl c:21 imm:c:u16:hex c:13 abi:cp
+g:-> abi:flags2 r:53,3 abi:cp g:-> abi:flags g:|= imm:223:u16:hex c:85 imm:17:u16:hex c:85
+imm:3c:u8:hex r:330,3 g:! c:3 abi:cp g:-> abi:flags c:40 imm:8:u8:hex c:9 r:9,2 abi:cp g:->
+abi:flags g:|= imm:135:u8:hex r:354,2 abi:cp g:-> abi:chn c:21 abi:chn c:13 abi:cp g:-> fld:32 c:21
+r:205,3 abi:cp g:-> abi:pmchar c:21 f:54:char c:13 abi:cp g:-> abi:bschar c:21 imm:3c:u8:char c:13
+abi:cp g:-> abi:crchar c:21 imm:75:u8:char c:13 abi:cp g:-> abi:lfchar c:21 imm:77:u8:char c:13
+abi:cp g:-> abi:softcr c:21 f:54:char c:13 abi:cp g:-> abi:hardcr c:21 imm:75:u8:char c:13 abi:cp
+g:-> abi:xon c:21 f:54:char c:13 abi:cp g:-> abi:xoff c:21 imm:11b8:u8:char c:13 abi:cp g:-> fld:27
+r:53,3 abi:cp g:-> fld:41 c:21 f:54:char c:13 abi:cp g:-> abi:pausch c:21 f:54:char c:13 abi:cp g:->
+abi:trunch c:21 f:54:char c:13 abi:cp g:-> fld:42 c:21 f:54:char c:13 abi:cp g:-> fld:34 c:21
+abi:NULL c:13 abi:cp g:-> abi:hpkrou c:21 abi:NULL c:13 abi:cp g:-> fld:43 c:21 f:54:char c:13
+abi:cp g:-> abi:baud r:53,3 abi:cp g:-> fld:35 r:53,3 abi:cp g:-> fld:36 r:53,3 abi:cp g:-> fld:37
+r:53,3 abi:cp g:-> fld:38 c:21 abi:NULL c:13 abi:cp g:-> abi:bytcnt r:53,3 abi:cp g:-> fld:31 c:21
+abi:type c:13 abi:cp g:-> abi:type c:21 abi:type c:13 abi:cp g:-> fld:23 g:[ c:54 g:] r:53,3 abi:cp
+g:-> fld:23 g:[ c:206 g:] r:53,3 abi:cp g:-> fld:23 g:[ imm:11e:u8:dec g:] r:53,3 abi:cp g:-> fld:23
+g:[ imm:4:u8:dec g:] r:53,3 abi:cp g:-> abi:state c:21 fn:14 r:330,3 abi:type c:334 c:3
+imm:3c:u8:dec c:25 imm:3c:u8:dec c:9 r:9,2 abi:cp g:-> fld:7 c:21 abi:NULL c:13 abi:cp g:-> abi:v
+g:. fld:5 r:53,3 abi:cp g:-> abi:v g:. fld:6 r:53,3 abi:cp g:-> abi:v g:. fld:4 c:21 abi:NULL c:13
+abi:cp g:-> fld:11 r:53,3 abi:cp g:-> fld:10 c:21 abi:NULL c:13 abi:cp g:-> fld:47 c:21 f:54:char
+c:13 abi:cp g:-> fld:9 r:53,3 abi:cp g:-> abi:flags g:&= g:~ imm:52:u8:hex r:354,2 c:355
+endfunc
+func fn_12 addr 10004220 ghidra_tokens_sha256 bbf3fbb363eb2bdb
+c:0 fn:12 r:3,2 abi:chn r:6,2 g:struct abi:chan c:12 abi:cp c:10 g:unsigned abi:f r:18,2 abi:c
+r:44,3 g:! fn:31 c:3 abi:chn r:212,3 r:147,3 abi:cp r:620,2 glb:0010 g:[ abi:chn g:] r:44,3 abi:cp
+g:-> fld:16 c:59 abi:cp g:-> fld:15 r:6,2 abi:f c:36 abi:cp g:-> abi:flags r:441,5 abi:f c:116
+imm:3d:u8:hex r:453,2 abi:cp g:-> fld:30 r:59,3 c:470 abi:cp g:-> fld:17 c:202 abi:cp g:-> fld:18
+r:6,2 abi:cp g:-> abi:state c:36 fn:18 c:10 abi:cp g:-> abi:flags c:36 abi:f c:422 imm:190:u16:hex
+r:524,6 abi:f c:116 imm:7:u16:hex r:537,4 abi:f c:116 imm:11d:u16:hex r:6,2 abi:cp g:-> fld:33 c:3
+abi:chn c:566 r:304,2 r:179,3 abi:cp r:620,2 glb:0010 g:[ abi:chn g:] r:44,3 abi:cp g:-> fld:16
+c:202 abi:cp g:-> fld:15 r:6,2 c:603 abi:echo r:148,2 c:149 abi:cp g:-> abi:state c:36 fn:14 r:146,4
+abi:echo c:216 abi:c c:36 glb:0010 g:[ abi:chn g:] g:. fld:44 g:[ abi:cp g:-> fld:16 g:] r:103,2
+abi:cp g:-> fld:10 c:36 abi:c c:10 abi:cp g:-> fld:10 g:++ r:44,3 g:-- abi:cp g:-> fld:11 r:59,4
+fn:10 c:3 abi:chn r:77,2 abi:cp r:620,2 glb:0010 g:[ abi:chn g:] c:10 abi:cp g:-> fld:11 r:144,3
+abi:cp g:-> fld:10 c:36 abi:NULL r:148,2 abi:cp g:-> fld:16 r:80,2 abi:cp g:-> fld:16 r:281,2 c:6
+c:116 imm:43e:u16:hex r:44,3 abi:c c:59 abi:cp g:-> abi:crchar r:6,2 abi:cp g:-> abi:flags g:|=
+imm:3b:u16:hex r:148,2 c:149
+endfunc
+func fn_13 addr 10004360 ghidra_tokens_sha256 c567cff15f48c476
+c:0 fn:13 r:3,2 abi:chn c:6 g:char abi:c r:9,3 v:3 c:13 v:3 c:24 c:3 glb:0010 g:[ abi:chn g:] g:.
+fld:15 c:42 f:52:dec c:9 c:53 imm:43e:u16:hex r:55,3 v:3 c:135 glb:0010 g:[ abi:chn g:] g:. fld:16
+r:9,2 v:3 c:24 c:3 glb:0010 g:[ abi:chn g:] g:. fld:21 c:42 f:52:dec c:9 c:53 imm:43e:u16:hex r:55,3
+v:3 c:135 glb:0010 g:[ abi:chn g:] g:. fld:22 r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ c:3
+glb:0010 g:[ abi:chn g:] g:. fld:21 c:158 f:52:dec c:9 c:53 imm:43e:u16:hex g:] c:24 imm:458:u8:hex
+r:107,2 g:else c:10 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ glb:0010 g:[ abi:chn g:] g:. fld:21 g:]
+c:24 imm:99e:u8:hex c:13 glb:0010 g:[ abi:chn g:] g:. fld:21 c:24 v:3 r:107,2 c:108 g:else c:10
+glb:0010 g:[ abi:chn g:] g:. fld:44 g:[ glb:0010 g:[ abi:chn g:] g:. fld:15 g:] c:24 abi:c c:13
+glb:0010 g:[ abi:chn g:] g:. fld:15 c:24 v:3 r:107,2 c:108
+endfunc
+func addr:100043e0 addr 100043e0 ghidra_tokens_sha256 d1e935e926a2435a
+g:unsigned g:long r:2,5 c:16 c:3 r:12,3 r:18,2 c:5 r:20,2
+endfunc
+preamble
+g:void fn:14 g:( g:int abi:chn g:) g:{ g:( g:void g:) abi:chn g:; g:( glb:000b g:. abi:flag g:) g:=
+imm:3d:u8:dec g:; g:}
+endpreamble
+func fn_8 addr 10004400 ghidra_tokens_sha256 4a42c93b1131c216
+c:0 fn:8 r:3,2 abi:chn c:6 g:char c:8 abi:buf r:10,2 c:4 abi:i r:46,3 abi:strcmp c:3 abi:buf c:6
+glb:0003 g:. abi:s g:. fld:55 c:10 r:136,4 g:for c:3 abi:i r:128,3 abi:i r:181,2 c:14 abi:i g:++
+r:10,2 glb:0003 g:. abi:s g:. abi:regno c:82 abi:i c:84 g:^= glb:0003 g:. abi:s g:. fld:55 c:82
+abi:i c:84 r:69,2 r:185,2 abi:chn c:6 glb:0003 g:. abi:s g:. abi:regno r:125,2 g:for c:3 abi:i
+r:128,3 abi:i r:181,2 c:14 abi:i g:++ r:10,2 glb:0003 g:. abi:s g:. abi:regno c:82 abi:i c:84 g:^=
+glb:0003 g:. abi:s g:. fld:55 c:82 abi:i c:84 r:69,2 c:70 c:70
+endfunc
+func addr:10004490 addr 10004490 ghidra_tokens_sha256 5243b31b55851e2a
+c:0 r:2,3 abi:chn r:6,2 r:12,2 abi:chn r:15,6 glb:000e g:. abi:ptr c:22 glb:000f c:11 glb:000e g:.
+abi:siz c:22 g:sizeof c:3 glb:000f r:19,2 glb:000e g:. abi:cnt r:31,3 glb:000d g:. fld:0 c:22 fn:16
+c:11 glb:000d g:. fld:1 c:22 abi:hviad c:11 glb:000d g:. fld:3 c:22 fn:15 c:11 glb:000d g:. fld:2
+c:22 fn:17 c:11 abi:btucdi c:3 abi:chn c:15 c:23 glb:000d r:19,2 glb:000c r:31,3 glb:0010 g:[
+abi:chn g:] g:. abi:flags g:&= g:~ imm:135:u8:hex r:67,2
+endfunc
+func fn_15 addr 10004560 ghidra_tokens_sha256 f72f2bb0df514562
+c:0 fn:15 c:3 g:struct st:0 c:12 abi:v c:6 g:unsigned g:short abi:n r:9,2 c:18 abi:i r:26,3 r:117,2
+c:9 abi:v c:14 glb:000e g:. abi:cnt g:+= abi:n c:14 r:42,2 glb:000e g:. abi:cnt r:38,2 g:&& r:76,2
+glb:0014 r:47,2 c:9 c:49 imm:13fc:u16:hex c:9 c:38 glb:0015 r:9,2 glb:0011 c:67 glb:0014 r:69,2
+glb:000e g:. abi:ptr c:67 abi:i g:++ c:69 c:14 glb:000e g:. abi:cnt g:-- c:14 glb:0014 c:22 c:3
+glb:0014 r:47,2 c:9 c:49 imm:13fc:u16:hex c:14 r:105,3 glb:000e g:. abi:cnt r:109,6 glb:000e g:.
+abi:ptr c:6 glb:000e g:. abi:ptr c:32 abi:i c:6 glb:000e g:. abi:cnt r:131,4
+endfunc
+func fn_16 addr 100045e0 ghidra_tokens_sha256 096ce3ac0ceb8819
+g:unsigned g:short fn:16 c:3 g:struct st:0 c:8 abi:v r:6,2 abi:v g:-> fld:4 c:18 g:& glb:000e g:.
+abi:ptr g:[ glb:000e g:. abi:cnt g:] c:22 abi:v g:-> fld:5 c:18 r:8,2 g:unsigned g:short r:11,2 g:&
+glb:000e g:. abi:siz r:38,2 c:3 c:3 g:unsigned g:short r:12,2 glb:000e g:. abi:siz c:41 glb:000e g:.
+abi:cnt c:6 c:6 r:43,2
+endfunc
+func fn_17 addr 10004610 ghidra_tokens_sha256 3402fb3c3e8e2a06
+g:unsigned c:188 fn:17 c:3 g:struct st:0 c:5 abi:v c:7 g:char c:5 abi:buf c:7 g:unsigned c:188 abi:n
+r:14,2 g:unsigned c:188 abi:k c:7 abi:tot r:32,3 c:28 abi:i c:18 g:for c:3 abi:i r:32,3 abi:i c:91
+imm:11e:u8:dec g:&& abi:n g:!= r:33,2 abi:i g:++ r:14,2 abi:k c:32 abi:v g:-> fld:0 c:3 abi:v c:14
+r:73,3 abi:k r:47,3 c:15 c:50 r:101,2 r:41,2 abi:k g:>= abi:n r:14,2 abi:k c:32 abi:n r:101,4 abi:v
+g:-> fld:4 c:7 abi:buf c:7 abi:k r:65,2 abi:v g:-> fld:3 c:3 abi:v c:7 abi:k r:65,2 abi:buf g:+=
+abi:k c:18 abi:n g:-= abi:k c:18 abi:tot g:+= abi:k r:101,2 c:184 c:3 abi:tot r:200,3
+endfunc
+func fn_18 addr 10004690 ghidra_tokens_sha256 81646842906271c0
+c:0 fn:18 r:3,2 abi:chn r:6,2 g:struct abi:chan c:9 abi:cp r:18,2 c:9 v:16 r:21,2 abi:t c:273 abi:h
+c:273 abi:n c:273 abi:got c:11 g:unsigned abi:f c:11 g:unsigned c:19 abi:c r:39,3 glb:0010 g:[
+abi:chn g:] g:. fld:11 r:541,6 g:! fn:11 c:3 abi:chn c:6 r:70,9 glb:0010 g:[ abi:chn g:] g:.
+abi:flags2 c:92 imm:135:u8:hex r:6,2 c:3 glb:000b g:. abi:flag c:6 r:100,6 g:for c:3 abi:t c:35
+glb:0010 g:[ abi:chn g:] g:. fld:18 c:11 abi:t c:95 glb:0010 g:[ abi:chn g:] g:. fld:17 c:11 r:499,4
+abi:chn c:95 glb:0004 r:152,2 glb:0010 g:[ abi:chn g:] g:. abi:flags c:92 imm:3d:u8:hex r:140,3
+fn:10 c:3 abi:chn r:63,2 abi:cp c:35 c:92 glb:0010 g:[ abi:chn g:] c:11 abi:t c:35 abi:cp g:->
+fld:18 c:11 abi:h c:35 abi:cp g:-> fld:17 r:39,3 abi:t g:>= abi:h r:6,2 abi:h c:35 abi:cp g:->
+fld:25 r:233,4 abi:n c:35 abi:h c:299 abi:t c:11 v:16 c:35 abi:cp g:-> abi:buf c:49 abi:cp g:->
+fld:26 c:49 abi:t c:11 abi:got c:35 abi:cp g:-> fld:7 g:-> fld:2 c:3 abi:cp g:-> fld:7 c:273 v:16
+c:273 c:3 g:unsigned g:short c:6 abi:n r:63,2 abi:cp c:35 c:92 glb:0010 g:[ abi:chn g:] c:11 abi:cp
+g:-> abi:bytcnt g:+= abi:got r:39,3 abi:got c:95 abi:n r:6,2 c:3 glb:000b g:. abi:flag c:6 r:351,4
+abi:cp g:-> fld:11 r:365,3 abi:cp g:-> fld:10 c:35 abi:NULL c:11 abi:cp g:-> fld:18 r:238,2 abi:cp
+g:-> fld:18 c:49 abi:got r:91,2 abi:cp g:-> fld:25 r:102,4 abi:c c:35 glb:0010 g:[ abi:chn g:] g:.
+abi:buf g:[ glb:0010 g:[ abi:chn g:] g:. fld:26 c:49 abi:t g:] c:11 abi:t r:238,2 abi:t r:233,2
+r:91,2 glb:0010 g:[ abi:chn g:] g:. fld:25 c:11 glb:0010 g:[ abi:chn g:] g:. fld:18 c:35 abi:t
+r:489,4 abi:c c:92 imm:458:u8:hex r:496,7 abi:c c:54 c:3 g:unsigned c:19 c:6 glb:0010 g:[ abi:chn
+g:] g:. abi:pausch r:499,4 glb:0010 g:[ abi:chn g:] g:. abi:flags c:92 imm:3d:u8:hex r:6,2 c:812
+lbl:8 r:722,4 glb:0010 g:[ abi:chn g:] g:. fld:39 r:95,4 glb:0010 g:[ abi:chn g:] g:. abi:state c:35
+fn:20 c:11 glb:0010 g:[ abi:chn g:] g:. fld:39 r:365,3 r:787,6 abi:c c:54 c:3 g:unsigned c:19 c:6
+glb:0010 g:[ abi:chn g:] g:. fld:41 c:152 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:92
+imm:3d:u8:hex r:140,3 glb:0010 g:[ abi:chn g:] g:. fld:39 r:413,6 lbl:8 c:674 fn:7 c:3 abi:chn c:273
+abi:c r:63,4 abi:c c:54 f:696:char r:499,4 g:! c:3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:92
+imm:3d:u8:hex r:140,3 glb:0010 g:[ abi:chn g:] g:. fld:40 g:-- c:11 glb:0010 g:[ abi:chn g:] g:.
+abi:state c:35 fn:19 r:73,4 c:7 glb:0010 g:[ abi:chn g:] g:. abi:flags g:&= g:~ imm:3b:u16:hex
+r:786,7 glb:0010 g:[ abi:chn g:] g:. abi:flags c:92 imm:3d:u8:hex r:6,2 c:812 lbl:8 r:722,4 glb:0010
+g:[ abi:chn g:] g:. fld:15 c:54 glb:0010 g:[ abi:chn g:] g:. fld:16 r:499,4 abi:t c:95 glb:0010 g:[
+abi:chn g:] g:. fld:17 r:6,2 g:continue r:73,2 glb:0010 g:[ abi:chn g:] g:. fld:40 r:365,3 r:723,3
+glb:0010 g:[ abi:chn g:] g:. abi:pmchar r:904,4 fn:7 c:3 abi:chn c:273 glb:0010 g:[ abi:chn g:] g:.
+abi:pmchar r:980,3 g:break r:73,2 abi:f c:35 glb:0010 g:[ abi:chn g:] g:. abi:flags r:489,4 abi:f
+c:92 imm:11e:u8:hex r:151,2 glb:0010 g:[ abi:chn g:] g:. fld:18 c:54 glb:0010 g:[ abi:chn g:] g:.
+fld:17 r:6,2 fn:0 c:3 abi:chn r:978,4 abi:f c:35 glb:0010 g:[ abi:chn g:] g:. abi:flags r:73,2
+glb:0010 g:[ abi:chn g:] g:. abi:state c:35 fn:12 c:11 glb:0010 g:[ abi:chn g:] g:. abi:flags c:35
+abi:f c:92 g:~ c:3 imm:190:u16:hex g:| imm:3d:u8:hex r:980,3
+endfunc
+func fn_19 addr 10004920 ghidra_tokens_sha256 8fd9105c0e772274
+c:0 fn:19 r:3,2 abi:chn r:6,2 c:15 abi:c r:43,3 g:! fn:31 c:3 abi:chn r:372,3 r:146,3 r:118,3 abi:c
+c:35 glb:0010 g:[ abi:chn g:] g:. abi:lfchar c:6 r:199,4 fn:32 c:3 abi:chn g:, abi:c r:178,3
+glb:0010 g:[ abi:chn g:] g:. abi:state c:35 fn:18 r:43,3 g:! c:3 glb:0010 g:[ abi:chn g:] g:.
+abi:flags c:115 c:3 imm:3b:u16:hex g:| imm:e6e:u16:hex r:452,3 g:! c:3 glb:0010 g:[ abi:chn g:] g:.
+abi:flags2 c:115 imm:8:u8:hex r:372,3 glb:0010 g:[ abi:chn g:] g:. fld:39 g:++ r:43,3 glb:0010 g:[
+abi:chn g:] g:. fld:27 c:426 glb:0010 g:[ abi:chn g:] g:. fld:39 r:352,2 glb:0010 g:[ abi:chn g:]
+g:. fld:27 c:199 glb:0010 g:[ abi:chn g:] g:. fld:39 c:436 glb:0010 g:[ abi:chn g:] g:. fld:40 c:199
+r:350,3 glb:0010 g:[ abi:chn g:] g:. fld:27 r:450,3 c:7 glb:0010 g:[ abi:chn g:] g:. abi:state c:35
+fn:20 c:10 glb:0010 g:[ abi:chn g:] g:. fld:39 r:309,5 c:148
+endfunc
+func fn_20 addr 10004a20 ghidra_tokens_sha256 f8b2de30a4337d56
+c:0 fn:20 r:3,2 abi:chn r:6,2 g:struct abi:chan c:12 abi:cp r:18,2 abi:c r:44,3 g:! fn:31 c:3
+abi:chn c:6 r:6,2 r:147,3 abi:cp r:259,2 glb:0010 g:[ abi:chn g:] r:118,4 abi:c c:36 abi:cp g:->
+fld:34 g:[ abi:cp g:-> fld:39 g:] c:6 g:!= r:221,3 fn:32 c:3 abi:chn g:, abi:c r:77,2 glb:0010 g:[
+abi:chn g:] g:. fld:39 g:++ r:146,4 abi:cp g:-> abi:flags2 g:&= g:~ imm:3c:u8:hex c:10 abi:cp g:->
+abi:state c:36 fn:27 c:10 abi:cp g:-> fld:12 c:36 fn:21 r:148,2
+endfunc
+func fn_21 addr 10004af0 ghidra_tokens_sha256 42642f2607207ac2
+c:0 fn:21 r:3,2 abi:chn r:6,2 g:struct abi:chan c:9 abi:cp r:41,3 g:! fn:31 c:3 abi:chn c:6 r:6,2
+r:144,3 fn:32 c:3 abi:chn g:, f:194:char r:74,2 abi:cp c:33 c:113 glb:0010 g:[ abi:chn g:] r:41,3
+g:-- abi:cp g:-> fld:39 g:<= r:57,3 abi:cp g:-> abi:flags g:|= imm:3b:u16:hex c:11 abi:cp g:->
+abi:state c:33 fn:18 c:11 abi:cp g:-> fld:39 r:285,4 c:146
+endfunc
+func fn_1 addr 10004bb0 ghidra_tokens_sha256 7de5df0afc1df2fd
+c:8 fn:1 c:3 g:unsigned abi:n r:6,3 v:4 r:15,5 r:26,2 abi:n r:30,3 c:7 v:4 g:++ r:40,2 r:52,3 c:3
+abi:n g:>>= r:31,2 r:56,5 c:3 v:4 r:62,2 c:6 r:40,2
+endfunc
+func fn_22 addr 10004be0 ghidra_tokens_sha256 77b219c8178a21a8
+c:0 fn:22 r:3,2 abi:chn r:6,2 r:66,2 glb:0010 g:[ abi:chn g:] g:. fld:21 c:69 glb:0010 g:[ abi:chn
+g:] g:. fld:22 r:6,2 fn:28 c:3 abi:chn g:, imm:674:u8:hex r:49,2 r:114,2 r:66,2 glb:0010 g:[ abi:chn
+g:] g:. fld:46 g:[ c:3 glb:0010 g:[ abi:chn g:] g:. fld:21 r:96,2 c:6 c:78 imm:43e:u16:hex g:] g:!=
+imm:674:u8:hex r:6,2 fn:28 c:3 abi:chn g:, imm:674:u8:hex c:6 r:112,3
+endfunc
+func fn_23 addr 10004c70 ghidra_tokens_sha256 621629bb56ee1e37
+c:0 fn:23 r:3,2 abi:chn c:6 g:unsigned g:char abi:c r:9,3 v:3 c:13 v:3 c:24 c:3 glb:0010 g:[ abi:chn
+g:] g:. fld:21 c:38 f:54:dec c:9 c:55 imm:43e:u16:hex r:57,3 v:3 c:61 glb:0010 g:[ abi:chn g:] g:.
+fld:22 r:9,2 glb:0010 g:[ abi:chn g:] g:. fld:46 g:[ c:3 glb:0010 g:[ abi:chn g:] g:. fld:21 c:82
+f:54:dec c:9 c:55 imm:43e:u16:hex g:] c:24 imm:458:u8:hex r:98,2 g:else c:10 glb:0010 g:[ abi:chn
+g:] g:. fld:46 g:[ glb:0010 g:[ abi:chn g:] g:. fld:21 g:] c:24 abi:c c:13 glb:0010 g:[ abi:chn g:]
+g:. fld:21 c:24 v:3 r:98,2 c:99
+endfunc
+func fn_24 addr 10004cf0 ghidra_tokens_sha256 6dda838f4afecb66
+c:0 fn:24 r:3,2 abi:chn c:6 g:char abi:c r:9,4 glb:0010 g:[ abi:chn g:] g:. abi:flags c:28
+imm:223:u16:hex r:9,2 fn:13 c:3 abi:chn c:6 abi:c c:9 r:36,2 c:37
+endfunc
+func fn_25 addr 10004d20 ghidra_tokens_sha256 77af19c139aac4a2
+c:0 fn:25 r:3,2 abi:chn c:6 c:28 abi:c r:9,2 c:28 abi:r r:39,3 glb:0010 g:[ abi:chn g:] g:.
+abi:flags c:55 imm:e6e:u16:hex r:148,5 abi:c g:&= imm:4a2:u8:hex r:39,3 g:! c:3 glb:0010 g:[ abi:chn
+g:] g:. abi:flags2 c:55 imm:3c:u8:hex r:98,2 glb:0010 g:[ abi:chn g:] g:. abi:hpkrou c:118 abi:NULL
+r:9,2 abi:r c:35 glb:0010 g:[ abi:chn g:] g:. abi:hpkrou c:3 abi:chn c:6 abi:c r:227,4 abi:r r:58,4
+r:150,5 abi:r c:118 f:157:dec r:9,2 glb:0010 g:[ abi:chn g:] g:. abi:flags2 g:|= imm:8:u8:hex
+r:151,2 glb:0010 g:[ abi:chn g:] g:. abi:state c:35 glb:0010 g:[ abi:chn g:] g:. fld:12 c:14 r:150,5
+abi:c c:58 glb:0010 g:[ abi:chn g:] g:. abi:xon g:|| glb:0010 g:[ abi:chn g:] g:. abi:xon r:146,4
+glb:0010 g:[ abi:chn g:] g:. abi:state c:35 glb:0010 g:[ abi:chn g:] g:. fld:12 r:209,3
+endfunc
+func fn_26 addr 10004db0 ghidra_tokens_sha256 b1f474b3a974edf6
+c:4 fn:26 r:3,2 abi:chn r:6,2 c:4 abi:n c:115 abi:p c:115 v:14 c:115 abi:i r:24,2 abi:c c:10 abi:n
+c:43 glb:0010 g:[ abi:chn g:] g:. fld:30 c:10 abi:p c:43 glb:0010 g:[ abi:chn g:] g:. fld:13 r:79,3
+abi:p r:124,2 abi:p r:85,2 r:202,2 glb:0010 g:[ abi:chn g:] g:. fld:24 r:104,3 g:-- abi:n r:108,4
+fn:13 c:3 abi:chn c:115 f:116:char r:117,3 c:3 r:85,2 r:142,3 r:144,3 glb:0010 g:[ abi:chn g:] g:.
+abi:buf g:[ abi:p g:] r:149,4 v:14 c:43 glb:0010 g:[ abi:chn g:] g:. fld:30 c:85 abi:n r:102,5 c:3
+imm:236b:u16:hex r:180,2 c:3 glb:0010 g:[ abi:chn g:] g:. fld:15 c:85 glb:0010 g:[ abi:chn g:] g:.
+fld:16 r:202,2 imm:43e:u16:hex r:205,2 r:178,2 c:15 v:14 r:210,4 fn:13 c:3 abi:chn c:115 f:116:char
+r:117,3 c:3 r:345,4 glb:0010 g:[ abi:chn g:] g:. abi:buf g:[ abi:p g:] r:227,3 glb:0010 g:[ abi:chn
+g:] g:. fld:30 c:43 v:14 c:10 g:for c:3 abi:i c:43 v:14 c:10 abi:i r:272,2 c:10 abi:i g:-- c:6
+r:255,3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:87 imm:223:u16:hex r:6,2 fn:13 c:3 abi:chn c:115
+f:116:char r:142,3 c:122 g:for c:3 abi:i c:43 v:14 c:10 abi:i r:272,2 c:10 abi:i g:-- c:6 r:255,3
+glb:0010 g:[ abi:chn g:] g:. abi:flags c:87 imm:223:u16:hex r:6,2 fn:29 c:3 abi:chn c:115 c:150
+r:142,3 r:450,3 glb:0010 g:[ abi:chn g:] g:. abi:flags c:87 imm:223:u16:hex r:6,2 fn:13 c:3 abi:chn
+c:115 glb:0010 g:[ abi:chn g:] g:. abi:crchar r:448,5 c:3 abi:c c:43 glb:0010 g:[ abi:chn g:] g:.
+abi:lfchar c:6 r:419,2 r:422,2 glb:0010 g:[ abi:chn g:] g:. abi:flags c:87 imm:223:u16:hex r:440,3
+fn:13 c:3 abi:chn c:115 abi:c r:142,3 g:for c:3 abi:i c:43 v:14 c:10 abi:i r:272,2 c:10 abi:i g:--
+r:6,2 abi:c c:43 glb:0010 g:[ abi:chn g:] g:. abi:buf g:[ c:3 glb:0010 g:[ abi:chn g:] g:. fld:13
+c:85 abi:i r:202,2 glb:0010 g:[ abi:chn g:] g:. fld:24 g:] r:104,3 glb:0010 g:[ abi:chn g:] g:.
+abi:flags c:87 imm:223:u16:hex r:6,2 fn:29 c:3 abi:chn c:115 abi:c r:142,3 c:122 fn:28 c:3 abi:chn
+c:115 c:179 r:117,3 c:3 r:345,4
+endfunc
+preamble
+g:void fn:27 g:( g:int abi:chn g:) g:{ g:( g:void g:) abi:chn g:; g:( glb:000b g:. abi:flag g:) g:=
+imm:3d:u8:dec g:; g:}
+endpreamble
+endunit
+end

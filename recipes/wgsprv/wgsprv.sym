@@ -1,0 +1,189 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "is_blacklisted",
+    "fn_1": "safe_strncpy",
+    "fn_2": "shift_left_str",
+    "fn_3": "str_ieq",
+    "fn_4": "seek_from_base",
+    "fn_5": "find_bytes_in_file",
+    "fn_6": "get_dos_time_packed",
+    "fn_7": "decode_b32_char",
+    "fn_8": "shift_left_bits",
+    "fn_9": "decode_base32",
+    "fn_10": "crc16_ccitt",
+    "fn_11": "nibble_sum_mod16",
+    "fn_12": "unpack_actcod",
+    "fn_13": "decode_and_check_actcod",
+    "fn_14": "check_actcod_only",
+    "fn_15": "actcod_to_regnum_str",
+    "fn_16": "actcod_to_user_count",
+    "fn_17": "reg_char_index",
+    "fn_18": "parse_reg_string",
+    "fn_19": "format_reg_string",
+    "fn_20": "read_galgsbl_word",
+    "fn_21": "get_galgsbl_flags",
+    "fn_22": "patch_galgsbl",
+    "fn_23": "patch_galgsbl_reg",
+    "fn_24": "update_wgs_msg_actcod",
+    "fn_25": "read_msg_option",
+    "fn_26": "ActivationDlgProc",
+    "fn_27": "prompt_activation_dialog"
+  },
+  "globals": {
+    "g_0000": "reg_str",
+    "g_0001": "g_hInst",
+    "g_0002": "g_reg_num_buf",
+    "g_0003": "g_fmt_reg_buf",
+    "g_0004": "g_gal_reg_buf",
+    "g_0005": "g_actcod_buf",
+    "g_0006": "g_act_reg_str",
+    "g_0007": "g_dec_regnum",
+    "g_0008": "g_dec_crc",
+    "g_0009": "g_dec_ucount",
+    "g_000a": "g_dec_bval",
+    "g_000b": "g_patch_ready",
+    "g_000c": "g_blacklisted",
+    "g_000d": "g_file_base_off",
+    "g_000e": "g_reg_alphabet",
+    "g_000f": "g_b32_table",
+    "g_0010": "g_crc16_table",
+    "g_0011": "g_blacklist",
+    "g_0012": "pat",
+    "g_0013": "out_a",
+    "g_0014": "out_b",
+    "g_0015": "out_c",
+    "g_0016": "out_d",
+    "g_0017": "actcod",
+    "g_0018": "out_buf",
+    "g_0019": "ACTDLG_CTX",
+    "g_001a": "INT_PTR"
+  },
+  "structs": {},
+  "fields": {},
+  "locals": {
+    "preamble_1": {
+      "v0": "hinstDLL",
+      "v1": "fdwReason",
+      "v2": "lpvReserved"
+    },
+    "preamble_2": {
+      "v3": "regnum"
+    },
+    "preamble_7": {
+      "v4": "check_off",
+      "v5": "sentinel"
+    },
+    "preamble_10": {
+      "v6": "bits",
+      "v7": "rshift"
+    },
+    "preamble_11": {
+      "v8": "outlen"
+    },
+    "preamble_13": {
+      "v9": "sum"
+    },
+    "preamble_14": {
+      "v10": "raw"
+    },
+    "preamble_15": {
+      "v11": "dval"
+    },
+    "preamble_18": {
+      "v12": "res"
+    },
+    "preamble_20": {
+      "v13": "mult",
+      "v14": "chk",
+      "v15": "expected"
+    },
+    "preamble_21": {
+      "v3": "regnum",
+      "v16": "rem",
+      "v14": "chk",
+      "v17": "div"
+    },
+    "preamble_22": {
+      "v18": "lo",
+      "v19": "hi"
+    },
+    "preamble_24": {
+      "v20": "word_val",
+      "v21": "sig_pos",
+      "v22": "add_one",
+      "v23": "check_pos",
+      "v24": "rand_pos",
+      "v25": "bx_val",
+      "v26": "bp_val",
+      "v27": "gal_pos"
+    },
+    "preamble_25": {
+      "v28": "local_reg",
+      "v29": "reg_pos",
+      "v21": "sig_pos",
+      "v30": "err"
+    },
+    "preamble_26": {
+      "v31": "in_fp",
+      "v32": "out_fp",
+      "v33": "tail",
+      "v34": "in_block"
+    },
+    "preamble_27": {
+      "v35": "max_val_len",
+      "v36": "name_buf",
+      "v37": "esc",
+      "v38": "vlen"
+    },
+    "preamble_29": {
+      "v39": "hDlg",
+      "v40": "uMsg",
+      "v41": "wParam",
+      "v42": "lParam",
+      "v43": "ctx",
+      "v44": "WM_INITDIALOG",
+      "v45": "SetWindowLongA",
+      "v46": "DWLP_USER",
+      "v47": "SendDlgItemMessageA",
+      "v48": "EM_SETLIMITTEXT",
+      "v49": "WM_COMMAND",
+      "v50": "LOWORD",
+      "v51": "IDOK",
+      "v52": "LONG_PTR",
+      "v53": "GetWindowLongA",
+      "v54": "GetDlgItemTextA",
+      "v55": "EndDialog",
+      "v56": "IDCANCEL"
+    },
+    "preamble_30": {
+      "v57": "attempts",
+      "v43": "ctx",
+      "v58": "DialogBoxParamA",
+      "v59": "MAKEINTRESOURCEA",
+      "v60": "LoadStringA",
+      "v61": "MessageBoxA",
+      "v62": "MB_ICONEXCLAMATION"
+    },
+    "addr:10001180": {
+      "v63": "matched",
+      "v64": "pat_len"
+    },
+    "addr:10001950": {
+      "v65": "WIN32_FIND_DATAA",
+      "v66": "hFind",
+      "v28": "local_reg",
+      "v67": "r1",
+      "v68": "csum",
+      "v16": "rem",
+      "v69": "FindFirstFileA",
+      "v70": "FindClose",
+      "v19": "hi"
+    },
+    "addr:10001b90": {
+      "v71": "msg_opt",
+      "v72": "uc"
+    }
+  },
+  "labels": {}
+}

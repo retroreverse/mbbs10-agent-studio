@@ -1,0 +1,387 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "__regsyn",
+    "fn_1": "cleanup",
+    "fn_2": "readOptions",
+    "fn_3": "doInit",
+    "fn_4": "doWork",
+    "fn_5": "doOutput",
+    "fn_6": "startTimer",
+    "fn_7": "checkTimer",
+    "fn_8": "doProcess",
+    "fn_9": "loadUserAcc",
+    "fn_10": "parseSuccessError",
+    "fn_11": "parseUrlOrFileParam",
+    "fn_12": "handleError",
+    "fn_13": "handleSuccess",
+    "fn_14": "clearRecords",
+    "fn_15": "stepScan",
+    "fn_16": "stepSearch",
+    "fn_17": "pushRecord",
+    "fn_18": "popRecord",
+    "fn_19": "setListTvbs",
+    "fn_20": "setViewTvbs",
+    "fn_21": "clearFields",
+    "fn_22": "freeFields",
+    "fn_23": "setEditTvbs",
+    "fn_24": "setDeleteTvbs",
+    "fn_25": "allocTvbArray",
+    "fn_26": "setTvbStringArray",
+    "fn_27": "sctToBslash"
+  },
+  "globals": {
+    "g_0000": "htmlEntTable",
+    "g_0001": "linkPfxTable",
+    "g_0002": "framesSteps",
+    "g_0003": "framesMap",
+    "g_0004": "noFramesSteps",
+    "g_0005": "noFramesMap",
+    "g_0006": "fileSteps",
+    "g_0007": "fileMap",
+    "g_0008": "fileErrSteps",
+    "g_0009": "fileErrMap",
+    "g_000a": "listSteps",
+    "g_000b": "listMap",
+    "g_000c": "listErrSteps",
+    "g_000d": "listErrMap",
+    "g_000e": "viewTblSteps",
+    "g_000f": "viewTblMap",
+    "g_0010": "viewNoTblSteps",
+    "g_0011": "viewNoTblMap",
+    "g_0012": "viewErrSteps",
+    "g_0013": "viewErrMap",
+    "g_0014": "editSteps",
+    "g_0015": "editMap",
+    "g_0016": "editErrSteps",
+    "g_0017": "editErrMap",
+    "g_0018": "deleteSteps",
+    "g_0019": "deleteMap",
+    "g_001a": "deleteErrSteps",
+    "g_001b": "deleteErrMap",
+    "g_001c": "regAgent",
+    "g_001d": "agentInited",
+    "g_001e": "regBaseSyn",
+    "g_001f": "dftFile",
+    "g_0020": "baseUrl",
+    "g_0021": "regFileSyn",
+    "g_0022": "regListSyn",
+    "g_0023": "regViewSyn",
+    "g_0024": "regEditSyn",
+    "g_0025": "regDeleteSyn",
+    "g_0026": "allocNumFds",
+    "g_0027": "msgComplt",
+    "g_0028": "msgNComplt",
+    "g_0029": "msgCanDel",
+    "g_002a": "msgNCanDel",
+    "g_002b": "msgNewEn",
+    "g_002c": "msgNoNewEn",
+    "g_002d": "tvbsInited",
+    "g_002e": "msgNoList",
+    "g_002f": "msgTarget",
+    "g_0030": "msgError",
+    "g_0031": "arr",
+    "g_0032": "vals",
+    "g_0033": "savedUsrnum",
+    "g_0034": "urlPrefixes"
+  },
+  "structs": {
+    "s0": "htmlEntEntry",
+    "s1": "linkPfxEntry"
+  },
+  "fields": {
+    "f0": "rdbuf",
+    "f1": "freeze",
+    "f2": "ent",
+    "f3": "anonList",
+    "f4": "anonView",
+    "f5": "prefFrames",
+    "f6": "tblDft",
+    "f7": "hregKey",
+    "f8": "noUsrIn",
+    "f9": "maxListCount",
+    "f10": "dftListCount",
+    "f11": "timeSlice",
+    "f12": "back",
+    "f13": "front",
+    "f14": "push_front",
+    "f15": "push_back",
+    "f16": "pop_front",
+    "f17": "pop_back"
+  },
+  "locals": {
+    "preamble_44": {
+      "v0": "matched",
+      "v4": "ret",
+      "v36": "targetUid",
+      "v13": "errCode"
+    },
+    "preamble_48": {
+      "v1": "extraLen"
+    },
+    "preamble_1": {
+      "v2": "authDft",
+      "v51": "saved"
+    },
+    "preamble_5": {
+      "v2": "authDft",
+      "v50": "elapsed",
+      "v4": "ret"
+    },
+    "preamble_6": {
+      "v3": "timer",
+      "v4": "ret",
+      "v5": "allowAnon",
+      "v6": "minArgs",
+      "v7": "uac",
+      "v8": "hasOnSuccess",
+      "v9": "hasOnError",
+      "v10": "onSuccess",
+      "v11": "onError",
+      "v12": "reqKey",
+      "v13": "errCode",
+      "v14": "resv174",
+      "v15": "anon",
+      "v16": "minA",
+      "v17": "listAll",
+      "v18": "hasMoreLow",
+      "v19": "hasMoreHigh",
+      "v20": "maxCount",
+      "v21": "dirFlags",
+      "v22": "sortOrder",
+      "v23": "listedCount",
+      "v24": "startKey",
+      "v25": "searchKey",
+      "v26": "userHigh",
+      "v27": "userLow",
+      "v28": "deque",
+      "v29": "recs",
+      "v30": "xrf",
+      "v31": "hasNext",
+      "v32": "hasPrev",
+      "v33": "useTable",
+      "v34": "isSelf",
+      "v35": "queryMode",
+      "v36": "targetUid",
+      "v37": "fieldVals",
+      "v38": "summaryVal",
+      "v39": "updated",
+      "v40": "hasSummary"
+    },
+    "preamble_7": {
+      "v2": "authDft"
+    },
+    "preamble_8": {
+      "v4": "ret",
+      "v48": "maxLen"
+    },
+    "preamble_9": {
+      "v3": "timer"
+    },
+    "preamble_10": {
+      "v4": "ret",
+      "v3": "timer"
+    },
+    "preamble_11": {
+      "v4": "ret",
+      "v6": "minArgs",
+      "v5": "allowAnon",
+      "v12": "reqKey",
+      "v13": "errCode",
+      "v41": "frm"
+    },
+    "preamble_12": {
+      "v13": "errCode",
+      "v4": "ret",
+      "v7": "uac"
+    },
+    "preamble_13": {
+      "v7": "uac"
+    },
+    "preamble_14": {
+      "v8": "hasOnSuccess",
+      "v10": "onSuccess",
+      "v9": "hasOnError",
+      "v11": "onError",
+      "v49": "msgsInited"
+    },
+    "preamble_16": {
+      "v9": "hasOnError",
+      "v11": "onError"
+    },
+    "preamble_17": {
+      "v8": "hasOnSuccess",
+      "v10": "onSuccess"
+    },
+    "preamble_19": {
+      "v4": "ret",
+      "v55": "seen"
+    },
+    "preamble_21": {
+      "v4": "ret",
+      "v57": "moz",
+      "v58": "sl"
+    },
+    "preamble_22": {
+      "v4": "ret"
+    },
+    "preamble_24": {
+      "v4": "ret",
+      "v13": "errCode"
+    },
+    "preamble_25": {
+      "v42": "bufLen",
+      "v4": "ret",
+      "v43": "raw",
+      "v44": "dec",
+      "v45": "rdir",
+      "v22": "sortOrder",
+      "v17": "listAll",
+      "v24": "startKey",
+      "v20": "maxCount",
+      "v21": "dirFlags",
+      "v25": "searchKey"
+    },
+    "preamble_26": {
+      "v14": "resv174",
+      "v17": "listAll",
+      "v23": "listedCount",
+      "v20": "maxCount",
+      "v21": "dirFlags",
+      "v24": "startKey",
+      "v29": "recs",
+      "v26": "userHigh",
+      "v27": "userLow",
+      "v19": "hasMoreHigh",
+      "v18": "hasMoreLow"
+    },
+    "preamble_27": {
+      "v30": "xrf",
+      "v25": "searchKey",
+      "v17": "listAll",
+      "v20": "maxCount",
+      "v23": "listedCount",
+      "v59": "bol",
+      "v60": "tagFollow",
+      "v61": "brk",
+      "v62": "crlf2"
+    },
+    "preamble_28": {
+      "v25": "searchKey"
+    },
+    "preamble_29": {
+      "v4": "ret",
+      "v13": "errCode",
+      "v17": "listAll"
+    },
+    "preamble_30": {
+      "v21": "dirFlags",
+      "v29": "recs",
+      "v63": "colon"
+    },
+    "preamble_31": {
+      "v29": "recs",
+      "v22": "sortOrder"
+    },
+    "preamble_32": {
+      "v23": "listedCount",
+      "v17": "listAll",
+      "v19": "hasMoreHigh",
+      "v18": "hasMoreLow",
+      "v26": "userHigh",
+      "v27": "userLow",
+      "v20": "maxCount",
+      "v22": "sortOrder"
+    },
+    "preamble_33": {
+      "v29": "recs"
+    },
+    "preamble_34": {
+      "v42": "bufLen",
+      "v4": "ret",
+      "v13": "errCode",
+      "v34": "isSelf",
+      "v36": "targetUid",
+      "v35": "queryMode",
+      "v33": "useTable"
+    },
+    "preamble_35": {
+      "v35": "queryMode",
+      "v36": "targetUid",
+      "v32": "hasPrev",
+      "v31": "hasNext",
+      "v34": "isSelf",
+      "v13": "errCode"
+    },
+    "preamble_36": {
+      "v4": "ret",
+      "v13": "errCode",
+      "v33": "useTable",
+      "v46": "row"
+    },
+    "preamble_37": {
+      "v34": "isSelf",
+      "v32": "hasPrev",
+      "v31": "hasNext",
+      "v46": "row",
+      "v33": "useTable"
+    },
+    "preamble_38": {
+      "v4": "ret",
+      "v13": "errCode",
+      "v37": "fieldVals",
+      "v40": "hasSummary",
+      "v38": "summaryVal"
+    },
+    "preamble_39": {
+      "v39": "updated",
+      "v37": "fieldVals",
+      "v40": "hasSummary",
+      "v38": "summaryVal"
+    },
+    "preamble_40": {
+      "v4": "ret",
+      "v13": "errCode"
+    },
+    "preamble_41": {
+      "v39": "updated"
+    },
+    "preamble_42": {
+      "v37": "fieldVals"
+    },
+    "preamble_43": {
+      "v37": "fieldVals"
+    },
+    "preamble_45": {
+      "v36": "targetUid",
+      "v13": "errCode"
+    },
+    "preamble_46": {
+      "v4": "ret",
+      "v13": "errCode"
+    },
+    "preamble_47": {
+      "v36": "targetUid"
+    },
+    "preamble_49": {
+      "v47": "endl"
+    },
+    "preamble": {
+      "v7": "uac"
+    },
+    "preamble_2": {
+      "v52": "best"
+    },
+    "preamble_15": {
+      "v4": "ret",
+      "v53": "eq",
+      "v54": "semi"
+    },
+    "preamble_20": {
+      "v56": "msie",
+      "v57": "moz",
+      "v4": "ret"
+    }
+  },
+  "labels": {}
+}

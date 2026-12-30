@@ -1,0 +1,119 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "ensure_welog_running",
+    "fn_1": "formatString"
+  },
+  "globals": {
+    "g_0000": "welogDataMon",
+    "g_0001": "g_welogMon",
+    "g_0002": "pst"
+  },
+  "structs": {},
+  "fields": {
+    "f0": "cb",
+    "f1": "lpDesktop",
+    "f2": "nLength",
+    "f3": "bInheritHandle",
+    "f4": "lpSecurityDescriptor"
+  },
+  "locals": {
+    "addr:00401120": {
+      "v0": "exePath",
+      "v1": "GetModuleFileNameA",
+      "v2": "welogData"
+    },
+    "fn_0": {
+      "v3": "hEvent",
+      "v4": "STARTUPINFOA",
+      "v5": "si",
+      "v6": "PROCESS_INFORMATION",
+      "v7": "pi",
+      "v8": "OpenEventA",
+      "v9": "EVENT_ALL_ACCESS",
+      "v10": "CreateProcessA",
+      "v11": "CREATE_DEFAULT_ERROR_MODE",
+      "v12": "WaitForSingleObject"
+    },
+    "addr:00401186": {
+      "v2": "welogData",
+      "v13": "lstrcpynA",
+      "v14": "lstrlenA",
+      "v15": "lstrcpyA",
+      "v16": "lstrcatA"
+    },
+    "preamble_1": {
+      "v2": "welogData",
+      "v17": "GetDateFormatA",
+      "v18": "LOCALE_SYSTEM_DEFAULT",
+      "v14": "lstrlenA",
+      "v19": "GetTimeFormatA",
+      "v16": "lstrcatA",
+      "v13": "lstrcpynA"
+    },
+    "addr:004012d5": {
+      "v20": "SECURITY_ATTRIBUTES",
+      "v21": "sa",
+      "v22": "pSD",
+      "v23": "LocalAlloc",
+      "v24": "LPTR",
+      "v25": "SECURITY_DESCRIPTOR_MIN_LENGTH",
+      "v26": "InitializeSecurityDescriptor",
+      "v27": "SECURITY_DESCRIPTOR_REVISION",
+      "v28": "SetSecurityDescriptorDacl",
+      "v29": "hFullEvent",
+      "v30": "CreateEventA",
+      "v31": "hEmptyEvent",
+      "v32": "hMutex",
+      "v33": "CreateMutexA",
+      "v34": "hMap",
+      "v35": "CreateFileMappingA",
+      "v36": "PAGE_READWRITE"
+    },
+    "preamble_2": {
+      "v29": "hFullEvent",
+      "v31": "hEmptyEvent",
+      "v32": "hMutex",
+      "v34": "hMap",
+      "v22": "pSD",
+      "v37": "LocalFree"
+    },
+    "preamble_3": {
+      "v2": "welogData",
+      "v38": "timeout",
+      "v39": "handles",
+      "v32": "hMutex",
+      "v29": "hFullEvent",
+      "v40": "WaitForMultipleObjects",
+      "v41": "WAIT_FAILED",
+      "v42": "WAIT_TIMEOUT",
+      "v43": "MapViewOfFile",
+      "v34": "hMap",
+      "v44": "FILE_MAP_READ",
+      "v45": "UnmapViewOfFile",
+      "v46": "ResetEvent",
+      "v47": "SetEvent",
+      "v31": "hEmptyEvent",
+      "v48": "ReleaseMutex"
+    },
+    "preamble_4": {
+      "v2": "welogData",
+      "v38": "timeout",
+      "v39": "handles",
+      "v32": "hMutex",
+      "v31": "hEmptyEvent",
+      "v40": "WaitForMultipleObjects",
+      "v41": "WAIT_FAILED",
+      "v42": "WAIT_TIMEOUT",
+      "v43": "MapViewOfFile",
+      "v34": "hMap",
+      "v49": "FILE_MAP_WRITE",
+      "v45": "UnmapViewOfFile",
+      "v46": "ResetEvent",
+      "v47": "SetEvent",
+      "v29": "hFullEvent",
+      "v48": "ReleaseMutex"
+    }
+  },
+  "labels": {}
+}

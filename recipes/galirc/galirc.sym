@@ -1,0 +1,380 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "savirc",
+    "fn_1": "ircstrt",
+    "fn_2": "irccall",
+    "fn_3": "ischan",
+    "fn_4": "joincmd",
+    "fn_5": "kickcmd",
+    "fn_6": "listcmd",
+    "fn_7": "mecmd",
+    "fn_8": "modecmd",
+    "fn_9": "msgcmd",
+    "fn_10": "namecmd",
+    "fn_11": "nickcmd",
+    "fn_12": "on341",
+    "fn_13": "on353_name",
+    "fn_14": "on433",
+    "fn_15": "oninvit",
+    "fn_16": "onjoin",
+    "fn_17": "onkick",
+    "fn_18": "onlist",
+    "fn_19": "onmode",
+    "fn_20": "onmsg",
+    "fn_21": "onnick",
+    "fn_22": "onnotic",
+    "fn_23": "onother_366",
+    "fn_24": "onpart",
+    "fn_25": "onquit",
+    "fn_26": "ontopic",
+    "fn_27": "onwho",
+    "fn_28": "onwhois",
+    "fn_29": "partcmd",
+    "fn_30": "quitcmd",
+    "fn_31": "sec2stg",
+    "fn_32": "whocmd",
+    "fn_33": "whoiscmd",
+    "fn_34": "isbanned",
+    "fn_35": "skpchrs",
+    "fn_36": "inisrv",
+    "fn_37": "iniusr",
+    "fn_38": "endmotd",
+    "fn_39": "helpcmd",
+    "fn_40": "hlphelp",
+    "fn_41": "hlpjoin",
+    "fn_42": "hlpkick",
+    "fn_43": "hlplist",
+    "fn_44": "hlpmsg",
+    "fn_45": "hlpname",
+    "fn_46": "hlpnick",
+    "fn_47": "hlppart",
+    "fn_48": "hlpquit",
+    "fn_49": "hlpwho",
+    "fn_50": "hlpwhoi",
+    "fn_51": "hlpctcp",
+    "fn_52": "ctcpcmd",
+    "fn_53": "hlpmode",
+    "fn_54": "invitcmd",
+    "fn_55": "hlpinvit",
+    "fn_56": "hlpme",
+    "fn_57": "ircctcp"
+  },
+  "globals": {
+    "g_0000": "ircblk",
+    "g_0001": "maxirc",
+    "g_0002": "ircbuf",
+    "g_0003": "prsbuf",
+    "g_0004": "ircagt",
+    "g_0005": "csnam",
+    "g_0006": "csbuf",
+    "g_0007": "csprs",
+    "g_0008": "evtdat",
+    "g_0009": "irccmds_strings",
+    "g_000a": "minlst",
+    "g_000b": "dftmin",
+    "g_000c": "idletmp",
+    "g_000d": "tmpcmd"
+  },
+  "structs": {},
+  "fields": {},
+  "locals": {
+    "preamble_2": {
+      "v0": "g1",
+      "v72": "JOIN"
+    },
+    "addr:10001000": {
+      "v1": "stay",
+      "v2": "inpchr",
+      "v3": "g2",
+      "v4": "IRCFULL",
+      "v5": "IRCNOA",
+      "v6": "CNTRLMN2",
+      "v7": "NRMLMNU",
+      "v8": "LOOKING",
+      "v9": "CONNING",
+      "v10": "NOCREDS",
+      "v11": "NICKINP",
+      "v12": "DSRVINP",
+      "v13": "BADCMD",
+      "v14": "SERVINP",
+      "v15": "IRCNINP",
+      "v16": "PORTINP",
+      "v17": "CMDNOFND",
+      "v18": "INLIMBO",
+      "v19": "ATTRIB"
+    },
+    "addr:10001d60": {
+      "v6": "CNTRLMN2",
+      "v7": "NRMLMNU",
+      "v20": "ROCREDS",
+      "v8": "LOOKING",
+      "v9": "CONNING"
+    },
+    "addr:10001e90": {
+      "v21": "DFTSERV",
+      "v22": "DFTPORT",
+      "v23": "IRCCHG",
+      "v24": "SUPERUSR",
+      "v25": "IRCKEY",
+      "v26": "MAXIRC",
+      "v27": "BANNED"
+    },
+    "preamble_6": {
+      "v28": "savwin",
+      "v9": "CONNING",
+      "v29": "CONNERR",
+      "v80": "PUBMSG",
+      "v81": "PRIVMSG"
+    },
+    "addr:100020b0": {
+      "v30": "CNTCON",
+      "v31": "LUPERR"
+    },
+    "addr:100022d0": {
+      "v32": "dummy",
+      "v33": "IMMERR"
+    },
+    "addr:100024e0": {
+      "v34": "nl",
+      "v35": "CONDROP"
+    },
+    "addr:100026b0": {
+      "v36": "CONDED"
+    },
+    "addr:100027d0": {
+      "v36": "CONDED",
+      "v37": "DEFNUM",
+      "v19": "ATTRIB"
+    },
+    "addr:10002f20": {
+      "v10": "NOCREDS",
+      "v8": "LOOKING"
+    },
+    "addr:10003630": {
+      "v28": "savwin",
+      "v9": "CONNING",
+      "v38": "numbuf"
+    },
+    "addr:100037a0": {
+      "v32": "dummy"
+    },
+    "addr:10003920": {
+      "v34": "nl",
+      "v38": "numbuf"
+    },
+    "addr:10003b00": {
+      "v20": "ROCREDS"
+    },
+    "preamble": {
+      "v39": "selectany",
+      "v40": "ispriv"
+    },
+    "fn_37": {
+      "v41": "HELPSHLP",
+      "v42": "HELPKEY",
+      "v43": "CTCPSHLP",
+      "v44": "CTCPKEY",
+      "v45": "JOINSHLP",
+      "v46": "JOINKEY",
+      "v47": "KICKSHLP",
+      "v48": "KICKKEY",
+      "v49": "LISTSHLP",
+      "v50": "LISTKEY",
+      "v51": "MODESHLP",
+      "v52": "MODEKEY",
+      "v53": "INVSHLP",
+      "v54": "INVITKEY",
+      "v55": "MESHLP",
+      "v56": "MEKEY",
+      "v57": "MSGSHLP",
+      "v58": "MSGKEY",
+      "v59": "NAMESHLP",
+      "v60": "NAMEKEY",
+      "v61": "NICKSHLP",
+      "v62": "NICKKEY",
+      "v63": "PARTSHLP",
+      "v64": "PARTKEY",
+      "v65": "QUITSHLP",
+      "v66": "QUITKEY",
+      "v67": "WHOSHLP",
+      "v68": "WHOKEY",
+      "v69": "WHOISHLP",
+      "v70": "WHOIKEY"
+    },
+    "preamble_1": {
+      "v71": "ONINVIT"
+    },
+    "preamble_3": {
+      "v73": "UKICK",
+      "v74": "ONKICK"
+    },
+    "preamble_4": {
+      "v75": "BGLIST",
+      "v76": "ONLIST",
+      "v77": "ENDLIST"
+    },
+    "preamble_5": {
+      "v78": "UMODE",
+      "v79": "CMODE"
+    },
+    "preamble_7": {
+      "v82": "ONNAME"
+    },
+    "preamble_8": {
+      "v83": "ONNICK"
+    },
+    "preamble_9": {
+      "v84": "ONNOTIC"
+    },
+    "preamble_10": {
+      "v85": "PART"
+    },
+    "preamble_11": {
+      "v86": "ONQUIT"
+    },
+    "preamble_12": {
+      "v87": "ONTOPIC"
+    },
+    "preamble_13": {
+      "v88": "ENDWHO",
+      "v89": "WHOREPLY"
+    },
+    "preamble_14": {
+      "v90": "q",
+      "v91": "USRAWAY",
+      "v92": "WHOISUSR",
+      "v93": "WHOISERV",
+      "v94": "WHOISOPR",
+      "v95": "WHOISIDL",
+      "v96": "ENDWHOIS",
+      "v97": "WHOISCHN"
+    },
+    "fn_12": {
+      "v90": "q",
+      "v98": "ON341"
+    },
+    "preamble_15": {
+      "v99": "ANICKUSE",
+      "v100": "NNICKUSE"
+    },
+    "fn_39": {
+      "v101": "SHRTHLP",
+      "v102": "ENDHELP",
+      "v17": "CMDNOFND"
+    },
+    "fn_40": {
+      "v103": "HLPHELP"
+    },
+    "fn_4": {
+      "v104": "NOJBAN",
+      "v101": "SHRTHLP",
+      "v105": "JONCHAN"
+    },
+    "fn_41": {
+      "v106": "HLPJOIN"
+    },
+    "fn_5": {
+      "v90": "q",
+      "v107": "KNONICK"
+    },
+    "fn_42": {
+      "v108": "HLPKICK"
+    },
+    "fn_6": {
+      "v90": "q"
+    },
+    "fn_43": {
+      "v109": "HLPLIST"
+    },
+    "fn_9": {
+      "v90": "q",
+      "v110": "ERRNICK"
+    },
+    "fn_44": {
+      "v111": "HLPMSG"
+    },
+    "fn_10": {
+      "v18": "INLIMBO"
+    },
+    "fn_45": {
+      "v112": "HLPNAME"
+    },
+    "fn_11": {
+      "v113": "NNONICK"
+    },
+    "fn_46": {
+      "v114": "HLPNICK"
+    },
+    "preamble_16": {
+      "v18": "INLIMBO"
+    },
+    "fn_47": {
+      "v115": "HLPPART"
+    },
+    "preamble_17": {
+      "v116": "QUITMSG"
+    },
+    "fn_48": {
+      "v117": "HLPQUIT"
+    },
+    "preamble_18": {
+      "v118": "WHONOPRM"
+    },
+    "fn_49": {
+      "v119": "HLPWHO"
+    },
+    "fn_50": {
+      "v120": "HLPWHOI"
+    },
+    "fn_51": {
+      "v121": "HLPCTCP"
+    },
+    "fn_52": {
+      "v121": "HLPCTCP"
+    },
+    "fn_8": {
+      "v18": "INLIMBO"
+    },
+    "fn_53": {
+      "v122": "HLPMODE"
+    },
+    "fn_55": {
+      "v123": "HLPINVIT"
+    },
+    "fn_7": {
+      "v18": "INLIMBO"
+    },
+    "fn_56": {
+      "v124": "HLPME"
+    },
+    "fn_57": {
+      "v40": "ispriv",
+      "v80": "PUBMSG",
+      "v81": "PRIVMSG",
+      "v125": "ONPUBACT",
+      "v126": "ONPRVACT",
+      "v84": "ONNOTIC",
+      "v127": "FINGRPLY"
+    },
+    "addr:10005da0": {
+      "v128": "MINLIST"
+    },
+    "preamble_21": {
+      "v129": "rem",
+      "v130": "hours",
+      "v131": "weeks",
+      "v132": "IRCWEEK",
+      "v133": "IRCWEEKS",
+      "v134": "IRCDAY",
+      "v135": "IRCDAYS",
+      "v136": "IRCHOUR",
+      "v137": "IRCHOURS",
+      "v138": "IRCMIN",
+      "v139": "IRCMINS",
+      "v140": "IRCSEC",
+      "v141": "IRCSECS"
+    }
+  },
+  "labels": {}
+}

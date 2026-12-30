@@ -1,0 +1,176 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 f3a69e6b4b14cbcf803eac7496b4de1ae007183b55d24ffe1c3bfa13a083810e
+min_engine_version byo-replay>=1.1.0
+unit service_text.c
+preamble
+pp:#include%20<windows.h> pp:#include%20<stdio.h> pp:#include%20<string.h>
+endpreamble
+preamble
+g:char g:* abi:stlcpy g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, abi:size_t
+abi:maxlen g:) g:{ abi:size_t abi:i g:; g:char g:* abi:p g:; abi:i g:= imm:3:u8:dec g:; abi:p g:=
+abi:dst g:; g:while g:( abi:i g:< abi:maxlen g:- imm:3d:u8:dec g:&& g:* abi:src g:) g:{ g:* abi:p
+g:++ g:= g:* abi:src g:++ g:; abi:i g:++ g:; g:} g:* abi:p g:= imm:3:u8:char g:; g:return abi:dst
+g:; g:}
+endpreamble
+preamble
+g:char g:* abi:stlcat g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, abi:size_t
+abi:maxlen g:) g:{ abi:size_t abi:len g:= abi:strlen g:( abi:dst g:) g:; abi:stlcpy g:( abi:dst g:+
+abi:len g:, abi:src g:, abi:maxlen g:- abi:len g:) g:; g:return abi:dst g:; g:}
+endpreamble
+endunit
+unit wgsisvcd.c
+preamble
+pp:#include%20<windows.h> pp:#include%20<stdio.h> pp:#include%20<string.h> g:char g:* abi:stlcpy g:(
+g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, abi:size_t abi:maxlen g:) g:; g:char g:*
+abi:stlcat g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, abi:size_t abi:maxlen g:) g:;
+g:char g:* glb:0000 g:( abi:DWORD v:0 g:, g:char g:* abi:buf g:, abi:size_t abi:bufsize g:) g:;
+g:char g:* glb:0001 g:( g:char g:* abi:buf g:, abi:size_t abi:bufsize g:) g:; g:short fn:0 g:(
+abi:LPCSTR v:1 g:, abi:LPDWORD v:2 g:) g:; g:short fn:1 g:( abi:LPCSTR v:1 g:, abi:LPCSTR v:3 g:,
+abi:LPCSTR v:4 g:, abi:LPCSTR v:5 g:, abi:DWORD fld:0 g:, g:char g:* abi:msg g:, abi:size_t v:6 g:)
+g:; g:short fn:2 g:( abi:LPCSTR v:1 g:, abi:LPCSTR v:3 g:, g:char g:* abi:msg g:, abi:size_t v:6 g:)
+g:; g:short fn:3 g:( abi:LPCSTR v:7 g:, abi:LPCSTR v:8 g:, g:short v:9 g:, g:char g:* abi:msg g:,
+abi:size_t v:6 g:) g:; g:short fn:4 g:( g:char g:* abi:msg g:, abi:size_t v:6 g:) g:;
+endpreamble
+func addr:00401120 addr 00401120 ghidra_tokens_sha256 1ec61c1b207f7a80
+c:24 abi:WINAPI r:1,2 abi:LPCSTR abi:path c:5 abi:DWORD v:10 r:11,3 abi:msg c:5 abi:size_t v:6
+r:22,2 c:12 v:11 r:44,4 c:12 v:12 r:44,4 c:12 v:13 r:44,4 c:24 abi:ok c:62 imm:3d:u8:dec r:59,2
+abi:msg c:62 f:63:char c:26 abi:strcpy c:2 v:13 c:5 abi:path r:77,2 abi:stlcat c:2 v:13 c:5 str:16e0
+c:5 g:sizeof c:2 v:13 r:184,3 abi:strcpy c:2 v:12 c:5 abi:path r:77,2 abi:stlcat c:2 v:12 c:5
+str:16ed c:5 g:sizeof c:2 v:12 r:184,3 abi:strcpy c:2 v:11 c:5 abi:path r:77,2 abi:stlcat c:2 v:11
+c:5 str:16f9 c:5 g:sizeof c:2 v:11 r:184,3 g:if c:2 g:! fn:1 c:2 str:1707 c:5 str:170f c:5 v:11 c:5
+abi:NULL c:5 v:14 c:5 abi:msg c:5 v:6 r:182,2 abi:ok r:62,3 g:if c:2 g:! fn:1 c:2 str:171e c:5
+str:1729 c:5 v:12 c:5 abi:NULL c:5 v:10 c:5 abi:msg c:5 v:6 r:182,2 abi:ok r:62,3 g:if c:2 g:! fn:3
+c:2 str:171e c:5 v:13 c:5 c:63 c:5 abi:msg c:5 v:6 r:182,2 abi:ok r:62,3 g:if c:2 g:! fn:3 c:2
+str:1707 c:5 v:13 c:5 c:63 c:5 abi:msg c:5 v:6 r:182,2 abi:ok r:62,3 g:if c:2 g:! fn:3 c:2 str:173b
+c:5 v:13 c:5 c:63 c:5 abi:msg c:5 v:6 r:182,2 abi:ok r:62,3 g:if c:2 g:! fn:4 c:2 abi:msg c:5 v:6
+r:182,2 abi:ok r:62,3 c:145 abi:ok r:186,2
+endfunc
+func addr:00401287 addr 00401287 ghidra_tokens_sha256 a430cd22537bcd8a
+c:6 abi:WINAPI r:1,2 g:char c:19 abi:msg g:, abi:size_t v:6 r:4,3 abi:ok c:24 imm:3d:u8:dec r:21,2
+abi:msg c:24 f:25:char c:8 g:if c:2 g:! fn:2 c:2 str:1707 g:, str:170f g:, abi:msg g:, v:6 r:75,2
+abi:ok r:24,3 g:if c:2 g:! fn:2 c:2 str:171e g:, str:1729 g:, abi:msg g:, v:6 r:75,2 abi:ok r:24,3
+g:if c:2 g:! fn:3 c:2 str:171e g:, abi:NULL g:, imm:3d:u8:dec g:, abi:msg g:, v:6 r:75,2 abi:ok
+r:24,3 g:if c:2 g:! fn:3 c:2 str:1707 g:, abi:NULL g:, imm:3d:u8:dec g:, abi:msg g:, v:6 r:75,2
+abi:ok r:24,3 c:51 abi:ok r:77,2
+endfunc
+func addr:0040130d addr 0040130d ghidra_tokens_sha256 f64701b6d07e93e6
+abi:DWORD abi:WINAPI r:1,2 g:void r:11,2 abi:DWORD v:10 r:28,3 g:! fn:0 c:2 str:171e c:5 g:& v:10
+c:11 c:11 v:10 c:20 v:14 c:15 c:44 v:10 r:42,2
+endfunc
+func addr:00401334 addr 00401334 ghidra_tokens_sha256 54070d31fb31a561
+g:int abi:WINAPI r:1,2 abi:LPDWORD v:2 r:4,2 r:19,2 g:! fn:0 c:2 str:171e g:, v:2 c:4 r:27,3 v:2
+c:14 v:15 c:8 c:46 g:- imm:3d:u8:dec r:44,3 r:43,3
+endfunc
+preamble
+g:short fn:0 g:( abi:LPCSTR v:1 g:, abi:LPDWORD v:2 g:) g:{ v:16 v:17 g:= abi:NULL g:; v:16 v:18 g:;
+g:short v:19 g:= imm:3:u8:dec g:; abi:BYTE v:20 g:[ imm:9a7:u16:dec g:] g:; abi:DWORD v:21 g:; g:if
+g:( v:2 g:== abi:NULL g:) g:return imm:3:u8:dec g:; g:if g:( g:( v:18 g:= v:22 g:( abi:NULL g:,
+abi:NULL g:, v:23 g:) g:) g:!= abi:NULL g:) g:{ v:17 g:= v:24 g:( v:18 g:, v:1 g:, v:25 g:) g:; g:if
+g:( v:17 g:!= abi:NULL g:) g:{ g:if g:( v:26 g:( v:17 g:, g:( v:27 g:) v:20 g:, g:sizeof g:( v:20
+g:) g:, g:& v:21 g:) g:) g:{ g:* v:2 g:= g:( g:( v:27 g:) v:20 g:) g:-> fld:0 g:; v:19 g:=
+imm:3d:u8:dec g:; g:} g:} g:} g:if g:( v:17 g:!= abi:NULL g:) v:28 g:( v:17 g:) g:; g:if g:( v:18
+g:!= abi:NULL g:) v:28 g:( v:18 g:) g:; g:return v:19 g:; g:}
+endpreamble
+preamble
+g:short fn:1 g:( abi:LPCSTR v:1 g:, abi:LPCSTR v:3 g:, abi:LPCSTR v:4 g:, abi:LPCSTR v:5 g:,
+abi:DWORD fld:0 g:, g:char g:* abi:msg g:, abi:size_t v:6 g:) g:{ v:16 v:17 g:= abi:NULL g:; v:16
+v:18 g:; g:short abi:ok g:= imm:3:u8:dec g:; g:char v:29 g:[ imm:3c:u16:dec g:] g:; g:if g:( g:(
+v:18 g:= v:22 g:( abi:NULL g:, abi:NULL g:, v:23 g:) g:) g:!= abi:NULL g:) g:{ v:17 g:= v:30 g:(
+v:18 g:, v:1 g:, v:3 g:, v:25 g:, v:31 g:, fld:0 g:, v:32 g:, v:4 g:, abi:NULL g:, abi:NULL g:, v:5
+g:, abi:NULL g:, abi:NULL g:) g:; g:if g:( v:17 g:!= abi:NULL g:) g:{ abi:stlcat g:( abi:msg g:,
+str:14a g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:3 g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:,
+str:1746 g:, v:6 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} g:else g:if g:( abi:GetLastError g:( g:)
+g:== v:33 g:) g:{ g:if g:( g:( v:17 g:= v:24 g:( v:18 g:, v:1 g:, v:34 g:) g:) g:== abi:NULL g:) g:{
+abi:stlcat g:( abi:msg g:, str:1752 g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001 g:( v:29 g:,
+g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:else g:if g:( g:! v:35 g:( v:17 g:, v:36 g:, fld:0
+g:, v:36 g:, v:4 g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, abi:NULL g:, v:3 g:) g:)
+g:{ abi:stlcat g:( abi:msg g:, str:1769 g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001 g:( v:29
+g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:else g:{ abi:stlcat g:( abi:msg g:, str:14a g:,
+v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:3 g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, str:1788 g:,
+v:6 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} g:} g:else g:{ abi:stlcat g:( abi:msg g:, str:1792 g:,
+v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001 g:( v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:)
+g:; g:} g:} g:else g:{ abi:stlcat g:( abi:msg g:, str:17ab g:, v:6 g:) g:; abi:stlcat g:( abi:msg
+g:, glb:0001 g:( v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:if g:( v:17 g:!= abi:NULL
+g:) v:28 g:( v:17 g:) g:; g:if g:( v:18 g:!= abi:NULL g:) v:28 g:( v:18 g:) g:; g:return abi:ok g:;
+g:}
+endpreamble
+preamble
+g:short fn:2 g:( abi:LPCSTR v:1 g:, abi:LPCSTR v:3 g:, g:char g:* abi:msg g:, abi:size_t v:6 g:) g:{
+v:16 v:17 g:= abi:NULL g:; v:16 v:18 g:; g:short abi:ok g:= imm:3:u8:dec g:; v:37 v:38 g:; g:char
+v:29 g:[ imm:3c:u16:dec g:] g:; g:if g:( g:( v:18 g:= v:22 g:( abi:NULL g:, abi:NULL g:, v:23 g:)
+g:) g:!= abi:NULL g:) g:{ g:if g:( g:( v:17 g:= v:24 g:( v:18 g:, v:1 g:, v:25 g:) g:) g:!= abi:NULL
+g:) g:{ g:if g:( v:39 g:( v:17 g:, v:40 g:, g:& v:38 g:) g:) g:{ abi:Sleep g:( imm:c3b:u16:dec g:)
+g:; g:while g:( v:41 g:( v:17 g:, g:& v:38 g:) g:) g:{ g:if g:( v:38 g:. fld:1 g:!= v:42 g:) g:break
+g:; abi:Sleep g:( imm:c3b:u16:dec g:) g:; g:} g:} g:if g:( v:43 g:( v:17 g:) g:) g:{ abi:stlcat g:(
+abi:msg g:, str:14a g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:3 g:, v:6 g:) g:; abi:stlcat g:(
+abi:msg g:, str:17c4 g:, v:6 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} g:else g:{ abi:stlcat g:(
+abi:msg g:, str:17ce g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001 g:( v:29 g:, g:sizeof g:(
+v:29 g:) g:) g:, v:6 g:) g:; g:} g:} g:else g:{ abi:stlcat g:( abi:msg g:, str:1752 g:, v:6 g:) g:;
+abi:stlcat g:( abi:msg g:, glb:0001 g:( v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:}
+g:else g:{ abi:stlcat g:( abi:msg g:, str:17ab g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001
+g:( v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:if g:( v:17 g:!= abi:NULL g:) v:28 g:(
+v:17 g:) g:; g:if g:( v:18 g:!= abi:NULL g:) v:28 g:( v:18 g:) g:; g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:short fn:3 g:( abi:LPCSTR v:7 g:, abi:LPCSTR v:8 g:, g:short v:9 g:, g:char g:* abi:msg g:,
+abi:size_t v:6 g:) g:{ abi:HKEY v:44 g:= abi:NULL g:; abi:DWORD v:45 g:; abi:LONG abi:rc g:; g:char
+v:46 g:[ imm:3c:u16:dec g:] g:; g:char v:29 g:[ imm:3c:u16:dec g:] g:; g:const g:char g:* v:47 g:=
+str:17e7 g:; g:short abi:ok g:= imm:3:u8:dec g:; abi:strcpy g:( v:46 g:, v:47 g:) g:; abi:strcat g:(
+v:46 g:, v:7 g:) g:; g:if g:( v:9 g:) g:{ g:if g:( g:( abi:rc g:= v:48 g:( v:49 g:, v:46 g:) g:)
+g:== v:50 g:) g:{ abi:stlcat g:( abi:msg g:, str:181f g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:7
+g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, str:17c4 g:, v:6 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:}
+g:else g:{ abi:stlcat g:( abi:msg g:, str:182e g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:7 g:,
+v:6 g:) g:; abi:stlcat g:( abi:msg g:, str:1765 g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0000
+g:( abi:rc g:, v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:} g:else g:{ g:if g:( v:51
+g:( v:49 g:, v:46 g:, g:& v:44 g:) g:== v:50 g:) g:{ v:45 g:= imm:7d4:u8:dec g:; g:if g:( v:52 g:(
+v:44 g:, str:184e g:, imm:3:u8:dec g:, v:53 g:, g:( g:const abi:BYTE g:* g:) v:8 g:, abi:strlen g:(
+v:8 g:) g:+ imm:3d:u8:dec g:) g:== v:50 g:&& v:52 g:( v:44 g:, str:185f g:, imm:3:u8:dec g:, v:54
+g:, g:( g:const abi:BYTE g:* g:) g:& v:45 g:, g:sizeof g:( v:45 g:) g:) g:== v:50 g:) g:{ abi:stlcat
+g:( abi:msg g:, str:181f g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:7 g:, v:6 g:) g:; abi:stlcat
+g:( abi:msg g:, str:1746 g:, v:6 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} g:} g:if g:( g:! abi:ok
+g:) g:{ abi:stlcat g:( abi:msg g:, str:186e g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, v:7 g:, v:6
+g:) g:; abi:stlcat g:( abi:msg g:, str:1765 g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001 g:(
+v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:} g:if g:( v:44 g:!= abi:NULL g:) v:55 g:(
+v:44 g:) g:; g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:short fn:4 g:( g:char g:* abi:msg g:, abi:size_t v:6 g:) g:{ abi:HKEY v:44 g:= abi:NULL g:;
+abi:DWORD v:56 g:; g:short abi:ok g:; g:char g:* v:57 g:[ imm:4:u8:dec g:] g:= g:{ str:188b g:,
+str:18c3 g:} g:; g:char g:* v:58 g:[ imm:4:u8:dec g:] g:= g:{ str:18f8 g:, str:190a g:} g:; g:char
+g:* abi:names g:[ imm:4:u8:dec g:] g:= g:{ str:171e g:, str:1707 g:} g:; g:char v:29 g:[
+imm:3c:u16:dec g:] g:; g:int abi:i g:; g:for g:( abi:i g:= imm:3:u8:dec g:, v:44 g:= abi:NULL g:,
+abi:ok g:= imm:3:u8:dec g:; abi:i g:< imm:4:u8:dec g:; abi:i g:++ g:) g:{ g:if g:( v:51 g:( v:49 g:,
+v:57 g:[ abi:i g:] g:, g:& v:44 g:) g:== v:50 g:) g:{ v:56 g:= imm:3:u8:dec g:; g:if g:( v:52 g:(
+v:44 g:, v:58 g:[ abi:i g:] g:, imm:3:u8:dec g:, v:54 g:, g:( g:const abi:BYTE g:* g:) g:& v:56 g:,
+g:sizeof g:( v:56 g:) g:) g:== v:50 g:) g:{ abi:stlcat g:( abi:msg g:, str:191b g:, v:6 g:) g:;
+abi:stlcat g:( abi:msg g:, abi:names g:[ abi:i g:] g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:,
+str:192c g:, v:6 g:) g:; abi:ok g:= imm:3d:u8:dec g:; g:} g:} g:if g:( g:! abi:ok g:) g:{ abi:stlcat
+g:( abi:msg g:, str:193e g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, abi:names g:[ abi:i g:] g:, v:6
+g:) g:; abi:stlcat g:( abi:msg g:, str:194e g:, v:6 g:) g:; abi:stlcat g:( abi:msg g:, glb:0001 g:(
+v:29 g:, g:sizeof g:( v:29 g:) g:) g:, v:6 g:) g:; g:} g:if g:( v:44 g:!= abi:NULL g:) v:55 g:( v:44
+g:) g:; g:} g:return abi:ok g:; g:}
+endpreamble
+endunit
+unit win_error_text.c
+preamble
+pp:#include%20<windows.h> pp:#include%20<stdio.h> pp:#include%20<string.h>
+endpreamble
+preamble
+g:char g:* glb:0000 g:( abi:DWORD v:0 g:, g:char g:* abi:buf g:, abi:size_t abi:bufsize g:) g:{
+abi:LPSTR abi:msg g:= abi:NULL g:; g:if g:( abi:bufsize g:< imm:41:u8:dec g:) g:{ g:if g:(
+abi:bufsize g:> imm:3:u8:dec g:) g:* abi:buf g:= imm:3:u8:char g:; g:return abi:buf g:; g:} g:if g:(
+g:! v:59 g:( imm:145f:u16:hex g:, abi:NULL g:, v:0 g:, imm:3:u8:dec g:, g:( abi:LPSTR g:) g:&
+abi:msg g:, imm:3:u8:dec g:, abi:NULL g:) g:|| abi:msg g:== abi:NULL g:) g:{ g:* abi:buf g:=
+imm:3:u8:char g:; g:} g:else g:{ abi:msg g:[ abi:strlen g:( abi:msg g:) g:- imm:4:u8:dec g:] g:=
+imm:3:u8:char g:; abi:sprintf g:( abi:buf g:, str:1ad4 g:, abi:bufsize g:- imm:41:u8:dec g:, abi:msg
+g:, v:0 g:) g:; v:60 g:( abi:msg g:) g:; g:} g:return abi:buf g:; g:}
+endpreamble
+preamble
+g:char g:* glb:0001 g:( g:char g:* abi:buf g:, abi:size_t abi:bufsize g:) g:{ g:return glb:0000 g:(
+abi:GetLastError g:( g:) g:, abi:buf g:, abi:bufsize g:) g:; g:}
+endpreamble
+endunit
+end

@@ -1,0 +1,566 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 1c7322c91425ed49b95ca816d4bf484c2a6a64ceca9d1fdc52181b852cb059a1
+min_engine_version byo-replay>=1.1.0
+unit galsmb.c
+preamble
+pp:#include%20<string.h> pp:#include%20"wgserver.h" pp:#include%20"galsmb.h"
+pp:#include%20"smblock.h" g:__declspec g:( v:0 g:( imm:145:u8:dec g:) g:) g:short abi:smbInserting
+g:= imm:3:u8:dec g:; g:__declspec g:( g:noinline g:) g:void fn:0 g:( abi:SMB g:* abi:smb g:,
+abi:SMBPOS g:* abi:pos g:, g:short g:* glb:0000 g:) g:; g:__declspec g:( g:noinline g:) g:void fn:1
+g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, g:short g:* glb:0000 g:) g:; g:__declspec g:(
+g:noinline g:) g:void g:* abi:GetNext g:( abi:SMB g:* abi:smb g:, g:short v:1 g:) g:; g:__declspec
+g:( g:noinline g:) g:void fn:2 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, g:int
+abi:keyno g:) g:; g:__declspec g:( g:noinline g:) g:void g:* abi:GetPrevious g:( abi:SMB g:* abi:smb
+g:, g:short v:1 g:) g:; g:__declspec g:( g:noinline g:) g:void fn:3 g:( abi:SMB g:* abi:smb g:,
+abi:SMBPOS g:* abi:pos g:, g:short g:* glb:0000 g:, g:int abi:dir g:, g:int abi:keyno g:) g:;
+g:__declspec g:( g:noinline g:) g:void fn:4 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:,
+g:short g:* glb:0000 g:, g:int abi:dir g:, g:int abi:keyno g:) g:; g:__declspec g:( g:noinline g:)
+g:void fn:5 g:( abi:SMB g:* abi:smb g:, g:void g:* abi:node g:, g:short g:* glb:0000 g:, abi:SMBPOS
+g:* glb:0001 g:, g:int v:2 g:) g:; g:void fn:6 g:( abi:SMBLINK g:* abi:node g:) g:; g:void fn:7 g:(
+abi:SMB g:* abi:smb g:, g:void g:* abi:num g:, abi:SMBPOS g:* abi:pos g:, g:unsigned g:int abi:keyno
+g:) g:; g:__declspec g:( g:noinline g:) g:void g:* fn:8 g:( abi:SMB g:* abi:smb g:, g:void g:*
+abi:key g:, g:int abi:keyno g:) g:; g:__declspec g:( g:noinline g:) g:void fn:9 g:( abi:SMB g:*
+abi:smb g:, g:void g:* abi:cur g:, g:void g:* glb:0002 g:, g:void g:* abi:data g:, g:short g:*
+glb:0000 g:, abi:SMBPOS g:* abi:parent g:, g:int abi:dir g:, g:int abi:keyno g:) g:; g:static g:void
+fn:10 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, g:unsigned g:int abi:keyno g:) g:;
+endpreamble
+func fn_7 addr 10002b00 ghidra_tokens_sha256 b443047cc808065f
+c:0 fn:7 c:3 abi:SMB c:11 abi:smb c:6 c:0 c:11 abi:num c:6 abi:SMBPOS c:11 abi:pos c:6 g:unsigned
+c:4 abi:keyno r:16,2 abi:memset c:3 abi:pos c:6 c:26 c:6 g:sizeof c:3 c:11 abi:pos c:16 c:16 r:53,3
+c:3 abi:pos g:-> abi:num c:25 abi:num c:16 g:!= abi:NULL r:16,2 abi:pos g:-> abi:links c:25 c:3
+abi:SMBLINK r:110,2 abi:pos g:-> abi:num r:81,2 fn:10 c:3 abi:smb c:6 abi:pos c:6 abi:keyno c:16
+r:81,2
+endfunc
+preamble
+g:static g:void fn:10 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, g:unsigned g:int
+abi:keyno g:) g:{ g:if g:( abi:pos g:-> abi:links g:!= abi:NULL g:) g:{ abi:pos g:-> abi:link g:=
+g:& abi:pos g:-> abi:links g:[ abi:keyno g:] g:; abi:pos g:-> abi:data g:= g:( g:char g:* g:)
+abi:pos g:-> abi:links g:+ abi:smb g:-> abi:nkeys g:* g:sizeof g:( abi:SMBLINK g:) g:; abi:pos g:->
+abi:keyno g:= abi:keyno g:; g:} g:else g:{ abi:pos g:-> abi:num g:= abi:NULL g:; g:} g:}
+endpreamble
+preamble
+g:static g:void fn:11 g:( abi:SMB g:* abi:smb g:, g:void g:* glb:0003 g:, g:void g:* abi:parent g:,
+g:int abi:keyno g:) g:{ abi:SMBPOS v:3 g:; g:if g:( glb:0003 g:!= abi:NULL g:) g:{ fn:7 g:( abi:smb
+g:, glb:0003 g:, g:& v:3 g:, abi:keyno g:) g:; v:3 g:. abi:link g:-> abi:parent g:= abi:parent g:;
+g:} g:}
+endpreamble
+preamble
+g:static g:void fn:12 g:( abi:SMB g:* abi:smb g:, g:void g:* abi:parent g:, g:void g:* glb:0004 g:,
+g:void g:* glb:0005 g:, g:int abi:keyno g:) g:{ abi:SMBPOS abi:ppos g:; g:if g:( abi:parent g:==
+abi:NULL g:) g:{ abi:smb g:-> abi:roots g:[ abi:keyno g:] g:= glb:0005 g:; g:} g:else g:{ fn:7 g:(
+abi:smb g:, abi:parent g:, g:& abi:ppos g:, abi:keyno g:) g:; g:if g:( abi:ppos g:. abi:link g:->
+abi:low g:== glb:0004 g:) g:{ abi:ppos g:. abi:link g:-> abi:low g:= glb:0005 g:; g:} g:else g:if
+g:( abi:ppos g:. abi:link g:-> abi:high g:== glb:0004 g:) g:{ abi:ppos g:. abi:link g:-> abi:high
+g:= glb:0005 g:; g:} g:else g:if g:( abi:ppos g:. abi:link g:-> abi:same g:== glb:0004 g:) g:{
+abi:ppos g:. abi:link g:-> abi:same g:= glb:0005 g:; g:} g:} g:}
+endpreamble
+preamble
+g:static g:void fn:13 g:( abi:SMB g:* abi:smb g:, g:void g:* abi:parent g:, g:void g:* glb:0003 g:,
+g:int abi:dir g:, g:int abi:keyno g:) g:{ abi:SMBPOS abi:ppos g:; g:if g:( abi:parent g:== abi:NULL
+g:) g:{ abi:smb g:-> abi:roots g:[ abi:keyno g:] g:= glb:0003 g:; g:} g:else g:{ fn:7 g:( abi:smb
+g:, abi:parent g:, g:& abi:ppos g:, abi:keyno g:) g:; g:if g:( abi:dir g:== imm:12e:u8:dec g:) g:{
+abi:ppos g:. abi:link g:-> abi:low g:= glb:0003 g:; g:} g:else g:if g:( abi:dir g:== imm:3d:u8:dec
+g:) g:{ abi:ppos g:. abi:link g:-> abi:high g:= glb:0003 g:; g:} g:else g:if g:( abi:dir g:==
+imm:4:u8:dec g:) g:{ abi:ppos g:. abi:link g:-> abi:same g:= glb:0003 g:; g:} g:} g:}
+endpreamble
+preamble
+g:static g:short fn:14 g:( abi:SMB g:* abi:smb g:, g:void g:* abi:parent g:, g:void g:* glb:0003 g:,
+g:int abi:keyno g:) g:{ abi:SMBPOS abi:ppos g:; g:if g:( abi:parent g:!= abi:NULL g:) g:{ fn:7 g:(
+abi:smb g:, abi:parent g:, g:& abi:ppos g:, abi:keyno g:) g:; g:if g:( abi:ppos g:. abi:link g:->
+abi:same g:== glb:0003 g:) g:{ abi:ppos g:. abi:link g:-> abi:same g:= abi:NULL g:; g:return
+imm:3d:u8:dec g:; g:} g:} g:return imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:void fn:15 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:parent g:, g:void g:* glb:0002
+g:, g:int abi:dir g:, g:short g:* glb:0000 g:, g:int abi:keyno g:) g:{ abi:SMBPOS v:4 g:; g:if g:(
+abi:parent g:!= abi:NULL g:) g:{ g:if g:( abi:dir g:== imm:3d:u8:dec g:) g:{ abi:parent g:->
+abi:link g:-> abi:high g:= glb:0002 g:; g:} g:else g:if g:( abi:dir g:== imm:12e:u8:dec g:) g:{
+abi:parent g:-> abi:link g:-> abi:low g:= glb:0002 g:; g:} g:else g:{ abi:parent g:-> abi:link g:->
+abi:same g:= glb:0002 g:; g:} g:} fn:7 g:( abi:smb g:, glb:0002 g:, g:& v:4 g:, abi:keyno g:) g:;
+v:4 g:. abi:link g:-> abi:low g:= abi:NULL g:; v:4 g:. abi:link g:-> abi:high g:= abi:NULL g:; v:4
+g:. abi:link g:-> abi:same g:= abi:NULL g:; v:4 g:. abi:link g:-> abi:parent g:= g:( abi:parent g:==
+abi:NULL g:? abi:NULL g:: abi:parent g:-> abi:num g:) g:; v:4 g:. abi:link g:-> abi:bal g:=
+imm:3:u8:dec g:; g:* glb:0000 g:= g:( abi:dir g:== imm:4:u8:dec g:? imm:3:u8:dec g:: imm:3d:u8:dec
+g:) g:; g:}
+endpreamble
+preamble
+g:void fn:6 g:( abi:SMBLINK g:* abi:node g:) g:{ g:if g:( abi:node g:!= abi:NULL g:) g:{ fn:6 g:(
+g:( abi:SMBLINK g:* g:) abi:node g:-> abi:low g:) g:; fn:6 g:( g:( abi:SMBLINK g:* g:) abi:node g:->
+abi:high g:) g:; g:if g:( abi:node g:-> abi:same g:!= abi:NULL g:) g:{ abi:SMBLINK g:* v:5 g:= g:(
+abi:SMBLINK g:* g:) abi:node g:-> abi:same g:; g:do g:{ abi:SMBLINK g:* abi:next g:= g:( abi:SMBLINK
+g:* g:) v:5 g:-> abi:same g:; abi:galfree g:( v:5 g:) g:; v:5 g:= abi:next g:; g:} g:while g:( v:5
+g:!= abi:NULL g:) g:; g:} abi:galfree g:( abi:node g:) g:; g:} g:}
+endpreamble
+func addr:100021e0 addr 100021e0 ghidra_tokens_sha256 940cccb63c0faf52
+c:0 r:2,2 abi:SMB c:9 abi:smb r:6,2 fn:6 r:57,2 abi:SMBLINK r:28,2 abi:smb g:-> abi:roots c:63 c:89
+r:65,3 abi:galfree c:3 abi:smb g:-> abi:roots r:34,2 abi:galfree c:3 abi:smb g:-> abi:keys r:34,2
+abi:galfree c:3 abi:smb r:132,3
+endfunc
+func addr:10002310 addr 10002310 ghidra_tokens_sha256 0322bf5c08961b96
+g:void c:9 r:2,2 abi:SMB c:9 abi:smb r:6,3 abi:smb g:-> abi:cur g:. abi:data r:19,2
+endfunc
+func addr:10002320 addr 10002320 ghidra_tokens_sha256 6d31ca7abd7b3a6d
+g:void c:9 r:2,2 abi:SMB c:9 abi:smb r:6,3 abi:smb g:-> abi:cur g:. abi:num r:19,2
+endfunc
+func addr:100026e0 addr 100026e0 ghidra_tokens_sha256 42cec4c86baedb29
+g:void c:17 r:2,2 abi:SMB c:17 abi:smb c:6 g:void c:17 abi:num r:6,2 abi:keyno r:12,2 fn:7 c:3
+abi:smb c:6 abi:num c:6 g:& abi:smb g:-> abi:cur c:6 abi:keyno c:12 r:121,2 c:3 abi:smb g:-> abi:cur
+g:. abi:num c:85 abi:NULL g:? abi:NULL g:: abi:smb g:-> abi:cur g:. abi:data c:12 r:124,2
+endfunc
+func fn_8 addr 10002c00 ghidra_tokens_sha256 b3c9f7b65c252930
+g:__declspec c:3 g:noinline c:12 g:void c:15 fn:8 c:3 abi:SMB c:15 abi:smb c:6 g:void c:15 abi:key
+r:9,2 abi:keyno r:12,2 g:void c:15 abi:node c:25 abi:smb g:-> abi:roots g:[ abi:keyno g:] c:17
+r:50,2 abi:node c:266 abi:NULL r:12,2 fn:7 c:3 abi:smb c:6 abi:node c:6 g:& abi:smb g:-> abi:cur c:6
+abi:keyno r:46,2 g:switch c:3 abi:smb g:-> abi:keys g:[ abi:keyno g:] g:. abi:cmp c:3 abi:key
+r:244,2 g:char r:29,2 abi:smb g:-> abi:cur g:. abi:data c:39 abi:smb g:-> abi:keys g:[ abi:keyno g:]
+g:. abi:offset c:12 r:12,2 g:case c:239 r:294,3 abi:smb g:-> abi:cur g:. abi:link g:-> abi:high c:58
+abi:NULL r:60,3 abi:NULL r:64,2 abi:node c:25 abi:smb g:-> abi:cur g:. abi:link g:-> abi:high c:17
+r:269,2 g:case c:267 r:294,3 abi:smb g:-> abi:cur g:. abi:link g:-> abi:low c:58 abi:NULL r:60,3
+abi:NULL r:64,2 abi:node c:25 abi:smb g:-> abi:cur g:. abi:link g:-> abi:low c:17 r:269,2 g:case
+c:337 c:294 c:62 abi:node r:304,3 c:62 abi:NULL r:64,2
+endfunc
+func addr:10002750 addr 10002750 ghidra_tokens_sha256 78ac14e339fb87c2
+g:void c:39 r:2,2 abi:SMB c:39 abi:smb c:6 g:void c:39 abi:key r:9,2 abi:keyno r:12,2 g:void c:39
+abi:node c:18 fn:8 c:3 abi:smb c:6 abi:key c:6 abi:keyno r:26,4 abi:node g:!= abi:NULL r:12,2 fn:7
+c:3 abi:smb c:6 abi:node c:6 g:& abi:smb g:-> abi:cur c:6 abi:keyno r:26,2 c:35 abi:smb g:-> abi:cur
+g:. abi:data r:37,2 c:35 abi:NULL r:37,2
+endfunc
+func addr:100027c0 addr 100027c0 ghidra_tokens_sha256 4dddeebbf40aa99f
+g:void c:15 r:2,2 abi:SMB c:15 abi:smb c:6 g:void c:15 abi:key r:9,2 abi:keyno r:12,2 fn:8 c:3
+abi:smb c:6 abi:key c:6 abi:keyno r:31,4 abi:smb g:-> abi:cur g:. abi:num g:!= abi:NULL r:12,2
+abi:SMBKEY c:15 v:6 c:54 g:& abi:smb g:-> abi:keys g:[ abi:keyno g:] r:32,3 v:6 g:-> abi:cmp c:3
+abi:key r:94,2 g:char r:38,2 abi:smb g:-> abi:cur g:. abi:data c:42 v:6 g:-> abi:offset c:12 r:116,5
+abi:smb g:-> abi:cur g:. abi:data r:51,2 c:49 abi:GetNext c:3 abi:smb r:138,4 c:52 c:49 abi:NULL
+r:51,2
+endfunc
+func addr:100028e0 addr 100028e0 ghidra_tokens_sha256 79081197206d7dc2
+g:void c:15 r:2,2 abi:SMB c:15 abi:smb c:6 g:void c:15 abi:key r:9,2 abi:keyno r:12,2 fn:8 c:3
+abi:smb c:6 abi:key c:6 abi:keyno r:31,4 abi:smb g:-> abi:cur g:. abi:num g:!= abi:NULL r:12,2
+abi:SMBKEY c:15 v:6 c:54 g:& abi:smb g:-> abi:keys g:[ abi:keyno g:] r:32,3 v:6 g:-> abi:cmp c:3
+abi:key r:94,2 g:char r:38,2 abi:smb g:-> abi:cur g:. abi:data c:42 v:6 g:-> abi:offset c:12 r:116,5
+abi:smb g:-> abi:cur g:. abi:data r:51,2 c:49 abi:GetPrevious c:3 abi:smb r:138,4 c:52 c:49 abi:NULL
+r:51,2
+endfunc
+func addr:10002820 addr 10002820 ghidra_tokens_sha256 9f30ca906548a7c1
+g:void c:16 r:2,2 abi:SMB c:16 abi:smb r:6,2 abi:keyno r:9,2 g:void c:16 abi:node c:15 abi:smb g:->
+abi:roots c:226 abi:keyno c:228 r:37,3 abi:node c:41 abi:NULL r:43,3 abi:NULL r:47,4 fn:7 c:3
+abi:smb c:6 abi:node c:6 g:& abi:smb g:-> abi:cur c:6 abi:keyno r:36,2 abi:node c:15 abi:smb g:->
+abi:cur g:. abi:link g:-> abi:high r:202,4 abi:node c:207 abi:NULL r:36,2 abi:node c:15 abi:smb g:->
+abi:cur g:. abi:link g:-> abi:same r:37,3 abi:node c:207 abi:NULL r:9,2 r:49,2 fn:7 c:3 abi:smb c:6
+abi:node c:6 g:& abi:smb g:-> abi:cur c:6 abi:keyno r:36,2 abi:node c:15 abi:smb g:-> abi:cur g:.
+abi:link g:-> abi:same r:202,4 abi:node c:207 abi:NULL r:394,4 abi:smb g:-> abi:cur g:. abi:data
+r:47,2
+endfunc
+func addr:10002940 addr 10002940 ghidra_tokens_sha256 043bd52c86eaa228
+g:void c:16 r:2,2 abi:SMB c:16 abi:smb r:6,2 abi:keyno r:9,2 g:void c:16 abi:node c:15 abi:smb g:->
+abi:roots g:[ abi:keyno g:] r:37,3 abi:node c:41 abi:NULL r:43,3 abi:NULL r:47,4 fn:7 c:3 abi:smb
+c:6 abi:node c:6 g:& abi:smb g:-> abi:cur c:6 abi:keyno r:36,2 abi:node c:15 abi:smb g:-> abi:cur
+g:. abi:link g:-> abi:low r:209,4 abi:node c:214 abi:NULL r:216,3 abi:smb g:-> abi:cur g:. abi:data
+r:47,2
+endfunc
+func addr:100029b0 addr 100029b0 ghidra_tokens_sha256 cb0e822814905b99
+c:0 g:* r:2,2 abi:SMB g:* abi:smb r:6,2 c:15 abi:GetNext c:3 abi:smb r:11,4 c:17
+endfunc
+func addr:100029d0 addr 100029d0 ghidra_tokens_sha256 b302af5303f33c0a
+c:0 g:* r:2,2 abi:SMB g:* abi:smb r:6,2 c:15 abi:GetPrevious c:3 abi:smb r:11,4 c:17
+endfunc
+func addr:10002b70 addr 10002b70 ghidra_tokens_sha256 9920d5ad818790de
+abi:SMB c:1 r:3,2 g:unsigned c:8 abi:reclen c:7 abi:SMBKEY c:1 abi:keys r:10,2 abi:SMB c:1 abi:smb
+r:29,2 abi:SMB r:32,2 abi:alczer c:4 g:sizeof c:4 abi:SMB r:289,3 g:unsigned c:170 abi:n c:14
+g:unsigned c:8 abi:i c:14 abi:smb g:-> abi:reclen c:29 abi:reclen c:14 g:for c:4 abi:n r:45,3
+abi:keys c:109 abi:n c:111 g:. abi:cmp c:64 abi:NULL c:14 abi:n g:++ r:10,2 c:94 abi:smb g:->
+abi:nkeys c:29 abi:n c:14 abi:smb g:-> abi:cur g:. abi:num c:29 abi:NULL c:14 abi:smb g:-> abi:keys
+r:29,2 abi:SMBKEY r:32,2 abi:alczer c:4 abi:n c:1 g:sizeof c:4 abi:SMBKEY r:289,3 abi:smb g:->
+abi:roots r:29,2 g:void c:1 r:32,2 abi:alczer c:4 abi:smb g:-> abi:nkeys c:1 g:sizeof c:4 g:void c:1
+r:289,3 g:for c:4 abi:i r:45,3 abi:i c:279 abi:smb g:-> abi:nkeys c:14 abi:i g:++ r:10,2 abi:smb
+g:-> abi:keys c:109 abi:i r:111,2 abi:keys c:109 abi:i r:189,2 abi:smb g:-> abi:roots c:109 abi:i
+r:111,2 abi:NULL r:291,3 abi:smb r:93,2
+endfunc
+func fn_2 addr 100016e0 ghidra_tokens_sha256 8e6e60c2f8149341
+g:__declspec c:3 g:noinline c:13 c:0 fn:2 c:3 abi:SMB c:8 abi:smb c:6 abi:SMBPOS c:8 abi:pos r:6,2
+abi:keyno r:13,2 fn:7 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:high c:6 abi:pos c:6 abi:keyno
+r:143,2 r:350,2 abi:pos g:-> abi:link g:-> abi:low c:256 abi:NULL r:13,2 fn:7 c:3 abi:smb c:6
+abi:pos g:-> abi:link g:-> abi:low c:6 abi:pos c:6 abi:keyno c:13 r:104,3
+endfunc
+func addr:10001550 addr 10001550 ghidra_tokens_sha256 167668d8fdd6ed54
+g:__declspec c:3 g:noinline c:9 g:void c:24 abi:GetNext c:3 abi:SMB c:24 abi:smb r:6,2 v:1 r:9,2
+abi:SMBPOS abi:pos c:13 abi:SMBPOS abi:parent c:13 fn:7 c:3 abi:smb c:6 abi:smb g:-> abi:cur g:.
+abi:num r:296,2 abi:pos c:6 abi:smb g:-> abi:cur g:. abi:keyno r:64,4 v:1 c:172 abi:pos g:. abi:link
+g:-> abi:same c:69 abi:NULL r:9,2 fn:7 c:3 abi:smb c:6 abi:pos g:. abi:link g:-> abi:same r:296,2
+abi:pos c:6 abi:pos g:. abi:keyno r:64,2 abi:smb g:-> abi:cur c:50 abi:pos r:271,2 abi:smb g:->
+abi:cur g:. abi:data r:163,4 abi:pos g:. abi:link g:-> abi:high c:69 abi:NULL r:9,2 fn:2 c:3 abi:smb
+r:296,2 abi:pos c:6 abi:pos g:. abi:keyno r:64,2 abi:smb g:-> abi:cur c:50 abi:pos r:271,2 abi:smb
+g:-> abi:cur g:. abi:data r:76,2 r:393,2 c:505 r:396,4 abi:pos g:. abi:link g:-> abi:parent c:97
+abi:NULL r:403,3 abi:NULL r:76,2 fn:7 c:3 abi:smb c:6 abi:pos g:. abi:link g:-> abi:parent r:296,2
+abi:parent c:6 abi:pos g:. abi:keyno r:64,4 abi:parent g:. abi:link g:-> abi:low c:97 abi:pos g:.
+abi:num r:9,2 abi:smb g:-> abi:cur c:50 abi:parent r:271,2 abi:smb g:-> abi:cur g:. abi:data r:104,3
+r:66,2 abi:parent g:. abi:link g:-> abi:high c:69 abi:pos g:. abi:num c:172 abi:parent g:. abi:link
+g:-> abi:high c:69 abi:NULL r:9,2 fn:2 c:3 abi:smb r:296,2 abi:parent c:6 abi:parent g:. abi:keyno
+r:64,2 abi:smb g:-> abi:cur c:50 abi:parent r:271,2 abi:smb g:-> abi:cur g:. abi:data r:76,2 abi:pos
+c:50 abi:parent r:76,2 c:77
+endfunc
+func addr:100017b0 addr 100017b0 ghidra_tokens_sha256 f575bdd19c22d781
+g:__declspec c:3 g:noinline c:9 g:void c:24 abi:GetPrevious c:3 abi:SMB c:24 abi:smb r:6,2 v:1 r:9,2
+abi:SMBPOS abi:pos c:13 abi:SMBPOS abi:parent c:13 fn:7 c:3 abi:smb c:6 abi:smb g:-> abi:cur c:79
+abi:num c:6 g:& abi:pos c:6 abi:smb g:-> abi:cur c:79 abi:keyno r:939,4 abi:pos c:79 abi:link g:->
+abi:low c:87 abi:NULL r:9,2 fn:7 c:3 abi:smb c:6 abi:pos c:79 abi:link g:-> abi:low c:6 g:& abi:pos
+c:6 abi:pos c:79 abi:keyno c:9 r:218,3 abi:pos c:79 abi:link g:-> abi:high c:87 abi:NULL r:9,2 fn:7
+c:3 abi:smb c:6 abi:pos c:79 abi:link g:-> abi:high c:6 g:& abi:pos c:6 abi:pos c:79 abi:keyno
+r:154,3 r:219,2 v:1 c:694 abi:pos c:79 abi:link g:-> abi:same c:87 abi:NULL r:9,2 fn:7 c:3 abi:smb
+c:6 abi:pos c:79 abi:link g:-> abi:same c:6 g:& abi:pos c:6 abi:pos c:79 abi:keyno r:154,3 abi:smb
+g:-> abi:cur c:53 abi:pos r:477,2 abi:smb g:-> abi:cur c:79 abi:data r:96,2 r:219,2 c:161 r:9,2
+r:84,2 abi:pos c:79 abi:link g:-> abi:parent c:104 abi:NULL r:815,3 abi:NULL r:96,2 fn:7 c:3 abi:smb
+c:6 abi:pos c:79 abi:link g:-> abi:parent c:6 g:& abi:parent c:6 abi:pos c:79 abi:keyno r:939,4
+abi:parent c:79 abi:link g:-> abi:high c:104 abi:pos c:79 abi:num r:9,2 abi:smb g:-> abi:cur c:53
+abi:parent r:218,3 abi:smb g:-> abi:cur c:79 abi:link g:-> abi:same c:87 abi:NULL r:9,2 fn:7 c:3
+abi:smb c:6 abi:smb g:-> abi:cur c:79 abi:link g:-> abi:same c:6 g:& abi:smb g:-> abi:cur c:6
+abi:smb g:-> abi:cur c:79 abi:keyno r:154,3 c:478 abi:smb g:-> abi:cur c:79 abi:data r:135,3 r:84,2
+v:1 c:694 abi:parent c:79 abi:link g:-> abi:same c:104 abi:pos c:79 abi:num r:9,2 abi:smb g:->
+abi:cur c:53 abi:parent r:477,2 abi:smb g:-> abi:cur c:79 abi:data r:96,2 abi:pos c:53 abi:parent
+r:404,3
+endfunc
+func fn_0 addr 10001000 ghidra_tokens_sha256 8ef495eead1ec529
+g:__declspec c:3 g:noinline c:14 c:0 fn:0 c:3 abi:SMB c:8 abi:smb c:6 abi:SMBPOS c:8 abi:pos c:6
+g:short c:8 glb:0000 r:14,2 abi:SMBPOS glb:0006 c:18 abi:SMBPOS glb:0007 r:18,2 v:7 r:18,2 v:8 c:18
+g:switch c:3 abi:pos g:-> abi:link g:-> abi:bal r:14,2 g:case c:69 g:: abi:pos g:-> abi:link g:->
+abi:bal r:104,3 g:break c:18 g:case c:105 g:: abi:pos g:-> abi:link g:-> abi:bal r:99,4 glb:0000
+r:104,3 g:break c:18 g:case c:100 g:: fn:7 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:high
+r:662,2 glb:0006 c:6 abi:smb g:-> abi:cur g:. abi:keyno r:173,2 v:7 c:62 glb:0006 g:. abi:link g:->
+abi:bal r:81,3 v:7 c:85 c:100 c:234 v:7 r:141,4 abi:pos g:-> abi:link g:-> abi:high c:62 glb:0006
+g:. abi:link g:-> abi:low c:18 fn:11 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:high c:6 abi:pos
+g:-> abi:num c:6 abi:pos g:-> abi:keyno r:173,2 glb:0006 g:. abi:link g:-> abi:parent c:62 abi:pos
+g:-> abi:link g:-> abi:parent c:18 fn:12 c:3 abi:smb c:6 glb:0006 g:. abi:link g:-> abi:parent c:6
+abi:pos g:-> abi:num c:6 glb:0006 g:. abi:num c:6 abi:pos g:-> abi:keyno r:173,2 glb:0006 g:.
+abi:link g:-> abi:low c:62 abi:pos g:-> abi:num c:18 abi:pos g:-> abi:link g:-> abi:parent c:62
+glb:0006 g:. abi:num r:81,3 v:7 r:141,4 abi:pos g:-> abi:link g:-> abi:bal r:99,3 glb:0006 g:.
+abi:link g:-> abi:bal r:531,4 glb:0000 r:146,6 abi:pos g:-> abi:link g:-> abi:bal r:104,3 glb:0006
+g:. abi:link g:-> abi:bal r:146,4 c:8 abi:pos c:62 glb:0006 r:148,4 fn:7 c:3 abi:smb c:6 glb:0006
+g:. abi:link g:-> abi:low r:662,2 glb:0007 c:6 abi:smb g:-> abi:cur g:. abi:keyno r:173,2 v:8 c:62
+glb:0007 g:. abi:link g:-> abi:bal c:18 glb:0006 g:. abi:link g:-> abi:low c:62 glb:0007 g:.
+abi:link g:-> abi:high c:18 fn:11 c:3 abi:smb c:6 glb:0006 g:. abi:link g:-> abi:low c:6 glb:0006
+g:. abi:num c:6 abi:smb g:-> abi:cur g:. abi:keyno r:173,2 glb:0007 g:. abi:link g:-> abi:high c:62
+glb:0006 g:. abi:num c:18 glb:0006 g:. abi:link g:-> abi:parent c:62 glb:0007 g:. abi:num c:18
+abi:pos g:-> abi:link g:-> abi:high c:62 glb:0007 g:. abi:link g:-> abi:low c:18 fn:11 c:3 abi:smb
+c:6 abi:pos g:-> abi:link g:-> abi:high c:6 abi:pos g:-> abi:num c:6 abi:smb g:-> abi:cur g:.
+abi:keyno r:173,2 glb:0007 g:. abi:link g:-> abi:parent c:62 abi:pos g:-> abi:link g:-> abi:parent
+c:18 fn:12 c:3 abi:smb c:6 glb:0007 g:. abi:link g:-> abi:parent c:6 abi:pos g:-> abi:num c:6
+glb:0007 g:. abi:num c:6 abi:pos g:-> abi:keyno r:173,2 glb:0007 g:. abi:link g:-> abi:low c:62
+abi:pos g:-> abi:num c:18 abi:pos g:-> abi:link g:-> abi:parent c:62 glb:0007 g:. abi:num r:81,3 v:8
+c:85 c:100 r:14,2 abi:pos g:-> abi:link g:-> abi:bal r:531,3 r:149,3 abi:pos g:-> abi:link g:->
+abi:bal r:146,4 r:82,2 v:8 c:85 c:69 r:14,2 glb:0006 g:. abi:link g:-> abi:bal r:99,3 r:149,3
+glb:0006 g:. abi:link g:-> abi:bal r:146,4 c:8 abi:pos c:62 glb:0007 c:18 glb:0007 g:. abi:link g:->
+abi:bal r:146,4 g:break r:108,2 c:109
+endfunc
+func fn_1 addr 100012b0 ghidra_tokens_sha256 985f906679e7b39e
+g:__declspec c:3 g:noinline c:14 c:0 fn:1 c:3 abi:SMB c:8 abi:smb c:6 abi:SMBPOS c:8 abi:pos c:6
+g:short c:8 glb:0000 r:14,2 abi:SMBPOS glb:0007 c:18 abi:SMBPOS glb:0006 r:18,2 v:7 r:18,2 v:8 c:18
+g:switch c:3 abi:pos g:-> abi:link g:-> abi:bal r:14,2 g:case c:576 g:: abi:pos g:-> abi:link g:->
+abi:bal r:99,3 g:break c:18 g:case c:100 g:: abi:pos g:-> abi:link g:-> abi:bal r:94,4 glb:0000
+r:99,3 g:break c:18 g:case c:61 g:: fn:7 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:low r:704,2
+glb:0007 c:6 abi:smb g:-> abi:cur g:. abi:keyno r:75,2 v:8 c:58 glb:0007 g:. abi:link g:-> abi:bal
+r:76,3 v:8 c:80 c:61 c:260 v:8 r:167,4 abi:pos g:-> abi:link g:-> abi:low c:58 glb:0007 g:. abi:link
+g:-> abi:high c:18 fn:11 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:low c:6 abi:pos g:-> abi:num
+c:6 abi:pos g:-> abi:keyno r:75,2 glb:0007 g:. abi:link g:-> abi:parent c:58 abi:pos g:-> abi:link
+g:-> abi:parent c:18 fn:12 c:3 abi:smb c:6 glb:0007 g:. abi:link g:-> abi:parent c:6 abi:pos g:->
+abi:num c:6 glb:0007 g:. abi:num c:6 abi:pos g:-> abi:keyno r:75,2 glb:0007 g:. abi:link g:->
+abi:high c:58 abi:pos g:-> abi:num c:18 abi:pos g:-> abi:link g:-> abi:parent c:58 glb:0007 g:.
+abi:num r:76,3 v:8 r:167,4 abi:pos g:-> abi:link g:-> abi:bal r:94,3 glb:0007 g:. abi:link g:->
+abi:bal r:575,4 glb:0000 r:172,6 abi:pos g:-> abi:link g:-> abi:bal r:99,3 glb:0007 g:. abi:link
+g:-> abi:bal r:172,4 c:8 abi:pos c:58 glb:0007 r:174,4 fn:7 c:3 abi:smb c:6 glb:0007 g:. abi:link
+g:-> abi:high r:704,2 glb:0006 c:6 abi:smb g:-> abi:cur g:. abi:keyno r:75,2 v:7 c:58 glb:0006 g:.
+abi:link g:-> abi:bal c:18 glb:0007 g:. abi:link g:-> abi:high c:58 glb:0006 g:. abi:link g:->
+abi:low c:18 fn:11 c:3 abi:smb c:6 glb:0007 g:. abi:link g:-> abi:high c:6 glb:0007 g:. abi:num c:6
+abi:smb g:-> abi:cur g:. abi:keyno r:75,2 glb:0006 g:. abi:link g:-> abi:low c:58 glb:0007 g:.
+abi:num c:18 glb:0007 g:. abi:link g:-> abi:parent c:58 glb:0006 g:. abi:num c:18 abi:pos g:->
+abi:link g:-> abi:low c:58 glb:0006 g:. abi:link g:-> abi:high c:18 fn:11 c:3 abi:smb c:6 abi:pos
+g:-> abi:link g:-> abi:low c:6 abi:pos g:-> abi:num c:6 abi:smb g:-> abi:cur g:. abi:keyno r:75,2
+glb:0006 g:. abi:link g:-> abi:parent c:58 abi:pos g:-> abi:link g:-> abi:parent c:18 fn:12 c:3
+abi:smb c:6 glb:0006 g:. abi:link g:-> abi:parent c:6 abi:pos g:-> abi:num c:6 glb:0006 g:. abi:num
+c:6 abi:pos g:-> abi:keyno r:75,2 glb:0006 g:. abi:link g:-> abi:high c:58 abi:pos g:-> abi:num c:18
+abi:pos g:-> abi:link g:-> abi:parent c:58 glb:0006 g:. abi:num r:76,3 v:7 c:80 c:61 r:14,2 abi:pos
+g:-> abi:link g:-> abi:bal r:575,3 r:175,3 abi:pos g:-> abi:link g:-> abi:bal r:99,3 r:104,3 v:7
+c:80 c:576 r:14,2 glb:0007 g:. abi:link g:-> abi:bal r:94,3 r:175,3 glb:0007 g:. abi:link g:->
+abi:bal r:172,4 c:8 abi:pos c:58 glb:0006 c:18 glb:0006 g:. abi:link g:-> abi:bal r:172,4 g:break
+r:103,2 c:104
+endfunc
+preamble
+g:static g:void fn:16 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, abi:SMBPOS g:* glb:0007
+g:, g:int abi:dir g:, g:int abi:keyno g:) g:{ abi:pos g:-> abi:link g:-> abi:low g:= glb:0007 g:->
+abi:link g:-> abi:high g:; glb:0007 g:-> abi:link g:-> abi:high g:= abi:pos g:-> abi:num g:; abi:pos
+g:-> abi:link g:-> abi:bal g:= imm:3:u8:dec g:; fn:11 g:( abi:smb g:, abi:pos g:-> abi:link g:->
+abi:low g:, abi:pos g:-> abi:num g:, abi:keyno g:) g:; glb:0007 g:-> abi:link g:-> abi:parent g:=
+abi:pos g:-> abi:link g:-> abi:parent g:; fn:13 g:( abi:smb g:, glb:0007 g:-> abi:link g:->
+abi:parent g:, glb:0007 g:-> abi:num g:, abi:dir g:, abi:keyno g:) g:; abi:pos g:-> abi:link g:->
+abi:parent g:= glb:0007 g:-> abi:num g:; g:* abi:pos g:= g:* glb:0007 g:; g:}
+endpreamble
+preamble
+g:static g:void fn:17 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, abi:SMBPOS g:* glb:0007
+g:, abi:SMBPOS g:* glb:0006 g:, g:int abi:dir g:, g:int abi:keyno g:) g:{ glb:0007 g:-> abi:link
+g:-> abi:high g:= glb:0006 g:-> abi:link g:-> abi:low g:; fn:11 g:( abi:smb g:, glb:0007 g:->
+abi:link g:-> abi:high g:, glb:0007 g:-> abi:num g:, abi:keyno g:) g:; glb:0006 g:-> abi:link g:->
+abi:low g:= glb:0007 g:-> abi:num g:; abi:pos g:-> abi:link g:-> abi:low g:= glb:0006 g:-> abi:link
+g:-> abi:high g:; glb:0006 g:-> abi:link g:-> abi:high g:= abi:pos g:-> abi:num g:; g:if g:(
+glb:0006 g:-> abi:link g:-> abi:bal g:== imm:12e:u8:dec g:) g:{ abi:pos g:-> abi:link g:-> abi:bal
+g:= imm:3d:u8:dec g:; g:} g:else g:{ abi:pos g:-> abi:link g:-> abi:bal g:= imm:3:u8:dec g:; g:}
+g:if g:( glb:0006 g:-> abi:link g:-> abi:bal g:== imm:3d:u8:dec g:) g:{ glb:0007 g:-> abi:link g:->
+abi:bal g:= imm:12e:u8:dec g:; g:} g:else g:{ glb:0007 g:-> abi:link g:-> abi:bal g:= imm:3:u8:dec
+g:; g:} glb:0006 g:-> abi:link g:-> abi:parent g:= abi:pos g:-> abi:link g:-> abi:parent g:; fn:13
+g:( abi:smb g:, glb:0006 g:-> abi:link g:-> abi:parent g:, glb:0006 g:-> abi:num g:, abi:dir g:,
+abi:keyno g:) g:; glb:0007 g:-> abi:link g:-> abi:parent g:= glb:0006 g:-> abi:num g:; abi:pos g:->
+abi:link g:-> abi:parent g:= glb:0006 g:-> abi:num g:; fn:11 g:( abi:smb g:, abi:pos g:-> abi:link
+g:-> abi:low g:, abi:pos g:-> abi:num g:, abi:keyno g:) g:; g:* abi:pos g:= g:* glb:0006 g:; g:}
+endpreamble
+func fn_3 addr 100019e0 ghidra_tokens_sha256 852c82cc35698ec7
+g:__declspec c:3 g:noinline c:20 c:0 fn:3 c:3 abi:SMB c:8 abi:smb c:6 abi:SMBPOS c:8 abi:pos c:6
+g:short c:8 glb:0000 r:6,2 abi:dir r:6,2 abi:keyno r:20,2 abi:SMBPOS glb:0007 c:24 abi:SMBPOS
+glb:0006 c:24 g:switch c:3 abi:pos g:-> abi:link g:-> abi:bal r:20,2 g:case c:449 g:: abi:pos g:->
+abi:link g:-> abi:bal r:108,4 glb:0000 r:113,5 g:case c:109 g:: abi:pos g:-> abi:link g:-> abi:bal
+r:85,3 r:116,2 g:case c:52 g:: fn:7 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:low c:6 c:721
+glb:0007 c:6 abi:keyno r:66,4 glb:0007 g:. abi:link g:-> abi:bal r:406,4 fn:16 c:3 abi:smb c:6
+abi:pos c:6 c:721 glb:0007 c:6 abi:dir c:6 abi:keyno c:20 r:87,4 fn:7 c:3 abi:smb c:6 glb:0007 g:.
+abi:link g:-> abi:high c:6 c:721 glb:0006 c:6 abi:keyno r:66,2 fn:17 c:3 abi:smb c:6 abi:pos c:6
+c:721 glb:0007 c:6 c:721 glb:0006 c:6 abi:dir c:6 abi:keyno c:20 r:87,2 abi:pos g:-> abi:link g:->
+abi:bal r:108,4 glb:0000 r:108,3 g:break r:526,3
+endfunc
+preamble
+g:static g:void fn:18 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, abi:SMBPOS g:* glb:0006
+g:, g:int abi:dir g:, g:int abi:keyno g:) g:{ abi:pos g:-> abi:link g:-> abi:high g:= glb:0006 g:->
+abi:link g:-> abi:low g:; glb:0006 g:-> abi:link g:-> abi:low g:= abi:pos g:-> abi:num g:; abi:pos
+g:-> abi:link g:-> abi:bal g:= imm:3:u8:dec g:; fn:11 g:( abi:smb g:, abi:pos g:-> abi:link g:->
+abi:high g:, abi:pos g:-> abi:num g:, abi:keyno g:) g:; glb:0006 g:-> abi:link g:-> abi:parent g:=
+abi:pos g:-> abi:link g:-> abi:parent g:; fn:13 g:( abi:smb g:, glb:0006 g:-> abi:link g:->
+abi:parent g:, glb:0006 g:-> abi:num g:, abi:dir g:, abi:keyno g:) g:; abi:pos g:-> abi:link g:->
+abi:parent g:= glb:0006 g:-> abi:num g:; g:* abi:pos g:= g:* glb:0006 g:; g:}
+endpreamble
+preamble
+g:static g:void fn:19 g:( abi:SMB g:* abi:smb g:, abi:SMBPOS g:* abi:pos g:, abi:SMBPOS g:* glb:0006
+g:, abi:SMBPOS g:* glb:0007 g:, g:int abi:dir g:, g:int abi:keyno g:) g:{ glb:0006 g:-> abi:link
+g:-> abi:low g:= glb:0007 g:-> abi:link g:-> abi:high g:; fn:11 g:( abi:smb g:, glb:0006 g:->
+abi:link g:-> abi:low g:, glb:0006 g:-> abi:num g:, abi:keyno g:) g:; glb:0007 g:-> abi:link g:->
+abi:high g:= glb:0006 g:-> abi:num g:; abi:pos g:-> abi:link g:-> abi:high g:= glb:0007 g:->
+abi:link g:-> abi:low g:; glb:0007 g:-> abi:link g:-> abi:low g:= abi:pos g:-> abi:num g:; g:if g:(
+glb:0007 g:-> abi:link g:-> abi:bal g:== imm:3d:u8:dec g:) g:{ abi:pos g:-> abi:link g:-> abi:bal
+g:= imm:12e:u8:dec g:; g:} g:else g:{ abi:pos g:-> abi:link g:-> abi:bal g:= imm:3:u8:dec g:; g:}
+g:if g:( glb:0007 g:-> abi:link g:-> abi:bal g:== imm:12e:u8:dec g:) g:{ glb:0006 g:-> abi:link g:->
+abi:bal g:= imm:3d:u8:dec g:; g:} g:else g:{ glb:0006 g:-> abi:link g:-> abi:bal g:= imm:3:u8:dec
+g:; g:} glb:0007 g:-> abi:link g:-> abi:parent g:= abi:pos g:-> abi:link g:-> abi:parent g:; fn:13
+g:( abi:smb g:, glb:0007 g:-> abi:link g:-> abi:parent g:, glb:0007 g:-> abi:num g:, abi:dir g:,
+abi:keyno g:) g:; glb:0006 g:-> abi:link g:-> abi:parent g:= glb:0007 g:-> abi:num g:; abi:pos g:->
+abi:link g:-> abi:parent g:= glb:0007 g:-> abi:num g:; fn:11 g:( abi:smb g:, abi:pos g:-> abi:link
+g:-> abi:high g:, abi:pos g:-> abi:num g:, abi:keyno g:) g:; g:* abi:pos g:= g:* glb:0007 g:; g:}
+endpreamble
+func fn_4 addr 10001c50 ghidra_tokens_sha256 8b28ab4abebcca26
+g:__declspec c:3 g:noinline c:20 c:0 fn:4 c:3 abi:SMB c:8 abi:smb c:6 abi:SMBPOS c:8 abi:pos c:6
+g:short c:8 glb:0000 r:6,2 abi:dir r:6,2 abi:keyno r:20,2 abi:SMBPOS glb:0007 c:24 abi:SMBPOS
+glb:0006 c:24 g:switch c:3 abi:pos g:-> abi:link g:-> abi:bal r:20,2 g:case c:63 g:: abi:pos g:->
+abi:link g:-> abi:bal r:940,4 glb:0000 r:945,5 g:case c:113 g:: abi:pos g:-> abi:link g:-> abi:bal
+r:93,3 r:948,2 g:case c:94 g:: fn:7 c:3 abi:smb c:6 abi:pos g:-> abi:link g:-> abi:high c:6 g:&
+glb:0006 c:6 abi:keyno c:20 r:75,3 glb:0006 g:. abi:link g:-> abi:bal r:403,4 fn:18 c:3 abi:smb c:6
+abi:pos c:6 g:& glb:0006 c:6 abi:dir c:6 abi:keyno c:20 r:95,4 fn:7 c:3 abi:smb c:6 glb:0006 g:.
+abi:link g:-> abi:low c:6 g:& glb:0007 c:6 abi:keyno r:154,2 fn:19 c:3 abi:smb c:6 abi:pos c:6 g:&
+glb:0006 c:6 g:& glb:0007 c:6 abi:dir c:6 abi:keyno c:20 r:95,2 abi:pos g:-> abi:link g:-> abi:bal
+r:940,4 glb:0000 r:112,3 g:break r:481,3
+endfunc
+func fn_5 addr 10002170 ghidra_tokens_sha256 fadaa42e23a4f574
+g:__declspec c:3 g:noinline c:7 c:0 fn:5 c:3 abi:SMB c:5 abi:smb g:, c:0 c:5 abi:node g:, g:short
+c:5 glb:0000 g:, abi:SMBPOS c:5 glb:0001 g:, c:9 v:2 r:7,2 abi:SMBPOS abi:pos c:11 abi:SMBPOS
+abi:parent c:11 fn:7 c:3 abi:smb g:, abi:node g:, g:& abi:pos g:, abi:smb g:-> abi:cur g:. abi:keyno
+c:7 r:14,3 abi:pos g:. abi:link g:-> abi:high c:18 abi:NULL r:7,2 fn:5 c:3 abi:smb g:, abi:pos g:.
+abi:link g:-> abi:high g:, glb:0000 g:, glb:0001 g:, c:34 c:7 r:14,3 c:5 glb:0000 r:7,2 fn:7 c:3
+abi:smb g:, abi:node g:, g:& abi:pos g:, abi:smb g:-> abi:cur g:. abi:keyno r:36,2 fn:1 c:3 abi:smb
+g:, g:& abi:pos g:, glb:0000 r:88,3 c:84 g:else r:15,2 v:2 g:== c:34 r:7,2 fn:7 c:3 abi:smb g:,
+abi:pos g:. abi:link g:-> abi:parent g:, g:& abi:parent g:, abi:smb g:-> abi:cur g:. abi:keyno
+r:36,2 abi:parent g:. abi:link g:-> abi:high c:49 abi:pos g:. abi:link g:-> abi:low c:11 fn:11 c:3
+abi:smb g:, abi:parent g:. abi:link g:-> abi:high g:, abi:parent g:. abi:num g:, abi:smb g:->
+abi:cur g:. abi:keyno r:36,2 abi:pos g:. abi:link g:-> abi:bal c:49 glb:0001 g:-> abi:link g:->
+abi:bal c:11 abi:pos g:. abi:link g:-> abi:low c:49 glb:0001 g:-> abi:link g:-> abi:low c:11 abi:pos
+g:. abi:link g:-> abi:high c:49 glb:0001 g:-> abi:link g:-> abi:high c:11 abi:pos g:. abi:link g:->
+abi:parent c:49 glb:0001 g:-> abi:link g:-> abi:parent c:11 fn:12 c:3 abi:smb g:, abi:pos g:.
+abi:link g:-> abi:parent g:, glb:0001 g:-> abi:num g:, abi:pos g:. abi:num g:, abi:pos g:. abi:keyno
+r:36,2 fn:11 c:3 abi:smb g:, abi:pos g:. abi:link g:-> abi:low g:, abi:pos g:. abi:num g:, abi:pos
+g:. abi:keyno r:36,2 fn:11 c:3 abi:smb g:, abi:pos g:. abi:link g:-> abi:high g:, abi:pos g:.
+abi:num g:, abi:pos g:. abi:keyno r:36,2 abi:smb g:-> abi:cur c:49 abi:pos c:11 c:5 glb:0000 c:49
+c:34 r:83,2 g:else c:8 abi:pos g:. abi:link g:-> abi:high c:49 glb:0001 g:-> abi:link g:-> abi:high
+c:11 fn:11 c:3 abi:smb g:, abi:pos g:. abi:link g:-> abi:high g:, abi:pos g:. abi:num g:, abi:pos
+g:. abi:keyno r:36,2 abi:pos g:. abi:link g:-> abi:parent c:49 glb:0001 g:-> abi:link g:->
+abi:parent c:11 fn:12 c:3 abi:smb g:, abi:pos g:. abi:link g:-> abi:parent g:, glb:0001 g:-> abi:num
+g:, abi:pos g:. abi:num g:, abi:pos g:. abi:keyno r:36,2 abi:pos g:. abi:link g:-> abi:bal c:49
+glb:0001 g:-> abi:link g:-> abi:bal c:11 abi:smb g:-> abi:cur c:49 abi:pos c:11 c:5 glb:0000 c:49
+c:34 r:83,2 c:84
+endfunc
+func fn_9 addr 10002ca0 ghidra_tokens_sha256 fb61127b4fc8adb3
+g:__declspec c:3 g:noinline c:29 c:0 fn:9 c:3 abi:SMB c:17 abi:smb c:6 c:0 c:17 abi:cur c:6 c:0 c:17
+glb:0002 c:6 c:0 c:17 abi:data c:6 g:short c:17 glb:0000 c:6 abi:SMBPOS c:17 abi:parent r:6,2
+abi:dir r:6,2 abi:keyno r:29,2 c:4 abi:cmp c:34 abi:SMBPOS abi:pos r:70,3 abi:cur c:74 abi:NULL
+r:29,2 fn:15 c:3 abi:smb c:6 abi:parent c:6 glb:0002 c:6 abi:dir c:6 glb:0000 c:6 abi:keyno r:258,5
+fn:7 c:3 abi:smb c:6 abi:cur r:399,2 abi:pos c:6 abi:keyno r:182,2 abi:smbInserting r:314,3 abi:cmp
+c:90 abi:smb g:-> abi:keys c:96 abi:keyno c:98 g:. abi:cmp c:3 c:3 g:char r:84,2 abi:data c:178
+abi:smb g:-> abi:keys c:96 abi:keyno c:98 g:. abi:offset r:681,2 g:char r:84,2 abi:pos g:. abi:data
+c:178 abi:smb g:-> abi:keys c:96 abi:keyno c:98 g:. abi:offset r:182,2 abi:smbInserting r:201,5
+abi:cmp r:103,4 fn:9 c:3 abi:smb c:6 abi:pos g:. abi:link g:-> abi:low c:6 glb:0002 c:6 abi:data c:6
+glb:0000 r:399,2 abi:pos r:402,3 abi:keyno r:182,2 fn:7 c:3 abi:smb c:6 abi:cur r:399,2 abi:pos c:6
+abi:keyno c:29 r:451,4 glb:0000 r:29,2 fn:3 c:3 abi:smb r:399,2 abi:pos c:6 glb:0000 c:6 abi:dir c:6
+abi:keyno c:29 r:475,6 abi:cmp r:117,4 fn:9 c:3 abi:smb c:6 abi:pos g:. abi:link g:-> abi:high c:6
+glb:0002 c:6 abi:data c:6 glb:0000 r:399,2 abi:pos r:501,3 abi:keyno r:182,2 fn:7 c:3 abi:smb c:6
+abi:cur r:399,2 abi:pos c:6 abi:keyno c:29 r:451,4 glb:0000 r:29,2 fn:4 c:3 abi:smb r:399,2 abi:pos
+c:6 glb:0000 c:6 abi:dir c:6 abi:keyno c:29 r:475,6 abi:cmp r:581,4 fn:15 c:3 abi:smb c:6 abi:NULL
+c:6 glb:0002 c:6 c:230 c:6 glb:0000 c:6 abi:keyno r:182,2 fn:7 c:3 abi:smb c:6 glb:0002 r:399,2
+abi:smb g:-> abi:cur c:6 abi:keyno r:182,2 abi:smb g:-> abi:cur g:. abi:link g:-> abi:parent c:90
+abi:pos g:. abi:num c:34 abi:smb g:-> abi:cur g:. abi:link g:-> abi:same c:90 abi:pos g:. abi:link
+g:-> abi:same c:34 fn:11 c:3 abi:smb c:6 abi:smb g:-> abi:cur g:. abi:link g:-> abi:same c:6
+glb:0002 c:6 abi:smb g:-> abi:cur g:. abi:keyno r:182,2 abi:pos g:. abi:link g:-> abi:same c:90
+glb:0002 r:473,5
+endfunc
+func addr:10002a00 addr 10002a00 ghidra_tokens_sha256 3d4ada810d694c29
+r:8,2 r:2,2 abi:SMB c:5 abi:smb r:7,3 abi:data r:11,2 g:short v:9 c:16 g:unsigned c:25 abi:i c:16
+abi:SMBPOS abi:pos c:16 abi:pos c:77 abi:links r:84,2 abi:SMBLINK r:60,2 abi:smbAlloc c:3 abi:smb
+c:7 c:68 abi:pos c:77 abi:num r:70,2 abi:pos c:77 abi:data r:84,2 g:char r:60,2 abi:pos c:77
+abi:links c:91 abi:smb g:-> abi:nkeys c:5 g:sizeof c:3 abi:SMBLINK r:115,4 abi:pos c:77 abi:data c:7
+abi:data c:7 abi:smb g:-> abi:reclen r:70,2 g:for c:3 abi:i r:168,3 abi:i c:402 abi:smb g:->
+abi:nkeys c:16 abi:i g:++ r:11,2 v:9 r:168,3 fn:7 c:3 abi:smb c:7 abi:pos c:77 abi:num c:7 c:68
+abi:pos c:7 abi:i r:70,2 fn:9 c:3 abi:smb c:7 abi:smb g:-> abi:roots c:46 abi:i c:48 c:7 abi:pos
+c:77 abi:num c:7 abi:data c:7 c:68 v:9 c:7 abi:NULL r:305,3 abi:i r:312,4 abi:smb g:-> abi:roots
+c:46 abi:i c:48 c:226 abi:NULL r:11,2 abi:smb g:-> abi:roots c:46 abi:i r:201,2 abi:pos c:77 abi:num
+r:196,2 c:197 abi:smb g:-> abi:cur c:51 abi:pos r:451,2 abi:smb g:-> abi:cur c:77 abi:data r:196,2
+endfunc
+preamble
+g:static g:void fn:20 g:( abi:SMB g:* abi:smb g:, g:short g:* glb:0000 g:, g:int abi:k g:) g:{
+abi:SMBPOS v:10 g:; fn:7 g:( abi:smb g:, abi:smb g:-> abi:cur g:. abi:link g:-> abi:same g:, g:&
+v:10 g:, abi:k g:) g:; fn:12 g:( abi:smb g:, abi:smb g:-> abi:cur g:. abi:link g:-> abi:parent g:,
+abi:smb g:-> abi:cur g:. abi:num g:, abi:smb g:-> abi:cur g:. abi:link g:-> abi:same g:, abi:k g:)
+g:; v:10 g:. abi:link g:-> abi:parent g:= abi:smb g:-> abi:cur g:. abi:link g:-> abi:parent g:; v:10
+g:. abi:link g:-> abi:high g:= abi:smb g:-> abi:cur g:. abi:link g:-> abi:high g:; v:10 g:. abi:link
+g:-> abi:low g:= abi:smb g:-> abi:cur g:. abi:link g:-> abi:low g:; v:10 g:. abi:link g:-> abi:bal
+g:= abi:smb g:-> abi:cur g:. abi:link g:-> abi:bal g:; fn:11 g:( abi:smb g:, v:10 g:. abi:link g:->
+abi:high g:, v:10 g:. abi:num g:, abi:k g:) g:; fn:11 g:( abi:smb g:, v:10 g:. abi:link g:-> abi:low
+g:, v:10 g:. abi:num g:, abi:k g:) g:; g:* glb:0000 g:= imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:static g:void fn:21 g:( abi:SMB g:* abi:smb g:, g:void g:* glb:0008 g:, g:int abi:k g:) g:{ g:int
+abi:cmp g:; abi:SMBPOS v:11 g:; g:short v:12 g:= imm:3d:u8:dec g:; fn:7 g:( abi:smb g:, glb:0008 g:,
+g:& abi:smb g:-> abi:cur g:, abi:k g:) g:; g:while g:( v:12 g:) g:{ g:if g:( abi:smb g:-> abi:cur
+g:. abi:link g:-> abi:parent g:== abi:NULL g:) g:{ g:break g:; g:} fn:7 g:( abi:smb g:, abi:smb g:->
+abi:cur g:. abi:link g:-> abi:parent g:, g:& v:11 g:, abi:k g:) g:; abi:smbInserting g:=
+imm:3d:u8:dec g:; abi:cmp g:= abi:smb g:-> abi:keys g:[ abi:smb g:-> abi:cur g:. abi:keyno g:] g:.
+abi:cmp g:( g:( g:char g:* g:) abi:smb g:-> abi:cur g:. abi:data g:+ abi:smb g:-> abi:keys g:[
+abi:smb g:-> abi:cur g:. abi:keyno g:] g:. abi:offset g:, g:( g:char g:* g:) v:11 g:. abi:data g:+
+abi:smb g:-> abi:keys g:[ abi:smb g:-> abi:cur g:. abi:keyno g:] g:. abi:offset g:) g:;
+abi:smbInserting g:= imm:3:u8:dec g:; g:if g:( abi:cmp g:== imm:4:u8:dec g:) g:{ g:break g:; g:}
+g:if g:( abi:cmp g:== imm:12e:u8:dec g:) g:{ fn:1 g:( abi:smb g:, g:& v:11 g:, g:& v:12 g:) g:; g:}
+g:if g:( abi:cmp g:== imm:3d:u8:dec g:) g:{ fn:0 g:( abi:smb g:, g:& v:11 g:, g:& v:12 g:) g:; g:}
+abi:smb g:-> abi:cur g:= v:11 g:; g:} g:}
+endpreamble
+func addr:10002330 addr 10002330 ghidra_tokens_sha256 6a5ce28f32fea6cb
+c:0 r:2,2 abi:SMB c:9 abi:smb r:6,2 c:0 c:9 glb:0008 c:66 abi:smb g:-> abi:cur g:. abi:num c:11
+g:unsigned c:4 abi:k c:11 g:for c:3 abi:k r:70,3 abi:k c:1680 abi:smb g:-> abi:nkeys c:11 abi:k g:++
+r:6,2 abi:SMBPOS glb:0007 c:11 abi:SMBPOS glb:0006 c:11 c:94 v:9 r:70,3 fn:7 c:3 abi:smb c:804
+glb:0008 r:1213,2 abi:smb g:-> abi:cur c:804 abi:k r:203,4 abi:smb g:-> abi:cur g:. abi:link g:->
+abi:same c:102 abi:NULL r:6,2 fn:20 c:3 abi:smb r:1213,2 v:9 c:804 abi:k r:610,6 fn:14 c:3 abi:smb
+c:804 abi:smb g:-> abi:cur g:. abi:link g:-> abi:parent c:804 glb:0008 c:804 abi:k r:365,3 v:9
+r:70,3 r:481,4 abi:smb g:-> abi:cur g:. abi:link g:-> abi:high c:188 abi:NULL r:6,2 fn:7 c:3 abi:smb
+c:804 abi:smb g:-> abi:cur g:. abi:link g:-> abi:low r:1213,2 glb:0007 c:804 abi:k r:203,4 glb:0007
+g:. abi:num c:102 abi:NULL r:6,2 glb:0007 g:. abi:link g:-> abi:parent c:66 abi:smb g:-> abi:cur g:.
+abi:link g:-> abi:parent r:222,2 fn:12 c:3 abi:smb c:804 abi:smb g:-> abi:cur g:. abi:link g:->
+abi:parent c:804 glb:0008 c:804 glb:0007 g:. abi:num c:804 abi:k r:84,2 v:9 r:113,2 abi:smb g:->
+abi:cur g:. abi:link g:-> abi:parent c:102 abi:NULL r:610,6 abi:smb g:-> abi:cur g:. abi:link g:->
+abi:low c:188 abi:NULL r:6,2 fn:7 c:3 abi:smb c:804 abi:smb g:-> abi:cur g:. abi:link g:-> abi:high
+r:1213,2 glb:0006 c:804 abi:k r:84,2 glb:0006 g:. abi:link g:-> abi:parent c:66 abi:smb g:-> abi:cur
+g:. abi:link g:-> abi:parent c:11 fn:12 c:3 abi:smb c:804 glb:0006 g:. abi:link g:-> abi:parent
+c:804 glb:0008 c:804 glb:0006 g:. abi:num c:804 abi:k r:84,2 v:9 r:113,2 glb:0006 g:. abi:link g:->
+abi:parent c:102 abi:NULL r:796,5 fn:5 c:3 abi:smb c:804 abi:smb g:-> abi:cur g:. abi:link g:->
+abi:low r:1213,2 v:9 r:1213,2 abi:smb g:-> abi:cur r:818,6 v:9 r:6,2 fn:0 c:3 abi:smb r:1213,2
+abi:smb g:-> abi:cur r:1213,2 v:9 r:439,4 r:90,2 v:9 r:6,2 fn:21 c:3 abi:smb c:804 glb:0008 c:804
+abi:k r:439,4 abi:smbFree c:3 abi:smb c:804 glb:0008 r:84,2 abi:smb g:-> abi:cur g:. abi:num c:66
+abi:NULL r:222,2
+endfunc
+endunit
+unit smbcmp.c
+preamble
+pp:#include%20<string.h> pp:#include%20"galsmb.h"
+endpreamble
+func addr:10002250 addr 10002250 ghidra_tokens_sha256 5504abfe46cdf19b
+c:4 r:2,4 abi:a r:7,3 abi:b r:11,5 abi:a r:17,2 abi:b r:20,3 f:23:dec r:24,5 abi:a g:> c:5 abi:b
+r:33,2 f:35:dec r:24,2
+endfunc
+func addr:10002280 addr 10002280 ghidra_tokens_sha256 161c7787ca4890ed
+c:4 r:2,2 g:long c:5 abi:a c:7 g:long c:5 abi:b r:11,5 abi:a r:17,2 abi:b r:20,3 f:23:dec r:24,5
+abi:a g:> c:5 abi:b r:33,2 f:35:dec r:24,2
+endfunc
+func addr:100022b0 addr 100022b0 ghidra_tokens_sha256 803798606c1bbcb3
+g:int r:2,4 abi:a r:7,3 abi:b r:11,5 abi:a r:17,2 abi:b r:20,3 f:23:dec r:24,5 abi:a g:> c:5 abi:b
+r:33,2 f:35:dec r:24,2
+endfunc
+func addr:100022e0 addr 100022e0 ghidra_tokens_sha256 4269bdba6bea8cdc
+c:13 r:2,4 abi:a r:7,3 abi:b r:11,3 abi:r c:17 abi:stricmp c:3 abi:a c:7 abi:b r:23,4 abi:r r:28,5
+f:33:dec r:34,4 abi:r g:>= c:29 r:42,2 c:39 r:34,2
+endfunc
+endunit
+unit smbinit.c
+preamble
+pp:#include%20<string.h> pp:#include%20"galsmb.h"
+endpreamble
+func addr:10001ec0 addr 10001ec0 ghidra_tokens_sha256 e45e0e98d6fc302f
+c:0 g:__stdcall abi:__smbapi r:2,4 c:8
+endfunc
+func addr:100021c0 addr 100021c0 ghidra_tokens_sha256 7f8392a43ecda532
+c:0 g:__stdcall r:2,5 c:9
+endfunc
+func addr:100021d0 addr 100021d0 ghidra_tokens_sha256 a8ca514845161b95
+c:0 g:__stdcall r:2,5 c:9
+endfunc
+func addr:100029f0 addr 100029f0 ghidra_tokens_sha256 672d28953946ec0f
+c:0 g:__stdcall r:2,5 c:9
+endfunc
+preamble
+pp:#include%20<io.h> pp:#include%20<stdio.h> g:char g:* abi:itemidxd g:( g:const g:char g:*
+abi:ctlstg g:, g:int abi:index g:, g:const g:char g:* abi:delim g:) g:; g:int abi:itemcntd g:(
+g:const g:char g:* abi:ctlstg g:, g:const g:char g:* abi:delim g:) g:; g:int abi:haskey g:( g:const
+g:char g:* abi:lock g:) g:; g:char g:* abi:rawmsg g:( g:int abi:msgnum g:) g:; g:void abi:dfaGetLock
+g:( g:void g:* abi:recptr g:, g:const g:void g:* abi:key g:, g:short abi:keynum g:, g:unsigned
+g:short abi:getopt g:, g:unsigned g:short abi:loktyp g:) g:; g:long abi:dfaAbs g:( g:void g:) g:;
+g:void abi:dfaGetAbsLock g:( g:void g:* abi:recptr g:, g:long abi:abspos g:, g:short abi:keynum g:,
+g:unsigned g:short abi:loktyp g:) g:; g:void abi:dfaDelete g:( g:void g:) g:; g:void abi:catastro
+g:( g:const g:char g:* abi:string g:, g:... g:) g:; g:void abi:outprf g:( g:int abi:unum g:) g:;
+g:void abi:prf g:( g:const g:char g:* abi:fmt g:, g:... g:) g:; g:char g:* abi:gmdnam g:( g:const
+g:char g:* abi:mdfnam g:) g:; g:void abi:dclvda g:( g:int abi:size g:) g:; g:void abi:condex g:(
+g:void g:) g:; g:int abi:hdluid g:( g:char g:* abi:stg g:) g:; g:typedef g:void g:( g:__cdecl g:*
+glb:0009 g:) g:( g:void g:) g:;
+endpreamble
+preamble
+g:void fn:22 g:( glb:0009 g:* glb:000a g:) g:{ g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:unlink g:;
+g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:fopen g:; g:* glb:000a g:++ g:= g:( glb:0009 g:)
+abi:fclose g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:fread g:; g:* glb:000a g:++ g:= g:(
+glb:0009 g:) abi:fwrite g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:fseek g:; g:* glb:000a g:++
+g:= g:( glb:0009 g:) abi:ftell g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:rewind g:; g:*
+glb:000a g:++ g:= g:( glb:0009 g:) abi:itemidxd g:; g:* glb:000a g:++ g:= g:( glb:0009 g:)
+abi:itemcntd g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:haskey g:; g:* glb:000a g:++ g:= g:(
+glb:0009 g:) abi:rawmsg g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:dfaGetLock g:; g:* glb:000a
+g:++ g:= g:( glb:0009 g:) abi:dfaAbs g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:dfaGetAbsLock
+g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:dfaDelete g:; g:* glb:000a g:++ g:= g:( glb:0009 g:)
+abi:catastro g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:outprf g:; g:* glb:000a g:++ g:= g:(
+glb:0009 g:) abi:prf g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:gmdnam g:; g:* glb:000a g:++ g:=
+g:( glb:0009 g:) abi:dclvda g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:condex g:; g:* glb:000a
+g:++ g:= g:( glb:0009 g:) abi:hdluid g:; g:* glb:000a g:++ g:= g:( glb:0009 g:) abi:memmove g:; g:}
+endpreamble
+endunit
+unit smblock.c
+preamble
+pp:#include%20<stddef.h> pp:#include%20"wgserver.h" pp:#include%20"smblock.h"
+endpreamble
+func addr:10002f00 addr 10002f00 ghidra_tokens_sha256 81c29c28fbbd98af
+c:0 g:__stdcall abi:__smblock r:2,4 c:8
+endfunc
+func addr:10002f40 addr 10002f40 ghidra_tokens_sha256 f94addcc16d96274
+c:0 g:* abi:smbAlloc c:3 abi:SMB g:* abi:smb c:6 c:0 g:* g:* abi:pnum r:9,2 c:0 g:* abi:p g:=
+abi:galmalloc c:3 abi:smb g:-> abi:reclen g:+ abi:smb g:-> abi:nkeys g:* g:sizeof c:3 abi:SMBLINK
+c:9 r:14,2 g:if c:3 abi:p g:!= abi:NULL r:9,2 g:* abi:pnum g:= abi:p r:17,2 c:16 abi:p r:17,2
+endfunc
+func addr:10002f62 addr 10002f62 ghidra_tokens_sha256 9fa2c6149517c8d6
+c:0 abi:smbFree c:3 abi:SMB c:5 abi:smb c:41 c:0 c:5 abi:num r:7,2 c:3 c:0 c:7 abi:smb c:11
+abi:galfree c:3 abi:num c:7 r:46,2
+endfunc
+endunit
+end

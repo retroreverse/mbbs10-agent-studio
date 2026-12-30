@@ -1,0 +1,572 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 59dcc4b2a70a2cd56b5cbd9e1cf7ecc916bdab5f429c38a1f935564166b3b6be
+min_engine_version byo-replay>=1.1.0
+unit wgsappgo.c
+preamble
+pp:#define%20WIN32_LEAN_AND_MEAN pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<windows.h>
+pp:#include%20<tlhelp32.h> pp:#include%20<direct.h> pp:#include%20<io.h> pp:#include%20<ctype.h>
+pp:#include%20<stdio.h> pp:#include%20<stdint.h> pp:#include%20<stddef.h> pp:#include%20<string.h>
+g:struct st:0 g:{ abi:DWORD abi:reserved g:; abi:DWORD abi:size g:; abi:DWORD fld:0 g:; abi:WORD
+abi:time g:; abi:WORD abi:date g:; g:char abi:name g:[ abi:MAX_PATH g:] g:; g:} g:; g:struct st:1
+g:{ glb:0000 abi:base g:; abi:DWORD fld:1 g:; glb:0001 abi:size g:; abi:DWORD abi:type g:;
+g:unsigned fld:2 g:; g:unsigned fld:3 g:; g:short abi:stack g:; g:} g:; g:struct st:2 g:{ g:short
+fld:4 g:; g:char g:* abi:input g:; g:int abi:status g:; g:const g:char g:* g:* fld:5 g:; g:int fld:6
+g:; g:int fld:7 g:; g:const g:int g:* fld:8 g:; g:int fld:9 g:; g:const g:char g:* abi:title g:;
+g:const g:char g:* fld:10 g:; g:const g:char g:* abi:account g:; g:const g:int g:* abi:user g:;
+g:const g:char g:* abi:version g:; g:} g:; g:struct st:3 g:{ g:const g:char g:* abi:name g:;
+g:unsigned g:long abi:address g:; g:int fld:9 g:; g:int fld:11 g:; g:int abi:state g:; g:int
+abi:substate g:; g:unsigned abi:flags g:; g:} g:; g:struct st:4 g:{ g:char abi:reserved g:[
+imm:3c:u8:dec g:] g:; g:const g:char g:* abi:name g:; g:int abi:number g:; g:} g:; g:const g:char
+g:* glb:0002 g:= str:4068 g:; g:void g:( g:__cdecl g:* glb:0003 g:) g:( g:void g:) g:; g:const
+g:struct st:4 g:* st:4 g:; g:int glb:0004 g:; g:char glb:0005 g:[ abi:MAX_PATH g:] g:; g:int
+glb:0006 g:; glb:0000 glb:0007 g:[ imm:125:u16:dec g:] g:; g:unsigned g:long abi:cvtFlags g:;
+g:unsigned g:long abi:cvtType g:; g:__declspec g:( g:noinline g:) abi:DWORD fn:0 g:( g:const g:char
+g:* abi:name g:) g:; g:__declspec g:( g:noinline g:) g:short fn:1 g:( g:struct st:0 g:* abi:file g:,
+g:const g:char g:* glb:0008 g:, abi:DWORD fld:0 g:) g:; g:__declspec g:( g:noinline g:) g:short fn:2
+g:( g:const g:char g:* abi:name g:) g:; g:__declspec g:( g:noinline g:) g:int fn:3 g:( g:const
+g:volatile abi:EXCEPTION_POINTERS g:* abi:exception g:) g:; g:__declspec g:( g:noinline g:) g:short
+fn:4 g:( glb:0000 abi:base g:, g:const abi:DWORD g:* g:* abi:functions g:, g:const abi:WORD g:* g:*
+glb:0009 g:, g:const abi:DWORD g:* g:* abi:names g:, g:int g:* glb:000a g:, g:int g:* glb:000b g:)
+g:; g:__declspec g:( g:noinline g:) g:short fn:5 g:( g:const v:0 g:* abi:context g:, g:const g:char
+g:* abi:description g:, g:const g:void g:* abi:address g:, g:const g:char g:* abi:filename g:) g:;
+g:__declspec g:( g:noinline g:) g:void fn:6 g:( abi:HANDLE v:1 g:, g:const g:struct st:2 g:*
+abi:state g:) g:; g:__declspec g:( g:noinline g:) g:void fn:7 g:( abi:HANDLE v:1 g:, g:const
+g:struct st:2 g:* abi:state g:) g:; g:__declspec g:( g:noinline g:) g:void fn:8 g:( abi:HANDLE v:1
+g:, g:const g:char g:* abi:description g:, g:const v:0 g:* abi:context g:, g:const g:void g:*
+abi:address g:) g:; g:__declspec g:( g:noinline g:) g:void fn:9 g:( abi:HANDLE v:1 g:, g:const
+abi:DWORD g:* abi:stack g:, g:const abi:DWORD g:* glb:000c g:, g:const glb:0000 g:* glb:000d g:,
+g:const glb:0000 g:* abi:ends g:, g:unsigned v:2 g:, glb:0000 abi:address g:) g:; g:__declspec g:(
+g:noinline g:) g:const g:struct st:3 g:* fn:10 g:( g:int abi:index g:) g:; g:__declspec g:(
+g:noinline g:) g:void fn:11 g:( abi:DWORD v:3 g:, abi:LPCSTR g:* abi:strings g:, abi:WORD abi:count
+g:, abi:LPCSTR abi:source g:) g:;
+endpreamble
+func fn_12 addr 00401000 ghidra_tokens_sha256 81d01cb04a5fa434
+g:__declspec c:3 g:noinline c:16 g:short fn:12 c:3 g:char c:14 glb:000e c:6 g:char c:14 abi:title
+c:6 abi:DWORD abi:show c:6 abi:DWORD c:14 abi:status r:16,2 v:4 abi:process c:21 v:5 abi:startup
+c:21 abi:DWORD v:6 r:60,2 abi:status r:38,3 abi:memset c:3 c:179 abi:startup c:6 c:39 c:6 g:sizeof
+c:3 abi:startup c:16 r:184,2 abi:startup c:36 fld:12 c:32 abi:title c:21 abi:startup c:36 fld:13
+r:69,2 c:10 c:16 abi:show c:21 abi:startup c:36 fld:14 c:32 g:sizeof c:3 abi:startup r:184,2
+abi:startup c:36 fld:15 c:32 v:7 r:185,3 g:! v:8 c:3 abi:NULL c:6 glb:000e c:6 abi:NULL c:6 abi:NULL
+c:6 abi:TRUE c:6 v:9 c:6 abi:NULL c:6 abi:NULL r:178,2 abi:startup r:178,2 abi:process c:16 r:191,6
+v:10 c:3 abi:process c:36 fld:16 c:6 v:11 r:184,2 v:12 c:3 abi:process c:36 fld:16 r:178,2 v:6
+r:217,4 abi:process c:36 fld:16 r:217,4 abi:process c:36 fld:17 r:231,3 abi:status c:32 v:6 r:237,5
+endfunc
+func fn_13 addr 004010c0 ghidra_tokens_sha256 9dcb6abdd8d13ac7
+c:0 abi:WINAPI fn:13 c:2 abi:HINSTANCE v:13 c:150 abi:HINSTANCE v:14 c:150 c:436 v:15 c:150 c:0
+abi:show r:5,2 c:19 abi:filename r:53,4 c:19 v:16 r:59,5 v:17 r:59,5 c:20 v:18 r:18,3 v:19 c:9
+g:struct c:6 g:union c:6 c:23 fld:18 r:28,2 abi:process r:211,2 r:22,2 abi:status r:211,2 v:20
+r:644,2 c:76 c:5 v:14 r:644,2 c:76 c:5 v:15 r:644,2 c:76 c:5 abi:show c:9 abi:__try c:6 c:16
+abi:finished r:132,3 c:16 v:21 r:664,3 c:0 abi:result c:9 v:22 c:2 v:13 c:150 abi:filename c:150
+g:sizeof c:2 abi:filename c:5 r:115,2 v:18 r:157,3 abi:filename c:150 c:210 r:163,4 v:18 c:169
+abi:NULL r:176,2 v:18 r:157,3 abi:filename c:150 f:184:char r:194,2 c:169 abi:NULL r:195,3 v:18
+r:199,5 abi:filename r:205,3 v:18 r:209,4 r:165,2 fn:2 r:216,3 r:195,3 c:2 g:volatile c:23 r:121,3
+v:20 g:. fld:18 c:91 fn:0 r:238,4 c:0 v:23 r:664,3 r:165,2 v:20 g:. fld:18 r:253,4 r:165,2 v:24 c:2
+abi:NULL r:265,3 abi:filename r:269,3 c:223 v:25 r:5,2 v:20 g:. abi:process c:91 v:26 c:2 v:27 c:150
+abi:FALSE c:150 v:20 g:. fld:18 r:163,4 v:20 g:. abi:process c:169 abi:NULL c:5 r:394,3 v:28 c:2
+v:20 g:. abi:process r:323,3 r:5,2 v:10 c:2 v:20 g:. abi:process r:337,4 v:23 c:91 abi:TRUE r:230,2
+lbl:0 r:211,2 v:24 c:2 abi:NULL r:307,5 v:29 r:361,4 v:20 g:. abi:process r:313,5 v:24 c:2 abi:NULL
+r:307,5 v:29 r:366,4 v:23 c:91 abi:FALSE r:211,2 lbl:0 r:376,4 v:23 r:5,2 r:387,4 r:692,3 c:379
+abi:finished c:5 r:394,3 v:21 r:5,2 v:21 r:132,3 v:19 r:418,6 v:19 r:425,4 r:377,3 fn:12 c:2 v:19
+c:150 abi:NULL c:150 v:30 r:441,2 v:20 g:. abi:status r:194,3 v:24 c:2 abi:NULL c:150 str:3f58 c:150
+abi:filename r:472,4 r:480,6 v:20 g:. abi:status r:253,4 c:387 c:2 c:0 c:5 v:20 g:. abi:status
+r:406,4 fn:2 r:502,3 r:511,7 r:480,6 c:379 fn:12 r:529,5 v:31 r:441,2 v:20 g:. abi:status r:194,3
+v:24 c:2 abi:NULL c:150 str:3fa8 c:150 abi:filename r:472,4 r:387,4 r:558,2 v:20 g:. abi:status
+r:561,3 c:133 c:376 c:563 c:284 c:376 c:563 imm:447:u8:dec c:376 c:563 imm:128:u8:dec c:376 c:563
+imm:269:u8:dec c:376 c:563 imm:75:u8:dec c:376 c:563 imm:40:u8:dec c:376 c:563 imm:4e1:u8:dec c:376
+c:563 imm:fbd:u8:dec c:376 c:563 imm:e9a:u8:dec c:376 c:563 c:60 c:376 c:563 imm:1:u8:dec c:376
+c:563 imm:5b:u8:dec c:376 abi:sprintf c:2 v:16 r:569,3 v:20 g:. abi:status r:163,4 c:379 fn:12 c:2
+v:16 c:150 abi:NULL c:150 v:30 r:441,2 v:20 g:. abi:status r:194,3 v:24 c:2 abi:NULL c:150 str:400c
+c:150 abi:filename r:472,4 r:387,4 r:558,2 v:20 g:. abi:status r:561,3 c:133 c:376 abi:finished
+r:664,3 abi:result r:626,5 c:563 c:284 c:376 r:629,2 c:563 imm:126:u8:dec c:376 c:563 imm:4:u8:dec
+c:376 c:563 imm:5b:u8:dec c:376 abi:finished r:664,3 abi:result r:664,3 r:629,4 abi:sprintf c:2 v:17
+r:636,3 v:20 g:. abi:status r:115,2 v:24 c:2 abi:NULL c:150 v:17 c:150 abi:filename r:472,4
+abi:finished r:664,3 abi:result r:664,3 c:629 r:666,6 abi:sprintf c:2 v:17 r:675,3 v:20 g:.
+abi:status r:115,2 v:24 c:2 abi:NULL c:150 v:17 c:150 abi:filename r:472,4 r:387,4 c:212 c:387
+abi:result r:211,2 abi:__except c:2 fn:3 c:2 abi:GetExceptionInformation c:2 c:5 r:194,3 c:387
+imm:5b:u8:dec r:367,3
+endfunc
+func fn_0 addr 00401560 ghidra_tokens_sha256 1c6a9b87d8e29c3d
+abi:DWORD fn:0 c:3 g:const r:4,2 abi:name r:7,2 v:32 abi:entry c:11 c:9 v:33 c:11 abi:DWORD v:34
+c:11 abi:BOOL abi:found c:11 abi:entry g:. fld:19 c:37 g:sizeof c:3 abi:entry r:47,2 v:33 c:37 v:35
+c:3 v:36 r:64,6 v:33 c:71 abi:INVALID_HANDLE_VALUE r:76,6 v:34 r:83,3 abi:found c:37 v:37 c:3 v:33
+c:64 g:& abi:entry r:47,2 r:149,2 abi:found c:7 r:96,3 r:117,2 abi:entry g:. fld:20 c:64 abi:name
+c:7 r:100,4 v:34 c:37 abi:entry g:. fld:21 c:11 g:break r:80,2 abi:found c:37 v:38 c:3 v:33 c:64 g:&
+abi:entry r:146,3 r:106,2 v:33 r:109,3 v:34 r:80,2
+endfunc
+func fn_1 addr 00401660 ghidra_tokens_sha256 f54c623c0e2a7907
+g:short fn:1 c:3 g:struct st:0 c:5 abi:file c:7 g:const r:28,2 glb:0008 c:7 abi:DWORD fld:0 r:13,2
+c:32 v:39 c:49 abi:INVALID_HANDLE_VALUE c:17 v:40 abi:data c:17 v:41 v:42 c:17 g:short abi:found
+r:70,5 v:39 c:76 abi:INVALID_HANDLE_VALUE r:13,2 v:39 c:49 v:43 c:3 glb:0008 r:88,2 abi:data r:91,2
+abi:found c:49 v:39 c:100 abi:INVALID_HANDLE_VALUE r:106,4 abi:found r:65,2 g:short c:13 v:44 c:3
+v:39 r:88,2 abi:data r:105,3 r:132,3 abi:found r:141,2 abi:data c:145 fld:22 r:147,3 c:141 g:! c:3
+abi:data c:145 fld:22 c:55 fld:0 r:147,3 r:168,4 v:39 c:100 abi:INVALID_HANDLE_VALUE r:13,2 v:45 c:3
+v:39 r:183,5 abi:found r:13,2 abi:file g:-> fld:0 c:49 abi:data c:145 fld:22 c:17 v:46 r:223,2
+abi:data c:145 fld:23 r:88,2 v:42 r:91,2 v:47 r:223,2 v:42 r:88,2 abi:file g:-> abi:date r:88,2
+abi:file g:-> abi:time r:91,2 abi:file g:-> abi:size c:49 abi:data c:145 fld:24 c:17 abi:strcpy c:3
+abi:file g:-> abi:name c:7 abi:data c:145 fld:25 r:105,3 abi:file g:-> abi:reserved r:322,4
+abi:found r:106,2
+endfunc
+func fn_2 addr 00401760 ghidra_tokens_sha256 31132696cb7b91bb
+g:short fn:2 c:3 g:const g:char g:* abi:name r:6,2 g:struct st:0 abi:file r:38,2 fn:1 c:3 g:&
+abi:file c:33 abi:name r:35,4 c:41
+endfunc
+func fn_3 addr 004017a0 ghidra_tokens_sha256 0ddb6f1d3062cd06
+c:4 fn:3 c:3 g:const g:volatile abi:EXCEPTION_POINTERS c:5 abi:exception r:7,2 g:const v:48 c:5
+abi:rec c:126 abi:exception g:-> fld:26 c:12 v:0 abi:context r:182,2 abi:exception g:-> fld:27 c:12
+v:48 v:49 r:182,2 abi:rec r:15,2 abi:description r:118,4 c:20 v:50 c:12 v:51 abi:position r:22,2
+fld:28 c:12 abi:description r:341,6 r:466,2 v:49 c:578 fld:29 r:469,3 v:52 c:473 v:53 c:3
+abi:description c:455 str:40cc c:7 r:491,4 v:54 c:473 v:53 c:3 abi:description c:455 str:4120 c:7
+r:491,4 v:55 c:473 v:53 c:3 abi:description c:455 str:414c c:7 r:491,4 v:56 c:473 v:53 c:3
+abi:description c:455 str:40b4 c:7 r:491,4 v:57 c:473 v:53 c:3 abi:description c:455 str:40e4 c:7
+r:491,4 v:58 c:473 v:53 c:3 abi:description c:455 str:4104 c:7 r:491,4 v:59 c:473 v:53 c:3
+abi:description c:455 str:4134 c:7 r:491,4 v:60 c:473 v:53 c:3 abi:description c:455 str:4168 c:7
+r:491,4 v:61 c:473 v:62 c:3 abi:description r:455,3 v:49 c:578 fld:30 r:341,3 g:? str:4078 c:473
+str:4084 c:455 v:49 c:578 fld:30 r:154,3 c:7 r:477,5 c:383 v:63 r:367,4 glb:0004 g:++ g:> c:170
+r:381,3 v:63 r:197,2 v:50 c:126 v:64 r:545,3 v:65 g:| v:66 c:455 v:67 g:| v:68 c:455 abi:NULL c:455
+v:69 c:455 v:70 c:455 abi:NULL r:565,4 v:50 c:169 abi:INVALID_HANDLE_VALUE r:7,2 abi:position
+r:578,5 abi:position r:584,3 f:587:dec c:12 v:71 c:3 v:50 r:592,3 f:595:dec c:455 abi:position
+r:601,2 fld:28 r:136,2 v:72 c:3 v:50 r:609,3 f:595:dec c:455 abi:position r:601,2 fld:28 r:136,2
+v:73 c:3 v:50 c:455 abi:description c:455 v:74 c:3 abi:description c:7 c:455 abi:position r:601,2
+fld:28 r:136,2 abi:position r:584,3 f:664:dec c:12 v:73 c:3 v:50 r:685,3 v:74 r:678,3 c:455
+abi:position r:601,2 fld:28 r:693,4 v:50 r:461,3 fn:5 c:3 c:602 abi:context c:455 abi:description
+c:455 v:49 c:578 fld:31 c:455 glb:0002 r:565,4 glb:0003 c:169 abi:NULL r:7,2 glb:0003 r:730,5 v:75
+r:197,2
+endfunc
+func fn_14 addr 00401a80 ghidra_tokens_sha256 790f043ac197f495
+g:__declspec c:3 g:noinline c:12 glb:0001 fn:14 c:3 g:const g:void g:* abi:address c:6 v:76 g:*
+abi:info c:6 glb:0001 abi:size r:12,2 glb:0001 abi:result c:18 v:77 c:3 abi:address c:6 abi:info c:6
+abi:size r:26,4 abi:result c:100 abi:size r:12,2 c:121 abi:result r:68,5 c:3 glb:0000 r:57,2
+abi:info c:12 c:42 fld:32 r:44,7 c:3 abi:info c:12 c:42 fld:32 r:54,2 g:char g:* r:57,2 abi:info
+c:12 c:42 fld:32 r:90,7 c:3 abi:info c:12 c:42 fld:33 r:44,7 g:++ c:3 abi:info c:12 c:42 fld:33
+r:68,5 abi:info c:12 c:42 fld:34 c:100 v:78 r:103,2 abi:info c:12 c:42 fld:35 r:108,3 c:13 c:3
+abi:info c:12 c:42 fld:35 c:18 v:79 c:16 r:120,2 abi:result r:68,2
+endfunc
+func fn_4 addr 00401ec0 ghidra_tokens_sha256 4e6181a62c30235f
+g:short fn:4 c:3 glb:0000 abi:base c:6 g:const abi:DWORD c:8 c:8 abi:functions c:6 g:const abi:WORD
+c:8 c:8 glb:0009 c:6 g:const abi:DWORD c:8 c:8 abi:names r:6,3 glb:000a r:6,3 glb:000b r:26,2
+g:const v:80 c:8 abi:header c:30 g:const v:81 c:8 v:82 c:30 abi:header c:57 c:3 g:const v:80 r:36,3
+abi:base c:46 c:3 c:3 g:const v:83 r:36,2 abi:base c:26 g:-> fld:36 r:142,2 abi:__try c:27 r:31,2
+abi:header g:-> fld:37 g:!= v:84 r:26,2 r:162,4 c:161 abi:__except c:3 v:75 r:26,2 r:162,4 v:82 c:57
+c:3 g:const v:81 r:36,3 abi:base c:46 abi:header g:-> fld:38 g:. fld:39 g:[ v:85 g:] g:. fld:40
+r:142,3 abi:functions c:57 c:3 g:const abi:DWORD r:36,3 abi:base c:46 v:82 g:-> fld:41 r:142,3
+glb:0009 c:57 c:3 g:const abi:WORD r:36,3 abi:base c:46 v:82 g:-> fld:42 r:142,3 abi:names c:57 c:3
+g:const abi:DWORD r:36,3 abi:base c:46 v:82 g:-> fld:43 r:142,3 glb:000a c:57 r:3,2 c:26 v:82 g:->
+fld:44 r:81,2 glb:000b c:57 r:3,2 c:26 v:82 g:-> fld:45 r:157,5
+endfunc
+func fn_15 addr 00401af0 ghidra_tokens_sha256 fe75d9c7fee07267
+g:__declspec c:3 g:noinline c:13 c:0 fn:15 c:3 glb:0000 abi:address c:6 g:char abi:names c:109
+imm:478:u8:dec r:200,2 glb:0000 v:86 c:109 c:494 r:148,3 g:const abi:DWORD c:11 abi:functions c:18
+g:const abi:WORD c:11 glb:0009 c:18 g:const abi:DWORD c:11 v:87 r:33,2 glb:000a r:33,2 glb:000b
+r:33,2 v:88 r:33,2 v:89 r:33,2 v:90 c:18 glb:0000 v:91 c:18 glb:0000 v:92 c:18 g:const g:char c:11
+v:93 c:18 g:const g:char c:11 v:94 r:33,2 abi:index c:18 v:95 c:3 abi:names r:82,3 f:85:dec r:86,2
+v:86 c:109 c:91 r:111,4 v:95 c:3 abi:names c:96 f:85:dec r:82,3 f:85:dec c:13 r:33,2 v:96 c:90
+glb:0006 c:18 v:86 r:109,8 v:96 r:154,7 g:for c:3 v:88 r:90,3 v:88 c:129 v:96 c:18 g:++ v:88 r:149,4
+glb:0007 c:109 v:88 c:111 g:> abi:address r:149,4 v:88 r:154,3 r:158,2 c:161 r:364,3 glb:0000 v:97
+c:90 glb:0007 c:109 v:88 r:183,2 r:277,2 g:-- v:88 r:114,3 g:! fn:4 c:3 v:97 r:201,2 abi:functions
+r:201,2 glb:0009 r:201,2 v:87 r:201,2 glb:000a r:201,2 glb:000b c:13 r:156,5 v:91 c:90 v:92 r:237,2
+glb:0000 c:13 r:183,3 glb:0000 v:98 c:90 glb:0007 c:109 v:88 r:277,2 g:for c:3 abi:index r:90,3
+abi:index c:129 glb:000a c:18 g:++ abi:index r:149,4 abi:functions c:109 abi:index c:111 r:118,4
+glb:0000 abi:routine c:90 v:98 c:96 abi:functions c:109 abi:index c:111 r:114,3 abi:address g:>=
+abi:routine r:13,2 glb:0000 v:99 c:90 abi:address c:183 abi:functions c:109 abi:index c:111 c:183
+v:98 r:114,3 v:99 c:129 v:91 r:13,2 v:91 c:90 v:99 c:18 v:89 c:90 abi:index r:364,5 glb:0000 v:99
+c:90 abi:functions c:109 abi:index c:111 c:183 abi:address c:96 v:98 r:114,3 v:99 c:129 v:92 r:13,2
+v:92 c:90 v:99 c:18 v:90 c:90 abi:index r:401,4 c:160 v:93 c:90 abi:NULL c:18 glb:0000 v:100 r:114,3
+v:91 r:712,2 glb:0000 r:375,2 r:255,3 g:for c:3 abi:index r:90,3 abi:index c:129 glb:000b c:18 g:++
+abi:index r:149,4 glb:0009 c:109 abi:index c:111 c:154 v:89 r:13,2 v:100 c:90 glb:0007 c:109 v:88
+r:277,2 v:93 r:237,2 g:const g:char r:294,3 v:100 c:96 v:87 c:109 abi:index c:111 r:530,3 lbl:1
+r:401,4 v:100 c:90 glb:0007 c:109 v:88 r:277,2 lbl:1 r:562,3 v:92 r:712,2 glb:0000 r:375,2 r:255,3
+g:for c:3 abi:index r:90,3 abi:index c:129 glb:000b c:18 g:++ abi:index r:149,4 glb:0009 c:109
+abi:index c:111 c:154 v:90 r:13,2 v:94 r:237,2 g:const g:char r:294,3 v:100 c:96 v:87 c:109
+abi:index c:111 r:530,3 lbl:2 r:401,4 v:94 c:90 abi:NULL c:18 lbl:2 c:562 r:114,3 v:93 c:118
+abi:NULL r:13,2 v:95 c:3 abi:names c:6 v:93 c:6 f:85:dec r:86,2 v:86 c:109 c:91 r:111,2 glb:0007
+c:109 v:88 c:111 c:96 abi:functions c:109 v:89 r:706,5 v:94 c:118 abi:NULL r:13,2 v:95 c:3 abi:names
+c:96 f:85:dec c:6 v:94 c:6 f:85:dec r:86,2 v:86 r:109,4 glb:0007 c:109 v:88 c:111 c:96 abi:functions
+c:109 v:90 r:757,4
+endfunc
+func fn_16 addr 00401ce0 ghidra_tokens_sha256 5ab3d3b43d3317b2
+g:__declspec c:3 g:noinline c:10 c:633 fn:16 c:3 g:const g:void c:8 abi:address c:6 g:struct st:1
+c:8 abi:region r:10,2 v:76 abi:first c:14 v:76 abi:next c:14 g:char fld:1 c:35 f:638:dec r:37,2
+g:const g:char c:8 abi:cursor c:14 abi:memset c:3 abi:region c:6 c:58 c:6 g:sizeof c:3 c:8
+abi:region c:10 r:112,4 fn:14 c:3 abi:address r:107,2 abi:first c:6 g:sizeof c:3 abi:first c:10
+r:463,2 g:sizeof c:3 abi:first c:10 r:119,8 abi:first c:128 fld:34 c:130 v:78 r:10,2 abi:region g:->
+abi:base r:136,2 glb:0000 c:10 abi:first c:128 fld:46 c:14 abi:region g:-> fld:1 c:43 abi:first
+c:128 fld:35 c:14 abi:region g:-> abi:size c:43 abi:first c:128 fld:33 c:14 abi:region g:-> abi:type
+c:43 v:78 c:14 abi:region g:-> fld:2 r:57,3 abi:region g:-> fld:3 r:57,3 abi:region g:-> abi:stack
+r:193,7 abi:region g:-> abi:base r:136,2 glb:0000 c:10 abi:first c:128 fld:32 c:14 abi:region g:->
+fld:1 c:43 abi:first c:128 fld:35 c:14 abi:memset c:3 fld:1 c:6 c:58 c:6 g:sizeof c:3 fld:1 c:10
+r:53,2 abi:region g:-> abi:type c:43 v:101 c:14 abi:cursor c:43 abi:first c:128 fld:32 c:14 g:for
+c:3 c:14 c:14 r:10,2 glb:0001 abi:result c:43 v:77 c:3 abi:cursor r:107,2 abi:next c:6 g:sizeof c:3
+abi:next c:10 r:112,4 abi:result c:130 g:sizeof c:3 abi:next r:362,3 r:287,4 glb:0000 c:10 abi:next
+c:128 fld:32 r:296,7 abi:next c:128 fld:32 r:136,2 g:char r:165,2 abi:next c:128 fld:32 r:342,7
+abi:next c:128 fld:33 r:296,7 g:++ abi:next c:128 fld:33 r:123,4 abi:next c:128 fld:34 c:117 v:78
+c:355 abi:next c:128 fld:35 r:360,3 c:11 abi:next c:128 fld:35 c:43 v:79 r:123,2 r:124,3 abi:result
+c:117 g:sizeof c:3 abi:next c:10 r:284,6 glb:0000 c:10 abi:next c:128 fld:32 c:117 abi:region g:->
+abi:base r:10,2 c:285 r:123,2 c:11 g:unsigned abi:r c:43 abi:region g:-> fld:2 r:17,2 abi:v c:43
+abi:next c:128 fld:34 c:130 v:102 g:? c:58 g:: abi:next c:128 fld:47 c:14 abi:region g:-> abi:size
+g:+= abi:next c:128 fld:33 c:14 abi:memmove c:3 fld:1 c:51 c:3 abi:r r:440,2 r:386,2 c:41 r:107,2
+abi:v c:6 c:41 r:53,2 abi:region g:-> fld:2 c:43 abi:r r:342,6 abi:next c:128 fld:47 c:108 v:103
+r:10,2 g:++ abi:region g:-> fld:3 r:123,4 abi:region g:-> abi:type c:130 v:101 r:10,2 abi:region
+g:-> abi:type c:43 abi:next r:497,4 abi:cursor g:+= abi:next c:128 fld:33 r:123,4 abi:region g:->
+fld:3 g:> c:58 r:530,2 abi:region g:-> fld:2 g:>= c:41 r:581,3 c:18 r:165,2 fld:1 c:10 c:35 c:3
+abi:region g:-> fld:2 r:550,2 c:10 r:603,5 r:581,3 c:18 r:165,2 fld:1 c:10 c:35 c:3 abi:region g:->
+fld:2 r:568,2 c:10 r:603,4 v:104 r:581,3 c:18 r:165,2 fld:1 c:10 c:35 c:3 abi:region g:-> fld:2
+r:317,3 r:603,4 v:105 r:581,3 c:18 r:165,2 fld:1 c:10 c:35 abi:region g:-> fld:2 r:603,7 c:11
+abi:region g:-> abi:stack r:625,5 r:197,3
+endfunc
+func fn_17 addr 00401ea0 ghidra_tokens_sha256 a294976ce33e8d6c
+g:__declspec c:3 g:noinline c:6 g:short fn:17 c:3 g:const g:char g:* abi:text r:6,3 abi:invalid c:12
+v:106 c:3 abi:text r:16,6 abi:invalid r:6,2 r:20,2 abi:invalid c:23 abi:TRUE c:6 c:27 abi:FALSE c:10
+c:27 abi:invalid c:23 abi:FALSE r:29,3 abi:TRUE r:29,2
+endfunc
+func fn_18 addr 00401f80 ghidra_tokens_sha256 22bdb715c2e45f3e
+g:__declspec c:3 g:noinline c:13 c:0 fn:18 c:3 g:const g:struct st:1 c:5 abi:region c:7 r:21,2
+abi:text r:10,2 v:107 r:13,2 g:const r:21,2 abi:type r:17,2 abi:path r:61,4 r:21,2 abi:name c:17
+v:40 abi:file c:17 v:41 v:42 c:17 abi:SYSTEMTIME abi:date r:24,2 v:39 r:30,2 v:108 r:30,2 v:109
+r:30,2 v:110 c:17 g:switch c:3 abi:region g:-> abi:type r:13,2 g:case v:101 c:166 abi:type r:103,3
+r:408,2 g:case v:102 c:166 abi:type r:116,3 r:408,2 g:case v:78 c:166 abi:type r:132,3 r:408,2
+g:case v:111 c:166 abi:type r:146,3 r:408,2 g:case v:112 c:166 abi:type r:159,3 r:408,2 g:default
+c:166 abi:type r:168,3 r:408,3 v:62 c:3 abi:text r:175,3 abi:region g:-> abi:base c:7 abi:type c:7
+abi:region g:-> abi:size r:79,2 v:108 c:69 v:74 c:3 abi:text c:13 r:24,2 v:113 c:69 v:114 r:199,8
+abi:region g:-> abi:base c:98 v:113 r:13,2 v:115 c:3 abi:text c:7 str:44f8 c:13 r:105,5 abi:region
+g:-> abi:stack r:281,4 v:115 c:3 abi:text c:7 str:4510 r:79,2 r:596,3 abi:region g:-> abi:base
+r:229,2 g:|| v:22 r:250,4 abi:region g:-> abi:base c:7 abi:path c:7 g:sizeof c:3 abi:path c:13 c:13
+c:98 r:282,3 r:624,3 r:21,2 v:116 c:69 abi:text c:77 v:108 c:17 v:109 c:69 v:74 c:3 v:116 r:200,4
+v:107 c:308 v:109 c:308 v:108 g:>= abi:MAX_PATH r:13,2 v:39 c:69 v:43 c:3 abi:path r:320,2 abi:file
+r:200,4 v:39 c:125 abi:INVALID_HANDLE_VALUE r:13,2 v:45 c:3 v:39 r:79,2 g:const r:21,2 abi:prefix
+c:69 glb:0005 c:17 abi:name c:69 abi:path r:17,2 abi:ch c:17 r:430,2 c:3 abi:ch r:611,2 abi:prefix
+c:13 r:368,2 g:&& abi:ch c:98 c:5 abi:name r:13,2 g:++ abi:prefix c:17 g:++ abi:name c:17 r:596,3
+abi:ch g:&& r:203,2 g:unsigned c:18 c:13 abi:ch g:> r:230,2 r:13,2 v:110 c:69 v:74 c:3 abi:path
+r:79,2 abi:name c:69 abi:path r:118,4 v:110 c:69 v:74 c:3 abi:name r:79,2 r:596,3 v:110 g:>
+f:453:dec r:13,2 abi:name g:+= v:110 c:308 f:453:dec c:17 abi:name r:468,6 abi:name r:475,7 v:62 c:3
+v:116 c:77 v:109 r:487,3 abi:name r:79,2 v:46 r:494,2 abi:file c:497 fld:23 r:320,2 v:42 r:79,2
+v:117 r:494,2 v:42 r:320,2 abi:date r:79,2 v:109 c:69 v:74 c:3 v:116 r:79,2 v:62 c:3 v:116 c:77
+v:109 r:525,3 abi:file c:497 fld:24 c:7 abi:date c:497 fld:48 c:7 abi:date c:497 fld:49 c:7 abi:date
+c:497 fld:50 r:416,2 abi:date c:497 fld:50 g:> c:560 g:? imm:5e9:u16:dec c:166 f:570:dec r:571,2
+abi:date c:497 fld:51 c:7 abi:date c:497 fld:52 c:7 abi:date c:497 fld:53 r:351,5 v:62 c:3 v:116
+c:77 v:109 r:340,3 abi:path r:79,2 v:115 c:3 v:116 r:349,5 r:596,3 c:3 g:unsigned c:13 glb:0006 c:91
+c:62 r:13,2 glb:0007 c:61 glb:0006 g:++ r:470,2 abi:region g:-> abi:base r:134,3
+endfunc
+func fn_5 addr 00402220 ghidra_tokens_sha256 bc71a1935ab4eee4
+c:21 fn:5 c:3 g:const v:0 c:8 abi:context c:6 g:const r:7,2 abi:description c:6 g:const g:void c:8
+abi:address c:6 g:const r:7,2 abi:filename r:16,2 g:struct st:2 abi:state c:20 g:struct st:1
+abi:region c:20 glb:0000 glb:000d r:117,4 glb:0000 abi:ends r:117,4 g:unsigned v:2 r:45,2 v:118
+r:66,4 c:7 abi:program r:129,4 c:7 abi:line r:129,4 c:7 abi:message r:144,4 c:4 abi:index c:20
+g:union c:17 c:50 fld:28 c:20 g:const r:7,2 abi:path r:214,2 abi:output r:26,2 abi:module r:26,2
+abi:server r:29,2 v:119 r:32,2 v:1 c:20 abi:output g:. abi:path c:152 abi:filename c:20 abi:index
+r:177,5 c:7 abi:ch r:183,2 abi:description r:186,3 abi:ch r:190,3 c:17 c:193 r:950,4 abi:ch r:198,4
+abi:message c:66 abi:index g:++ r:205,4 c:215 abi:message c:66 abi:index g:++ r:205,2 abi:ch c:20
+g:++ abi:description r:234,4 abi:index c:239 f:240:dec r:162,2 r:418,2 abi:message c:160 abi:index
+c:16 r:247,3 v:22 c:3 r:260,2 abi:NULL r:382,2 abi:program c:6 f:256:dec r:162,2 v:118 r:349,4
+abi:program c:20 v:118 c:66 c:213 r:205,2 abi:message c:20 fn:11 r:286,3 v:118 r:291,6 abi:module
+r:298,8 abi:module c:307 abi:NULL r:16,2 v:119 r:315,3 abi:module r:319,6 v:119 c:307 abi:NULL
+r:331,3 c:3 g:void c:3 abi:WINAPI r:1076,3 g:const r:7,2 r:390,2 v:119 r:157,2 abi:message r:339,5
+abi:module r:339,3 abi:state g:. fld:4 r:177,3 abi:server r:356,8 abi:server c:307 abi:NULL r:16,3
+c:8 abi:input r:856,2 r:7,2 c:16 r:316,2 abi:server r:380,3 r:186,3 abi:input c:307 abi:NULL r:16,2
+abi:state g:. abi:input c:152 abi:input c:20 g:const r:588,2 abi:status r:856,2 g:const r:588,3
+r:316,2 abi:server r:403,3 c:20 g:const g:void c:8 abi:symbol r:186,3 abi:status c:307 abi:NULL
+r:16,2 abi:state g:. abi:status r:183,2 abi:status r:361,4 abi:symbol r:315,3 abi:server r:430,3
+c:16 c:307 abi:NULL r:16,2 abi:state g:. fld:5 r:417,3 g:const r:7,2 c:8 g:const r:421,2 abi:symbol
+r:361,4 abi:symbol r:315,3 abi:server r:458,3 c:16 c:307 abi:NULL r:16,2 abi:state g:. fld:6 r:417,3
+g:const r:588,3 abi:symbol r:361,4 abi:symbol r:315,3 abi:server r:486,3 c:16 c:307 abi:NULL r:16,2
+abi:state g:. fld:7 r:417,3 g:const r:588,3 abi:symbol r:361,4 abi:symbol r:315,3 abi:server r:514,3
+c:16 c:307 abi:NULL r:16,2 abi:state g:. fld:8 r:417,3 g:const r:588,2 g:const r:421,2 abi:symbol
+r:361,4 abi:symbol r:315,3 abi:server r:542,3 c:16 c:307 abi:NULL r:16,2 abi:state g:. fld:9 r:417,3
+g:const r:588,3 abi:symbol r:361,4 abi:symbol r:315,3 abi:server r:570,3 c:16 c:307 abi:NULL r:16,2
+abi:state g:. abi:title r:417,3 g:const r:7,2 g:const r:421,2 abi:symbol r:361,4 abi:symbol r:315,3
+abi:server r:598,3 c:16 c:307 abi:NULL r:16,2 abi:state g:. abi:account r:417,3 g:const r:7,2
+g:const r:421,2 abi:symbol r:361,4 abi:symbol r:315,3 abi:server r:626,3 c:16 c:307 abi:NULL r:16,2
+abi:state g:. abi:user r:417,3 g:const r:588,2 g:const r:421,2 abi:symbol c:20 g:const r:7,2
+abi:version r:856,2 g:const r:7,2 c:16 r:316,2 abi:server r:654,6 abi:version c:307 abi:NULL r:16,2
+abi:state g:. abi:version c:152 abi:version r:26,2 abi:support r:676,5 r:186,3 abi:support c:307
+abi:NULL r:16,2 g:const r:7,2 fld:10 r:856,2 g:const r:7,2 c:16 r:316,2 abi:support r:697,3 r:186,3
+fld:10 c:307 abi:NULL r:16,2 abi:state g:. fld:10 c:152 fld:10 c:20 abi:state g:. fld:4 r:714,3
+r:722,9 r:721,5 v:1 c:152 v:64 c:3 abi:output g:. abi:path c:6 v:65 g:| v:66 r:738,3 abi:NULL c:6
+v:120 c:6 v:70 c:6 abi:NULL r:302,4 v:1 c:190 abi:INVALID_HANDLE_VALUE r:764,6 v:121 c:3 v:1 r:738,3
+abi:NULL c:6 v:122 r:162,2 fn:8 c:3 v:1 c:6 abi:message c:6 abi:context c:6 abi:address r:162,2 fn:6
+c:3 v:1 r:288,2 abi:state r:162,2 fn:7 c:3 v:1 r:288,2 abi:state r:162,2 v:2 r:177,3 r:187,2 v:123
+c:3 g:sizeof c:3 glb:0005 r:382,2 glb:0005 c:16 r:826,4 v:115 c:3 glb:0005 r:834,5 v:53 c:3 abi:line
+r:846,4 v:124 r:261,2 v:1 r:1094,3 abi:line r:382,2 v:74 c:3 abi:line r:1054,3 abi:output g:. fld:28
+c:6 abi:NULL r:162,2 g:const g:void c:8 abi:cursor c:152 abi:NULL r:909,3 fn:16 c:3 abi:cursor
+r:288,2 abi:region c:16 r:915,4 glb:000d c:66 v:2 r:923,3 c:373 abi:ends c:66 v:2 r:932,4 c:17
+abi:ends c:66 v:2 g:++ r:205,2 abi:region g:. abi:base r:950,4 v:2 c:239 c:118 c:373 abi:region g:.
+abi:stack r:16,2 glb:000d c:66 v:2 r:205,2 abi:region g:. abi:base c:20 abi:ends c:66 v:2 r:980,5
+abi:line r:349,4 r:207,2 abi:line c:66 c:213 r:205,2 c:199 c:20 fn:18 r:831,2 abi:region c:6
+abi:line c:160 r:292,2 g:sizeof c:3 abi:line c:16 g:- r:781,3 v:124 r:261,2 v:1 r:1094,3 abi:line
+r:382,2 v:74 c:3 abi:line r:1054,3 abi:output g:. fld:28 c:6 abi:NULL r:162,2 abi:cursor r:856,2
+g:void r:1076,3 abi:region g:. abi:base c:160 abi:region g:. abi:size r:339,3 fn:9 c:3 v:1 r:740,2
+g:const c:50 r:421,2 abi:context g:-> fld:54 r:740,2 g:const c:50 r:421,2 abi:context g:-> fld:55
+c:6 glb:000d c:6 abi:ends c:6 v:2 r:740,2 glb:0000 c:16 abi:address r:1109,4 v:1 r:1114,6
+endfunc
+preamble
+g:static g:__forceinline g:short fn:19 g:( g:const g:void g:* abi:ptr g:, g:unsigned abi:size g:)
+g:{ g:return abi:ptr g:!= abi:NULL g:&& g:! v:125 g:( abi:ptr g:, abi:size g:) g:&& g:! v:126 g:(
+g:( g:void g:* g:) abi:ptr g:, abi:size g:) g:; g:}
+endpreamble
+func fn_6 addr 00402630 ghidra_tokens_sha256 e2213ed22da4b092
+c:0 fn:6 r:3,2 v:1 c:6 g:const g:struct st:2 c:8 abi:state r:10,2 c:45 abi:text r:71,4 c:45
+abi:account c:71 imm:558:u8:dec r:73,2 g:const r:45,2 abi:version c:15 g:const r:45,2 fld:10 c:15
+g:const r:45,2 abi:server c:15 g:const r:474,2 abi:user c:15 g:const r:45,2 abi:module r:21,2 fld:28
+r:18,2 v:127 c:88 abi:FALSE r:107,3 abi:state g:-> fld:4 r:10,2 abi:version c:88 fn:19 c:3 abi:state
+g:-> abi:version r:149,3 g:? abi:state g:-> abi:version c:1589 r:177,2 fld:10 c:88 fn:19 c:3
+abi:state g:-> fld:10 r:230,3 g:? abi:state g:-> fld:10 c:1589 r:258,2 abi:server c:88 fn:19 c:3
+abi:state g:-> abi:title r:230,3 g:? abi:state g:-> abi:title c:1589 r:338,2 v:62 c:3 abi:text
+r:361,3 abi:server c:6 fld:10 c:6 abi:version r:98,2 v:124 r:131,2 v:1 r:151,2 c:3 abi:text r:151,2
+v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL r:98,2 v:62 c:3 abi:text r:406,3
+abi:state g:-> fld:9 c:6 abi:state g:-> fld:6 r:98,2 v:124 r:131,2 v:1 r:151,2 c:3 abi:text r:151,2
+v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL r:128,4 abi:state g:-> fld:9 g:>=
+r:546,2 abi:state g:-> fld:9 c:471 abi:state g:-> fld:6 c:483 fn:19 c:3 abi:state g:-> fld:8 r:149,3
+r:10,2 v:62 c:3 abi:text r:569,3 abi:state g:-> fld:8 c:71 abi:state g:-> fld:9 c:73 r:98,2 v:124
+r:131,2 v:1 r:151,2 c:3 abi:text r:151,2 v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL
+r:1217,5 fn:19 c:3 abi:state g:-> abi:account r:669,3 c:483 g:! v:106 c:3 abi:state g:-> abi:account
+r:710,3 c:483 r:721,3 g:unsigned c:45 r:598,2 abi:state g:-> abi:account r:747,5 abi:account c:6
+abi:state g:-> abi:account c:6 c:78 r:98,2 abi:account r:77,3 c:88 f:113:char c:15 v:62 c:3 abi:text
+r:776,3 abi:account r:98,2 v:124 r:131,2 v:1 r:151,2 c:3 abi:text r:151,2 v:74 c:3 abi:text r:151,2
+c:373 c:3 fld:28 r:151,2 abi:NULL r:194,3 v:62 c:3 abi:text r:818,3 abi:state g:-> abi:status r:98,2
+v:124 r:131,2 v:1 r:151,2 c:3 abi:text r:151,2 v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2
+abi:NULL r:128,4 fn:19 c:3 abi:state g:-> abi:user r:897,3 r:10,2 v:127 c:88 abi:TRUE c:15 v:62 c:3
+abi:text r:943,3 abi:state g:-> abi:user c:71 c:150 c:73 c:6 abi:state g:-> abi:user c:71 c:1364
+c:73 c:6 abi:state g:-> abi:user c:71 imm:430:u8:dec c:73 r:98,2 v:124 r:131,2 v:1 r:151,2 c:3
+abi:text r:151,2 v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL r:194,3 r:1219,3 fn:19
+c:3 st:4 r:1038,3 c:483 fn:19 c:3 st:4 r:1038,3 r:10,2 r:108,2 g:! v:106 c:3 st:4 g:-> abi:name
+r:710,3 r:10,2 v:62 c:3 abi:text r:1144,3 st:4 g:-> abi:name c:6 st:4 g:-> abi:number r:1160,5 v:62
+c:3 abi:text r:1168,3 st:4 g:-> abi:number r:194,3 v:124 r:131,2 v:1 r:151,2 c:3 abi:text r:151,2
+v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL r:1217,5 g:! abi:state g:-> fld:4
+r:1226,7 v:127 r:10,2 abi:user c:88 abi:state g:-> abi:user r:107,3 abi:user c:71 c:1364 c:73 g:>=
+r:546,2 abi:user c:71 c:1364 c:73 c:471 abi:state g:-> fld:7 c:483 fn:19 c:3 abi:state g:-> abi:user
+r:897,3 r:10,2 abi:module c:88 abi:state g:-> fld:5 c:71 abi:state g:-> abi:user c:71 c:1364 c:73
+c:73 r:107,3 fn:19 c:3 abi:module r:1405,3 c:483 fn:17 c:3 abi:state g:-> fld:5 c:71 abi:state g:->
+abi:user c:71 c:1364 c:73 c:73 r:172,3 v:62 c:3 abi:text r:1495,3 abi:state g:-> fld:5 c:71
+abi:state g:-> abi:user c:71 c:1364 c:73 c:73 r:98,2 v:124 r:131,2 v:1 r:151,2 c:3 abi:text r:151,2
+v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL r:1010,4 r:1219,3 abi:state g:->
+abi:input c:71 c:113 c:73 c:135 f:113:char c:142 r:721,3 g:unsigned c:45 c:10 abi:state g:->
+abi:input c:71 c:113 c:73 r:172,3 abi:state g:-> abi:input c:71 f:1654:dec c:73 c:88 f:113:char c:15
+v:62 c:3 abi:text c:6 str:438c c:6 abi:state g:-> abi:input r:1160,5 v:62 c:3 abi:text c:6 str:439c
+r:1480,2 g:unsigned c:45 c:10 abi:state g:-> abi:input c:71 c:113 c:73 r:194,3 v:124 r:131,2 v:1
+r:151,2 c:3 abi:text r:151,2 v:74 c:3 abi:text r:151,2 c:373 c:3 fld:28 r:151,2 abi:NULL r:194,3
+endfunc
+func fn_7 addr 00402be0 ghidra_tokens_sha256 8bd21d8b32ad0c18
+c:0 fn:7 r:3,2 v:1 c:6 g:const g:struct st:2 c:8 abi:state r:10,2 g:struct c:11 g:const g:struct
+st:3 c:8 abi:history r:55,4 c:26 abi:text r:61,4 c:114 abi:output c:15 g:const g:struct st:3 c:8
+st:3 r:19,2 abi:count r:82,3 c:23 fld:28 c:15 g:const r:26,2 abi:module r:84,3 st:3 c:69 fn:10 c:3
+abi:count r:79,2 abi:output g:. abi:history c:55 abi:count r:96,2 st:3 r:99,3 st:3 c:103 abi:NULL
+r:10,2 c:106 r:113,2 g:++ abi:count r:113,4 abi:count c:118 c:56 r:120,4 abi:count r:222,4 r:890,3
+v:62 c:3 abi:output g:. abi:text r:132,3 abi:count r:79,2 v:124 r:207,2 v:1 r:340,2 c:3 abi:output
+g:. abi:text r:340,2 v:74 c:3 abi:output g:. abi:text r:340,2 c:140 c:3 fld:28 r:340,2 abi:NULL
+r:79,2 g:for r:296,2 abi:index c:69 abi:count r:174,3 abi:index g:>= r:83,2 g:-- abi:index r:10,2
+st:3 c:69 abi:output g:. abi:history c:55 abi:index r:57,2 v:62 c:3 abi:output g:. abi:text c:6 st:3
+g:-> abi:flags r:219,2 g:? str:4400 c:871 str:4418 c:6 st:3 g:-> abi:name c:6 st:3 g:-> abi:address
+r:79,2 v:124 r:207,2 v:1 r:340,2 c:3 abi:output g:. abi:text r:340,2 v:74 c:3 abi:output g:.
+abi:text r:340,2 c:140 c:3 fld:28 r:340,2 abi:NULL r:120,4 abi:state g:-> fld:4 r:287,4 st:3 g:->
+fld:9 g:>= c:83 c:304 st:3 g:-> fld:9 c:118 abi:state g:-> fld:6 c:304 fn:19 c:3 abi:state g:->
+fld:8 c:6 r:639,3 fn:19 c:3 abi:state g:-> fld:5 c:6 r:639,4 abi:module c:69 abi:state g:-> fld:5
+c:55 st:3 g:-> abi:state r:658,2 fn:19 c:3 abi:module r:487,3 r:303,2 g:! v:106 c:3 abi:state g:->
+fld:5 c:55 st:3 g:-> abi:state c:57 r:542,3 r:10,2 v:62 c:3 abi:output g:. abi:text r:560,3
+abi:state g:-> fld:8 c:55 st:3 g:-> fld:9 r:658,2 st:3 g:-> fld:11 r:79,2 v:124 r:207,2 v:1 r:340,2
+c:3 abi:output g:. abi:text r:340,2 v:74 c:3 abi:output g:. abi:text r:340,2 c:140 c:3 fld:28
+r:340,2 abi:NULL r:375,5 st:3 g:-> fld:11 g:> c:590 c:651 st:3 g:-> fld:11 c:103 c:301 r:303,2 st:3
+g:-> abi:state g:>= c:83 c:304 st:3 g:-> abi:state c:118 abi:state g:-> fld:7 r:10,2 v:62 c:3
+abi:output g:. abi:text c:6 str:443c c:6 abi:state g:-> fld:5 c:55 st:3 g:-> abi:state r:246,3
+r:693,3 v:62 c:3 abi:output g:. abi:text c:6 str:4448 c:6 st:3 g:-> abi:state r:886,3 v:124 r:207,2
+v:1 r:340,2 c:3 abi:output g:. abi:text r:340,2 v:74 c:3 abi:output g:. abi:text r:340,2 c:140 c:3
+fld:28 r:340,2 abi:NULL r:79,2 v:62 c:3 abi:output g:. abi:text r:769,3 st:3 g:-> abi:substate
+r:79,2 v:124 c:3 v:1 c:6 abi:output g:. abi:text c:6 v:74 c:3 abi:output g:. abi:text r:340,2 c:140
+fld:28 c:6 abi:NULL c:10 r:692,4 v:62 c:3 abi:output g:. abi:text r:824,3 st:3 g:-> fld:9 r:79,2
+v:124 c:3 v:1 c:6 abi:output g:. abi:text c:6 v:74 c:3 abi:output g:. abi:text r:340,2 c:140 fld:28
+c:6 abi:NULL c:10 r:812,5
+endfunc
+func fn_8 addr 00402f00 ghidra_tokens_sha256 a60d2ed15c244581
+c:0 fn:8 r:3,2 v:1 c:6 g:const r:36,2 abi:description c:6 g:const v:0 c:33 abi:context c:6 g:const
+c:0 c:33 abi:address r:15,2 c:36 abi:text r:54,4 g:const g:unsigned r:36,2 abi:code c:62 abi:address
+r:31,2 fld:28 c:19 abi:SYSTEMTIME abi:date r:25,2 abi:count r:77,4 abi:date r:72,2 v:62 c:3 abi:text
+r:87,3 abi:address c:6 abi:date c:96 fld:48 c:6 abi:date c:96 fld:49 c:6 abi:date c:96 fld:50 c:6
+abi:date c:96 fld:51 c:6 abi:date c:96 fld:52 c:6 abi:date c:96 fld:53 r:72,2 v:124 c:3 c:3 v:1 c:15
+r:91,2 abi:text r:214,2 v:74 c:3 abi:text r:214,2 c:80 c:3 fld:28 r:214,2 abi:NULL r:72,2 v:124 c:3
+c:3 v:1 c:15 r:91,2 abi:description r:214,2 v:74 c:3 abi:description r:214,2 c:80 c:3 fld:28 r:214,2
+abi:NULL r:72,2 v:62 c:3 abi:text r:202,3 abi:context g:-> fld:56 c:6 abi:context g:-> fld:57 c:6
+abi:context g:-> fld:58 c:6 abi:context g:-> fld:59 c:6 abi:context g:-> fld:60 c:6 abi:context g:->
+fld:61 r:72,2 v:124 c:3 c:3 v:1 c:15 r:91,2 abi:text r:214,2 v:74 c:3 abi:text r:214,2 c:80 c:3
+fld:28 r:214,2 abi:NULL r:72,2 v:62 c:3 abi:text r:307,3 abi:context g:-> fld:55 c:6 abi:context
+g:-> fld:54 c:6 abi:context g:-> fld:62 c:6 abi:context g:-> fld:63 c:6 abi:context g:-> fld:64 c:6
+abi:context g:-> fld:65 r:72,2 v:124 c:3 c:3 v:1 c:15 r:91,2 abi:text r:214,2 v:74 c:3 abi:text
+r:214,2 c:80 c:3 fld:28 r:214,2 abi:NULL r:72,2 v:62 c:3 abi:text r:412,4 g:for c:3 abi:count
+r:417,3 abi:count c:486 f:487:dec c:19 g:++ abi:count r:15,2 g:unsigned c:443 r:428,3 v:128 c:3 c:3
+c:13 c:15 abi:code c:15 r:15,2 c:435 r:481,2 c:443 c:62 c:33 abi:code c:19 v:62 c:3 abi:text c:70
+v:74 c:3 abi:text r:214,2 str:4280 c:6 c:443 r:72,2 g:++ abi:code r:481,2 v:124 c:3 c:3 v:1 c:15
+r:91,2 abi:text r:214,2 v:74 c:3 abi:text r:214,2 c:80 c:3 fld:28 r:214,2 abi:NULL c:15 r:481,2
+endfunc
+func fn_9 addr 00403110 ghidra_tokens_sha256 4681bd490f132135
+c:0 fn:9 r:3,2 v:1 c:6 g:const r:66,2 abi:stack c:6 g:const r:66,2 g:volatile glb:000c c:6 g:const
+glb:0000 c:8 glb:000d c:6 g:const glb:0000 c:8 abi:ends c:6 g:unsigned v:2 c:6 glb:0000 abi:address
+r:27,2 g:struct c:28 g:char c:8 abi:hex c:32 glb:0000 abi:routines r:136,4 g:char abi:names c:136
+imm:478:u8:dec r:138,2 g:char abi:text c:136 imm:871:u16:dec r:138,2 g:char abi:chars r:136,4 c:282
+abi:output c:32 g:const r:66,2 v:129 r:49,2 v:130 c:32 c:453 v:131 c:32 c:453 abi:finished r:191,3
+c:47 fld:28 c:32 g:unsigned abi:range r:49,2 abi:index r:197,3 v:2 r:456,4 r:280,3 g:for c:3
+abi:range r:191,3 abi:range c:225 v:2 c:32 g:++ abi:range r:570,4 c:3 glb:0000 c:27 abi:stack g:>=
+glb:000d c:136 abi:range c:138 r:205,2 glb:0000 c:27 abi:stack c:276 abi:ends c:136 abi:range c:138
+r:27,2 c:729 r:281,3 r:198,2 abi:range g:>= v:2 r:278,5 v:53 c:3 abi:output g:. abi:text r:291,4
+v:124 r:199,2 v:1 r:427,2 c:3 abi:output g:. abi:text r:427,2 v:74 c:3 abi:output g:. abi:text c:27
+r:594,2 c:3 fld:28 r:427,2 abi:NULL r:184,2 abi:output g:. abi:routines r:336,4 abi:address c:32
+v:131 r:191,3 v:130 r:347,3 g:const glb:0000 c:8 abi:end r:303,2 abi:ends c:136 abi:range r:138,2
+v:129 c:174 glb:000c r:361,3 v:62 c:3 abi:output g:. abi:text r:374,3 abi:stack r:184,2 abi:output
+g:. abi:hex c:174 abi:output g:. abi:text c:182 c:155 c:32 g:char c:8 abi:ascii c:174 abi:output g:.
+abi:chars c:32 g:char c:8 abi:h r:49,2 abi:words r:385,3 r:362,2 g:const r:66,2 v:132 c:174 v:129
+r:197,4 glb:0000 c:27 abi:stack g:>= c:8 abi:end c:247 v:125 c:3 abi:stack r:425,3 r:27,2
+abi:finished r:436,4 c:15 abi:bytes r:385,3 g:const g:unsigned g:char c:8 c:37 r:296,2 g:const
+g:unsigned g:char r:230,2 abi:stack r:447,5 abi:finished r:252,2 abi:ascii c:174 f:506:char c:32
+c:490 r:198,2 r:462,2 c:8 r:468,2 r:252,2 abi:ascii r:296,2 g:char r:252,2 c:37 c:32 c:490 c:8
+abi:ascii c:174 f:487:char c:32 g:++ c:37 c:32 g:++ abi:ascii r:553,4 g:-- abi:bytes r:558,6
+abi:finished r:27,2 abi:h c:174 abi:output g:. abi:hex c:32 v:62 c:3 abi:h r:691,5 r:490,2 abi:h
+c:174 abi:output g:. abi:hex r:197,3 abi:stack c:456 v:129 r:27,2 abi:h r:580,5 f:585:char r:281,2
+v:62 c:3 abi:h c:6 str:4231 r:597,2 abi:stack r:560,4 v:131 r:27,2 abi:output g:. abi:routines c:136
+v:130 g:++ r:615,3 abi:stack c:32 v:131 r:627,6 abi:stack c:456 v:129 r:27,2 v:129 r:296,2 g:const
+c:47 r:251,3 abi:stack c:32 v:131 r:436,4 abi:h r:669,4 abi:stack c:202 v:132 g:? f:665:char g::
+f:654:char r:367,2 c:3 g:volatile g:char r:230,2 abi:h c:27 r:676,4 f:665:char r:281,2 abi:h g:+=
+r:704,2 abi:output g:. abi:hex c:174 abi:h c:32 g:++ abi:stack r:553,4 g:-- abi:words r:558,4 c:8
+abi:ascii c:174 f:192:char c:32 v:53 c:3 abi:h c:6 abi:output g:. abi:chars r:184,2 v:124 r:199,2
+v:1 r:427,2 c:3 abi:output g:. abi:text r:427,2 v:74 c:3 abi:output g:. abi:text c:27 r:594,2 c:3
+fld:28 r:427,2 abi:NULL r:776,5 g:! abi:finished r:184,2 v:53 c:3 abi:output g:. abi:text r:795,4
+v:124 r:199,2 v:1 r:427,2 c:3 abi:output g:. abi:text r:427,2 v:74 c:3 abi:output g:. abi:text c:27
+r:594,2 c:3 fld:28 r:427,2 abi:NULL r:184,2 g:for c:3 abi:index r:191,3 abi:index c:225 v:130 c:32
+g:++ abi:index r:27,2 glb:0000 v:133 c:136 imm:126:u8:dec r:138,2 glb:0000 abi:routine c:174
+abi:output g:. abi:routines c:136 abi:index r:138,2 fn:15 c:3 abi:routine c:6 abi:output g:.
+abi:names c:6 v:133 r:184,2 v:62 c:3 abi:output g:. abi:text r:866,3 v:133 r:336,3 c:6 abi:output
+g:. abi:names c:6 abi:routine c:6 v:133 c:136 r:582,2 c:6 abi:output g:. abi:names c:182 c:143
+r:184,2 v:124 r:199,2 v:1 r:427,2 c:3 abi:output g:. abi:text r:427,2 v:74 c:3 abi:output g:.
+abi:text c:27 r:594,2 c:3 fld:28 r:427,2 abi:NULL r:693,3 v:53 c:3 abi:output g:. abi:text c:6
+str:41ff r:184,2 v:124 r:199,2 v:1 r:427,2 c:3 abi:output g:. abi:text r:427,2 v:74 c:3 abi:output
+g:. abi:text c:27 r:594,2 c:3 fld:28 r:427,2 abi:NULL r:693,3
+endfunc
+func fn_20 addr 00403520 ghidra_tokens_sha256 e0eaedf8494d70ef
+c:4 abi:WINAPI fn:20 r:3,4 c:11
+endfunc
+preamble
+g:void abi:WINAPI fn:21 g:( g:void g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:WINAPI fn:22 g:( g:void g:) g:{ g:}
+endpreamble
+preamble
+g:void g:( abi:WINAPI g:* glb:000f g:) g:( g:void g:) g:= fn:20 g:; g:void g:( abi:WINAPI g:*
+glb:0010 g:) g:( g:void g:) g:= fn:21 g:; g:void g:( abi:WINAPI g:* glb:0011 g:) g:( g:void g:) g:=
+fn:22 g:;
+endpreamble
+func fn_10 addr 00403560 ghidra_tokens_sha256 c9b5987a7f1b477b
+g:const g:struct st:3 g:* fn:10 c:2 g:int abi:index r:4,2 r:2,3 abi:index c:8 c:6 abi:NULL r:8,2
+endfunc
+func fn_11 addr 00403570 ghidra_tokens_sha256 f3e3a907b756979a
+c:0 fn:11 c:3 abi:DWORD v:3 r:6,3 abi:strings r:10,2 abi:count r:6,2 abi:source r:16,3 abi:log
+r:20,2 abi:type r:23,3 abi:source c:27 abi:NULL r:16,2 g:switch c:3 v:3 c:37 f:38:dec r:16,2 g:case
+c:40 g:: abi:type c:44 v:134 c:20 g:break c:20 g:case c:55 g:: abi:type c:44 v:135 c:20 g:break c:20
+g:case c:60 g:: abi:type c:44 v:136 c:20 g:break c:20 g:default g:: abi:type c:44 v:136 c:20 g:break
+r:46,2 abi:log c:44 v:137 c:3 abi:NULL c:6 abi:source r:80,4 abi:log c:27 abi:NULL r:16,2 v:138 c:3
+abi:log c:6 abi:type r:97,3 v:3 c:6 abi:NULL c:6 abi:count r:97,3 abi:strings c:6 abi:NULL r:80,2
+v:139 c:3 abi:log r:122,4 c:47
+endfunc
+preamble
+g:enum g:{ v:140 g:= imm:3d:u8:dec g:, v:141 g:= imm:126:u8:dec g:, v:142 g:= imm:8:u8:dec g:, v:143
+g:= imm:14b:u32:hex g:} g:; g:__declspec g:( g:noinline g:) g:void fn:23 g:( g:void g:*
+abi:destination g:, g:const g:unsigned g:char g:* abi:source g:, g:unsigned abi:size g:) g:;
+g:__declspec g:( g:noinline g:) g:void fn:24 g:( g:char g:* abi:destination g:, g:const g:char g:*
+abi:source g:, g:unsigned abi:size g:) g:;
+endpreamble
+func fn_25 addr 004035e0 ghidra_tokens_sha256 384f1e5a9a7a4487
+g:__declspec c:3 g:noinline c:29 c:0 fn:25 c:3 g:const g:unsigned r:12,2 abi:source c:7 g:unsigned
+r:12,2 abi:destination r:23,2 c:5 glb:0012 r:23,2 c:5 glb:0013 r:23,2 abi:count r:23,2 v:144 r:29,2
+c:24 abi:size r:36,4 abi:cvtFlags c:42 c:3 v:141 g:| v:142 r:57,2 g:&& c:3 abi:cvtType c:42 v:143
+r:57,3 abi:size c:61 abi:count c:5 v:144 r:36,3 abi:size g:> r:125,3 r:37,2 abi:cvtFlags c:42 v:141
+r:29,2 fn:23 c:3 abi:destination c:7 abi:source c:7 abi:size r:73,3 glb:0012 c:61 abi:size r:172,4
+glb:0013 c:61 abi:size r:86,2 g:else c:30 fn:24 r:38,2 r:12,2 c:29 abi:destination r:131,2 g:const
+r:12,2 c:29 abi:source c:7 abi:size r:138,4 c:24 abi:used r:106,3 r:37,2 abi:size c:29 abi:used c:61
+abi:size r:74,2 glb:0012 c:61 abi:used r:74,2 glb:0013 c:61 abi:used r:151,3 c:87 c:87 g:else
+r:103,2 glb:0013 r:106,4 glb:0012 r:106,3 c:87 c:87 g:else c:30 abi:size c:61 abi:count c:5 v:144
+r:65,3 abi:destination c:7 abi:source c:7 abi:size r:73,3 glb:0013 c:61 abi:size r:74,2 glb:0012
+c:61 abi:size r:86,2 c:87
+endfunc
+func fn_26 addr 00403690 ghidra_tokens_sha256 654391158dbd5a19
+g:__declspec c:3 g:noinline c:25 c:0 fn:26 c:3 g:const g:unsigned g:char c:5 abi:source c:7
+g:unsigned g:char c:5 abi:destination r:11,3 glb:0012 r:11,3 glb:0013 r:11,2 abi:count r:11,2 v:144
+r:25,2 c:12 abi:i r:32,3 abi:cvtFlags c:40 v:140 r:25,2 g:const g:unsigned g:char c:5 abi:src c:68
+abi:source c:29 g:unsigned g:char c:5 abi:dst c:68 abi:destination c:29 g:for c:3 abi:i c:68 c:44
+c:29 abi:i c:63 abi:count c:29 abi:i g:++ r:25,2 g:unsigned g:char abi:bytes c:82 c:104 r:84,2
+abi:bytes c:82 c:44 r:89,2 c:5 abi:src g:++ c:29 abi:bytes r:87,4 c:5 abi:src g:++ r:77,2 abi:dst
+g:++ c:68 abi:bytes r:82,4 c:5 abi:dst g:++ c:68 abi:bytes c:82 c:44 c:84 r:57,2 r:58,2 c:26 c:12
+abi:length c:68 c:44 r:32,3 abi:count c:25 abi:length c:68 abi:count c:29 r:47,2 abi:destination c:7
+abi:source c:7 abi:length c:5 v:144 r:56,3 c:5 glb:0013 c:68 abi:count c:5 v:144 r:77,2 glb:0012
+c:68 abi:count c:5 v:144 r:57,2
+endfunc
+func fn_27 addr 00403710 ghidra_tokens_sha256 ff9d54456ab86f9f
+g:__declspec c:3 g:noinline c:25 c:0 fn:27 c:3 g:const g:unsigned g:char c:5 abi:source c:7
+g:unsigned g:char c:5 abi:destination r:11,3 glb:0012 r:11,3 glb:0013 r:11,2 abi:count r:11,2 v:144
+r:25,2 c:12 abi:i r:38,3 abi:cvtFlags c:46 v:140 r:25,2 g:const g:unsigned g:char c:5 abi:src c:68
+abi:source c:29 g:unsigned g:char c:5 abi:dst c:68 abi:destination c:29 g:for c:3 abi:i c:68 c:50
+c:29 abi:i c:74 abi:count c:29 abi:i g:++ r:25,2 g:unsigned g:char abi:bytes c:88 c:139 r:90,2
+abi:bytes c:88 c:50 c:90 r:81,2 abi:src g:++ c:29 abi:bytes r:108,4 c:5 abi:src g:++ c:29 abi:bytes
+r:115,4 c:5 abi:src g:++ c:29 abi:bytes r:122,4 c:5 abi:src g:++ r:98,2 abi:dst g:++ c:68 abi:bytes
+r:103,4 c:5 abi:dst g:++ c:68 abi:bytes r:95,5 abi:dst g:++ c:68 abi:bytes r:88,4 c:5 abi:dst g:++
+c:68 abi:bytes c:88 c:50 c:90 r:63,2 r:64,3 c:12 abi:length c:68 c:50 r:38,3 abi:count c:25
+abi:length c:68 abi:count c:29 r:53,2 abi:destination c:7 abi:source c:7 abi:length c:5 v:144 r:62,3
+c:5 glb:0013 c:68 abi:count c:5 v:144 r:98,2 glb:0012 c:68 abi:count c:5 v:144 r:63,2
+endfunc
+func fn_28 addr 004037a0 ghidra_tokens_sha256 746ac8240c694ac7
+g:__declspec c:3 g:noinline c:25 c:0 fn:28 c:3 g:const g:unsigned g:char c:5 abi:source c:7
+g:unsigned g:char c:5 abi:destination r:11,3 glb:0012 r:11,3 glb:0013 r:11,2 abi:count r:11,2 v:144
+r:25,2 c:12 abi:i r:38,3 abi:cvtFlags c:46 v:140 r:25,2 g:const g:unsigned g:char c:5 abi:src c:68
+abi:source c:29 g:unsigned g:char c:5 abi:dst c:68 abi:destination c:29 g:for c:3 abi:i c:68 c:50
+c:29 abi:i c:74 abi:count c:29 abi:i g:++ r:25,2 g:unsigned g:char abi:bytes c:88 c:139 r:90,2
+abi:bytes c:88 c:50 c:90 r:81,2 abi:src g:++ c:29 abi:bytes r:108,4 c:5 abi:src g:++ c:29 abi:bytes
+r:115,4 c:5 abi:src g:++ c:29 abi:bytes r:122,4 c:5 abi:src g:++ r:98,2 abi:dst g:++ c:68 abi:bytes
+r:103,4 c:5 abi:dst g:++ c:68 abi:bytes r:95,5 abi:dst g:++ c:68 abi:bytes r:88,4 c:5 abi:dst g:++
+c:68 abi:bytes c:88 c:50 c:90 r:63,2 r:64,3 c:12 abi:length c:68 c:50 r:38,3 abi:count c:25
+abi:length c:68 abi:count c:29 r:53,2 abi:destination c:7 abi:source c:7 abi:length c:5 v:144 r:62,3
+c:5 glb:0013 c:68 abi:count c:5 v:144 r:98,2 glb:0012 c:68 abi:count c:5 v:144 r:63,2
+endfunc
+func fn_29 addr 00403830 ghidra_tokens_sha256 eaaf45f455981eab
+g:__declspec c:3 g:noinline c:25 c:0 fn:29 c:3 g:const g:unsigned g:char c:5 abi:source c:7
+g:unsigned g:char c:5 abi:destination r:11,3 glb:0012 r:11,3 glb:0013 r:11,2 abi:count r:11,2 v:144
+r:25,2 c:12 abi:i r:50,3 abi:cvtFlags c:58 v:140 r:25,2 g:const g:unsigned g:char c:5 abi:src c:80
+abi:source c:29 g:unsigned g:char c:5 abi:dst c:80 abi:destination c:29 g:for c:3 abi:i c:80 c:62
+c:29 abi:i c:86 abi:count c:29 abi:i g:++ r:25,2 g:unsigned g:char abi:bytes c:100 c:207 r:102,2
+abi:bytes c:100 c:62 r:150,2 c:5 abi:src g:++ c:29 abi:bytes r:155,4 c:5 abi:src g:++ c:29 abi:bytes
+r:162,4 c:5 abi:src g:++ c:29 abi:bytes r:169,4 c:5 abi:src g:++ c:29 abi:bytes r:176,4 c:5 abi:src
+g:++ c:29 abi:bytes r:183,4 c:5 abi:src g:++ c:29 abi:bytes r:148,4 c:5 abi:src g:++ c:29 abi:bytes
+r:190,4 c:5 abi:src g:++ r:138,2 abi:dst g:++ c:80 abi:bytes r:143,4 c:5 abi:dst g:++ c:80 abi:bytes
+r:128,4 c:5 abi:dst g:++ c:80 abi:bytes r:121,4 c:5 abi:dst g:++ c:80 abi:bytes r:114,4 c:5 abi:dst
+g:++ c:80 abi:bytes r:107,4 c:5 abi:dst g:++ c:80 abi:bytes r:100,4 c:5 abi:dst g:++ c:80 abi:bytes
+r:135,5 abi:dst g:++ c:80 abi:bytes c:100 c:62 c:102 r:75,2 r:76,3 c:12 abi:length c:80 c:62 r:50,3
+abi:count c:25 abi:length c:80 abi:count c:29 r:65,2 abi:destination c:7 abi:source c:7 abi:length
+c:5 v:144 r:74,3 c:5 glb:0013 c:80 abi:count c:5 v:144 r:138,2 glb:0012 c:80 abi:count c:5 v:144
+r:75,2
+endfunc
+func fn_23 addr 004038e0 ghidra_tokens_sha256 695db3e1aa975ecf
+c:0 fn:23 r:3,3 abi:destination c:7 g:const g:unsigned g:char c:5 abi:source c:7 g:unsigned abi:size
+r:18,2 g:const g:unsigned g:char c:5 abi:first c:35 abi:NULL c:22 g:const g:unsigned g:char c:5
+abi:last c:22 g:unsigned v:145 r:41,3 abi:size r:45,9 abi:size g:> c:54 r:18,2 g:unsigned abi:index
+r:60,3 r:67,5 abi:source c:45 f:40:char r:18,2 c:76 r:50,4 g:! r:80,2 c:5 abi:source r:109,3
+abi:last c:35 abi:source r:41,3 abi:first c:45 abi:NULL r:18,2 abi:first c:35 abi:source r:163,3
+g:++ abi:source r:128,4 g:++ abi:index c:55 abi:size r:87,4 abi:first c:140 abi:NULL r:18,2 v:145
+r:35,2 g:unsigned c:18 c:3 abi:last c:154 abi:first c:18 r:120,3 c:161 abi:copy r:163,3 v:145 c:35
+c:46 c:22 abi:copy r:175,3 abi:destination c:7 abi:first c:7 v:145 r:186,4 c:3 g:char r:38,2
+abi:destination c:120 v:145 r:196,3 abi:size c:154 v:145 c:18 r:50,2
+endfunc
+func fn_24 addr 00403960 ghidra_tokens_sha256 e4dd5edb12b55495
+c:0 fn:24 r:3,3 abi:destination c:7 g:const r:4,2 abi:source c:7 g:unsigned abi:size r:13,2
+g:unsigned abi:copied r:22,5 abi:size r:28,4 abi:ptrdiff_t abi:offset c:22 c:3 abi:ptrdiff_t c:13
+c:3 c:3 abi:uintptr_t c:13 abi:source r:35,2 abi:uintptr_t c:13 abi:destination r:91,2 g:do c:14 c:4
+abi:value c:22 abi:destination c:44 abi:offset c:46 r:24,3 abi:value g:== r:48,3 r:82,2
+abi:destination c:7 f:86:char c:7 abi:size c:35 abi:copied r:91,2 r:78,3 c:5 abi:destination g:++
+c:22 abi:value r:79,2 r:41,2 g:++ abi:copied g:< abi:size c:13 r:79,3
+endfunc
+preamble
+g:typedef g:void g:( g:* glb:0014 g:) g:( g:const g:unsigned g:char g:* g:, g:unsigned g:char g:*
+g:, g:int g:* g:, g:int g:* g:, g:int g:, g:int g:) g:; g:struct st:5 g:{ glb:0014 v:146 g:;
+g:unsigned v:144 g:; g:} g:; g:const g:struct st:5 glb:0015 g:[ g:] g:= g:{ g:{ abi:NULL g:,
+imm:3:u8:dec g:} g:, g:{ fn:25 g:, imm:3d:u8:dec g:} g:, g:{ fn:26 g:, imm:126:u8:dec g:} g:, g:{
+fn:27 g:, imm:8:u8:dec g:} g:, g:{ fn:28 g:, imm:8:u8:dec g:} g:, g:{ fn:29 g:, imm:447:u8:dec g:}
+g:, g:{ fn:25 g:, imm:3d:u8:dec g:} g:, g:{ fn:29 g:, imm:447:u8:dec g:} g:, g:{ fn:26 g:,
+imm:126:u8:dec g:} g:, g:{ fn:26 g:, imm:126:u8:dec g:} g:} g:;
+endpreamble
+endunit
+end

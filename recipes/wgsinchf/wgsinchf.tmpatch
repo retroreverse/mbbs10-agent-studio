@@ -1,0 +1,84 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 223a0dede0ec5760b2e0abf292d82f77e115ffaa5325732870ef3c070368e31c
+min_engine_version byo-replay>=1.1.0
+unit wgsinchf.c
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20"bc5_util_compat.h" pp:#include%20<windows.h>
+pp:#include%20<direct.h> pp:#include%20<io.h> pp:#include%20<stdio.h> pp:#include%20<string.h>
+pp:#include%20"gcomm.h" pp:#include%20"fioapi.h" pp:#include%20"vidapi.h" pp:#include%20"excphand.h"
+pp:#ifndef%20BUILD_CANRUN g:static abi:CHAR g:* fn:0 g:( g:const abi:CHAR g:* abi:src g:) g:;
+endpreamble
+preamble
+g:int abi:main g:( g:int abi:argc g:, g:char g:* g:* abi:argv g:) g:{ abi:TRY g:{ abi:CHAR abi:fname
+g:[ imm:787:u16:dec g:] g:; v:0 v:1 g:; v:2 v:3 g:; abi:CHAR v:4 g:[ imm:12e3:u16:dec g:] g:;
+abi:CHAR v:5 g:[ imm:787:u16:dec g:] g:; abi:CHAR v:6 g:[ imm:787:u16:dec g:] g:; abi:CHAR g:* v:7
+g:; abi:DWORD v:8 g:; g:if g:( g:! abi:canRunUtil g:( g:) g:) g:{ v:9 g:( abi:NULL g:, str:9e88 g:,
+abi:argv g:[ imm:3:u8:dec g:] g:, v:10 g:| v:11 g:| v:12 g:| v:13 g:) g:; g:return imm:3d:u8:dec g:;
+g:} abi:initvid g:( g:) g:; abi:gprintf g:( str:14a g:) g:; abi:setatr g:( imm:75:u8:dec g:) g:;
+abi:gprintf g:( str:9ec4 g:) g:; abi:gprintf g:( str:9f04 g:) g:; g:if g:( abi:argc g:!=
+imm:148:u8:dec g:) g:{ abi:setatr g:( imm:74:u8:dec g:) g:; abi:belper g:( imm:709:u16:dec g:) g:;
+abi:gprintf g:( str:9f46 g:) g:; abi:gprintf g:( str:9f7a g:) g:; abi:setatr g:( imm:72e:u8:dec g:)
+g:; abi:gprintf g:( str:14a g:) g:; g:return imm:3d:u8:dec g:; g:} abi:cursiz g:( abi:GVIDNOCURS g:)
+g:; v:7 g:= g:( abi:CHAR g:* g:) abi:alczer g:( imm:74:u8:dec g:) g:; g:if g:( g:! abi:isdir g:(
+str:9fad g:) g:) g:{ abi:gmkdir g:( str:9fad g:) g:; g:} abi:fileparts g:( abi:GCPART_FNAM g:,
+abi:argv g:[ imm:3d:u8:dec g:] g:, abi:fname g:, g:sizeof g:( abi:fname g:) g:) g:; abi:stzcpy g:(
+v:7 g:, fn:0 g:( abi:fname g:) g:, imm:74:u8:dec g:) g:; g:if g:( abi:isfile g:( abi:spr g:(
+str:9fbd g:, str:9fad g:, v:7 g:) g:) g:) g:{ g:if g:( abi:_unlink g:( abi:spr g:( str:9fbd g:,
+str:9fad g:, v:7 g:) g:) g:== g:- imm:3d:u8:dec g:) g:{ abi:catastro g:( str:9fc3 g:) g:; g:} g:}
+abi:setatr g:( imm:43:u8:dec g:) g:; abi:memset g:( g:& v:1 g:, imm:3:u8:dec g:, g:sizeof g:( v:1
+g:) g:) g:; v:1 g:. fld:0 g:= g:sizeof g:( v:1 g:) g:; v:1 g:. fld:1 g:= v:14 g:; abi:_getcwd g:(
+v:5 g:, g:sizeof g:( v:5 g:) g:) g:; v:15 g:( v:5 g:, v:6 g:, g:sizeof g:( v:6 g:) g:) g:; v:16 g:(
+v:4 g:, str:9fe7 g:, v:6 g:, str:9ff6 g:, abi:argv g:[ imm:3d:u8:dec g:] g:, abi:spr g:( str:9fbd
+g:, str:9fad g:, v:7 g:) g:, abi:spr g:( str:a003 g:, abi:argv g:[ imm:4:u8:dec g:] g:) g:) g:; g:if
+g:( v:17 g:( abi:NULL g:, v:4 g:, abi:NULL g:, abi:NULL g:, abi:FALSE g:, v:18 g:, abi:NULL g:,
+abi:NULL g:, g:& v:1 g:, g:& v:3 g:) g:) g:{ v:19 g:( v:3 g:. fld:2 g:, v:20 g:) g:; v:21 g:( v:3
+g:. fld:2 g:, g:& v:8 g:) g:; abi:CloseHandle g:( v:3 g:. fld:2 g:) g:; abi:CloseHandle g:( v:3 g:.
+fld:3 g:) g:; g:if g:( v:8 g:!= imm:3:u8:dec g:) g:{ abi:catastro g:( str:a00d g:, str:9ff6 g:, v:8
+g:) g:; g:} g:} g:else g:{ abi:catastro g:( str:a02c g:, str:9ff6 g:, abi:GetLastError g:( g:) g:)
+g:; g:} g:if g:( v:8 g:== imm:3:u8:dec g:) g:{ abi:gprintf g:( str:9f43 g:) g:; abi:gprintf g:(
+str:a059 g:, abi:fnmcse g:( abi:fname g:) g:) g:; abi:gprintf g:( str:a094 g:) g:; g:} abi:setatr
+g:( imm:72e:u8:dec g:) g:; abi:gprintf g:( str:185 g:) g:; abi:cursiz g:( abi:GVIDLILCURS g:) g:;
+g:return imm:3:u8:dec g:; g:} abi:EXCEPT g:{ g:return imm:4:u8:dec g:; g:} g:}
+endpreamble
+func fn_0 addr 004014a0 ghidra_tokens_sha256 eb7add7a4f947ab1
+g:static abi:CHAR g:* fn:0 c:2 g:const abi:CHAR g:* abi:src r:4,2 g:static abi:CHAR abi:buf g:[
+imm:74:u8:dec g:] c:8 abi:CHAR g:* v:22 c:8 abi:INT abi:i c:8 abi:INT abi:limit c:8 abi:stzcpy c:2
+abi:buf g:, abi:src g:, imm:74:u8:dec r:13,4 abi:strchr c:2 abi:buf g:, imm:248:u8:char c:4 c:18
+abi:NULL r:4,2 c:27 abi:stzcat c:2 abi:buf g:, str:a0c0 g:, imm:74:u8:dec r:24,3 abi:limit c:10
+abi:strlen c:2 abi:buf r:13,2 abi:limit g:-= imm:4:u8:dec c:8 g:for c:2 abi:i c:10 imm:118:u8:dec
+c:8 abi:i g:> abi:limit c:8 abi:i g:-- r:4,2 r:15,2 abi:buf g:[ abi:i g:] c:18 imm:248:u8:char r:4,2
+g:break r:25,2 abi:buf g:[ abi:i g:] c:10 imm:625:u8:char r:25,2 r:15,2 abi:strlen c:2 v:22 c:10
+abi:strchr c:2 abi:buf g:, imm:248:u8:char c:4 c:4 g:> imm:c:u8:dec r:4,2 v:22 g:[ imm:8:u8:dec g:]
+c:10 f:19:char r:25,3 abi:buf r:25,2
+endfunc
+preamble
+pp:#endif pp:#ifdef%20BUILD_CANRUN g:static abi:CHAR g:* glb:0000 g:= str:b5fc g:; g:static abi:CHAR
+g:* glb:0001 g:= str:b61a g:; g:static abi:GBOOL fn:1 g:( abi:HANDLE v:23 g:) g:;
+endpreamble
+preamble
+abi:GBOOL abi:canRunUtil g:( abi:VOID g:) g:{ abi:HANDLE abi:h g:; abi:h g:= v:24 g:( v:25 g:,
+abi:FALSE g:, glb:0000 g:) g:; g:if g:( abi:h g:!= abi:NULL g:) g:{ abi:CloseHandle g:( abi:h g:)
+g:; g:return abi:FALSE g:; g:} abi:h g:= v:26 g:( abi:NULL g:, abi:FALSE g:, abi:FALSE g:, glb:0001
+g:) g:; g:if g:( abi:h g:== abi:NULL g:) g:{ g:return abi:FALSE g:; g:} g:if g:( abi:GetLastError
+g:( g:) g:== v:27 g:) g:{ abi:CloseHandle g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:if g:( g:!
+fn:1 g:( abi:h g:) g:) g:{ abi:CloseHandle g:( abi:h g:) g:; g:return abi:FALSE g:; g:} g:return
+abi:TRUE g:; g:}
+endpreamble
+func fn_1 addr 00401000 ghidra_tokens_sha256 3a556d1a5ffb4c0c
+g:static abi:GBOOL fn:1 c:2 abi:HANDLE v:23 r:4,2 abi:GBOOL abi:ok c:21 abi:TRUE c:9 v:28 v:29 c:9
+g:if c:2 g:! abi:isWinNT r:115,2 r:4,2 c:132 abi:TRUE r:59,2 v:29 r:62,2 v:28 c:4 v:30 c:2 v:31 c:70
+v:32 r:72,2 g:if c:2 v:29 g:== abi:NULL r:4,2 abi:ok c:21 abi:FALSE r:59,2 g:if c:2 abi:ok r:4,2
+g:if c:2 g:! v:33 c:2 v:29 c:70 v:34 c:4 r:4,2 abi:ok c:21 abi:FALSE r:59,2 c:60 g:if c:2 abi:ok
+r:4,2 g:if c:2 g:! v:35 c:2 v:29 c:70 abi:TRUE c:70 abi:NULL c:70 abi:FALSE c:4 r:4,2 abi:ok c:21
+abi:FALSE r:59,2 c:60 g:if c:2 abi:ok r:4,2 g:if c:2 g:! v:36 c:2 v:23 c:70 v:37 c:70 v:29 c:4 r:4,2
+abi:ok c:21 abi:FALSE r:59,2 c:60 g:if c:2 g:! abi:ok g:&& v:29 c:38 abi:NULL r:4,2 v:38 c:2 v:29
+c:4 r:59,2 c:132 abi:ok r:59,2
+endfunc
+preamble
+pp:#endif
+endpreamble
+endunit
+end

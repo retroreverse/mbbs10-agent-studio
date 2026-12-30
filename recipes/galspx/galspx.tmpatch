@@ -1,0 +1,446 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 f92173867d3481053c22f620afd0b784109c6e17d933dcaf6736bf6e5eefe4af
+min_engine_version byo-replay>=1.1.0
+unit galspx.c
+preamble
+pp:#define%20WIN32_LEAN_AND_MEAN pp:#include%20<windows.h> pp:#include%20<winsock.h>
+pp:#include%20<wsipx.h> pp:#include%20<wsnwlink.h> pp:#include%20<stdio.h> pp:#include%20<string.h>
+pp:#include%20"galgsbl.h" pp:#include%20"wgserver.h" g:struct st:0 g:{ g:struct abi:bufstm fld:0 g:;
+g:struct abi:viad g:* abi:vp g:; abi:SOCKET fld:1 g:; g:int abi:chn g:; g:char abi:buf g:[
+imm:614:u8:dec g:] g:; g:} g:; g:struct st:1 g:{ g:int abi:nchans g:; abi:SOCKET fld:2 g:; g:int
+abi:port g:; g:int fld:3 g:; g:char abi:name g:[ imm:131:u8:dec g:] g:; g:struct st:0 g:* fld:4 g:;
+g:} g:; pp:#pragma%20pack(push,%201) g:struct st:2 g:{ g:short fld:5 g:; g:char fld:6 g:[
+imm:131:u8:dec g:] g:; g:char abi:net g:[ imm:8:u8:dec g:] g:; g:char abi:node g:[ imm:185:u8:dec
+g:] g:; g:short fld:1 g:; g:short abi:hops g:; g:} g:; g:struct st:3 g:{ g:short abi:op g:; g:struct
+st:2 fld:7 g:[ imm:777:u8:dec g:] g:; g:} g:; pp:#pragma%20pack(pop) g:int fn:0 g:( g:void g:) g:;
+g:short fn:1 g:( g:void g:) g:; g:void fn:2 g:( g:void g:) g:; g:short fn:3 g:( g:int v:0 g:) g:;
+g:void fn:4 g:( g:int v:0 g:, g:int v:1 g:) g:; g:unsigned g:short fn:5 g:( g:struct abi:datstm g:*
+abi:dsp g:, g:char g:* abi:srcloc g:, g:unsigned g:short abi:nwant g:) g:; g:void fn:6 g:( g:void
+g:) g:; g:int fn:7 g:( g:int v:0 g:) g:; g:void fn:8 g:( g:int v:0 g:, g:int v:1 g:) g:; g:void fn:9
+g:( g:void g:) g:; g:int fn:10 g:( abi:SOCKET g:* glb:0000 g:) g:; g:int fn:11 g:( abi:SOCKET abi:s
+g:, g:char g:* abi:buf g:, g:int abi:len g:) g:; g:short fn:12 g:( abi:SOCKET abi:s g:, g:char g:*
+abi:buf g:, g:unsigned g:short abi:len g:, g:unsigned g:short g:* glb:0001 g:) g:; g:void fn:13 g:(
+abi:SOCKET abi:s g:) g:; g:void fn:14 g:( g:void g:) g:; g:short fn:15 g:( g:char g:* abi:net g:,
+g:char g:* abi:node g:) g:; g:void fn:16 g:( abi:SOCKET abi:s g:, g:const g:char g:* abi:op g:) g:;
+g:short fn:17 g:( g:void g:) g:; g:void fn:18 g:( g:void g:) g:; g:short fn:19 g:( g:void g:) g:;
+g:void fn:20 g:( g:int g:* glb:0002 g:, g:int g:* glb:0003 g:, g:short v:2 g:) g:; g:void fn:21 g:(
+g:void g:) g:; g:void fn:22 g:( g:int glb:0002 g:, g:int glb:0003 g:) g:; g:void fn:23 g:( g:int
+glb:0002 g:, g:int glb:0003 g:) g:; g:void fn:24 g:( g:int glb:0002 g:, g:int glb:0003 g:, g:struct
+st:4 g:* abi:to g:) g:; g:const g:char g:* fn:25 g:( g:int v:3 g:) g:; g:void fn:26 g:( g:void g:)
+g:; abi:LRESULT abi:CALLBACK fn:27 g:( abi:HWND v:4 g:, abi:UINT abi:msg g:, abi:WPARAM v:5 g:,
+abi:LPARAM abi:lp g:) g:; g:void fn:28 g:( g:void g:) g:; g:static g:char abi:clsname g:[ g:] g:=
+str:24c8 g:; g:static abi:HWND glb:0004 g:= abi:NULL g:; g:static abi:HINSTANCE glb:0005 g:=
+abi:NULL g:; g:static g:struct abi:bufstm glb:0006 g:= g:{ g:{ abi:swbufs g:, abi:hobufs g:, fn:5
+g:, abi:dmbufs g:, abi:NULL g:, imm:3:u8:dec g:, imm:3:u8:dec g:} g:, abi:NULL g:, imm:614:u8:dec
+g:, imm:3:u8:dec g:} g:; g:static g:short glb:0007 g:= imm:3:u8:dec g:; g:static g:char g:* glb:0008
+g:= str:2554 g:; g:static g:int glb:0009 g:[ imm:41:u8:dec g:] g:= g:{ imm:2504:u16:hex g:,
+imm:2508:u16:hex g:, imm:250c:u16:hex g:, imm:2510:u16:hex g:, imm:2514:u16:hex g:, imm:2518:u16:hex
+g:, imm:251c:u16:hex g:, imm:2520:u16:hex g:, imm:2524:u16:hex g:, imm:2528:u16:hex g:,
+imm:252c:u16:hex g:, imm:2530:u16:hex g:, imm:2534:u16:hex g:, imm:2538:u16:hex g:, imm:253c:u16:hex
+g:, imm:2540:u16:hex g:} g:; g:static abi:SOCKET glb:000a g:= abi:INVALID_SOCKET g:; g:static
+abi:MSG g:* abi:msgbuf g:= abi:NULL g:; g:static g:int glb:000b g:= imm:3:u8:dec g:; g:static
+abi:DWORD glb:000c g:= imm:3:u8:dec g:; g:static g:void g:( g:* glb:000d g:) g:( g:void g:) g:;
+g:static glb:000e glb:000f g:; g:static g:struct st:1 g:* glb:0010 g:; g:static g:int glb:0011 g:;
+g:static g:void g:( g:* glb:0012 g:) g:( g:void g:) g:; g:static g:void g:( g:* glb:0013 g:) g:(
+g:void g:) g:; g:static g:void g:( g:* glb:0014 g:) g:( g:void g:) g:; g:static g:short glb:0015 g:;
+g:static g:char glb:0016 g:[ imm:8:u8:dec g:] g:; g:static g:char glb:0017 g:[ imm:185:u8:dec g:]
+g:; g:static g:struct st:3 glb:0018 g:[ imm:148:u8:dec g:] g:; g:static g:int glb:0019 g:[
+imm:774:u8:dec g:] g:; pp:#pragma%20option%20-k-
+endpreamble
+func addr:00401120 addr 00401120 ghidra_tokens_sha256 70e80ae2a0fe0f58
+c:0 r:2,5 r:25,2 g:! fn:0 r:22,2 r:5,2 r:44,3 r:25,2 g:! glb:0007 r:37,4 str:2558 r:42,5 r:25,2 g:!
+fn:15 c:3 glb:0016 c:61 glb:0017 c:5 r:37,4 str:257d r:42,5 fn:26 r:22,5 g:! fn:1 r:22,2 r:5,2 fn:9
+r:97,5 str:2597 r:42,5 r:25,2 g:! fn:17 r:22,2 r:5,2 fn:9 r:97,5 str:25bd r:42,5 glb:0012 c:20
+abi:hdlrst c:9 abi:hdlrst c:20 fn:6 c:9 glb:0013 c:20 abi:syscyc c:9 abi:syscyc c:20 fn:2 c:9
+glb:0014 c:20 abi:module g:[ c:29 g:] g:-> abi:finrou c:9 abi:module g:[ c:29 g:] g:-> abi:finrou
+c:20 fn:14 c:9 glb:000d c:20 abi:loncdi c:9 abi:loncdi c:20 fn:28 r:45,2
+endfunc
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+preamble
+g:int fn:0 g:( g:void g:) g:{ g:int abi:nchans g:[ imm:774:u8:dec g:] g:; g:int v:6 g:[
+imm:774:u8:dec g:] g:; g:short v:7 g:[ imm:774:u8:dec g:] g:; g:int abi:i g:, abi:j g:, abi:k g:;
+g:int abi:total g:; g:int v:8 g:; abi:memset g:( v:6 g:, imm:3:u8:dec g:, g:sizeof g:( v:6 g:) g:)
+g:; abi:memset g:( abi:nchans g:, imm:3:u8:dec g:, g:sizeof g:( abi:nchans g:) g:) g:; abi:memset
+g:( v:7 g:, imm:3:u8:dec g:, g:sizeof g:( v:7 g:) g:) g:; abi:setmbk g:( abi:mjrmb g:) g:; glb:0015
+g:= abi:ynopt g:( imm:85f:u16:dec g:) g:; g:for g:( abi:i g:= imm:3d:u8:dec g:, v:8 g:= imm:3:u8:dec
+g:, glb:0011 g:= imm:3:u8:dec g:, abi:total g:= imm:3:u8:dec g:; abi:i g:< imm:774:u8:dec g:; abi:i
+g:++ g:, v:8 g:+= imm:121:u8:dec g:) g:{ v:6 g:[ abi:i g:] g:= v:6 g:[ abi:i g:- imm:3d:u8:dec g:]
+g:+ abi:nchans g:[ abi:i g:- imm:3d:u8:dec g:] g:; g:if g:( abi:grtype g:[ abi:i g:] g:!=
+imm:3:u8:dec g:) g:{ abi:nchans g:[ abi:i g:] g:= abi:numopt g:( v:8 g:+ imm:8:u8:dec g:,
+imm:3d:u8:dec g:, imm:3c:u16:dec g:) g:; g:if g:( abi:tokopt g:( v:8 g:+ imm:3d:u8:dec g:, glb:0008
+g:, imm:3:u8:dec g:) g:== imm:3d:u8:dec g:) g:{ v:7 g:[ abi:i g:] g:= imm:3d:u8:dec g:; glb:0011
+g:++ g:; abi:total g:+= abi:nchans g:[ abi:i g:] g:; g:} g:} g:} g:if g:( abi:total g:> imm:3:u8:dec
+g:) g:{ glb:0010 g:= g:( g:struct st:1 g:* g:) abi:alcmem g:( glb:0011 g:* g:sizeof g:( g:struct
+st:1 g:) g:) g:; g:for g:( abi:j g:= imm:3:u8:dec g:, v:8 g:= imm:3:u8:dec g:, abi:i g:=
+imm:3d:u8:dec g:; abi:j g:< glb:0011 g:&& abi:i g:< imm:774:u8:dec g:; abi:i g:++ g:, v:8 g:+=
+imm:121:u8:dec g:) g:{ g:if g:( v:7 g:[ abi:i g:] g:) g:{ glb:0010 g:[ abi:j g:] g:. abi:nchans g:=
+abi:nchans g:[ abi:i g:] g:; glb:0010 g:[ abi:j g:] g:. fld:2 g:= abi:INVALID_SOCKET g:; glb:0010
+g:[ abi:j g:] g:. abi:port g:= glb:0009 g:[ abi:j g:] g:; glb:0010 g:[ abi:j g:] g:. fld:3 g:=
+imm:3:u8:dec g:; abi:sprintf g:( glb:0010 g:[ abi:j g:] g:. abi:name g:, str:25d6 g:, imm:985:u8:dec
+g:, abi:rawmsg g:( v:8 g:+ imm:8cc:u8:dec g:) g:) g:; glb:0010 g:[ abi:j g:] g:. fld:4 g:= g:(
+g:struct st:0 g:* g:) abi:alcmem g:( glb:0010 g:[ abi:j g:] g:. abi:nchans g:* g:sizeof g:( g:struct
+st:0 g:) g:) g:; g:for g:( abi:k g:= imm:3:u8:dec g:; abi:k g:< glb:0010 g:[ abi:j g:] g:.
+abi:nchans g:; abi:k g:++ g:) g:{ glb:0010 g:[ abi:j g:] g:. fld:4 g:[ abi:k g:] g:. abi:chn g:= v:6
+g:[ abi:i g:] g:+ abi:k g:; glb:0010 g:[ abi:j g:] g:. fld:4 g:[ abi:k g:] g:. fld:1 g:=
+abi:INVALID_SOCKET g:; g:} abi:j g:++ g:; g:} g:} g:} g:return abi:total g:; g:}
+endpreamble
+preamble
+g:short fn:1 g:( g:void g:) g:{ g:int abi:i g:; v:9 abi:addr g:; g:for g:( abi:i g:= imm:3:u8:dec
+g:; abi:i g:< glb:0011 g:; abi:i g:++ g:) g:{ g:if g:( g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:=
+abi:socket g:( v:10 g:, abi:SOCK_STREAM g:, v:11 g:) g:) g:== abi:INVALID_SOCKET g:) g:{ fn:16 g:(
+glb:0010 g:[ abi:i g:] g:. fld:2 g:, str:25e2 g:) g:; g:return imm:3:u8:dec g:; g:} fn:13 g:(
+glb:0010 g:[ abi:i g:] g:. fld:2 g:) g:; abi:memset g:( g:& abi:addr g:, imm:3:u8:dec g:, g:sizeof
+g:( abi:addr g:) g:) g:; abi:addr g:. fld:8 g:= v:10 g:; abi:memmove g:( abi:addr g:. fld:9 g:,
+glb:0016 g:, imm:8:u8:dec g:) g:; abi:memmove g:( abi:addr g:. fld:10 g:, glb:0017 g:,
+imm:185:u8:dec g:) g:; abi:addr g:. fld:11 g:= abi:htons g:( g:( g:unsigned g:short g:) glb:0010 g:[
+abi:i g:] g:. abi:port g:) g:; g:if g:( abi:bind g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:, g:(
+g:struct abi:sockaddr g:* g:) g:& abi:addr g:, g:sizeof g:( g:struct abi:sockaddr g:) g:) g:==
+abi:SOCKET_ERROR g:) g:{ fn:16 g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:, str:25e9 g:) g:; g:return
+imm:3:u8:dec g:; g:} g:if g:( abi:listen g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:, imm:106:u8:dec g:)
+g:== abi:SOCKET_ERROR g:) g:{ fn:16 g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:, str:25ee g:) g:;
+g:return imm:3:u8:dec g:; g:} g:if g:( v:12 g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:, glb:0004 g:,
+g:( v:13 g:+ imm:3c:u16:hex g:+ imm:7c3:u8:hex g:) g:, v:14 g:| v:15 g:) g:== abi:SOCKET_ERROR g:)
+g:{ fn:16 g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:, str:25f5 g:) g:; g:return imm:3:u8:dec g:; g:}
+g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:2 g:( g:void g:) g:{ abi:MSG abi:msg g:; g:int abi:count g:; g:int abi:i g:; abi:count g:=
+imm:3:u8:dec g:; g:while g:( v:16 g:( g:& abi:msg g:, glb:0004 g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+v:17 g:) g:) g:{ g:if g:( abi:count g:== glb:000b g:) g:{ abi:msgbuf g:= g:( abi:MSG g:* g:)
+abi:alcrsz g:( abi:msgbuf g:, glb:000b g:* g:sizeof g:( abi:MSG g:) g:, g:( glb:000b g:+
+imm:75:u8:dec g:) g:* g:sizeof g:( abi:MSG g:) g:) g:; glb:000b g:+= imm:75:u8:dec g:; g:}
+abi:msgbuf g:[ abi:count g:] g:= abi:msg g:; abi:count g:++ g:; g:} g:for g:( abi:i g:= imm:3:u8:dec
+g:; abi:i g:< abi:count g:; abi:i g:++ g:) g:{ v:18 g:( g:& abi:msgbuf g:[ abi:i g:] g:) g:; g:}
+glb:0013 g:( g:) g:; g:}
+endpreamble
+preamble
+g:short fn:3 g:( g:int v:0 g:) g:{ v:9 abi:addr g:; g:int abi:addrlen g:; abi:SOCKET abi:s g:;
+g:register g:int v:1 g:; g:struct st:0 g:* abi:ch g:; g:char g:* v:19 g:= str:2604 g:; abi:addrlen
+g:= g:sizeof g:( g:struct abi:sockaddr g:) g:; g:if g:( g:( abi:s g:= abi:accept g:( glb:0010 g:[
+v:0 g:] g:. fld:2 g:, g:( g:struct abi:sockaddr g:* g:) g:& abi:addr g:, g:& abi:addrlen g:) g:)
+g:== abi:INVALID_SOCKET g:) g:{ g:if g:( abi:WSAGetLastError g:( g:) g:!= abi:WSAEWOULDBLOCK g:&&
+glb:0015 g:) g:{ fn:16 g:( abi:s g:, str:2617 g:) g:; g:} g:return imm:3:u8:dec g:; g:} fn:13 g:(
+abi:s g:) g:; g:if g:( g:( v:1 g:= fn:7 g:( v:0 g:) g:) g:< imm:3:u8:dec g:) g:{ fn:12 g:( abi:s g:,
+v:19 g:, g:( g:unsigned g:short g:) abi:strlen g:( v:19 g:) g:, abi:NULL g:) g:; fn:10 g:( g:& abi:s
+g:) g:; g:return imm:3:u8:dec g:; g:} abi:ch g:= g:& glb:0010 g:[ v:0 g:] g:. fld:4 g:[ v:1 g:] g:;
+abi:ch g:-> fld:1 g:= abi:s g:; abi:memmove g:( g:& abi:ch g:-> fld:0 g:, g:& glb:0006 g:, g:sizeof
+g:( g:struct abi:bufstm g:) g:) g:; abi:ch g:-> fld:0 g:. abi:buffer g:= abi:ch g:-> abi:buf g:;
+abi:ch g:-> abi:vp g:= abi:btucdi g:( abi:ch g:-> abi:chn g:, g:( g:struct abi:viad g:* g:) abi:ch
+g:) g:; g:if g:( abi:ch g:-> abi:vp g:== abi:NULL g:) g:{ fn:10 g:( g:& abi:ch g:-> fld:1 g:) g:;
+g:return imm:3:u8:dec g:; g:} g:if g:( g:! abi:bbscon g:( abi:ch g:-> abi:chn g:) g:) g:{ fn:10 g:(
+g:& abi:ch g:-> fld:1 g:) g:; g:return imm:3:u8:dec g:; g:} g:if g:( v:12 g:( abi:ch g:-> fld:1 g:,
+glb:0004 g:, g:( v:13 g:+ imm:3c:u16:hex g:+ imm:b91:u8:hex g:) g:, v:20 g:| v:15 g:) g:==
+abi:SOCKET_ERROR g:) g:{ fn:10 g:( g:& abi:ch g:-> fld:1 g:) g:; g:return imm:3:u8:dec g:; g:}
+g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:4 g:( g:int v:0 g:, g:int v:1 g:) g:{ g:struct st:0 g:* abi:ch g:; g:struct abi:viad g:*
+abi:vp g:; g:int abi:n g:; abi:ch g:= g:& glb:0010 g:[ v:0 g:] g:. fld:4 g:[ v:1 g:] g:; abi:vp g:=
+abi:ch g:-> abi:vp g:; abi:n g:= fn:11 g:( abi:ch g:-> fld:1 g:, abi:vp g:-> abi:outptr g:, g:(
+g:int g:) abi:vp g:-> abi:outspace g:( abi:vp g:) g:) g:; g:if g:( abi:n g:< imm:3:u8:dec g:) g:{
+fn:10 g:( g:& abi:ch g:-> fld:1 g:) g:; abi:bbsdsc g:( abi:ch g:-> abi:chn g:) g:; g:} g:else g:{
+abi:vp g:-> abi:outdone g:( abi:vp g:, g:( g:unsigned g:short g:) abi:n g:) g:; g:} g:}
+endpreamble
+preamble
+g:unsigned g:short fn:5 g:( g:struct abi:datstm g:* abi:dsp g:, g:char g:* abi:srcloc g:, g:unsigned
+g:short abi:nwant g:) g:{ g:struct st:0 g:* abi:ch g:= g:( g:struct st:0 g:* g:) abi:dsp g:;
+g:unsigned g:short glb:0001 g:; g:if g:( g:! fn:12 g:( abi:ch g:-> fld:1 g:, abi:srcloc g:,
+abi:nwant g:, g:& glb:0001 g:) g:) g:{ fn:10 g:( g:& abi:ch g:-> fld:1 g:) g:; abi:bbsdsc g:( abi:ch
+g:-> abi:chn g:) g:; g:} g:return glb:0001 g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k-
+endpreamble
+preamble
+g:void fn:6 g:( g:void g:) g:{ g:int abi:i g:, abi:j g:; glb:0012 g:( g:) g:; g:for g:( abi:i g:=
+imm:3:u8:dec g:; abi:i g:< glb:0011 g:; abi:i g:++ g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec g:;
+abi:j g:< glb:0010 g:[ abi:i g:] g:. abi:nchans g:; abi:j g:++ g:) g:{ g:if g:( glb:0010 g:[ abi:i
+g:] g:. fld:4 g:[ abi:j g:] g:. abi:chn g:== abi:usrnum g:) g:{ fn:8 g:( abi:i g:, abi:j g:) g:;
+g:return g:; g:} g:} g:} g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+preamble
+g:int fn:7 g:( g:int v:0 g:) g:{ g:int abi:found g:= g:- imm:3d:u8:dec g:; g:int abi:i g:; g:for g:(
+abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0010 g:[ v:0 g:] g:. abi:nchans g:; abi:i g:++ g:) g:{ g:if
+g:( glb:0010 g:[ v:0 g:] g:. fld:4 g:[ abi:i g:] g:. fld:1 g:== abi:INVALID_SOCKET g:) g:{ g:if g:(
+abi:found g:== g:- imm:3d:u8:dec g:) g:{ abi:found g:= abi:i g:; g:} g:else g:{ g:return abi:found
+g:; g:} g:} g:} g:if g:( glb:0010 g:[ v:0 g:] g:. fld:3 g:== imm:3:u8:dec g:) g:{ glb:0010 g:[ v:0
+g:] g:. fld:3 g:= imm:3d:u8:dec g:; g:} g:return abi:found g:; g:}
+endpreamble
+preamble
+g:void fn:8 g:( g:int v:0 g:, g:int v:1 g:) g:{ g:struct st:0 g:* abi:ch g:= g:& glb:0010 g:[ v:0
+g:] g:. fld:4 g:[ v:1 g:] g:; fn:10 g:( g:& abi:ch g:-> fld:1 g:) g:; abi:btupcc g:( abi:ch g:->
+abi:chn g:, imm:4:u8:dec g:) g:; glb:0010 g:[ v:0 g:] g:. fld:3 g:= imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k-
+endpreamble
+preamble
+g:void fn:9 g:( g:void g:) g:{ g:int abi:i g:, abi:j g:; fn:10 g:( g:& glb:000a g:) g:; g:for g:(
+abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0011 g:; abi:i g:++ g:) g:{ fn:10 g:( g:& glb:0010 g:[
+abi:i g:] g:. fld:2 g:) g:; g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:< glb:0010 g:[ abi:i g:]
+g:. abi:nchans g:; abi:j g:++ g:) g:{ fn:10 g:( g:& glb:0010 g:[ abi:i g:] g:. fld:4 g:[ abi:j g:]
+g:. fld:1 g:) g:; g:} g:} g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+preamble
+g:int fn:10 g:( abi:SOCKET g:* glb:0000 g:) g:{ g:int abi:result g:= imm:3:u8:dec g:; g:if g:( g:*
+glb:0000 g:!= abi:INVALID_SOCKET g:) g:{ abi:result g:= abi:closesocket g:( g:* glb:0000 g:) g:; g:*
+glb:0000 g:= abi:INVALID_SOCKET g:; g:} g:return abi:result g:; g:}
+endpreamble
+preamble
+g:int fn:11 g:( abi:SOCKET abi:s g:, g:char g:* abi:buf g:, g:int abi:len g:) g:{ g:char abi:tmp g:[
+imm:54:u8:dec g:] g:; g:int abi:n g:; g:if g:( g:( abi:n g:= abi:recv g:( abi:s g:, abi:buf g:,
+abi:len g:, imm:3:u8:dec g:) g:) g:== abi:SOCKET_ERROR g:) g:{ g:switch g:( abi:WSAGetLastError g:(
+g:) g:) g:{ g:case abi:WSAEWOULDBLOCK g:: abi:n g:= imm:3:u8:dec g:; g:break g:; g:case
+abi:WSAECONNRESET g:: abi:n g:= g:- imm:3d:u8:dec g:; g:break g:; g:default g:: abi:n g:= g:-
+imm:3d:u8:dec g:; g:if g:( glb:0015 g:) g:{ fn:16 g:( abi:s g:, str:261e g:) g:; g:} g:break g:; g:}
+g:} g:else g:if g:( abi:n g:== imm:3:u8:dec g:) g:{ abi:n g:= g:- imm:3d:u8:dec g:; g:} g:if g:(
+abi:n g:>= imm:3:u8:dec g:) g:{ g:if g:( abi:recv g:( abi:s g:, abi:tmp g:, imm:3d:u8:dec g:,
+abi:MSG_PEEK g:) g:== abi:SOCKET_ERROR g:&& abi:WSAGetLastError g:( g:) g:!= abi:WSAEWOULDBLOCK g:)
+g:{ abi:n g:= g:- imm:3d:u8:dec g:; g:} g:} g:return abi:n g:; g:}
+endpreamble
+preamble
+g:short fn:12 g:( abi:SOCKET abi:s g:, g:char g:* abi:buf g:, g:unsigned g:short abi:len g:,
+g:unsigned g:short g:* glb:0001 g:) g:{ g:short abi:ok g:= imm:3d:u8:dec g:; g:int abi:total g:=
+imm:3:u8:dec g:; g:register g:int v:21 g:; g:register g:int abi:n g:; g:while g:( abi:total g:< g:(
+g:int g:) abi:len g:) g:{ v:21 g:= g:( g:int g:) abi:len g:- abi:total g:; g:if g:( v:21 g:>
+imm:1082:u16:dec g:) g:{ v:21 g:= imm:1082:u16:dec g:; g:} g:if g:( g:( abi:n g:= abi:send g:( abi:s
+g:, abi:buf g:+ abi:total g:, v:21 g:, imm:3:u8:dec g:) g:) g:== abi:SOCKET_ERROR g:) g:{ g:if g:(
+abi:WSAGetLastError g:( g:) g:!= abi:WSAEWOULDBLOCK g:) g:{ g:if g:( glb:0015 g:) g:{ fn:16 g:(
+abi:s g:, str:2626 g:) g:; g:} abi:ok g:= imm:3:u8:dec g:; g:} g:break g:; g:} g:if g:( abi:n g:==
+imm:3:u8:dec g:) g:{ g:break g:; g:} abi:total g:+= abi:n g:; g:} g:if g:( glb:0001 g:!= abi:NULL
+g:) g:{ g:* glb:0001 g:= g:( g:unsigned g:short g:) abi:total g:; g:} g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:void fn:13 g:( abi:SOCKET abi:s g:) g:{ abi:u_long abi:arg g:= imm:3d:u8:dec g:; abi:ioctlsocket
+g:( abi:s g:, abi:FIONBIO g:, g:& abi:arg g:) g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k-
+endpreamble
+preamble
+g:void fn:14 g:( g:void g:) g:{ fn:21 g:( g:) g:; fn:9 g:( g:) g:; g:if g:( glb:0007 g:) g:{
+abi:WSACleanup g:( g:) g:; glb:0007 g:= imm:3:u8:dec g:; g:} glb:0014 g:( g:) g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+preamble
+g:short fn:15 g:( g:char g:* abi:net g:, g:char g:* abi:node g:) g:{ g:int abi:len g:; abi:SOCKET
+abi:s g:; v:9 abi:addr g:; v:22 abi:data g:; g:short abi:ok g:= imm:3:u8:dec g:; g:if g:( g:( abi:s
+g:= abi:socket g:( v:10 g:, abi:SOCK_DGRAM g:, v:23 g:) g:) g:== abi:INVALID_SOCKET g:) g:{ fn:16
+g:( abi:s g:, str:262b g:) g:; g:return abi:ok g:; g:} abi:memset g:( g:& abi:addr g:, imm:3:u8:dec
+g:, g:sizeof g:( abi:addr g:) g:) g:; abi:addr g:. fld:8 g:= v:10 g:; g:if g:( abi:bind g:( abi:s
+g:, g:( g:struct abi:sockaddr g:* g:) g:& abi:addr g:, g:sizeof g:( abi:addr g:) g:) g:==
+abi:SOCKET_ERROR g:) g:{ fn:16 g:( abi:s g:, str:25e9 g:) g:; g:} g:else g:{ abi:memset g:( g:&
+abi:data g:, imm:3:u8:dec g:, g:sizeof g:( abi:data g:) g:) g:; abi:data g:. fld:12 g:= imm:3:u8:dec
+g:; abi:len g:= g:sizeof g:( abi:data g:) g:; abi:getsockopt g:( abi:s g:, v:23 g:, v:24 g:, g:(
+g:char g:* g:) g:& abi:data g:, g:& abi:len g:) g:; abi:memmove g:( abi:net g:, abi:data g:. fld:13
+g:, imm:8:u8:dec g:) g:; abi:memmove g:( abi:node g:, abi:data g:. fld:14 g:, imm:185:u8:dec g:) g:;
+abi:ok g:= imm:3d:u8:dec g:; g:} fn:10 g:( g:& abi:s g:) g:; g:return abi:ok g:; g:}
+endpreamble
+preamble
+g:void fn:16 g:( abi:SOCKET abi:s g:, g:const g:char g:* abi:op g:) g:{ g:char abi:msg g:[
+imm:614:u8:dec g:] g:; g:int v:3 g:; g:int abi:unum g:= g:- imm:3d:u8:dec g:; g:int v:25 g:; v:3 g:=
+abi:WSAGetLastError g:( g:) g:; g:if g:( abi:s g:!= abi:INVALID_SOCKET g:) g:{ g:int abi:i g:, abi:j
+g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0011 g:&& abi:unum g:== g:- imm:3d:u8:dec g:;
+abi:i g:++ g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:< glb:0010 g:[ abi:i g:] g:.
+abi:nchans g:&& abi:unum g:== g:- imm:3d:u8:dec g:; abi:j g:++ g:) g:{ g:if g:( glb:0010 g:[ abi:i
+g:] g:. fld:4 g:[ abi:j g:] g:. fld:1 g:== abi:s g:) g:{ abi:unum g:= glb:0010 g:[ abi:i g:] g:.
+fld:4 g:[ abi:j g:] g:. abi:chn g:; g:} g:} g:} g:} abi:sprintf g:( abi:msg g:, str:263f g:, abi:op
+g:) g:; v:25 g:= abi:usrnum g:; abi:usrnum g:= abi:unum g:; abi:shocst g:( abi:msg g:, str:264c g:,
+fn:25 g:( v:3 g:) g:, v:3 g:) g:; abi:usrnum g:= v:25 g:; g:}
+endpreamble
+preamble
+g:short fn:17 g:( g:void g:) g:{ g:int abi:optval g:= imm:3d:u8:dec g:; v:9 abi:addr g:; g:int abi:i
+g:, abi:j g:, abi:k g:; g:if g:( g:( glb:000a g:= abi:socket g:( v:10 g:, abi:SOCK_DGRAM g:, v:23
+g:) g:) g:== abi:INVALID_SOCKET g:) g:{ fn:16 g:( glb:000a g:, str:2654 g:) g:; g:return
+imm:3:u8:dec g:; g:} fn:13 g:( glb:000a g:) g:; g:if g:( abi:setsockopt g:( glb:000a g:,
+abi:SOL_SOCKET g:, abi:SO_REUSEADDR g:, g:( g:char g:* g:) g:& abi:optval g:, g:sizeof g:(
+abi:optval g:) g:) g:== abi:SOCKET_ERROR g:) g:{ fn:16 g:( glb:000a g:, str:265f g:) g:; fn:10 g:(
+g:& glb:000a g:) g:; g:return imm:3:u8:dec g:; g:} g:if g:( abi:setsockopt g:( glb:000a g:,
+abi:SOL_SOCKET g:, v:26 g:, g:( g:char g:* g:) g:& abi:optval g:, g:sizeof g:( abi:optval g:) g:)
+g:== abi:SOCKET_ERROR g:) g:{ fn:16 g:( glb:000a g:, str:2678 g:) g:; fn:10 g:( g:& glb:000a g:) g:;
+g:return imm:3:u8:dec g:; g:} abi:memset g:( g:& abi:addr g:, imm:3:u8:dec g:, g:sizeof g:( abi:addr
+g:) g:) g:; abi:addr g:. fld:8 g:= v:10 g:; abi:memmove g:( abi:addr g:. fld:9 g:, glb:0016 g:,
+imm:8:u8:dec g:) g:; abi:memmove g:( abi:addr g:. fld:10 g:, glb:0017 g:, imm:185:u8:dec g:) g:;
+abi:addr g:. fld:11 g:= abi:htons g:( imm:13e0:u16:hex g:) g:; g:if g:( abi:bind g:( glb:000a g:,
+g:( g:struct abi:sockaddr g:* g:) g:& abi:addr g:, g:sizeof g:( g:struct abi:sockaddr g:) g:) g:==
+abi:SOCKET_ERROR g:) g:{ fn:16 g:( glb:000a g:, str:2691 g:) g:; fn:10 g:( g:& glb:000a g:) g:;
+g:return imm:3:u8:dec g:; g:} g:if g:( v:12 g:( glb:000a g:, glb:0004 g:, g:( v:13 g:+
+imm:3c:u16:hex g:+ imm:90b:u8:hex g:) g:, v:20 g:| v:14 g:| v:15 g:) g:== abi:SOCKET_ERROR g:) g:{
+fn:16 g:( glb:000a g:, str:269a g:) g:; fn:10 g:( g:& glb:000a g:) g:; g:return imm:3:u8:dec g:; g:}
+g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< imm:148:u8:dec g:; abi:i g:++ g:) g:{ glb:0018 g:[
+abi:i g:] g:. abi:op g:= abi:htons g:( imm:4:u8:dec g:) g:; g:for g:( abi:j g:= imm:3:u8:dec g:;
+abi:j g:< imm:777:u8:dec g:; abi:j g:++ g:) g:{ glb:0018 g:[ abi:i g:] g:. fld:7 g:[ abi:j g:] g:.
+fld:5 g:= abi:htons g:( imm:10d4:u16:hex g:) g:; abi:memmove g:( glb:0018 g:[ abi:i g:] g:. fld:7
+g:[ abi:j g:] g:. abi:net g:, glb:0016 g:, imm:8:u8:dec g:) g:; abi:memmove g:( glb:0018 g:[ abi:i
+g:] g:. fld:7 g:[ abi:j g:] g:. abi:node g:, glb:0017 g:, imm:185:u8:dec g:) g:; g:} g:} g:for g:(
+abi:k g:= imm:3:u8:dec g:; abi:k g:< glb:0011 g:; abi:k g:++ g:) g:{ glb:0019 g:[ abi:k g:] g:=
+imm:4:u8:dec g:; g:} g:return imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:void fn:18 g:( g:void g:) g:{ g:int glb:0002 g:= imm:3:u8:dec g:; g:int glb:0003 g:; abi:DWORD
+v:27 g:; v:27 g:= abi:GetTickCount g:( g:) g:; g:if g:( fn:19 g:( g:) g:|| v:27 g:- glb:000c g:>
+imm:1519:u16:dec g:) g:{ glb:000c g:= v:27 g:; fn:20 g:( g:& glb:0002 g:, g:& glb:0003 g:,
+imm:3d:u8:dec g:) g:; fn:22 g:( glb:0002 g:, glb:0003 g:) g:; g:} g:if g:( glb:0002 g:==
+imm:3:u8:dec g:) g:{ fn:20 g:( g:& glb:0002 g:, g:& glb:0003 g:, imm:3:u8:dec g:) g:; g:} fn:23 g:(
+glb:0002 g:, glb:0003 g:) g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k-
+endpreamble
+preamble
+g:short fn:19 g:( g:void g:) g:{ g:short v:28 g:= imm:3:u8:dec g:; g:int abi:i g:; g:for g:( abi:i
+g:= imm:3:u8:dec g:; abi:i g:< glb:0011 g:; abi:i g:++ g:) g:{ g:if g:( g:( glb:0010 g:[ abi:i g:]
+g:. fld:3 g:== imm:3:u8:dec g:&& glb:0019 g:[ abi:i g:] g:!= imm:3:u8:dec g:) g:|| g:( glb:0010 g:[
+abi:i g:] g:. fld:3 g:!= imm:3:u8:dec g:&& glb:0019 g:[ abi:i g:] g:== imm:3:u8:dec g:) g:) g:{
+glb:0019 g:[ abi:i g:] g:= glb:0010 g:[ abi:i g:] g:. fld:3 g:; v:28 g:= imm:3d:u8:dec g:; g:} g:}
+g:return v:28 g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+preamble
+g:void fn:20 g:( g:int g:* glb:0002 g:, g:int g:* glb:0003 g:, g:short v:2 g:) g:{ g:int abi:grp g:;
+g:int v:29 g:, v:30 g:; v:29 g:= imm:3:u8:dec g:; abi:grp g:= imm:3:u8:dec g:; g:for g:( g:; v:29
+g:< imm:148:u8:dec g:&& abi:grp g:< glb:0011 g:; v:29 g:++ g:) g:{ g:for g:( v:30 g:= imm:3:u8:dec
+g:; v:30 g:< imm:777:u8:dec g:&& abi:grp g:< glb:0011 g:; abi:grp g:++ g:) g:{ g:if g:( glb:0010 g:[
+abi:grp g:] g:. fld:3 g:== imm:4:u8:dec g:) g:{ g:continue g:; g:} abi:stlcpy g:( glb:0018 g:[ v:29
+g:] g:. fld:7 g:[ v:30 g:] g:. fld:6 g:, glb:0010 g:[ abi:grp g:] g:. abi:name g:, imm:131:u8:dec
+g:) g:; glb:0018 g:[ v:29 g:] g:. fld:7 g:[ v:30 g:] g:. fld:1 g:= abi:htons g:( g:( g:unsigned
+g:short g:) glb:0010 g:[ abi:grp g:] g:. abi:port g:) g:; g:if g:( glb:0010 g:[ abi:grp g:] g:.
+fld:3 g:== imm:3:u8:dec g:) g:{ glb:0018 g:[ v:29 g:] g:. fld:7 g:[ v:30 g:] g:. abi:hops g:=
+abi:htons g:( imm:3d:u8:dec g:) g:; g:} g:else g:if g:( glb:0010 g:[ abi:grp g:] g:. fld:3 g:==
+imm:3d:u8:dec g:) g:{ glb:0018 g:[ v:29 g:] g:. fld:7 g:[ v:30 g:] g:. abi:hops g:= abi:htons g:(
+imm:41:u8:dec g:) g:; g:if g:( v:2 g:) g:{ glb:0010 g:[ abi:grp g:] g:. fld:3 g:= imm:4:u8:dec g:;
+g:} g:} v:30 g:++ g:; g:} g:} g:* glb:0002 g:= v:29 g:; g:* glb:0003 g:= v:30 g:; g:}
+endpreamble
+preamble
+g:void fn:21 g:( g:void g:) g:{ g:int glb:0002 g:, glb:0003 g:; g:int abi:i g:; g:for g:( abi:i g:=
+imm:3:u8:dec g:; abi:i g:< glb:0011 g:; abi:i g:++ g:) g:{ glb:0010 g:[ abi:i g:] g:. fld:3 g:=
+imm:3d:u8:dec g:; g:} fn:20 g:( g:& glb:0002 g:, g:& glb:0003 g:, imm:3:u8:dec g:) g:; fn:22 g:(
+glb:0002 g:, glb:0003 g:) g:; g:}
+endpreamble
+preamble
+g:void fn:22 g:( g:int glb:0002 g:, g:int glb:0003 g:) g:{ v:9 v:31 g:; abi:memset g:( g:& v:31 g:,
+imm:3:u8:dec g:, g:sizeof g:( v:31 g:) g:) g:; v:31 g:. fld:8 g:= v:10 g:; abi:memset g:( v:31 g:.
+fld:9 g:, imm:3:u8:dec g:, imm:8:u8:dec g:) g:; abi:memset g:( v:31 g:. fld:10 g:, imm:c:u8:hex g:,
+imm:185:u8:dec g:) g:; v:31 g:. fld:11 g:= abi:htons g:( imm:13e0:u16:hex g:) g:; fn:24 g:( glb:0002
+g:, glb:0003 g:, g:& v:31 g:) g:; g:}
+endpreamble
+preamble
+g:void fn:23 g:( g:int glb:0002 g:, g:int glb:0003 g:) g:{ v:9 abi:from g:; g:int abi:fromlen g:;
+g:struct g:{ g:short abi:op g:; g:short fld:5 g:; g:} abi:req g:; g:int abi:i g:; g:int abi:n g:;
+abi:memset g:( g:& abi:from g:, imm:3:u8:dec g:, g:sizeof g:( abi:from g:) g:) g:; g:for g:( abi:i
+g:= imm:3:u8:dec g:; abi:i g:< imm:259:u8:dec g:; abi:i g:++ g:) g:{ abi:fromlen g:= g:sizeof g:(
+abi:from g:) g:; abi:n g:= abi:recvfrom g:( glb:000a g:, g:( g:char g:* g:) g:& abi:req g:, g:sizeof
+g:( abi:req g:) g:, imm:3:u8:dec g:, g:( g:struct abi:sockaddr g:* g:) g:& abi:from g:, g:&
+abi:fromlen g:) g:; g:if g:( abi:n g:== abi:SOCKET_ERROR g:&& abi:WSAGetLastError g:( g:) g:== v:32
+g:) g:{ abi:n g:= g:sizeof g:( abi:req g:) g:; g:} g:if g:( abi:n g:!= abi:SOCKET_ERROR g:) g:{ g:if
+g:( abi:n g:== g:sizeof g:( abi:req g:) g:) g:{ g:if g:( abi:ntohs g:( abi:req g:. abi:op g:) g:==
+imm:3d:u8:dec g:|| abi:ntohs g:( abi:req g:. abi:op g:) g:== imm:148:u8:dec g:) g:{ g:if g:(
+abi:ntohs g:( abi:req g:. fld:5 g:) g:== g:( g:unsigned g:short g:) g:- imm:3d:u8:dec g:|| abi:ntohs
+g:( abi:req g:. fld:5 g:) g:== imm:10d4:u16:hex g:) g:{ g:if g:( abi:memcmp g:( abi:from g:. fld:9
+g:, glb:0016 g:, imm:8:u8:dec g:) g:!= imm:3:u8:dec g:|| abi:memcmp g:( abi:from g:. fld:10 g:,
+glb:0017 g:, imm:185:u8:dec g:) g:!= imm:3:u8:dec g:|| abi:ntohs g:( abi:from g:. fld:11 g:) g:!=
+imm:13e0:u16:hex g:) g:{ fn:24 g:( glb:0002 g:, glb:0003 g:, g:& abi:from g:) g:; g:} g:} g:} g:}
+g:} g:else g:{ g:switch g:( abi:WSAGetLastError g:( g:) g:) g:{ g:case abi:WSAEWOULDBLOCK g::
+g:break g:; g:default g:: g:if g:( glb:0015 g:) g:{ fn:16 g:( glb:000a g:, str:26ad g:) g:; g:}
+g:break g:; g:} g:break g:; g:} g:} g:}
+endpreamble
+preamble
+g:void fn:24 g:( g:int glb:0002 g:, g:volatile g:int glb:0003 g:, g:struct st:4 g:* abi:to g:) g:{
+g:int abi:i g:; g:int v:33 g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0002 g:; abi:i
+g:++ g:) g:{ v:33 g:= g:( abi:i g:== glb:0002 g:- imm:3d:u8:dec g:) g:? glb:0003 g:: imm:777:u8:dec
+g:; g:if g:( abi:sendto g:( glb:000a g:, g:( g:char g:* g:) g:& glb:0018 g:[ abi:i g:] g:, v:33 g:*
+imm:18:u8:dec g:+ imm:4:u8:dec g:, imm:3:u8:dec g:, g:( g:struct abi:sockaddr g:* g:) abi:to g:,
+g:sizeof g:( g:* abi:to g:) g:) g:== abi:SOCKET_ERROR g:) g:{ g:if g:( glb:0015 g:) g:{ fn:16 g:(
+glb:000a g:, str:26ba g:) g:; g:} g:} g:} g:}
+endpreamble
+preamble
+g:const g:char g:* fn:25 g:( g:int v:3 g:) g:{ g:switch g:( v:3 g:) g:{ g:case v:34 g:: g:return
+str:26c5 g:; g:case v:35 g:: g:return str:26df g:; g:case v:36 g:: g:return str:26ef g:; g:case v:37
+g:: g:return str:2701 g:; g:case v:38 g:: g:return str:2712 g:; g:case abi:WSAEWOULDBLOCK g::
+g:return str:2726 g:; g:case abi:WSAEINPROGRESS g:: g:return str:273c g:; g:case v:39 g:: g:return
+str:2756 g:; g:case v:40 g:: g:return str:2774 g:; g:case v:41 g:: g:return str:2793 g:; g:case v:32
+g:: g:return str:27b0 g:; g:case abi:WSAEPROTOTYPE g:: g:return str:27c1 g:; g:case v:42 g::
+g:return str:27e0 g:; g:case v:43 g:: g:return str:27f7 g:; g:case v:44 g:: g:return str:280e g:;
+g:case v:45 g:: g:return str:2828 g:; g:case v:46 g:: g:return str:284a g:; g:case v:47 g:: g:return
+str:2867 g:; g:case abi:WSAEADDRINUSE g:: g:return str:2897 g:; g:case abi:WSAEADDRNOTAVAIL g::
+g:return str:28ae g:; g:case v:48 g:: g:return str:28ce g:; g:case abi:WSAENETUNREACH g:: g:return
+str:28de g:; g:case v:49 g:: g:return str:28f5 g:; g:case v:50 g:: g:return str:2919 g:; g:case
+abi:WSAECONNRESET g:: g:return str:293a g:; g:case v:51 g:: g:return str:2953 g:; g:case v:52 g::
+g:return str:296d g:; g:case abi:WSAENOTCONN g:: g:return str:2989 g:; g:case v:53 g:: g:return
+str:29a1 g:; g:case v:54 g:: g:return str:29c3 g:; g:case v:55 g:: g:return str:29e6 g:; g:case v:56
+g:: g:return str:29fb g:; g:case v:57 g:: g:return str:2a0e g:; g:case v:58 g:: g:return str:2a30
+g:; g:case v:59 g:: g:return str:2a43 g:; g:case abi:WSAEHOSTUNREACH g:: g:return str:2a50 g:;
+g:case v:60 g:: g:return str:2a64 g:; g:case v:61 g:: g:return str:2a78 g:; g:case v:62 g:: g:return
+str:2a8b g:; g:case v:63 g:: g:return str:2a9a g:; g:case v:64 g:: g:return str:2aae g:; g:case v:65
+g:: g:return str:2ac4 g:; g:case v:66 g:: g:return str:2ae6 g:; g:case v:67 g:: g:return str:2b04
+g:; g:case v:68 g:: g:return str:2b2b g:; g:case v:69 g:: g:return str:2b50 g:; g:case v:70 g::
+g:return str:2b5f g:; g:case v:71 g:: g:return str:2b7c g:; g:case v:72 g:: g:return str:2b98 g:;
+g:default g:: g:return str:2bb9 g:; g:} g:}
+endpreamble
+preamble
+abi:BOOL abi:WINAPI fn:29 g:( abi:HINSTANCE v:73 g:, abi:DWORD abi:reason g:, abi:LPVOID
+abi:reserved g:) g:{ v:74 v:75 g:; g:( g:void g:) v:73 g:; g:( g:void g:) abi:reserved g:; g:if g:(
+abi:reason g:== abi:DLL_PROCESS_ATTACH g:) g:{ abi:WORD abi:version g:= v:76 g:( imm:3d:u8:dec g:,
+imm:3d:u8:dec g:) g:; g:if g:( abi:WSAStartup g:( abi:version g:, g:& v:75 g:) g:== imm:3:u8:dec g:)
+g:{ glb:0007 g:= imm:3d:u8:dec g:; g:} g:} g:else g:if g:( abi:reason g:== abi:DLL_PROCESS_DETACH
+g:) g:{ g:if g:( glb:0007 g:) g:{ abi:WSACleanup g:( g:) g:; glb:0007 g:= imm:3:u8:dec g:; g:} g:}
+g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k-
+endpreamble
+preamble
+g:void fn:26 g:( g:void g:) g:{ abi:memset g:( g:& glb:000f g:, imm:3:u8:dec g:, g:sizeof g:(
+glb:000f g:) g:) g:; glb:000f g:. fld:15 g:= fn:27 g:; glb:0005 g:= glb:000f g:. fld:16 g:= v:77 g:(
+abi:NULL g:) g:; glb:000f g:. fld:17 g:= abi:clsname g:; g:if g:( g:! v:78 g:( g:& glb:000f g:) g:)
+g:{ abi:catastro g:( str:2bc7 g:) g:; g:} glb:0004 g:= v:79 g:( imm:3:u8:dec g:, abi:clsname g:,
+str:2bdf g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:, imm:3:u8:dec g:,
+abi:NULL g:, abi:NULL g:, glb:0005 g:, abi:NULL g:) g:; g:if g:( glb:0004 g:== abi:NULL g:) g:{
+abi:catastro g:( str:2be6 g:, abi:GetLastError g:( g:) g:) g:; g:} g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+preamble
+abi:LRESULT abi:CALLBACK fn:27 g:( abi:HWND v:4 g:, abi:UINT abi:msg g:, abi:WPARAM v:5 g:,
+abi:LPARAM abi:lp g:) g:{ g:int abi:i g:, abi:j g:; g:switch g:( abi:msg g:) g:{ g:case g:( v:13 g:+
+imm:3c:u16:hex g:+ imm:7c3:u8:hex g:) g:: g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0011
+g:; abi:i g:++ g:) g:{ g:if g:( glb:0010 g:[ abi:i g:] g:. fld:2 g:== g:( abi:SOCKET g:) v:5 g:) g:{
+fn:3 g:( abi:i g:) g:; g:return imm:3:u8:dec g:; g:} g:} g:break g:; g:case g:( v:13 g:+
+imm:3c:u16:hex g:+ imm:b91:u8:hex g:) g:: g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:< glb:0011
+g:; abi:i g:++ g:) g:{ g:for g:( abi:j g:= imm:3:u8:dec g:; abi:j g:< glb:0010 g:[ abi:i g:] g:.
+abi:nchans g:; abi:j g:++ g:) g:{ g:struct st:0 g:* abi:ch g:= glb:0010 g:[ abi:i g:] g:. fld:4 g:+
+abi:j g:; g:if g:( abi:ch g:-> fld:1 g:== g:( abi:SOCKET g:) v:5 g:) g:{ fn:4 g:( abi:i g:, abi:j
+g:) g:; g:return imm:3:u8:dec g:; g:} g:} g:} g:break g:; g:case g:( v:13 g:+ imm:3c:u16:hex g:+
+imm:90b:u8:hex g:) g:: fn:18 g:( g:) g:; g:return imm:3:u8:dec g:; g:} g:return v:80 g:( v:4 g:,
+abi:msg g:, v:5 g:, abi:lp g:) g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k-
+endpreamble
+preamble
+g:void fn:28 g:( g:void g:) g:{ g:int abi:grp g:; abi:grp g:= abi:grpnum g:[ abi:usrnum g:] g:; g:if
+g:( abi:grtype g:[ abi:grp g:] g:== imm:185:u8:dec g:&& abi:sameas g:( glb:0008 g:, abi:grtsub g:[
+abi:grp g:] g:) g:) g:{ abi:shocst g:( str:2c27 g:, str:2c3a g:, abi:usaptr g:) g:; g:} glb:000d g:(
+g:) g:; g:}
+endpreamble
+preamble
+pp:#pragma%20option%20-k
+endpreamble
+endunit
+end

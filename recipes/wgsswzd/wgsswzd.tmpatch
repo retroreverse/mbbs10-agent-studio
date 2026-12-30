@@ -1,0 +1,903 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=windows
+binary_sha256 2ee7468066068e280ce06f823c62a2fd2ea90d96533ee31fd281255dc4e00e7b
+min_engine_version byo-replay>=1.3.0
+unit wgsswzd.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<windows.h> pp:#include%20<commctrl.h>
+pp:#include%20<prsht.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20<io.h> pp:#include%20"GCOMM.H" pp:#include%20"MAJORBBS.H" pp:#include%20"DFAAPI.H"
+pp:#include%20"USRACC.H" pp:#include%20"resource.h" pp:#include%20"wizdef.h"
+pp:#include%20"wiz_account.h" pp:#include%20"wiz_config.h" g:class glb:0000 g:; g:class glb:0001 g:;
+g:extern str:582 g:__declspec g:( g:dllimport g:) g:void g:__cdecl glb:0002 g:( glb:0000 g:*
+glb:0003 g:, glb:0001 g:* glb:0004 g:) g:; g:struct st:0 g:{ abi:HINSTANCE fld:0 g:; abi:BOOL fld:1
+g:; abi:GBOOL fld:2 g:; abi:INT fld:3 g:; abi:LONG abi:outbsz g:; g:char fld:4 g:[ imm:1315:u16:dec
+g:] g:; g:char fld:5 g:[ imm:18:u8:dec g:] g:; g:char fld:6 g:[ imm:18:u8:dec g:] g:; g:char fld:7
+g:[ imm:18:u8:dec g:] g:; g:char fld:8 g:[ imm:18:u8:dec g:] g:; g:char fld:9 g:[ imm:18:u8:dec g:]
+g:; g:char abi:userid g:[ abi:NADSIZ g:] g:; g:char fld:10 g:[ abi:NADSIZ g:] g:; g:char fld:11 g:[
+abi:NADSIZ g:] g:; g:char fld:12 g:[ abi:NADSIZ g:] g:; g:char fld:13 g:[ abi:NADSIZ g:] g:; g:char
+fld:14 g:[ abi:NADSIZ g:] g:; g:char abi:phone g:[ abi:PHOSIZ g:] g:; g:char abi:pass g:[ abi:PSWSIZ
+g:] g:; g:char fld:15 g:[ abi:PSWSIZ g:] g:; abi:INT fld:16 g:; abi:INT fld:17 g:; abi:INT fld:18
+g:; g:char fld:19 g:[ abi:UIDSIZ g:] g:; g:char fld:20 g:[ abi:UIDSIZ g:] g:; abi:BOOL fld:21 g:;
+abi:BOOL abi:inet g:; g:char fld:22 g:[ imm:52:u8:dec g:] g:; g:char fld:23 g:[ imm:52:u8:dec g:]
+g:; g:char fld:24 g:[ imm:18:u8:dec g:] g:; g:char fld:25 g:[ imm:18:u8:dec g:] g:; g:} g:; g:static
+st:0 glb:0005 g:; g:static g:const g:char g:* glb:0006 g:= abi:NULL g:;
+endpreamble
+preamble
+g:static g:void fn:0 g:( g:void g:* abi:ctx g:) g:{ g:( g:void g:) abi:ctx g:; abi:MSG abi:msg g:;
+g:while g:( v:0 g:( g:& abi:msg g:, abi:NULL g:, imm:3:u8:dec g:, imm:3:u8:dec g:, v:1 g:) g:) g:{
+v:2 g:( g:& abi:msg g:) g:; v:3 g:( g:& abi:msg g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:void fn:1 g:( abi:UINT abi:id g:, g:char g:* abi:out g:, g:int v:4 g:, g:const g:char g:*
+glb:0007 g:) g:{ g:char v:5 g:[ imm:7:u16:dec g:] g:; g:int abi:n g:= v:6 g:( glb:0005 g:. fld:0 g:,
+abi:id g:, v:5 g:, g:sizeof g:( v:5 g:) g:) g:; g:if g:( abi:n g:<= imm:3:u8:dec g:) g:{ abi:out g:[
+imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:return g:; g:} g:const g:char g:* v:7 g:= glb:0007 g:?
+glb:0007 g:: str:2cd14 g:; g:int abi:j g:= imm:3:u8:dec g:; g:for g:( g:int abi:i g:= imm:3:u8:dec
+g:; v:5 g:[ abi:i g:] g:&& abi:j g:+ imm:4a:u8:dec g:< v:4 g:; abi:i g:++ g:) g:{ g:if g:( v:5 g:[
+abi:i g:] g:== imm:817:u8:char g:&& v:5 g:[ abi:i g:+ imm:4a:u8:dec g:] g:== imm:1680:u8:char g:)
+g:{ g:for g:( g:int abi:k g:= imm:3:u8:dec g:; v:7 g:[ abi:k g:] g:&& abi:j g:+ imm:4a:u8:dec g:<
+v:4 g:; abi:k g:++ g:) abi:out g:[ abi:j g:++ g:] g:= v:7 g:[ abi:k g:] g:; abi:i g:++ g:; g:}
+g:else g:{ abi:out g:[ abi:j g:++ g:] g:= v:5 g:[ abi:i g:] g:; g:} g:} abi:out g:[ abi:j g:] g:=
+imm:3:u8:char g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:2 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:( g:void g:) v:10 g:; g:switch g:( abi:msg g:) g:{ g:case v:11 g:: g:{
+g:char abi:buf g:[ imm:bc:u16:dec g:] g:; fn:1 g:( imm:50b:u16:dec g:, abi:buf g:, g:sizeof g:(
+abi:buf g:) g:, glb:0006 g:? glb:0006 g:: str:3 g:) g:; abi:buf g:[ g:sizeof g:( abi:buf g:) g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; v:12 g:( v:8 g:, abi:IDC_CNFMSG g:, abi:buf g:) g:; g:return
+abi:TRUE g:; g:} g:case v:13 g:: g:if g:( v:14 g:( v:9 g:) g:== v:15 g:|| v:14 g:( v:9 g:) g:== v:16
+g:) g:{ v:17 g:( v:8 g:, v:14 g:( v:9 g:) g:) g:; g:return abi:TRUE g:; g:} g:break g:; g:} g:return
+abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static abi:BOOL fn:3 g:( g:const g:char g:* abi:path g:, g:void g:* abi:ctx g:) g:{ g:( g:void g:)
+abi:ctx g:; glb:0006 g:= abi:path g:; g:return v:18 g:( glb:0005 g:. fld:0 g:, v:19 g:(
+abi:IDD_WEBCONFLICT g:) g:, abi:NULL g:, fn:2 g:, imm:3:u8:dec g:) g:== v:15 g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:4 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:( g:void g:) v:8 g:; g:( g:void g:) v:9 g:; g:( g:void g:) v:10 g:;
+g:return g:( abi:msg g:== v:11 g:) g:? abi:TRUE g:: abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static g:void fn:5 g:( g:void g:) g:{ abi:HWND v:20 g:= v:21 g:( glb:0005 g:. fld:0 g:, v:19 g:(
+abi:IDD_WEBINF g:) g:, abi:NULL g:, fn:4 g:, imm:3:u8:dec g:) g:; g:if g:( v:20 g:) g:{ v:22 g:(
+v:20 g:, v:23 g:) g:; fn:0 g:( abi:NULL g:) g:; g:} abi:movedir g:( str:3 g:, str:3 g:,
+abi:DIR_NEWPAGES g:, glb:0005 g:. fld:4 g:, fn:3 g:, fn:0 g:, abi:NULL g:) g:; g:if g:( v:20 g:) g:{
+v:24 g:( v:20 g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:void fn:6 g:( g:char g:* abi:dst g:, abi:size_t v:25 g:, g:const g:char g:* abi:msgfil
+g:, g:const g:char g:* glb:0009 g:, g:int abi:len g:) g:{ g:char g:* v:26 g:= abi:mstscan g:( g:(
+abi:CHAR g:* g:) abi:msgfil g:, g:( abi:CHAR g:* g:) glb:0009 g:, abi:len g:) g:; g:if g:( v:26 g:!=
+abi:NULL g:) g:{ abi:stlcpy g:( abi:dst g:, v:26 g:, g:( abi:UINT g:) v:25 g:) g:; g:} g:}
+endpreamble
+preamble
+g:static g:void fn:7 g:( g:char g:* abi:dst g:, abi:size_t v:25 g:, g:const g:char g:* abi:msgfil
+g:, g:const g:char g:* glb:0009 g:) g:{ g:char g:* v:26 g:= abi:msgscan g:( g:( abi:CHAR g:* g:)
+abi:msgfil g:, g:( abi:CHAR g:* g:) glb:0009 g:) g:; g:if g:( v:26 g:!= abi:NULL g:) g:{ abi:stlcpy
+g:( abi:dst g:, v:26 g:, g:( abi:UINT g:) v:25 g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:BOOL fn:8 g:( abi:HWND v:27 g:) g:{ g:if g:( glb:0005 g:. fld:1 g:) g:{ g:{ g:char
+abi:mbuf g:[ imm:bc:u16:dec g:] g:; fn:1 g:( imm:2d1b:u16:dec g:, abi:mbuf g:, g:sizeof g:( abi:mbuf
+g:) g:, abi:NULL g:) g:; v:28 g:( v:27 g:, abi:mbuf g:, abi:WIZARD_CAPTION g:, v:29 g:| v:30 g:|
+v:31 g:) g:; g:} g:return abi:FALSE g:; g:} fn:5 g:( g:) g:; g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:9 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:switch g:( abi:msg g:) g:{ g:case v:11 g:: g:{ g:char abi:mbuf g:[
+imm:bc:u16:dec g:] g:; fn:1 g:( imm:471:u8:dec g:, abi:mbuf g:, g:sizeof g:( abi:mbuf g:) g:,
+abi:NULL g:) g:; v:12 g:( v:8 g:, abi:IDC_DSCPAGE1 g:, abi:mbuf g:) g:; g:} v:12 g:( v:8 g:,
+abi:IDC_ESYSNAME g:, glb:0005 g:. fld:5 g:) g:; v:12 g:( v:8 g:, abi:IDC_ECMPNAME g:, glb:0005 g:.
+fld:6 g:) g:; v:12 g:( v:8 g:, abi:IDC_EADDR1 g:, glb:0005 g:. fld:7 g:) g:; v:12 g:( v:8 g:,
+abi:IDC_EADDR2 g:, glb:0005 g:. fld:8 g:) g:; v:12 g:( v:8 g:, abi:IDC_EMPHONE g:, glb:0005 g:.
+fld:9 g:) g:; g:return abi:TRUE g:; g:case v:32 g:: g:{ v:33 g:* v:34 g:= g:( v:33 g:* g:) v:10 g:;
+g:if g:( v:34 g:-> abi:code g:== v:35 g:) g:{ v:36 g:( v:37 g:( v:8 g:) g:, v:38 g:) g:; g:} g:else
+g:if g:( v:34 g:-> abi:code g:== v:39 g:) g:{ v:40 g:( v:8 g:, abi:IDC_ESYSNAME g:, glb:0005 g:.
+fld:5 g:, g:sizeof g:( glb:0005 g:. fld:5 g:) g:) g:; v:40 g:( v:8 g:, abi:IDC_ECMPNAME g:, glb:0005
+g:. fld:6 g:, g:sizeof g:( glb:0005 g:. fld:6 g:) g:) g:; v:40 g:( v:8 g:, abi:IDC_EADDR1 g:,
+glb:0005 g:. fld:7 g:, g:sizeof g:( glb:0005 g:. fld:7 g:) g:) g:; v:40 g:( v:8 g:, abi:IDC_EADDR2
+g:, glb:0005 g:. fld:8 g:, g:sizeof g:( glb:0005 g:. fld:8 g:) g:) g:; v:40 g:( v:8 g:,
+abi:IDC_EMPHONE g:, glb:0005 g:. fld:9 g:, g:sizeof g:( glb:0005 g:. fld:9 g:) g:) g:; g:} g:else
+g:if g:( v:34 g:-> abi:code g:== v:41 g:) g:{ v:42 g:( v:8 g:, v:43 g:, fn:8 g:( v:8 g:) g:?
+abi:FALSE g:: abi:TRUE g:) g:; g:return abi:TRUE g:; g:} g:break g:; g:} g:} g:( g:void g:) v:9 g:;
+g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:10 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:switch g:( abi:msg g:) g:{ g:case v:11 g:: v:12 g:( v:8 g:,
+abi:IDC_DSCPAGE2 g:, wstrn:5c79a:159 g:) g:; v:12 g:( v:8 g:, abi:IDC_USERID g:, glb:0005 g:.
+abi:userid g:) g:; v:12 g:( v:8 g:, abi:IDC_ENAME g:, glb:0005 g:. fld:10 g:) g:; v:12 g:( v:8 g:,
+abi:IDC_CNAME g:, glb:0005 g:. fld:11 g:) g:; v:12 g:( v:8 g:, abi:IDC_ADR1 g:, glb:0005 g:. fld:12
+g:) g:; v:12 g:( v:8 g:, abi:IDC_ADR2 g:, glb:0005 g:. fld:13 g:) g:; v:12 g:( v:8 g:, abi:IDC_CNTRY
+g:, glb:0005 g:. fld:14 g:) g:; v:12 g:( v:8 g:, abi:IDC_PHONE g:, glb:0005 g:. abi:phone g:) g:;
+v:12 g:( v:8 g:, abi:IDC_PASS g:, glb:0005 g:. abi:pass g:) g:; v:12 g:( v:8 g:, abi:IDC_VPASS g:,
+glb:0005 g:. fld:15 g:) g:; g:return abi:TRUE g:; g:case v:32 g:: g:{ v:33 g:* v:34 g:= g:( v:33 g:*
+g:) v:10 g:; g:if g:( v:34 g:-> abi:code g:== v:35 g:) g:{ v:36 g:( v:37 g:( v:8 g:) g:, v:44 g:|
+v:38 g:) g:; g:} g:else g:if g:( v:34 g:-> abi:code g:== v:39 g:) g:{ v:40 g:( v:8 g:, abi:IDC_ENAME
+g:, glb:0005 g:. fld:10 g:, g:sizeof g:( glb:0005 g:. fld:10 g:) g:) g:; v:40 g:( v:8 g:,
+abi:IDC_CNAME g:, glb:0005 g:. fld:11 g:, g:sizeof g:( glb:0005 g:. fld:11 g:) g:) g:; v:40 g:( v:8
+g:, abi:IDC_ADR1 g:, glb:0005 g:. fld:12 g:, g:sizeof g:( glb:0005 g:. fld:12 g:) g:) g:; v:40 g:(
+v:8 g:, abi:IDC_ADR2 g:, glb:0005 g:. fld:13 g:, g:sizeof g:( glb:0005 g:. fld:13 g:) g:) g:; v:40
+g:( v:8 g:, abi:IDC_CNTRY g:, glb:0005 g:. fld:14 g:, g:sizeof g:( glb:0005 g:. fld:14 g:) g:) g:;
+v:40 g:( v:8 g:, abi:IDC_PHONE g:, glb:0005 g:. abi:phone g:, g:sizeof g:( glb:0005 g:. abi:phone
+g:) g:) g:; v:40 g:( v:8 g:, abi:IDC_PASS g:, glb:0005 g:. abi:pass g:, g:sizeof g:( glb:0005 g:.
+abi:pass g:) g:) g:; v:40 g:( v:8 g:, abi:IDC_VPASS g:, glb:0005 g:. fld:15 g:, g:sizeof g:(
+glb:0005 g:. fld:15 g:) g:) g:; g:if g:( abi:sameas g:( abi:FLD_SYSOP g:, glb:0005 g:. abi:pass g:)
+g:) g:{ v:28 g:( v:8 g:, wstrn:5df7a:145 g:, abi:WIZARD_CAPTION g:, v:29 g:| v:30 g:| v:31 g:) g:;
+v:42 g:( v:8 g:, v:43 g:, g:- imm:4a:u8:dec g:) g:; g:return abi:TRUE g:; g:} g:if g:( abi:strcmp
+g:( glb:0005 g:. abi:pass g:, glb:0005 g:. fld:15 g:) g:!= imm:3:u8:dec g:) g:{ v:28 g:( v:8 g:,
+wstrn:5e09e:104 g:, abi:WIZARD_CAPTION g:, v:29 g:| v:30 g:| v:31 g:) g:; v:42 g:( v:8 g:, v:43 g:,
+g:- imm:4a:u8:dec g:) g:; g:return abi:TRUE g:; g:} g:} g:else g:if g:( v:34 g:-> abi:code g:== v:41
+g:) g:{ v:42 g:( v:8 g:, v:43 g:, fn:8 g:( v:8 g:) g:? abi:FALSE g:: abi:TRUE g:) g:; g:return
+abi:TRUE g:; g:} g:break g:; g:} g:} g:( g:void g:) v:9 g:; g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:11 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:switch g:( abi:msg g:) g:{ g:case v:11 g:: g:{ g:char abi:mbuf g:[
+imm:bc:u16:dec g:] g:; fn:1 g:( imm:b5f:u8:dec g:, abi:mbuf g:, g:sizeof g:( abi:mbuf g:) g:,
+abi:NULL g:) g:; v:12 g:( v:8 g:, abi:IDC_DSCPAGE3 g:, abi:mbuf g:) g:; g:} v:45 g:( v:8 g:,
+abi:IDC_RADIO1 g:, abi:IDC_RADIO5 g:, abi:IDC_RADIO1 g:+ glb:0005 g:. fld:16 g:) g:; g:return
+abi:TRUE g:; g:case v:32 g:: g:{ v:33 g:* v:34 g:= g:( v:33 g:* g:) v:10 g:; g:if g:( v:34 g:->
+abi:code g:== v:35 g:) g:{ v:36 g:( v:37 g:( v:8 g:) g:, v:44 g:| v:38 g:) g:; g:} g:else g:if g:(
+v:34 g:-> abi:code g:== v:39 g:) g:{ g:for g:( g:int abi:r g:= imm:3:u8:dec g:; abi:r g:<
+imm:592:u8:dec g:; abi:r g:++ g:) g:{ g:if g:( v:46 g:( v:8 g:, abi:IDC_RADIO1 g:+ abi:r g:) g:==
+v:47 g:) g:{ glb:0005 g:. fld:16 g:= abi:r g:; g:break g:; g:} g:} g:} g:else g:if g:( v:34 g:->
+abi:code g:== v:41 g:) g:{ v:42 g:( v:8 g:, v:43 g:, fn:8 g:( v:8 g:) g:? abi:FALSE g:: abi:TRUE g:)
+g:; g:return abi:TRUE g:; g:} g:break g:; g:} g:} g:( g:void g:) v:9 g:; g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:12 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:switch g:( abi:msg g:) g:{ g:case v:11 g:: v:12 g:( v:8 g:,
+abi:IDC_DSCPAGE4 g:, wstrn:5cc26:200 g:) g:; v:45 g:( v:8 g:, abi:IDC_RADIO1 g:, abi:IDC_RADIO2 g:,
+glb:0005 g:. fld:17 g:== imm:3:u8:dec g:? abi:IDC_RADIO1 g:: abi:IDC_RADIO2 g:) g:; v:45 g:( v:8 g:,
+abi:IDC_RADIO3 g:, abi:IDC_RADIO4 g:, glb:0005 g:. fld:18 g:== imm:3:u8:dec g:? abi:IDC_RADIO3 g::
+abi:IDC_RADIO4 g:) g:; v:12 g:( v:8 g:, abi:IDC_ENOTTO g:, glb:0005 g:. fld:19 g:) g:; v:12 g:( v:8
+g:, abi:IDC_EADRTO g:, glb:0005 g:. fld:20 g:) g:; g:return abi:TRUE g:; g:case v:32 g:: g:{ v:33
+g:* v:34 g:= g:( v:33 g:* g:) v:10 g:; g:if g:( v:34 g:-> abi:code g:== v:35 g:) g:{ v:36 g:( v:37
+g:( v:8 g:) g:, v:44 g:| v:38 g:) g:; g:} g:else g:if g:( v:34 g:-> abi:code g:== v:39 g:) g:{
+glb:0005 g:. fld:17 g:= g:( v:46 g:( v:8 g:, abi:IDC_RADIO1 g:) g:== v:47 g:) g:? imm:3:u8:dec g::
+imm:4a:u8:dec g:; glb:0005 g:. fld:18 g:= g:( v:46 g:( v:8 g:, abi:IDC_RADIO3 g:) g:== v:47 g:) g:?
+imm:3:u8:dec g:: imm:4a:u8:dec g:; v:40 g:( v:8 g:, abi:IDC_ENOTTO g:, glb:0005 g:. fld:19 g:,
+g:sizeof g:( glb:0005 g:. fld:19 g:) g:) g:; v:40 g:( v:8 g:, abi:IDC_EADRTO g:, glb:0005 g:. fld:20
+g:, g:sizeof g:( glb:0005 g:. fld:20 g:) g:) g:; g:} g:else g:if g:( v:34 g:-> abi:code g:== v:41
+g:) g:{ v:42 g:( v:8 g:, v:43 g:, fn:8 g:( v:8 g:) g:? abi:FALSE g:: abi:TRUE g:) g:; g:return
+abi:TRUE g:; g:} g:break g:; g:} g:} g:( g:void g:) v:9 g:; g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static g:void fn:13 g:( abi:HWND v:8 g:) g:{ abi:BOOL v:48 g:= g:( v:46 g:( v:8 g:, abi:IDC_CHECK2
+g:) g:== v:47 g:) g:; glb:0005 g:. abi:inet g:= v:48 g:; glb:0005 g:. fld:21 g:= g:( v:46 g:( v:8
+g:, abi:IDC_CHECK1 g:) g:== v:47 g:) g:; v:36 g:( v:37 g:( v:8 g:) g:, v:44 g:| g:( v:48 g:? v:38
+g:: v:49 g:) g:) g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:14 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:switch g:( abi:msg g:) g:{ g:case v:11 g:: g:{ g:char abi:mbuf g:[
+imm:bc:u16:dec g:] g:; fn:1 g:( imm:1dd:u8:dec g:, abi:mbuf g:, g:sizeof g:( abi:mbuf g:) g:,
+abi:NULL g:) g:; v:12 g:( v:8 g:, abi:IDC_DSCPAGE5 g:, abi:mbuf g:) g:; g:} v:50 g:( v:8 g:,
+abi:IDC_CHECK1 g:, glb:0005 g:. fld:21 g:? v:47 g:: v:51 g:) g:; v:50 g:( v:8 g:, abi:IDC_CHECK2 g:,
+glb:0005 g:. abi:inet g:? v:47 g:: v:51 g:) g:; g:return abi:TRUE g:; g:case v:13 g:: g:if g:( v:14
+g:( v:9 g:) g:== abi:IDC_CHECK1 g:|| v:14 g:( v:9 g:) g:== abi:IDC_CHECK2 g:) g:{ fn:13 g:( v:8 g:)
+g:; g:return abi:TRUE g:; g:} g:break g:; g:case v:32 g:: g:{ v:33 g:* v:34 g:= g:( v:33 g:* g:)
+v:10 g:; g:if g:( v:34 g:-> abi:code g:== v:35 g:) g:{ fn:13 g:( v:8 g:) g:; g:} g:else g:if g:(
+v:34 g:-> abi:code g:== v:52 g:) g:{ g:if g:( glb:0005 g:. fld:21 g:) g:{ v:28 g:( v:8 g:,
+wstrn:5ddde:104 g:, abi:WIZARD_CAPTION g:, v:53 g:| v:30 g:) g:; g:} g:else g:if g:( g:! glb:0005
+g:. abi:inet g:) g:{ g:{ g:char abi:mbuf g:[ imm:bc:u16:dec g:] g:; fn:1 g:( imm:2ca5:u16:dec g:,
+abi:mbuf g:, g:sizeof g:( abi:mbuf g:) g:, abi:NULL g:) g:; v:28 g:( v:8 g:, abi:mbuf g:,
+abi:WIZARD_CAPTION g:, v:53 g:| v:30 g:) g:; g:} g:} fn:5 g:( g:) g:; g:} g:else g:if g:( v:34 g:->
+abi:code g:== v:41 g:) g:{ v:42 g:( v:8 g:, v:43 g:, fn:8 g:( v:8 g:) g:? abi:FALSE g:: abi:TRUE g:)
+g:; g:return abi:TRUE g:; g:} g:break g:; g:} g:} g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:15 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:static abi:BOOL v:54 g:= abi:FALSE g:; g:switch g:( abi:msg g:) g:{ g:case
+v:11 g:: g:{ g:char abi:mbuf g:[ imm:bc:u16:dec g:] g:; fn:1 g:( imm:47:u8:dec g:, abi:mbuf g:,
+g:sizeof g:( abi:mbuf g:) g:, abi:NULL g:) g:; v:12 g:( v:8 g:, abi:IDC_DSCPAGE6 g:, abi:mbuf g:)
+g:; g:} v:12 g:( v:8 g:, abi:IDC_IPCOMBO g:, glb:0005 g:. fld:22 g:) g:; v:12 g:( v:8 g:,
+abi:IDC_DNSCOMBO g:, glb:0005 g:. fld:23 g:) g:; v:12 g:( v:8 g:, abi:IDC_HSTCOMBO g:, glb:0005 g:.
+fld:24 g:) g:; v:12 g:( v:8 g:, abi:IDC_DMNCOMBO g:, glb:0005 g:. fld:25 g:) g:; g:return abi:TRUE
+g:; g:case v:32 g:: g:{ v:33 g:* v:34 g:= g:( v:33 g:* g:) v:10 g:; g:if g:( v:34 g:-> abi:code g:==
+v:35 g:) g:{ v:36 g:( v:37 g:( v:8 g:) g:, v:44 g:| v:49 g:) g:; g:if g:( g:! v:54 g:) g:{ v:54 g:=
+abi:TRUE g:; g:char abi:ips g:[ imm:ad:u8:dec g:] g:[ imm:ad:u8:dec g:] g:; g:char abi:host g:[
+imm:3c:u8:dec g:] g:; g:int abi:n g:= abi:EnumLocalIps g:( abi:ips g:, imm:ad:u8:dec g:, abi:host
+g:, g:sizeof g:( abi:host g:) g:) g:; g:for g:( g:int abi:i g:= imm:3:u8:dec g:; abi:i g:< abi:n g:;
+abi:i g:++ g:) g:{ v:55 g:( v:8 g:, abi:IDC_IPCOMBO g:, v:56 g:, imm:3:u8:dec g:, g:( abi:LPARAM g:)
+abi:ips g:[ abi:i g:] g:) g:; g:} g:if g:( abi:host g:[ imm:3:u8:dec g:] g:!= imm:3:u8:char g:) g:{
+v:55 g:( v:8 g:, abi:IDC_HSTCOMBO g:, v:56 g:, imm:3:u8:dec g:, g:( abi:LPARAM g:) abi:host g:) g:;
+g:} g:} g:} g:else g:if g:( v:34 g:-> abi:code g:== v:52 g:) g:{ g:char abi:ipval g:[ imm:52:u8:dec
+g:] g:; v:40 g:( v:8 g:, abi:IDC_IPCOMBO g:, abi:ipval g:, g:sizeof g:( abi:ipval g:) g:) g:; g:if
+g:( abi:sameas g:( abi:ipval g:, str:2cd20 g:) g:) g:{ abi:strcpy g:( glb:0005 g:. fld:22 g:,
+str:2cd20 g:) g:; g:} g:else g:if g:( g:! abi:ValidIP g:( abi:ipval g:) g:) g:{ g:{ g:char abi:mbuf
+g:[ imm:bc:u16:dec g:] g:; fn:1 g:( imm:431:u16:dec g:, abi:mbuf g:, g:sizeof g:( abi:mbuf g:) g:,
+abi:NULL g:) g:; v:28 g:( v:8 g:, abi:mbuf g:, abi:WIZARD_CAPTION g:, v:29 g:| v:30 g:| v:31 g:) g:;
+g:} v:42 g:( v:8 g:, v:43 g:, abi:TRUE g:) g:; g:return abi:TRUE g:; g:} g:else g:{ abi:stlcpy g:(
+glb:0005 g:. fld:22 g:, abi:ipval g:, g:sizeof g:( glb:0005 g:. fld:22 g:) g:) g:; g:} v:40 g:( v:8
+g:, abi:IDC_DNSCOMBO g:, glb:0005 g:. fld:23 g:, g:sizeof g:( glb:0005 g:. fld:23 g:) g:) g:; v:40
+g:( v:8 g:, abi:IDC_HSTCOMBO g:, glb:0005 g:. fld:24 g:, g:sizeof g:( glb:0005 g:. fld:24 g:) g:)
+g:; v:40 g:( v:8 g:, abi:IDC_DMNCOMBO g:, glb:0005 g:. fld:25 g:, g:sizeof g:( glb:0005 g:. fld:25
+g:) g:) g:; g:char v:57 g:[ imm:842:u8:dec g:] g:; abi:_snprintf g:( v:57 g:, g:sizeof g:( v:57 g:)
+g:, strc:2de81:3+2ce07:2 g:, glb:0005 g:. fld:24 g:, glb:0005 g:. fld:25 g:) g:; v:57 g:[ g:sizeof
+g:( v:57 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:if g:( glb:0005 g:. abi:inet g:&&
+abi:strlen g:( v:57 g:) g:> imm:4a:u8:dec g:) g:{ abi:HWND v:20 g:= v:21 g:( glb:0005 g:. fld:0 g:,
+v:19 g:( abi:IDD_WEBINF g:) g:, abi:NULL g:, fn:4 g:, imm:3:u8:dec g:) g:; g:if g:( v:20 g:) g:{
+v:22 g:( v:20 g:, v:23 g:) g:; fn:0 g:( abi:NULL g:) g:; g:} abi:movedir g:( abi:STR_DOMAIN g:, v:57
+g:, abi:DIR_NEWPAGES g:, glb:0005 g:. fld:4 g:, fn:3 g:, fn:0 g:, abi:NULL g:) g:; g:if g:( v:20 g:)
+v:24 g:( v:20 g:) g:; g:} g:else g:{ fn:5 g:( g:) g:; g:} g:} g:else g:if g:( v:34 g:-> abi:code
+g:== v:41 g:) g:{ v:42 g:( v:8 g:, v:43 g:, fn:8 g:( v:8 g:) g:? abi:FALSE g:: abi:TRUE g:) g:;
+g:return abi:TRUE g:; g:} g:break g:; g:} g:} g:( g:void g:) v:9 g:; g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static g:void fn:16 g:( abi:HWND v:58 g:) g:{ g:struct abi:usracc v:59 g:; abi:DFAFILE g:* v:60
+g:; g:char v:61 g:[ imm:ad:u8:dec g:] g:; g:char g:* v:26 g:; abi:massunlink g:( abi:g_byelist g:)
+g:; abi:massdisable g:( abi:g_mdfdisable g:) g:; abi:HWND v:62 g:= v:21 g:( glb:0005 g:. fld:0 g:,
+v:19 g:( abi:IDD_PROGDLG g:) g:, v:58 g:, fn:4 g:, imm:3:u8:dec g:) g:; g:if g:( v:62 g:) g:{ v:12
+g:( v:62 g:, abi:IDC_PTEXT g:, str:2d430 g:) g:; v:55 g:( v:62 g:, abi:IDC_PROGRESS1 g:, v:63 g:,
+imm:3:u8:dec g:, v:64 g:( imm:3:u8:dec g:, imm:b0a:u8:dec g:) g:) g:; v:55 g:( v:62 g:,
+abi:IDC_PROGRESS1 g:, v:65 g:, imm:4a:u8:dec g:, imm:3:u8:dec g:) g:; v:22 g:( v:62 g:, v:66 g:) g:;
+v:67 g:( v:62 g:) g:; g:} v:61 g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; g:if g:( g:( v:26 g:=
+abi:mstscan g:( g:( abi:CHAR g:* g:) abi:MSG_WGSMAJOR g:, g:( abi:CHAR g:* g:) abi:CNF_OUTBSZ g:,
+imm:86:u8:dec g:) g:) g:!= abi:NULL g:) g:{ abi:stlcpy g:( v:61 g:, v:26 g:, imm:86:u8:dec g:) g:;
+g:} glb:0005 g:. abi:outbsz g:= abi:atol g:( v:61 g:) g:; fn:6 g:( glb:0005 g:. fld:4 g:, g:sizeof
+g:( glb:0005 g:. fld:4 g:) g:, abi:MSG_GALWEBD g:, abi:CNF_WEBROOT g:, imm:c8f:u8:dec g:) g:; fn:6
+g:( glb:0005 g:. fld:5 g:, g:sizeof g:( glb:0005 g:. fld:5 g:) g:, abi:MSG_WGSMAJOR g:,
+abi:CNF_BBSTTL g:, imm:47d:u8:dec g:) g:; fn:6 g:( glb:0005 g:. fld:6 g:, g:sizeof g:( glb:0005 g:.
+fld:6 g:) g:, abi:MSG_WGSMAJOR g:, abi:CNF_COMPANY g:, imm:d18:u8:dec g:) g:; fn:6 g:( glb:0005 g:.
+fld:7 g:, g:sizeof g:( glb:0005 g:. fld:7 g:) g:, abi:MSG_WGSMAJOR g:, abi:CNF_ADDRES1 g:,
+imm:5f0:u8:dec g:) g:; fn:6 g:( glb:0005 g:. fld:8 g:, g:sizeof g:( glb:0005 g:. fld:8 g:) g:,
+abi:MSG_WGSMAJOR g:, abi:CNF_ADDRES2 g:, imm:5f0:u8:dec g:) g:; fn:6 g:( glb:0005 g:. fld:9 g:,
+g:sizeof g:( glb:0005 g:. fld:9 g:) g:, abi:MSG_WGSMAJOR g:, abi:CNF_DATAPH g:, imm:48:u8:dec g:)
+g:; glb:0005 g:. fld:3 g:= abi:GetAccount g:( g:& glb:0005 g:. fld:2 g:) g:; glb:0005 g:. fld:16 g:=
+glb:0005 g:. fld:3 g:; g:if g:( g:! glb:0005 g:. fld:2 g:) g:{ glb:0005 g:. fld:1 g:= abi:TRUE g:;
+g:} v:60 g:= abi:dfaOpen g:( g:( abi:CHAR g:* g:) abi:DAT_WGSUSR2 g:, g:sizeof g:( v:59 g:) g:,
+abi:NULL g:) g:; abi:dfaSetBlk g:( v:60 g:) g:; abi:memset g:( g:& v:59 g:, imm:3:u8:dec g:,
+g:sizeof g:( v:59 g:) g:) g:; g:if g:( abi:dfaAcqEQ g:( g:& v:59 g:, g:( g:void g:* g:)
+abi:FLD_SYSOP g:, imm:3:u8:dec g:) g:) g:{ abi:stlcpy g:( glb:0005 g:. abi:userid g:, v:59 g:.
+abi:userid g:, abi:NADSIZ g:) g:; abi:stlcpy g:( glb:0005 g:. fld:10 g:, v:59 g:. abi:usrnam g:,
+abi:NADSIZ g:) g:; abi:stlcpy g:( glb:0005 g:. fld:11 g:, v:59 g:. abi:usrad1 g:, abi:NADSIZ g:) g:;
+abi:stlcpy g:( glb:0005 g:. fld:12 g:, v:59 g:. abi:usrad2 g:, abi:NADSIZ g:) g:; abi:stlcpy g:(
+glb:0005 g:. fld:13 g:, v:59 g:. abi:usrad3 g:, abi:NADSIZ g:) g:; abi:stlcpy g:( glb:0005 g:.
+fld:14 g:, v:59 g:. abi:usrad4 g:, abi:NADSIZ g:) g:; abi:stlcpy g:( glb:0005 g:. abi:phone g:, v:59
+g:. abi:usrpho g:, abi:PHOSIZ g:) g:; abi:stlcpy g:( glb:0005 g:. abi:pass g:, v:59 g:. abi:psword
+g:, abi:PSWSIZ g:) g:; abi:stlcpy g:( glb:0005 g:. fld:15 g:, v:59 g:. abi:psword g:, abi:PSWSIZ g:)
+g:; abi:dfaClose g:( v:60 g:) g:; g:} g:else g:{ abi:dfaClose g:( v:60 g:) g:; v:28 g:( v:58 g:,
+wstrn:5e31a:34 g:, abi:WIZARD_CAPTION g:, v:29 g:| v:30 g:) g:; g:} g:char v:68 g:[ imm:ad:u8:dec
+g:] g:; v:68 g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; fn:7 g:( v:68 g:, g:sizeof g:( v:68 g:) g:,
+abi:MSG_GALME g:, abi:CNF_SUPU2S g:) g:; glb:0005 g:. fld:17 g:= abi:sameas g:( v:68 g:, str:2d3c4
+g:) g:? imm:3:u8:dec g:: imm:4a:u8:dec g:; v:68 g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; fn:7 g:(
+v:68 g:, g:sizeof g:( v:68 g:) g:, abi:MSG_GALME g:, abi:CNF_SUPE2U g:) g:; glb:0005 g:. fld:18 g:=
+abi:sameas g:( v:68 g:, abi:CNFVAL_YES g:) g:? imm:3:u8:dec g:: imm:4a:u8:dec g:; fn:6 g:( glb:0005
+g:. fld:19 g:, g:sizeof g:( glb:0005 g:. fld:19 g:) g:, abi:MSG_GALME g:, abi:CNF_NUEMTO g:,
+abi:UIDSIZ g:) g:; fn:6 g:( glb:0005 g:. fld:20 g:, g:sizeof g:( glb:0005 g:. fld:20 g:) g:,
+abi:MSG_GALME g:, abi:CNF_E2UFRM g:, abi:UIDSIZ g:) g:; fn:6 g:( glb:0005 g:. fld:22 g:, g:sizeof
+g:( glb:0005 g:. fld:22 g:) g:, abi:MSG_GALTCPIP g:, abi:CNF_IPADDR g:, imm:ad:u8:dec g:) g:; fn:6
+g:( glb:0005 g:. fld:23 g:, g:sizeof g:( glb:0005 g:. fld:23 g:) g:, abi:MSG_GALDNS g:,
+abi:CNF_IPNSVR g:, imm:ad:u8:dec g:) g:; fn:6 g:( glb:0005 g:. fld:24 g:, g:sizeof g:( glb:0005 g:.
+fld:24 g:) g:, abi:MSG_GALDNS g:, abi:CNF_HOSTNAM g:, imm:6f1:u8:dec g:) g:; fn:6 g:( glb:0005 g:.
+fld:25 g:, g:sizeof g:( glb:0005 g:. fld:25 g:) g:, abi:MSG_GALDNS g:, abi:CNF_DOMAIN g:,
+imm:57d:u8:dec g:) g:; g:if g:( v:62 g:) g:{ v:24 g:( v:62 g:) g:; g:} v:69 v:70 g:[ imm:86:u8:dec
+g:] g:; abi:memset g:( v:70 g:, imm:3:u8:dec g:, g:sizeof g:( v:70 g:) g:) g:; g:const g:int v:71
+g:[ imm:86:u8:dec g:] g:= g:{ abi:IDD_PROPPAGE1 g:, abi:IDD_PROPPAGE2 g:, abi:IDD_PROPPAGE3 g:,
+abi:IDD_PROPPAGE4 g:, abi:IDD_PROPPAGE5 g:, abi:IDD_PROPPAGE6 g:} g:; v:72 v:73 g:[ imm:86:u8:dec
+g:] g:= g:{ fn:9 g:, fn:10 g:, fn:11 g:, fn:12 g:, fn:14 g:, fn:15 g:} g:; g:for g:( g:int abi:i g:=
+imm:3:u8:dec g:; abi:i g:< imm:86:u8:dec g:; abi:i g:++ g:) g:{ v:70 g:[ abi:i g:] g:. fld:26 g:=
+g:sizeof g:( v:69 g:) g:; v:70 g:[ abi:i g:] g:. fld:27 g:= glb:0005 g:. fld:0 g:; v:70 g:[ abi:i
+g:] g:. fld:28 g:= v:19 g:( v:71 g:[ abi:i g:] g:) g:; v:70 g:[ abi:i g:] g:. fld:29 g:= v:73 g:[
+abi:i g:] g:; g:} v:74 v:75 g:; abi:memset g:( g:& v:75 g:, imm:3:u8:dec g:, g:sizeof g:( v:75 g:)
+g:) g:; v:75 g:. fld:26 g:= g:sizeof g:( v:74 g:) g:; v:75 g:. fld:30 g:= v:76 g:| v:77 g:; v:75 g:.
+fld:31 g:= v:58 g:; v:75 g:. fld:27 g:= glb:0005 g:. fld:0 g:; v:75 g:. fld:32 g:= str:2cded g:;
+v:75 g:. fld:33 g:= imm:86:u8:dec g:; v:75 g:. fld:34 g:= v:70 g:; g:if g:( v:78 g:( g:& v:75 g:)
+g:> imm:3:u8:dec g:) g:{ g:if g:( glb:0005 g:. abi:outbsz g:< abi:atol g:( abi:VAL_OUTBSZ g:) g:)
+g:{ abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_OUTBSZ g:, g:( abi:CHAR g:* g:) abi:VAL_OUTBSZ g:)
+g:; g:} abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_BBSTTL g:, glb:0005 g:. fld:5 g:) g:; abi:setcnf
+g:( g:( abi:CHAR g:* g:) abi:CNF_COMPANY g:, glb:0005 g:. fld:6 g:) g:; abi:setcnf g:( g:( abi:CHAR
+g:* g:) abi:CNF_ADDRES1 g:, glb:0005 g:. fld:7 g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:)
+abi:CNF_ADDRES2 g:, glb:0005 g:. fld:8 g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_DATAPH
+g:, glb:0005 g:. fld:9 g:) g:; abi:applyem g:( g:( abi:CHAR g:* g:) abi:MSG_WGSMAJOR g:) g:; v:60
+g:= abi:dfaOpen g:( g:( abi:CHAR g:* g:) abi:DAT_WGSUSR2 g:, g:sizeof g:( v:59 g:) g:, abi:NULL g:)
+g:; abi:dfaSetBlk g:( v:60 g:) g:; abi:memset g:( g:& v:59 g:, imm:3:u8:dec g:, g:sizeof g:( v:59
+g:) g:) g:; g:if g:( abi:dfaAcqEQ g:( g:& v:59 g:, g:( g:void g:* g:) abi:FLD_SYSOP g:, imm:3:u8:dec
+g:) g:) g:{ abi:stzcpy g:( v:59 g:. abi:usrnam g:, glb:0005 g:. fld:10 g:, abi:NADSIZ g:) g:;
+abi:stzcpy g:( v:59 g:. abi:usrad1 g:, glb:0005 g:. fld:11 g:, abi:NADSIZ g:) g:; abi:stzcpy g:(
+v:59 g:. abi:usrad2 g:, glb:0005 g:. fld:12 g:, abi:NADSIZ g:) g:; abi:stzcpy g:( v:59 g:.
+abi:usrad3 g:, glb:0005 g:. fld:13 g:, abi:NADSIZ g:) g:; abi:stzcpy g:( v:59 g:. abi:usrad4 g:,
+glb:0005 g:. fld:14 g:, abi:NADSIZ g:) g:; abi:stzcpy g:( v:59 g:. abi:usrpho g:, glb:0005 g:.
+abi:phone g:, abi:PHOSIZ g:) g:; abi:stzcpy g:( v:59 g:. abi:psword g:, glb:0005 g:. abi:pass g:,
+abi:PSWSIZ g:) g:; abi:dfaUpdate g:( g:& v:59 g:) g:; g:} abi:dfaClose g:( v:60 g:) g:; g:if g:( g:!
+glb:0005 g:. fld:2 g:|| glb:0005 g:. fld:3 g:!= glb:0005 g:. fld:16 g:) g:{ abi:SetAccount g:(
+glb:0005 g:. fld:16 g:) g:; g:} abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_SUPU2S g:, g:( abi:CHAR
+g:* g:) g:( glb:0005 g:. fld:17 g:== imm:3:u8:dec g:? abi:CNFVAL_YES g:: abi:CNFVAL_NO g:) g:) g:;
+abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_SUPE2U g:, g:( abi:CHAR g:* g:) g:( glb:0005 g:. fld:18
+g:== imm:3:u8:dec g:? abi:CNFVAL_YES g:: abi:CNFVAL_NO g:) g:) g:; v:60 g:= abi:dfaOpen g:( g:(
+abi:CHAR g:* g:) abi:DAT_WGSUSR2 g:, g:sizeof g:( v:59 g:) g:, abi:NULL g:) g:; abi:dfaSetBlk g:(
+v:60 g:) g:; abi:memset g:( g:& v:59 g:, imm:3:u8:dec g:, g:sizeof g:( v:59 g:) g:) g:; g:if g:(
+abi:dfaAcqEQ g:( g:& v:59 g:, glb:0005 g:. fld:19 g:, imm:3:u8:dec g:) g:) g:{ abi:setcnf g:( g:(
+abi:CHAR g:* g:) abi:CNF_NUEMTO g:, glb:0005 g:. fld:19 g:) g:; g:} abi:dfaClose g:( v:60 g:) g:;
+abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_E2UFRM g:, glb:0005 g:. fld:20 g:) g:; abi:applyem g:(
+g:( abi:CHAR g:* g:) abi:MSG_GALME g:) g:; abi:revclean g:( g:) g:; g:if g:( glb:0005 g:. abi:inet
+g:) g:{ abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_IPADDR g:, glb:0005 g:. fld:22 g:) g:;
+abi:applyem g:( g:( abi:CHAR g:* g:) abi:MSG_GALTCPIP g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:)
+abi:CNF_IPNSVR g:, glb:0005 g:. fld:23 g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_HOSTNAM
+g:, glb:0005 g:. fld:24 g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:) abi:CNF_DOMAIN g:, glb:0005 g:.
+fld:25 g:) g:; abi:applyem g:( g:( abi:CHAR g:* g:) abi:MSG_GALDNS g:) g:; abi:yesinet g:( g:) g:;
+g:} g:else g:{ abi:noinet g:( g:) g:; g:} abi:FILE g:* v:79 g:= abi:fopen g:( abi:RUN_WGSINT g:,
+abi:FOPWA g:) g:; g:if g:( v:79 g:!= abi:NULL g:) g:{ abi:fprintf g:( v:79 g:, str:2d318 g:) g:;
+abi:fclose g:( v:79 g:) g:; g:} g:} g:}
+endpreamble
+preamble
+g:static glb:0008 abi:CALLBACK fn:17 g:( abi:HWND v:8 g:, abi:UINT abi:msg g:, abi:WPARAM v:9 g:,
+abi:LPARAM v:10 g:) g:{ g:( g:void g:) v:10 g:; g:switch g:( abi:msg g:) g:{ g:case v:11 g:: g:{
+v:80 v:81 g:= v:82 g:( glb:0005 g:. fld:0 g:, v:19 g:( abi:IDB_BITMAP6 g:) g:) g:; g:if g:( v:81 g:)
+g:{ v:55 g:( v:8 g:, abi:IDC_TITLE_BITMAP g:, v:83 g:, v:84 g:, g:( abi:LPARAM g:) v:81 g:) g:; g:}
+v:85 v:86 g:= v:87 g:( glb:0005 g:. fld:0 g:, v:19 g:( abi:IDR_MAINFRAME g:) g:) g:; g:if g:( v:86
+g:) g:{ v:88 g:( v:8 g:, v:89 g:, v:90 g:, g:( abi:LPARAM g:) v:86 g:) g:; v:88 g:( v:8 g:, v:89 g:,
+v:91 g:, g:( abi:LPARAM g:) v:86 g:) g:; g:} g:return abi:TRUE g:; g:} g:case v:13 g:: g:if g:( v:14
+g:( v:9 g:) g:== abi:ID_NEXT0 g:) g:{ v:17 g:( v:8 g:, v:15 g:) g:; g:return abi:TRUE g:; g:} g:if
+g:( v:14 g:( v:9 g:) g:== v:16 g:) g:{ v:17 g:( v:8 g:, v:16 g:) g:; g:return abi:TRUE g:; g:}
+g:break g:; g:} g:return abi:FALSE g:; g:}
+endpreamble
+func fn_18 addr 004268e0 ghidra_tokens_sha256 a0df845c7a54fa0a
+c:34 abi:WINAPI fn:18 r:97,2 fld:27 c:74 c:98 v:92 c:74 abi:LPSTR v:93 c:74 c:34 v:94 r:4,2 r:2,3
+v:92 c:9 r:2,3 v:93 c:9 r:2,3 v:94 c:9 v:95 r:40,3 abi:memset c:2 g:& glb:0005 r:199,2 c:74 g:sizeof
+c:2 glb:0005 r:105,3 glb:0005 g:. fld:0 c:38 fld:27 r:141,3 g:! abi:canRunUtilProc c:2 r:190,3 c:5
+g:char abi:mbuf c:122 imm:bc:u16:dec c:124 c:9 fn:1 c:2 imm:e3e:u16:dec c:74 abi:mbuf c:74 g:sizeof
+c:2 abi:mbuf r:181,2 abi:NULL r:41,2 v:28 c:2 abi:NULL c:74 abi:mbuf c:74 abi:WIZARD_CAPTION c:74
+v:96 g:| v:30 r:118,3 c:380 c:45 r:119,2 glb:0002 c:2 abi:NULL c:74 abi:NULL r:140,4 v:18 c:2 fld:27
+c:74 v:19 c:2 abi:IDD_WIZARD_DIALOG r:181,2 abi:NULL c:74 fn:17 r:199,3 c:278 v:15 r:4,2 fn:16 c:2
+abi:NULL r:118,3 c:380 r:262,3
+endfunc
+endunit
+unit wiz_account.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<winsock.h> pp:#include%20<windows.h>
+pp:#include%20<ctype.h> pp:#include%20<stdio.h> pp:#include%20<stdlib.h> pp:#include%20<string.h>
+pp:#include%20"GCOMM.H" pp:#include%20"MAJORBBS.H" pp:#include%20"DFAAPI.H" pp:#include%20"USRACC.H"
+pp:#include%20"wizdef.h" pp:#include%20"wiz_account.h" g:static g:const abi:INT glb:000a g:[ g:] g:=
+g:{ imm:4a:u8:dec g:, imm:8a:u8:dec g:, imm:4:u8:dec g:, imm:8:u8:dec g:, imm:3:u8:dec g:} g:;
+g:static g:const abi:INT glb:000b g:[ g:] g:= g:{ imm:8:u8:dec g:, imm:3:u8:dec g:, imm:4a:u8:dec
+g:, imm:8a:u8:dec g:, imm:4:u8:dec g:} g:; g:static g:const abi:CHAR g:* g:const glb:000c g:[ g:]
+g:= g:{ str:2cff0 g:, str:2cfe8 g:, str:2cfdc g:, str:2cfd0 g:, str:2cfc0 g:} g:; g:static g:const
+abi:CHAR g:* g:const glb:000d g:[ g:] g:= g:{ str:2cff0 g:, str:2cfe8 g:, str:2cfdc g:, str:2cfd0
+g:, str:2cfb8 g:} g:;
+endpreamble
+preamble
+g:static abi:INT fn:19 g:( abi:DFAFILE g:* glb:000e g:, abi:GBOOL g:* abi:run g:) g:{ abi:INT abi:i
+g:= imm:3:u8:dec g:; abi:INT v:97 g:= imm:3:u8:dec g:; g:struct abi:acclass v:98 g:; g:if g:(
+abi:run g:!= abi:NULL g:) g:{ g:* abi:run g:= abi:FALSE g:; g:} abi:dfaSetBlk g:( glb:000e g:) g:;
+g:if g:( abi:dfaAcqLO g:( g:& v:98 g:, imm:3:u8:dec g:) g:) g:{ g:if g:( abi:run g:!= abi:NULL g:)
+g:{ g:* abi:run g:= abi:TRUE g:; g:} g:} g:while g:( abi:i g:< imm:592:u8:dec g:&& abi:dfaAcqEQ g:(
+g:& v:98 g:, g:( g:void g:* g:) glb:000d g:[ abi:i g:++ g:] g:, imm:3:u8:dec g:) g:) g:{ g:if g:(
+g:! g:( g:( v:98 g:. abi:flags g:& abi:HASCRD g:) g:&& g:( v:98 g:. abi:flags g:& abi:NOCRED g:) g:)
+g:) g:{ v:97 g:= abi:i g:; g:break g:; g:} g:} g:if g:( v:97 g:== imm:8a:u8:dec g:) g:{ g:if g:(
+abi:dfaAcqEQ g:( g:& v:98 g:, g:( g:void g:* g:) str:2cfd0 g:, imm:3:u8:dec g:) g:) g:{ g:if g:( g:!
+g:( g:( v:98 g:. abi:flags g:& abi:HASCRD g:) g:&& g:( v:98 g:. abi:flags g:& abi:NOCRED g:) g:) g:)
+g:{ v:97 g:= imm:8:u8:dec g:; g:} g:} g:} abi:dfaRstBlk g:( g:) g:; g:return v:97 g:; g:}
+endpreamble
+preamble
+abi:INT abi:GetAccount g:( abi:GBOOL g:* abi:wasrun g:) g:{ abi:DFAFILE g:* abi:clsbb g:; abi:INT
+v:99 g:= imm:3:u8:dec g:; abi:INT abi:ctype g:= imm:3:u8:dec g:; abi:clsbb g:= abi:dfaOpen g:( g:(
+abi:CHAR g:* g:) abi:DAT_WGSCLAS2 g:, g:sizeof g:( g:struct abi:acclass g:) g:, abi:NULL g:) g:;
+v:99 g:= fn:19 g:( abi:clsbb g:, abi:wasrun g:) g:; g:if g:( v:99 g:> imm:3:u8:dec g:) g:{ abi:ctype
+g:= glb:000b g:[ v:99 g:- imm:4a:u8:dec g:] g:; g:} abi:dfaClose g:( abi:clsbb g:) g:; g:return
+abi:ctype g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:20 g:( abi:DFAFILE g:* abi:clsbb g:, g:struct abi:acclass g:* abi:clsptr g:,
+abi:INT abi:keep g:, abi:INT v:97 g:) g:{ g:static g:struct abi:acclass v:100 g:; abi:dfaSetBlk g:(
+abi:clsbb g:) g:; g:if g:( abi:dfaAcqEQ g:( g:& v:100 g:, abi:clsptr g:-> abi:clname g:,
+imm:3:u8:dec g:) g:) g:{ abi:clsptr g:-> abi:seconds g:= v:100 g:. abi:seconds g:; abi:clsptr g:->
+abi:users g:= v:100 g:. abi:users g:; g:} g:else g:if g:( v:97 g:== imm:3:u8:dec g:) g:{ g:if g:(
+abi:sameas g:( abi:clsptr g:-> abi:clname g:, str:2ce8c g:) g:|| abi:sameas g:( abi:clsptr g:->
+abi:clname g:, glb:000c g:[ abi:keep g:] g:) g:) g:{ abi:clsptr g:-> abi:users g:= imm:4a:u8:dec g:;
+g:} g:} abi:dfaRstBlk g:( g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:21 g:( g:struct abi:acclass g:* abi:clsptr g:) g:{ g:if g:( abi:dfaAcqEQ g:(
+abi:NULL g:, abi:clsptr g:-> abi:clname g:, imm:3:u8:dec g:) g:) g:{ abi:dfaUpdate g:( abi:clsptr
+g:) g:; g:} g:else g:{ abi:dfaInsert g:( abi:clsptr g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:22 g:( abi:DFAFILE g:* abi:clsbb g:, abi:INT abi:keep g:, abi:INT v:97 g:) g:{
+g:struct abi:acclass g:* v:101 g:; abi:dfaSetBlk g:( abi:clsbb g:) g:; v:101 g:= g:( g:struct
+abi:acclass g:* g:) abi:alcmem g:( g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:memset g:(
+v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:->
+abi:clname g:, str:2cff0 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:;
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch g:(
+abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:]
+g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfdc g:) g:; g:break g:; g:case imm:4:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfd0 g:) g:; g:break g:; g:case
+imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfc0 g:) g:;
+g:break g:; g:} v:101 g:-> abi:limcal g:= imm:77:u8:dec g:; v:101 g:-> abi:dftday g:= v:101 g:->
+abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= imm:3:u8:long g:; v:101 g:->
+abi:idlday g:= imm:1d9:u8:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:3:u8:dec g:) g:?
+g:( abi:IDLEXP g:| abi:HASCRD g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:(
+v:101 g:) g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:)
+g:; abi:strcpy g:( v:101 g:-> abi:clname g:, str:2d098 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:,
+abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0
+g:) g:; g:switch g:( abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls
+g:[ imm:4:u8:dec g:] g:, str:2cff0 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d08c g:) g:; g:break g:; g:case
+imm:4:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:;
+g:break g:; g:case imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:,
+str:2cfb8 g:) g:; g:break g:; g:} v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= v:101 g:->
+abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= imm:3:u8:long g:; v:101 g:->
+abi:idlday g:= imm:229:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:3:u8:dec g:) g:?
+g:( abi:IDLEXP g:| abi:NOCRED g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:(
+v:101 g:) g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:)
+g:; abi:strcpy g:( v:101 g:-> abi:clname g:, str:2d084 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:,
+abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:3:u8:dec g:] g:, str:2d098
+g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; abi:strcpy
+g:( v:101 g:-> abi:nxtcls g:[ imm:8a:u8:dec g:] g:, str:2d098 g:) g:; g:switch g:( abi:keep g:) g:{
+g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d098 g:)
+g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:]
+g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2d08c g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:strcpy g:( v:101 g:->
+abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8:u8:dec g:: abi:strcpy
+g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfb8 g:) g:; g:break g:; g:} v:101 g:->
+abi:limcal g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:limday g:= imm:45:u8:dec g:; v:101 g:->
+abi:dftday g:= imm:1f9:u8:dec g:; v:101 g:-> abi:dbtlmt g:= imm:3:u8:long g:; v:101 g:-> abi:idlday
+g:= imm:229:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:3:u8:dec g:) g:? g:(
+abi:IDLEXP g:| abi:DAYEXP g:| abi:CRDXMT g:| abi:CLSCHG g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:)
+g:; fn:21 g:( v:101 g:) g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct
+abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:-> abi:clname g:, str:2d07c g:) g:; fn:20 g:(
+abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:3:u8:dec g:] g:, str:2d098 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:]
+g:, str:2cfc0 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:8a:u8:dec g:] g:, str:2d098 g:)
+g:; g:switch g:( abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d08c g:) g:; g:break g:; g:case
+imm:4:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:;
+g:break g:; g:case imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:,
+str:2cfb8 g:) g:; g:break g:; g:} v:101 g:-> abi:limcal g:= g:- imm:4a:u8:dec g:; v:101 g:->
+abi:limday g:= imm:45:u8:dec g:; v:101 g:-> abi:dftday g:= imm:d2:u8:dec g:; v:101 g:-> abi:dbtlmt
+g:= imm:3:u8:long g:; v:101 g:-> abi:idlday g:= imm:229:u16:dec g:; v:101 g:-> abi:flags g:|= g:(
+abi:keep g:== imm:3:u8:dec g:) g:? g:( abi:IDLEXP g:| abi:DAYEXP g:| abi:CRDXMT g:| abi:CLSCHG g:)
+g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:; abi:memset g:( v:101 g:,
+imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:-> abi:clname
+g:, str:2d074 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:; abi:strcpy g:(
+v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch g:( abi:keep g:) g:{
+g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d098 g:)
+g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:]
+g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2d08c g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:strcpy g:( v:101 g:->
+abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8:u8:dec g:: abi:strcpy
+g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfb8 g:) g:; g:break g:; g:} v:101 g:->
+abi:limcal g:= v:101 g:-> abi:limday g:= v:101 g:-> abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:->
+abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:-> abi:idlday g:= imm:229:u16:dec g:; v:101 g:->
+abi:flags g:|= g:( abi:keep g:== imm:3:u8:dec g:) g:? g:( abi:IDLEXP g:| abi:FSTMTH g:| abi:REPDBT
+g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:; abi:memset g:(
+v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:->
+abi:clname g:, str:2cfdc g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:;
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch g:(
+abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:]
+g:, str:2cff0 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:strcpy g:( v:101 g:->
+abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfd0 g:) g:; g:break g:; g:case imm:8:u8:dec g:: abi:strcpy
+g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfc0 g:) g:; g:break g:; g:} v:101 g:->
+abi:limcal g:= imm:1f9:u8:dec g:; v:101 g:-> abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:->
+abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:->
+abi:idlday g:= imm:1d9:u8:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:8a:u8:dec g:) g:?
+g:( abi:CRDXMT g:| abi:IDLEXP g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:(
+v:101 g:) g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:)
+g:; abi:strcpy g:( v:101 g:-> abi:clname g:, str:2d08c g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:,
+abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0
+g:) g:; g:switch g:( abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls
+g:[ imm:4:u8:dec g:] g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:4:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case
+imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfb8 g:) g:;
+g:break g:; g:} v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:->
+abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:->
+abi:idlday g:= imm:229:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:8a:u8:dec g:) g:?
+g:( abi:IDLEXP g:| abi:CRDXMT g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:(
+v:101 g:) g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:)
+g:; abi:strcpy g:( v:101 g:-> abi:clname g:, str:2d06c g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:,
+abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0
+g:) g:; g:switch g:( abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls
+g:[ imm:4:u8:dec g:] g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:4:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d060 g:) g:; g:break g:; g:case
+imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d054 g:) g:;
+g:break g:; g:} v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:->
+abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:->
+abi:idlday g:= imm:3d4b:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:8a:u8:dec g:)
+g:? g:( abi:CRDXMT g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:)
+g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:;
+abi:strcpy g:( v:101 g:-> abi:clname g:, str:2cfd0 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:,
+abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0
+g:) g:; g:switch g:( abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls
+g:[ imm:4:u8:dec g:] g:, str:2cff0 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfdc g:) g:; g:break g:; g:case
+imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfc0 g:) g:;
+g:break g:; g:} v:101 g:-> abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:-
+imm:4a:u8:long g:; v:101 g:-> abi:idlday g:= imm:1d9:u8:dec g:; v:101 g:-> abi:flags g:|= g:(
+abi:keep g:== imm:4:u8:dec g:) g:? g:( abi:IDLEXP g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:|
+abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:; abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:(
+g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:-> abi:clname g:, str:2cfe8 g:) g:; fn:20
+g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch g:( abi:keep g:) g:{ g:case imm:3:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d098 g:) g:; g:break g:; g:case
+imm:8a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d08c g:) g:;
+g:break g:; g:case imm:8:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:,
+str:2cfb8 g:) g:; g:break g:; g:} v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= g:-
+imm:4a:u8:dec g:; v:101 g:-> abi:dftday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:-
+imm:4a:u8:long g:; v:101 g:-> abi:idlday g:= imm:229:u16:dec g:; v:101 g:-> abi:flags g:|= g:(
+abi:keep g:== imm:4a:u8:dec g:|| abi:keep g:== imm:4:u8:dec g:) g:? g:( abi:IDLEXP g:| abi:CRDXMT
+g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:; abi:memset g:(
+v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:->
+abi:clname g:, str:2d060 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:;
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch g:(
+abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:]
+g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d06c g:) g:; g:break g:; g:case imm:8:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d054 g:) g:; g:break g:; g:}
+v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dftday g:=
+g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:-> abi:idlday g:=
+imm:3d4b:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:4:u8:dec g:) g:? g:( abi:CRDXMT
+g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:; abi:memset g:(
+v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:->
+abi:clname g:, str:2cfb8 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:;
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch g:(
+abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:]
+g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[
+imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d08c g:) g:; g:break g:; g:case imm:4:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:}
+v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dftday g:=
+g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:-> abi:idlday g:=
+imm:229:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:8:u8:dec g:) g:? g:( abi:IDLEXP
+g:| abi:CRDXMT g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:;
+abi:memset g:( v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy
+g:( v:101 g:-> abi:clname g:, str:2d054 g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97
+g:) g:; abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4a:u8:dec g:] g:, str:2cfc0 g:) g:; g:switch
+g:( abi:keep g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec
+g:] g:, str:2d098 g:) g:; g:break g:; g:case imm:4a:u8:dec g:: abi:strcpy g:( v:101 g:-> abi:nxtcls
+g:[ imm:4:u8:dec g:] g:, str:2cfe8 g:) g:; g:break g:; g:case imm:8a:u8:dec g:: abi:strcpy g:( v:101
+g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d06c g:) g:; g:break g:; g:case imm:4:u8:dec g::
+abi:strcpy g:( v:101 g:-> abi:nxtcls g:[ imm:4:u8:dec g:] g:, str:2d060 g:) g:; g:break g:; g:}
+v:101 g:-> abi:limcal g:= v:101 g:-> abi:limday g:= g:- imm:4a:u8:dec g:; v:101 g:-> abi:dftday g:=
+g:- imm:4a:u8:dec g:; v:101 g:-> abi:dbtlmt g:= g:- imm:4a:u8:long g:; v:101 g:-> abi:idlday g:=
+imm:3d4b:u16:dec g:; v:101 g:-> abi:flags g:|= g:( abi:keep g:== imm:8:u8:dec g:) g:? g:( abi:CRDXMT
+g:| abi:KCKOFF g:) g:: g:( abi:HASCRD g:| abi:NOCRED g:) g:; fn:21 g:( v:101 g:) g:; abi:memset g:(
+v:101 g:, imm:3:u8:dec g:, g:sizeof g:( g:struct abi:acclass g:) g:) g:; abi:strcpy g:( v:101 g:->
+abi:clname g:, str:2ce8c g:) g:; fn:20 g:( abi:clsbb g:, v:101 g:, abi:keep g:, v:97 g:) g:; v:101
+g:-> abi:limcal g:= v:101 g:-> abi:limday g:= v:101 g:-> abi:dftday g:= g:- imm:4a:u8:dec g:; v:101
+g:-> abi:flags g:|= g:( abi:CRDXMT g:| abi:KCKOFF g:) g:; v:101 g:-> abi:dbtlmt g:= g:-
+imm:4a:u8:long g:; v:101 g:-> abi:idlday g:= imm:3d4b:u16:dec g:; g:if g:( g:! abi:dfaQueryEQ g:(
+g:( g:void g:* g:) str:2ce8c g:, imm:3:u8:dec g:) g:) g:{ abi:dfaInsert g:( v:101 g:) g:; g:}
+abi:free g:( v:101 g:) g:; abi:dfaRstBlk g:( g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:23 g:( abi:CHAR g:* glb:000f g:) g:{ g:if g:( g:! abi:dfaQueryEQ g:( glb:000f
+g:, imm:3:u8:dec g:) g:) g:{ abi:dfaInsertV g:( g:( g:struct abi:keyrec g:* g:) glb:000f g:, g:(
+abi:USHORT g:) g:( abi:KLSTOF g:+ abi:strlen g:( g:& glb:000f g:[ abi:KLSTOF g:] g:) g:+
+imm:4a:u8:dec g:) g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:VOID fn:24 g:( abi:DFAFILE g:* glb:0010 g:) g:{ abi:CHAR v:102 g:[ abi:RINGSZ g:] g:;
+abi:dfaSetBlk g:( glb:0010 g:) g:; abi:memset g:( v:102 g:, imm:3:u8:dec g:, abi:RINGSZ g:) g:;
+abi:strcpy g:( g:& v:102 g:[ abi:KLSTOF g:] g:, str:2cff0 g:) g:; abi:stlcpy g:( v:102 g:, str:2d1e8
+g:, imm:1f9:u8:dec g:) g:; fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d1dc g:,
+imm:1f9:u8:dec g:) g:; fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d1cc g:, imm:1f9:u8:dec
+g:) g:; fn:23 g:( v:102 g:) g:; abi:memset g:( v:102 g:, imm:3:u8:dec g:, abi:RINGSZ g:) g:;
+abi:strcpy g:( g:& v:102 g:[ abi:KLSTOF g:] g:, str:2d1b4 g:) g:; abi:stlcpy g:( v:102 g:, str:2d1ac
+g:, imm:1f9:u8:dec g:) g:; fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d1a0 g:,
+imm:1f9:u8:dec g:) g:; fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d198 g:, imm:1f9:u8:dec
+g:) g:; fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d190 g:, imm:1f9:u8:dec g:) g:; fn:23
+g:( v:102 g:) g:; abi:memset g:( v:102 g:, imm:3:u8:dec g:, abi:RINGSZ g:) g:; abi:strcpy g:( g:&
+v:102 g:[ abi:KLSTOF g:] g:, str:2d184 g:) g:; abi:stlcpy g:( v:102 g:, str:2d17c g:, imm:1f9:u8:dec
+g:) g:; fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d170 g:, imm:1f9:u8:dec g:) g:; fn:23
+g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d168 g:, imm:1f9:u8:dec g:) g:; fn:23 g:( v:102 g:)
+g:; abi:memset g:( v:102 g:, imm:3:u8:dec g:, abi:RINGSZ g:) g:; abi:strcpy g:( g:& v:102 g:[
+abi:KLSTOF g:] g:, str:2d140 g:) g:; abi:stlcpy g:( v:102 g:, str:2d138 g:, imm:1f9:u8:dec g:) g:;
+fn:23 g:( v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d12c g:, imm:1f9:u8:dec g:) g:; fn:23 g:(
+v:102 g:) g:; abi:stlcpy g:( v:102 g:, str:2d11c g:, imm:1f9:u8:dec g:) g:; fn:23 g:( v:102 g:) g:;
+g:if g:( g:! abi:dfaQueryEQ g:( g:( g:void g:* g:) str:2d114 g:, imm:3:u8:dec g:) g:) g:{ abi:memset
+g:( v:102 g:, imm:3:u8:dec g:, abi:RINGSZ g:) g:; abi:strcpy g:( g:& v:102 g:[ abi:KLSTOF g:] g:,
+str:2d0e4 g:) g:; abi:stlcpy g:( v:102 g:, str:2d114 g:, imm:1f9:u8:dec g:) g:; abi:dfaInsertV g:(
+g:( g:struct abi:keyrec g:* g:) v:102 g:, g:( abi:USHORT g:) g:( abi:KLSTOF g:+ abi:strlen g:( g:&
+v:102 g:[ abi:KLSTOF g:] g:) g:+ imm:4a:u8:dec g:) g:) g:; g:} abi:dfaRstBlk g:( g:) g:; g:}
+endpreamble
+preamble
+g:static abi:VOID fn:25 g:( abi:INT abi:keep g:) g:{ abi:CHAR v:103 g:[ abi:KEYSIZ g:] g:; abi:CHAR
+abi:shwcrd g:[ abi:KEYSIZ g:] g:; abi:CHAR abi:sampln g:[ abi:KEYSIZ g:] g:; g:switch g:( abi:keep
+g:) g:{ g:case imm:3:u8:dec g:: abi:strcpy g:( v:103 g:, str:2cff0 g:) g:; abi:strcpy g:( abi:shwcrd
+g:, str:2d0e0 g:) g:; abi:strcpy g:( abi:sampln g:, str:2d0dc g:) g:; g:break g:; g:case
+imm:4a:u8:dec g:: abi:strcpy g:( v:103 g:, str:2cfe8 g:) g:; abi:strcpy g:( abi:shwcrd g:, str:2d0d8
+g:) g:; abi:strcpy g:( abi:sampln g:, str:2d0dc g:) g:; g:break g:; g:case imm:8a:u8:dec g::
+abi:strcpy g:( v:103 g:, str:2cfdc g:) g:; abi:strcpy g:( abi:shwcrd g:, str:2d0d8 g:) g:;
+abi:strcpy g:( abi:sampln g:, str:2d0dc g:) g:; g:break g:; g:case imm:4:u8:dec g:: abi:strcpy g:(
+v:103 g:, str:2cfd0 g:) g:; abi:strcpy g:( abi:shwcrd g:, str:2d0d8 g:) g:; abi:strcpy g:(
+abi:sampln g:, str:2d0dc g:) g:; g:break g:; g:case imm:8:u8:dec g:: g:default g:: abi:strcpy g:(
+v:103 g:, str:2cfb8 g:) g:; abi:strcpy g:( abi:shwcrd g:, str:2d0d8 g:) g:; abi:strcpy g:(
+abi:sampln g:, str:489 g:) g:; g:break g:; g:} abi:setcnf g:( g:( abi:CHAR g:* g:) str:2d0cc g:,
+v:103 g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:) str:2d0c4 g:, abi:shwcrd g:) g:; abi:applyem g:(
+g:( abi:CHAR g:* g:) str:2d0b8 g:) g:; abi:setcnf g:( g:( abi:CHAR g:* g:) str:2d0b0 g:, abi:sampln
+g:) g:; abi:applyem g:( g:( abi:CHAR g:* g:) str:2d0a0 g:) g:; g:}
+endpreamble
+preamble
+abi:VOID abi:SetAccount g:( abi:INT abi:model g:) g:{ g:struct abi:usracc v:104 g:; abi:DFAFILE g:*
+abi:accbb g:; abi:DFAFILE g:* v:105 g:; abi:DFAFILE g:* abi:clsbb g:; abi:INT v:99 g:= imm:3:u8:dec
+g:; v:105 g:= abi:dfaOpen g:( g:( abi:CHAR g:* g:) abi:DAT_WGSKEY2 g:, abi:RINGSZ g:, abi:NULL g:)
+g:; abi:clsbb g:= abi:dfaOpen g:( g:( abi:CHAR g:* g:) abi:DAT_WGSCLAS2 g:, g:sizeof g:( g:struct
+abi:acclass g:) g:, abi:NULL g:) g:; v:99 g:= fn:19 g:( abi:clsbb g:, abi:NULL g:) g:; g:if g:( g:(
+abi:model g:!= g:- abi:ESC g:) g:&& g:! g:( v:99 g:&& g:( glb:000a g:[ abi:model g:] g:== v:99 g:-
+imm:4a:u8:dec g:) g:) g:) g:{ abi:model g:= glb:000a g:[ abi:model g:] g:; g:if g:( v:99 g:) g:{
+abi:accbb g:= abi:dfaOpen g:( g:( abi:CHAR g:* g:) abi:DAT_WGSUSR2 g:, g:sizeof g:( g:struct
+abi:usracc g:) g:, abi:NULL g:) g:; abi:dfaSetBlk g:( abi:accbb g:) g:; abi:stlcpy g:( v:104 g:.
+abi:userid g:, g:( abi:CHAR g:* g:) abi:FLD_TEST g:, abi:UIDSIZ g:) g:; g:if g:( abi:dfaAcqEQ g:(
+g:& v:104 g:, v:104 g:. abi:userid g:, imm:3:u8:dec g:) g:) g:{ abi:stlcpy g:( v:104 g:. abi:curcls
+g:, g:( abi:CHAR g:* g:) glb:000c g:[ abi:model g:] g:, abi:KEYSIZ g:) g:; abi:stlcpy g:( v:104 g:.
+abi:prmcls g:, g:( abi:CHAR g:* g:) glb:000c g:[ abi:model g:] g:, abi:KEYSIZ g:) g:; abi:dfaUpdate
+g:( g:& v:104 g:) g:; g:} abi:dfaClose g:( abi:accbb g:) g:; g:} fn:22 g:( abi:clsbb g:, abi:model
+g:, v:99 g:) g:; fn:24 g:( v:105 g:) g:; fn:25 g:( abi:model g:) g:; g:} abi:dfaClose g:( abi:clsbb
+g:) g:; abi:dfaClose g:( v:105 g:) g:; g:}
+endpreamble
+preamble
+abi:BOOL abi:ValidIP g:( g:const g:char g:* abi:ipval g:) g:{ g:int abi:i g:, abi:j g:, abi:len g:;
+g:char g:* abi:ptr g:, g:* v:106 g:; g:char v:107 g:[ imm:ad:u8:dec g:] g:; g:if g:( g:! abi:ipval
+g:|| g:! g:* abi:ipval g:) g:{ g:return abi:FALSE g:; g:} abi:stlcpy g:( v:107 g:, abi:ipval g:,
+g:sizeof g:( v:107 g:) g:) g:; g:for g:( abi:i g:= imm:3:u8:dec g:, abi:ptr g:= v:107 g:; abi:ptr
+g:!= abi:NULL g:; abi:i g:++ g:, abi:ptr g:= v:106 g:) g:{ v:106 g:= abi:strchr g:( abi:ptr g:,
+imm:74:u8:char g:) g:; g:if g:( v:106 g:!= abi:NULL g:) g:{ g:* v:106 g:++ g:= imm:3:u8:char g:; g:}
+abi:len g:= g:( g:int g:) abi:strlen g:( abi:ptr g:) g:; g:if g:( abi:len g:> imm:4:u8:dec g:||
+abi:len g:== imm:3:u8:dec g:) g:{ g:return abi:FALSE g:; g:} g:for g:( abi:j g:= imm:3:u8:dec g:;
+abi:j g:< abi:len g:; abi:j g:++ g:) g:{ g:if g:( g:! abi:isdigit g:( g:( g:unsigned g:char g:)
+abi:ptr g:[ abi:j g:] g:) g:) g:{ g:return abi:FALSE g:; g:} g:} g:if g:( abi:atoi g:( abi:ptr g:)
+g:> imm:c:u8:dec g:) g:{ g:return abi:FALSE g:; g:} g:} g:return g:( abi:i g:== imm:8:u8:dec g:) g:?
+abi:TRUE g:: abi:FALSE g:; g:}
+endpreamble
+preamble
+g:int abi:EnumLocalIps g:( g:char abi:ips g:[ g:] g:[ imm:ad:u8:dec g:] g:, g:int abi:maxIps g:,
+g:char g:* abi:hostOut g:, abi:size_t abi:hostOutSize g:) g:{ v:108 v:109 g:; g:char v:110 g:[
+imm:3c:u8:dec g:] g:; g:struct abi:hostent g:* v:111 g:; g:int abi:count g:= imm:3:u8:dec g:; g:if
+g:( abi:hostOut g:&& abi:hostOutSize g:> imm:3:u8:dec g:) g:{ abi:hostOut g:[ imm:3:u8:dec g:] g:=
+imm:3:u8:char g:; g:} g:if g:( abi:WSAStartup g:( v:112 g:( imm:4a:u8:dec g:, imm:4a:u8:dec g:) g:,
+g:& v:109 g:) g:!= imm:3:u8:dec g:) g:{ g:return g:- imm:4a:u8:dec g:; g:} g:if g:( abi:gethostname
+g:( v:110 g:, g:sizeof g:( v:110 g:) g:) g:== abi:SOCKET_ERROR g:|| g:( v:111 g:= abi:gethostbyname
+g:( v:110 g:) g:) g:== abi:NULL g:) g:{ abi:WSACleanup g:( g:) g:; g:return g:- imm:4a:u8:dec g:;
+g:} g:if g:( abi:hostOut g:&& abi:hostOutSize g:> imm:3:u8:dec g:) g:{ abi:_snprintf g:( abi:hostOut
+g:, abi:hostOutSize g:, str:2ce07 g:, v:110 g:) g:; abi:hostOut g:[ abi:hostOutSize g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:} g:for g:( g:int abi:i g:= imm:3:u8:dec g:; v:111 g:->
+fld:35 g:[ abi:i g:] g:!= abi:NULL g:&& abi:count g:< abi:maxIps g:; abi:i g:++ g:) g:{ g:unsigned
+g:char g:* abi:a g:= g:( g:unsigned g:char g:* g:) v:111 g:-> fld:35 g:[ abi:i g:] g:; abi:_snprintf
+g:( abi:ips g:[ abi:count g:] g:, imm:ad:u8:dec g:, str:2cd28 g:, abi:a g:[ imm:3:u8:dec g:] g:,
+abi:a g:[ imm:4a:u8:dec g:] g:, abi:a g:[ imm:8a:u8:dec g:] g:, abi:a g:[ imm:4:u8:dec g:] g:) g:;
+abi:ips g:[ abi:count g:] g:[ imm:f1a:u8:dec g:] g:= imm:3:u8:char g:; abi:count g:++ g:; g:}
+abi:WSACleanup g:( g:) g:; g:return abi:count g:; g:}
+endpreamble
+endunit
+unit wiz_config.cpp
+preamble
+pp:#define%20_CRT_SECURE_NO_WARNINGS pp:#include%20<windows.h> pp:#include%20<stdio.h>
+pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20<direct.h> pp:#include%20<io.h>
+pp:#include%20<sys/stat.h> pp:#include%20"GCOMM.H" pp:#include%20"MAJORBBS.H"
+pp:#include%20"FIOAPI.H" pp:#include%20"TFSCAN.H" pp:#include%20"wizdef.h"
+pp:#include%20"wiz_config.h" g:const g:char g:* g:const abi:g_byelist g:[ g:] g:= g:{ str:2d2bc g:,
+str:2d2b0 g:, str:2d2a4 g:, str:2d298 g:, str:2d288 g:, str:2d278 g:, str:2d268 g:, str:2d25c g:,
+str:2d24c g:, str:2d244 g:, str:2d23c g:, str:2d22c g:, str:2d21c g:, abi:NULL g:} g:; g:const
+g:char g:* g:const abi:g_mdfdisable g:[ g:] g:= g:{ str:2d214 g:, str:2d20c g:, str:2d204 g:,
+abi:NULL g:} g:; g:static abi:HANDLE glb:0011 g:= abi:NULL g:; g:static abi:INT glb:0012 g:=
+imm:3:u8:dec g:; g:static abi:CHAR glb:0013 g:[ abi:GCMAXPTH g:] g:; g:static abi:CHAR glb:0014 g:[
+glb:0015 g:] g:; g:static abi:CHAR g:* g:* glb:0016 g:= abi:NULL g:; g:static abi:CHAR glb:0017 g:[
+glb:0015 g:] g:;
+endpreamble
+preamble
+abi:BOOL abi:canRunUtilProc g:( g:void g:) g:{ g:static g:const g:char g:* g:const v:113 g:[ g:] g:=
+g:{ str:2d958 g:, str:2d8d8 g:, str:2d918 g:, str:2d938 g:} g:; g:for g:( g:int abi:i g:=
+imm:3:u8:dec g:; abi:i g:< g:( g:int g:) g:( g:sizeof g:( v:113 g:) g:/ g:sizeof g:( v:113 g:[
+imm:3:u8:dec g:] g:) g:) g:; abi:i g:++ g:) g:{ abi:HANDLE abi:h g:= v:114 g:( v:115 g:, abi:FALSE
+g:, v:113 g:[ abi:i g:] g:) g:; g:if g:( abi:h g:!= abi:NULL g:) g:{ abi:CloseHandle g:( abi:h g:)
+g:; g:return abi:FALSE g:; g:} g:} g:if g:( glb:0011 g:== abi:NULL g:) g:{ glb:0011 g:= v:116 g:(
+abi:NULL g:, abi:FALSE g:, abi:FALSE g:, str:2d918 g:) g:; g:} g:return glb:0011 g:!= abi:NULL g:;
+g:}
+endpreamble
+preamble
+g:void abi:goodunlink g:( g:const g:char g:* abi:fname g:) g:{ g:struct abi:ffblk v:117 g:; g:if g:(
+abi:fnd1st g:( g:& v:117 g:, abi:fname g:, imm:3:u8:dec g:) g:) g:{ g:if g:( v:117 g:. abi:ff_attrib
+g:& abi:FAMRON g:) g:{ v:118 g:( v:117 g:. abi:ff_name g:, v:119 g:) g:; g:} abi:_unlink g:( v:117
+g:. abi:ff_name g:) g:; g:} g:while g:( abi:fndnxt g:( g:& v:117 g:) g:) g:{ g:if g:( v:117 g:.
+abi:ff_attrib g:& abi:FAMRON g:) g:{ v:118 g:( v:117 g:. abi:ff_name g:, v:119 g:) g:; g:}
+abi:_unlink g:( v:117 g:. abi:ff_name g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:massunlink g:( g:const g:char g:* g:const g:* abi:flist g:) g:{ g:int v:120 g:=
+imm:3:u8:dec g:; g:while g:( abi:flist g:[ v:120 g:] g:!= abi:NULL g:) g:{ abi:goodunlink g:(
+abi:flist g:[ v:120 g:++ g:] g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:massdisable g:( g:const g:char g:* g:const g:* abi:mlist g:) g:{ g:int v:121 g:=
+imm:3:u8:dec g:; g:char v:122 g:[ imm:1f9:u8:dec g:] g:; g:char v:123 g:[ imm:1f9:u8:dec g:] g:;
+g:struct abi:ffblk abi:fb g:; g:while g:( abi:mlist g:[ v:121 g:] g:!= abi:NULL g:) g:{ abi:strcpy
+g:( v:123 g:, abi:mlist g:[ v:121 g:] g:) g:; abi:strcat g:( v:123 g:, str:2d348 g:) g:; g:if g:(
+abi:fnd1st g:( g:& abi:fb g:, v:123 g:, imm:3:u8:dec g:) g:) g:{ abi:strcpy g:( v:122 g:, abi:mlist
+g:[ v:121 g:] g:) g:; abi:strcat g:( v:122 g:, str:2d338 g:) g:; abi:rename g:( v:123 g:, v:122 g:)
+g:; abi:_unlink g:( v:123 g:) g:; g:} v:121 g:++ g:; g:} g:}
+endpreamble
+preamble
+g:void abi:webunlink g:( g:const g:char g:* abi:fname g:) g:{ g:struct abi:ffblk v:117 g:; g:if g:(
+abi:fnd1st g:( g:& v:117 g:, abi:fname g:, imm:3:u8:dec g:) g:) g:{ g:if g:( v:117 g:. abi:ff_attrib
+g:& abi:FAMRON g:) g:{ v:118 g:( abi:fname g:, v:119 g:) g:; g:} abi:_unlink g:( abi:fname g:) g:;
+g:} g:}
+endpreamble
+preamble
+g:static g:void fn:26 g:( g:void g:) g:{ glb:0012 g:= imm:3:u8:dec g:; g:for g:( g:int abi:i g:=
+imm:3:u8:dec g:; abi:i g:< imm:471:u8:dec g:; abi:i g:++ g:) g:{ abi:memset g:( glb:0016 g:[ abi:i
+g:] g:, imm:3:u8:dec g:, abi:FNEXSZ g:) g:; g:} g:}
+endpreamble
+preamble
+g:static abi:GBOOL fn:27 g:( g:const g:char g:* abi:filnam g:) g:{ g:for g:( g:int abi:i g:=
+imm:3:u8:dec g:; abi:i g:< glb:0012 g:; abi:i g:++ g:) g:{ g:if g:( abi:sameas g:( glb:0016 g:[
+abi:i g:] g:, abi:filnam g:) g:) g:{ g:return abi:TRUE g:; g:} g:} g:return abi:FALSE g:; g:}
+endpreamble
+preamble
+g:static g:const g:char g:* fn:28 g:( g:const g:char g:* abi:mdfnam g:) g:{ abi:FILE g:* abi:fp g:;
+g:static g:char v:61 g:[ imm:22d:u8:dec g:] g:; g:if g:( g:( abi:fp g:= abi:fopen g:( abi:mdfnam g:,
+abi:FOPRA g:) g:) g:!= abi:NULL g:) g:{ g:while g:( abi:fgets g:( v:61 g:, g:sizeof g:( v:61 g:) g:,
+abi:fp g:) g:!= abi:NULL g:) g:{ g:if g:( abi:sameto g:( str:2d5ac g:, v:61 g:) g:) g:{ abi:unpad
+g:( v:61 g:) g:; abi:fclose g:( abi:fp g:) g:; g:return abi:skpwht g:( v:61 g:+ imm:51a:u8:dec g:)
+g:; g:} g:} abi:fclose g:( abi:fp g:) g:; g:} g:return str:3 g:; g:}
+endpreamble
+preamble
+g:static g:void fn:29 g:( g:void g:) g:{ g:char v:124 g:[ abi:GCMAXFNM g:] g:; g:struct abi:ffblk
+abi:fb g:; abi:FILE g:* v:79 g:; g:if g:( abi:_chdir g:( str:2d528 g:) g:== g:- imm:4a:u8:dec g:)
+g:{ abi:catastro g:( str:2d508 g:, abi:fnmcse g:( g:( abi:CHAR g:* g:) str:2d528 g:) g:) g:; g:}
+g:if g:( g:( v:79 g:= abi:fopen g:( str:2d4f8 g:, abi:FOPRA g:) g:) g:== abi:NULL g:) g:{
+abi:catastro g:( str:2d4d4 g:, abi:fnmcse g:( g:( abi:CHAR g:* g:) str:2d4f8 g:) g:) g:; g:} fn:26
+g:( g:) g:; g:while g:( abi:fgets g:( glb:0014 g:, glb:0015 g:, v:79 g:) g:!= abi:NULL g:&& glb:0012
+g:< imm:471:u8:dec g:) g:{ abi:stlcpy g:( glb:0016 g:[ glb:0012 g:++ g:] g:, abi:unpad g:(
+abi:fileparts g:( abi:GCPART_FNAM g:, glb:0014 g:, v:124 g:, abi:GCMAXFNM g:) g:) g:, abi:FNEXSZ g:)
+g:; g:} g:if g:( abi:fnd1st g:( g:& abi:fb g:, str:536f g:, imm:3:u8:dec g:) g:) g:{ g:do g:{ g:if
+g:( g:! abi:sameas g:( abi:fb g:. abi:ff_name g:, str:2d4f8 g:) g:&& g:! fn:27 g:( abi:fb g:.
+abi:ff_name g:) g:) g:{ abi:_unlink g:( abi:fb g:. abi:ff_name g:) g:; g:} g:} g:while g:(
+abi:fndnxt g:( g:& abi:fb g:) g:) g:; g:} g:if g:( abi:_chdir g:( glb:0013 g:) g:== g:-
+imm:4a:u8:dec g:) g:{ abi:catastro g:( str:2d4a4 g:) g:; g:} abi:fclose g:( v:79 g:) g:; g:}
+endpreamble
+preamble
+g:static g:void fn:30 g:( g:const g:char g:* abi:spec g:) g:{ g:char g:* abi:filnam g:; g:char v:124
+g:[ abi:GCMAXFNM g:] g:; abi:GBOOL v:125 g:; g:struct abi:ffblk abi:fb g:; g:struct abi:ffblk v:126
+g:; g:if g:( abi:fnd1st g:( g:& abi:fb g:, abi:spec g:, imm:3:u8:dec g:) g:) g:{ g:do g:{ g:( g:void
+g:) fn:28 g:( abi:fb g:. abi:ff_name g:) g:; fn:26 g:( g:) g:; v:125 g:= abi:FALSE g:; g:if g:(
+abi:tfsopn g:( abi:fb g:. abi:ff_name g:) g:) g:{ g:while g:( abi:tfsrdl g:( g:) g:!= abi:TFSDUN g:)
+g:{ g:if g:( abi:tfstate g:== abi:TFSLIN g:) g:{ g:if g:( abi:tfspfx g:( str:2d59c g:) g:) g:{
+abi:stlcpy g:( glb:0016 g:[ glb:0012 g:++ g:] g:, abi:tfspst g:, abi:FNEXSZ g:) g:; v:125 g:=
+abi:TRUE g:; g:} g:else g:if g:( abi:tfspfx g:( str:2d580 g:) g:|| abi:tfspfx g:( str:2d568 g:) g:)
+g:{ g:if g:( g:( abi:filnam g:= abi:strtok g:( abi:tfspst g:, str:2d560 g:) g:) g:!= abi:NULL g:)
+g:{ g:do g:{ abi:stlcpy g:( glb:0016 g:[ glb:0012 g:++ g:] g:, abi:filnam g:, abi:FNEXSZ g:) g:; g:}
+g:while g:( g:( abi:filnam g:= abi:strtok g:( abi:NULL g:, str:2d560 g:) g:) g:!= abi:NULL g:&&
+glb:0012 g:< imm:471:u8:dec g:) g:; g:} g:} g:} g:} g:if g:( v:125 g:) g:{ abi:fileparts g:(
+abi:GCPART_FILE g:, abi:fb g:. abi:ff_name g:, v:124 g:, abi:GCMAXFNM g:) g:; g:if g:( abi:_chdir
+g:( v:124 g:) g:== imm:3:u8:dec g:) g:{ g:if g:( abi:fnd1st g:( g:& v:126 g:, str:536f g:,
+imm:3:u8:dec g:) g:) g:{ g:do g:{ g:if g:( g:! fn:27 g:( v:126 g:. abi:ff_name g:) g:) g:{
+abi:_unlink g:( v:126 g:. abi:ff_name g:) g:; g:} g:} g:while g:( abi:fndnxt g:( g:& v:126 g:) g:)
+g:; g:} g:if g:( abi:_chdir g:( glb:0013 g:) g:== g:- imm:4a:u8:dec g:) g:{ abi:catastro g:(
+str:2d534 g:) g:; g:} g:} g:} g:} g:} g:while g:( abi:fndnxt g:( g:& abi:fb g:) g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:revclean g:( g:void g:) g:{ glb:0016 g:= g:( abi:CHAR g:* g:* g:) abi:alcmem g:(
+imm:471:u8:dec g:* g:sizeof g:( abi:CHAR g:* g:) g:) g:; g:for g:( g:int abi:i g:= imm:3:u8:dec g:;
+abi:i g:< imm:471:u8:dec g:; abi:i g:++ g:) g:{ glb:0016 g:[ abi:i g:] g:= g:( abi:CHAR g:* g:)
+abi:alczer g:( abi:FNEXSZ g:) g:; g:} abi:_getcwd g:( glb:0013 g:, abi:GCMAXPTH g:) g:; fn:29 g:(
+g:) g:; fn:30 g:( str:2d49c g:) g:; fn:30 g:( str:2d494 g:) g:; g:for g:( g:int abi:i g:=
+imm:3:u8:dec g:; abi:i g:< imm:471:u8:dec g:; abi:i g:++ g:) g:{ abi:free g:( glb:0016 g:[ abi:i g:]
+g:) g:; g:} abi:free g:( glb:0016 g:) g:; glb:0016 g:= abi:NULL g:; g:}
+endpreamble
+preamble
+abi:BOOL abi:noinet g:( g:void g:) g:{ abi:FILE g:* v:79 g:; g:char g:* abi:ptr g:; g:char v:127 g:[
+abi:FNMLEN g:] g:; g:char v:128 g:[ imm:ad:u8:dec g:] g:; g:char v:129 g:[ imm:ad:u8:dec g:] g:;
+abi:GBOOL v:130 g:= abi:FALSE g:; g:if g:( g:( v:79 g:= abi:fopen g:( abi:LST_GALINTAP g:, abi:FOPRA
+g:) g:) g:== abi:NULL g:) g:{ g:return abi:FALSE g:; g:} g:while g:( abi:fgets g:( glb:0017 g:,
+glb:0015 g:, v:79 g:) g:!= abi:NULL g:) g:{ abi:depad g:( glb:0017 g:) g:; abi:stlcpy g:( v:127 g:,
+glb:0017 g:, abi:FNMLEN g:) g:; g:if g:( g:( abi:ptr g:= abi:strrchr g:( v:127 g:, imm:74:u8:char
+g:) g:) g:!= abi:NULL g:) g:{ g:* abi:ptr g:= imm:3:u8:char g:; abi:stlcat g:( v:127 g:, abi:EXT_DMD
+g:, abi:FNMLEN g:) g:; g:} g:if g:( abi:_access g:( v:127 g:, imm:3:u8:dec g:) g:!= g:-
+imm:4a:u8:dec g:&& abi:_access g:( glb:0017 g:, imm:3:u8:dec g:) g:!= g:- imm:4a:u8:dec g:) g:{
+abi:_unlink g:( glb:0017 g:) g:; g:} g:else g:{ abi:rename g:( glb:0017 g:, v:127 g:) g:; g:} g:}
+abi:fclose g:( v:79 g:) g:; g:for g:( g:int v:131 g:= imm:3:u8:dec g:; v:131 g:< imm:ad:u8:dec g:;
+v:131 g:++ g:) g:{ g:{ abi:strcpy g:( v:128 g:, str:2d460 g:) g:; v:128 g:[ imm:592:u8:dec g:] g:=
+g:( g:char g:) g:( imm:1680:u8:char g:+ v:131 g:) g:; v:128 g:[ imm:86:u8:dec g:] g:= imm:3:u8:char
+g:; g:} v:128 g:[ g:sizeof g:( v:128 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:char g:* v:26
+g:= abi:msgscan g:( g:( abi:CHAR g:* g:) abi:MSG_WGSMAJOR g:, v:128 g:) g:; g:if g:( v:26 g:!=
+abi:NULL g:) g:{ abi:stlcpy g:( v:129 g:, v:26 g:, imm:d2:u8:dec g:) g:; g:if g:( abi:sameas g:(
+v:129 g:, str:2d458 g:) g:) g:{ abi:setcnf g:( v:128 g:, g:( abi:CHAR g:* g:) str:2d450 g:) g:;
+v:130 g:= abi:TRUE g:; g:} g:} g:} g:if g:( v:130 g:) g:{ abi:applyem g:( g:( abi:CHAR g:* g:)
+abi:MSG_WGSMAJOR g:) g:; g:} g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+abi:BOOL abi:yesinet g:( g:void g:) g:{ abi:FILE g:* v:79 g:; g:char g:* abi:ptr g:; g:char v:127
+g:[ abi:FNMLEN g:] g:; g:if g:( abi:_access g:( abi:DMD_GALTCPIP g:, imm:3:u8:dec g:) g:!= g:-
+imm:4a:u8:dec g:) g:{ g:if g:( g:( v:79 g:= abi:fopen g:( abi:LST_GALINTAP g:, abi:FOPRA g:) g:)
+g:== abi:NULL g:) g:{ g:return abi:FALSE g:; g:} g:while g:( abi:fgets g:( glb:0017 g:, glb:0015 g:,
+v:79 g:) g:!= abi:NULL g:) g:{ abi:depad g:( glb:0017 g:) g:; abi:stlcpy g:( v:127 g:, glb:0017 g:,
+abi:FNMLEN g:) g:; g:if g:( g:( abi:ptr g:= abi:strrchr g:( v:127 g:, imm:74:u8:char g:) g:) g:!=
+abi:NULL g:) g:{ g:* abi:ptr g:= imm:3:u8:char g:; abi:stlcat g:( v:127 g:, abi:EXT_DMD g:,
+abi:FNMLEN g:) g:; g:} abi:_unlink g:( glb:0017 g:) g:; abi:rename g:( v:127 g:, glb:0017 g:) g:;
+g:} abi:fclose g:( v:79 g:) g:; g:} g:return abi:TRUE g:; g:}
+endpreamble
+preamble
+g:char g:* abi:changestr g:( g:const g:char g:* abi:filein g:, g:const g:char g:* abi:fileout g:,
+g:const g:char g:* abi:tobechgd g:, g:const g:char g:* abi:chgemto g:) g:{ abi:FILE g:* v:132 g:,
+g:* abi:ofp g:; g:int abi:i g:, abi:c g:, v:133 g:; g:static g:char v:134 g:[ imm:1315:u16:dec g:]
+g:; abi:size_t v:135 g:= abi:strlen g:( abi:tobechgd g:) g:; abi:size_t v:136 g:= abi:strlen g:(
+abi:chgemto g:) g:; g:if g:( g:( v:132 g:= abi:fopen g:( abi:filein g:, abi:FOPRB g:) g:) g:==
+abi:NULL g:) g:{ abi:_snprintf g:( v:134 g:, g:sizeof g:( v:134 g:) g:, str:2ce70 g:, abi:filein g:)
+g:; v:134 g:[ g:sizeof g:( v:134 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:return v:134 g:;
+g:} g:if g:( g:( abi:ofp g:= abi:fopen g:( abi:fileout g:, abi:FOPWB g:) g:) g:== abi:NULL g:) g:{
+abi:fclose g:( v:132 g:) g:; abi:_snprintf g:( v:134 g:, g:sizeof g:( v:134 g:) g:, str:2ce54 g:,
+abi:fileout g:) g:; v:134 g:[ g:sizeof g:( v:134 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:;
+g:return v:134 g:; g:} v:133 g:= imm:3:u8:dec g:; g:for g:( abi:i g:= imm:3:u8:dec g:; abi:i g:<
+imm:1315:u16:dec g:; abi:i g:++ g:) g:{ g:if g:( g:( abi:c g:= abi:fgetc g:( v:132 g:) g:) g:==
+abi:EOF g:) g:{ v:133 g:+= imm:4a:u8:dec g:; g:} v:134 g:[ abi:i g:] g:= g:( g:char g:) abi:c g:;
+g:} g:while g:( v:133 g:< imm:1315:u16:dec g:) g:{ g:if g:( v:135 g:> imm:3:u8:dec g:&& abi:_memicmp
+g:( v:134 g:, abi:tobechgd g:, v:135 g:) g:== imm:3:u8:dec g:) g:{ g:for g:( abi:size_t abi:j g:=
+imm:3:u8:dec g:; abi:j g:< v:136 g:; abi:j g:++ g:) g:{ abi:fputc g:( abi:chgemto g:[ abi:j g:] g:,
+abi:ofp g:) g:; g:} g:for g:( abi:size_t abi:j g:= imm:3:u8:dec g:; abi:j g:< v:135 g:; abi:j g:++
+g:) g:{ abi:memmove g:( v:134 g:, v:134 g:+ imm:4a:u8:dec g:, imm:1315:u16:dec g:- imm:4a:u8:dec g:)
+g:; g:if g:( g:( abi:c g:= abi:fgetc g:( v:132 g:) g:) g:== abi:EOF g:) g:{ v:133 g:++ g:; g:} v:134
+g:[ imm:1315:u16:dec g:- imm:4a:u8:dec g:] g:= g:( g:char g:) abi:c g:; g:} g:} abi:fputc g:( v:134
+g:[ imm:3:u8:dec g:] g:, abi:ofp g:) g:; abi:memmove g:( v:134 g:, v:134 g:+ imm:4a:u8:dec g:,
+imm:1315:u16:dec g:- imm:4a:u8:dec g:) g:; g:if g:( g:( abi:c g:= abi:fgetc g:( v:132 g:) g:) g:==
+abi:EOF g:) g:{ v:133 g:++ g:; g:} v:134 g:[ imm:1315:u16:dec g:- imm:4a:u8:dec g:] g:= g:( g:char
+g:) abi:c g:; g:} abi:fclose g:( v:132 g:) g:; abi:fclose g:( abi:ofp g:) g:; abi:setFileGMT g:( g:(
+abi:CHAR g:* g:) abi:fileout g:, abi:getFileGMT g:( g:( abi:CHAR g:* g:) abi:filein g:) g:) g:;
+g:return abi:NULL g:; g:}
+endpreamble
+preamble
+g:void abi:moveweb g:( g:const g:char g:* abi:oldaddr g:, g:const g:char g:* abi:newaddr g:, g:const
+g:char g:* abi:fromdir g:, g:const g:char g:* abi:todir g:, abi:WizPumpFn abi:pump g:, g:void g:*
+abi:ctx g:) g:{ g:char v:137 g:[ abi:GCMAXPTH g:] g:; g:char v:138 g:[ abi:GCMAXPTH g:] g:; g:struct
+abi:ffblk v:139 g:; abi:BOOL v:140 g:= abi:FALSE g:; g:if g:( abi:samein g:( str:2ce3c g:,
+abi:fromdir g:) g:|| abi:samein g:( str:2ce2c g:, abi:fromdir g:) g:) g:{ v:140 g:= abi:TRUE g:; g:}
+abi:_snprintf g:( v:137 g:, g:sizeof g:( v:137 g:) g:, str:2ce24 g:, abi:fromdir g:) g:; v:137 g:[
+g:sizeof g:( v:137 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:if g:( abi:fnd1st g:( g:& v:139
+g:, v:137 g:, imm:3:u8:dec g:) g:) g:{ g:do g:{ abi:_snprintf g:( v:137 g:, g:sizeof g:( v:137 g:)
+g:, str:2ce1c g:, abi:todir g:, v:139 g:. abi:ff_name g:) g:; v:137 g:[ g:sizeof g:( v:137 g:) g:-
+imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:if g:( abi:_access g:( v:137 g:, imm:3:u8:dec g:) g:== g:-
+imm:4a:u8:dec g:|| v:140 g:|| abi:samend g:( v:137 g:, str:2ce14 g:) g:) g:{ abi:_snprintf g:( v:137
+g:, g:sizeof g:( v:137 g:) g:, str:2ce1c g:, abi:fromdir g:, v:139 g:. abi:ff_name g:) g:; v:137 g:[
+g:sizeof g:( v:137 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; abi:_snprintf g:( v:138 g:,
+g:sizeof g:( v:138 g:) g:, str:2ce1c g:, abi:todir g:, v:139 g:. abi:ff_name g:) g:; v:138 g:[
+g:sizeof g:( v:138 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:if g:( abi:samend g:( v:139 g:.
+abi:ff_name g:, str:2ce0c g:) g:) g:{ g:char g:* abi:retval g:= abi:changestr g:( v:137 g:, v:138
+g:, abi:oldaddr g:, abi:newaddr g:) g:; g:if g:( abi:retval g:!= abi:NULL g:) g:{ abi:catastro g:(
+str:2cdfc g:, abi:retval g:) g:; g:} g:} g:else g:{ abi:cpyutl g:( v:137 g:, v:138 g:, g:( abi:CHAR
+g:* g:) abi:FOPRB g:, g:( abi:CHAR g:* g:) abi:FOPWB g:) g:; g:} abi:_unlink g:( v:137 g:) g:; g:}
+g:if g:( abi:pump g:) g:{ abi:pump g:( abi:ctx g:) g:; g:} g:} g:while g:( abi:fndnxt g:( g:& v:139
+g:) g:) g:; g:} g:}
+endpreamble
+preamble
+g:void abi:movedir g:( g:const g:char g:* abi:oldaddr g:, g:const g:char g:* abi:newaddr g:, g:const
+g:char g:* abi:fromdir g:, g:const g:char g:* abi:todir g:, abi:WizConflictFn abi:onConflict g:,
+abi:WizPumpFn abi:pump g:, g:void g:* abi:ctx g:) g:{ g:char v:141 g:[ abi:GCMAXPTH g:] g:; g:char
+v:142 g:[ abi:GCMAXPTH g:] g:; g:char v:143 g:[ abi:GCMAXPTH g:] g:; g:struct abi:ffblk v:144 g:;
+abi:_snprintf g:( v:141 g:, g:sizeof g:( v:141 g:) g:, str:2ce24 g:, abi:fromdir g:) g:; v:141 g:[
+g:sizeof g:( v:141 g:) g:- imm:4a:u8:dec g:] g:= imm:3:u8:char g:; g:if g:( abi:fnd1st g:( g:& v:144
+g:, v:141 g:, abi:FAMDIR g:) g:) g:{ g:do g:{ g:if g:( abi:pump g:) g:{ abi:pump g:( abi:ctx g:) g:;
+g:} g:if g:( g:( g:( v:144 g:. abi:ff_attrib g:& abi:FAMDIR g:) g:== abi:FAMDIR g:) g:&& g:!
+abi:sameas g:( v:144 g:. abi:ff_name g:, str:46c2 g:) g:&& g:! abi:sameas g:( v:144 g:. abi:ff_name
+g:, str:29159 g:) g:) g:{ abi:_snprintf g:( v:142 g:, g:sizeof g:( v:142 g:) g:, str:2ce1c g:,
+abi:fromdir g:, v:144 g:. abi:ff_name g:) g:; v:142 g:[ g:sizeof g:( v:142 g:) g:- imm:4a:u8:dec g:]
+g:= imm:3:u8:char g:; abi:_snprintf g:( v:143 g:, g:sizeof g:( v:143 g:) g:, str:2ce1c g:, abi:todir
+g:, v:144 g:. abi:ff_name g:) g:; v:143 g:[ g:sizeof g:( v:143 g:) g:- imm:4a:u8:dec g:] g:=
+imm:3:u8:char g:; abi:BOOL v:145 g:= abi:FALSE g:; g:if g:( g:! abi:isdir g:( v:143 g:) g:) g:{ g:if
+g:( g:! abi:isfile g:( v:143 g:) g:) g:{ abi:gmkdir g:( v:143 g:) g:; v:145 g:= abi:TRUE g:; g:}
+g:else g:if g:( abi:onConflict g:&& abi:onConflict g:( v:143 g:, abi:ctx g:) g:) g:{ abi:webunlink
+g:( v:143 g:) g:; abi:gmkdir g:( v:143 g:) g:; v:145 g:= abi:TRUE g:; g:} g:} g:else g:{ v:145 g:=
+abi:TRUE g:; g:} g:if g:( v:145 g:) g:{ abi:moveweb g:( abi:oldaddr g:, abi:newaddr g:, v:142 g:,
+v:143 g:, abi:pump g:, abi:ctx g:) g:; abi:movedir g:( abi:oldaddr g:, abi:newaddr g:, v:142 g:,
+v:143 g:, abi:onConflict g:, abi:pump g:, abi:ctx g:) g:; g:} g:} g:} g:while g:( abi:fndnxt g:( g:&
+v:144 g:) g:) g:; abi:moveweb g:( abi:oldaddr g:, abi:newaddr g:, abi:fromdir g:, abi:todir g:,
+abi:pump g:, abi:ctx g:) g:; g:} g:}
+endpreamble
+endunit
+end

@@ -1,0 +1,511 @@
+# byo-token-matrix-patch v1
+lifter ghidra-12.2-PUBLIC
+sleigh x86:LE:32:default
+decompiler_opts style=decompile;preset=borlanddelphi
+binary_sha256 d07674c14c39fa753e6677b7ccaf30f9d570a914ee5e79322b2fc0ebb51ab5bd
+min_engine_version byo-replay>=1.1.0
+unit encutil.cpp
+preamble
+pp:#include%20<stdio.h> pp:#include%20<string.h> pp:#include%20<ctype.h> pp:#include%20"wgserver.h"
+pp:#include%20"galsesah.h" pp:#ifndef%20COMPILE_TVB
+endpreamble
+func addr:00402aa8 addr 00402aa8 ghidra_tokens_sha256 0505f8c60d49589b
+c:0 abi:__encutil c:2 r:4,2 c:8
+endfunc
+preamble
+g:char g:* abi:urlEncode g:( g:const g:char g:* abi:s g:) g:{ g:int v:0 g:= abi:urlEncodedSize g:(
+abi:s g:) g:; g:char g:* abi:dst g:= g:new g:char g:[ v:0 g:] g:; g:return abi:urlEncode g:( abi:dst
+g:, abi:s g:, v:0 g:) g:; g:}
+endpreamble
+preamble
+g:int abi:urlEncodedSize g:( g:const g:char g:* abi:s g:) g:{ g:int abi:len g:= imm:3:u8:dec g:;
+g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:s g:++ g:) g:!= imm:3:u8:char g:) g:{ g:if g:(
+abi:needsUrlEncode g:( abi:c g:) g:) abi:len g:+= imm:148:u8:dec g:; g:else abi:len g:++ g:; g:}
+g:return abi:len g:+ imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:char g:* abi:urlEncode g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, g:unsigned g:int
+abi:maxsiz g:) g:{ g:if g:( abi:maxsiz g:> imm:3:u8:dec g:) g:{ g:unsigned g:int abi:i g:=
+imm:3:u8:dec g:; g:unsigned g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:src g:++ g:) g:!=
+imm:3:u8:char g:&& abi:i g:< abi:maxsiz g:- imm:3d:u8:dec g:) g:{ g:if g:( abi:needsUrlEncode g:(
+abi:c g:) g:) g:{ g:if g:( abi:i g:>= abi:maxsiz g:- imm:148:u8:dec g:) g:break g:; abi:dst g:[
+abi:i g:++ g:] g:= imm:62b:u8:char g:; abi:dst g:[ abi:i g:++ g:] g:= abi:hexdig g:( g:( abi:c g:>>
+imm:8:u8:dec g:) g:& imm:a:u8:hex g:) g:; abi:dst g:[ abi:i g:++ g:] g:= abi:hexdig g:( abi:c g:&
+imm:a:u8:hex g:) g:; g:} g:else g:{ abi:dst g:[ abi:i g:++ g:] g:= abi:c g:; g:} g:} abi:dst g:[
+abi:i g:] g:= imm:3:u8:char g:; g:} g:return abi:dst g:; g:}
+endpreamble
+preamble
+g:int abi:urlDecodedSize g:( g:const g:char g:* abi:s g:) g:{ g:int abi:len g:= imm:3:u8:dec g:;
+g:unsigned g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:s g:++ g:) g:!= imm:3:u8:char g:) g:{
+g:if g:( g:( g:int g:) abi:c g:== imm:62b:u8:char g:&& abi:isxdigit g:( g:( g:unsigned g:char g:)
+abi:s g:[ imm:3:u8:dec g:] g:) g:&& abi:isxdigit g:( g:( g:unsigned g:char g:) abi:s g:[
+imm:3d:u8:dec g:] g:) g:) abi:s g:+= imm:4:u8:dec g:; abi:len g:++ g:; g:} g:return abi:len g:+
+imm:3d:u8:dec g:; g:}
+endpreamble
+preamble
+g:char g:* abi:urlDecode g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, g:unsigned g:int
+abi:maxsiz g:) g:{ g:if g:( abi:maxsiz g:> imm:3:u8:dec g:) g:{ g:unsigned g:int abi:i g:=
+imm:3:u8:dec g:; g:unsigned g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:src g:++ g:) g:!=
+imm:3:u8:char g:&& abi:i g:< abi:maxsiz g:- imm:3d:u8:dec g:) g:{ g:if g:( g:( g:int g:) abi:c g:==
+imm:62b:u8:char g:&& abi:isxdigit g:( g:( g:unsigned g:char g:) abi:src g:[ imm:3:u8:dec g:] g:)
+g:&& abi:isxdigit g:( g:( g:unsigned g:char g:) abi:src g:[ imm:3d:u8:dec g:] g:) g:) g:{ abi:c g:=
+g:( g:unsigned g:char g:) g:( g:( abi:hexval g:( g:* abi:src g:++ g:) g:<< imm:8:u8:dec g:) g:|
+abi:hexval g:( g:* abi:src g:++ g:) g:) g:; g:} abi:dst g:[ abi:i g:++ g:] g:= abi:c g:; g:} abi:dst
+g:[ abi:i g:] g:= imm:3:u8:char g:; g:} g:return abi:dst g:; g:}
+endpreamble
+preamble
+g:bool abi:needsUrlEncode g:( g:unsigned g:char abi:c g:) g:{ g:return g:( g:int g:) abi:c g:<=
+imm:54:u8:char g:|| g:( g:int g:) abi:c g:>= imm:a01:u8:char g:|| abi:strchr g:( str:39f0 g:, abi:c
+g:) g:!= abi:NULL g:; g:}
+endpreamble
+preamble
+g:char g:* abi:htmlEncode g:( g:const g:char g:* abi:s g:) g:{ g:int v:0 g:= abi:htmlEncodedSize g:(
+abi:s g:) g:; g:char g:* abi:dst g:= g:new g:char g:[ v:0 g:] g:; g:return abi:htmlEncode g:(
+abi:dst g:, abi:s g:, v:0 g:) g:; g:}
+endpreamble
+preamble
+g:int abi:htmlEncodedSize g:( g:const g:char g:* abi:s g:) g:{ g:int abi:len g:= imm:3:u8:dec g:;
+g:char abi:c g:; g:while g:( g:( abi:c g:= g:* abi:s g:++ g:) g:!= imm:3:u8:char g:) g:{ g:switch
+g:( abi:c g:) g:{ g:case imm:b69:u8:char g:: abi:len g:+= imm:8:u8:dec g:; g:break g:; g:case
+imm:25d:u8:char g:: abi:len g:+= imm:8:u8:dec g:; g:break g:; g:case imm:ad0:u8:char g:: abi:len
+g:+= imm:20d:u8:dec g:; g:break g:; g:case imm:109:u8:char g:: abi:len g:+= imm:106:u8:dec g:;
+g:break g:; g:default g:: abi:len g:++ g:; g:break g:; g:} g:} abi:len g:++ g:; g:return abi:len g:;
+g:}
+endpreamble
+preamble
+g:char g:* abi:htmlEncode g:( g:char g:* abi:dst g:, g:const g:char g:* abi:src g:, g:unsigned g:int
+abi:maxsiz g:) g:{ g:char g:* abi:p g:= abi:dst g:; g:char abi:c g:; g:while g:( g:( abi:c g:= g:*
+abi:src g:++ g:) g:!= imm:3:u8:char g:) g:{ g:const g:char g:* v:1 g:= abi:NULL g:; g:switch g:(
+abi:c g:) g:{ g:case imm:b69:u8:char g:: v:1 g:= str:3a01 g:; g:break g:; g:case imm:25d:u8:char g::
+v:1 g:= str:3a06 g:; g:break g:; g:case imm:ad0:u8:char g:: v:1 g:= str:3a0b g:; g:break g:; g:case
+imm:109:u8:char g:: v:1 g:= str:3a12 g:; g:break g:; g:} g:unsigned g:int abi:add g:; g:if g:( v:1
+g:== abi:NULL g:) abi:add g:= imm:3d:u8:dec g:; g:else abi:add g:= abi:strlen g:( v:1 g:) g:; g:if
+g:( g:( g:unsigned g:int g:) g:( abi:p g:- abi:dst g:) g:+ abi:add g:>= abi:maxsiz g:) g:break g:;
+g:if g:( v:1 g:) abi:p g:= abi:stpcpy g:( abi:p g:, v:1 g:) g:; g:else g:* abi:p g:++ g:= abi:c g:;
+g:} g:* abi:p g:= imm:3:u8:char g:; g:return abi:dst g:; g:}
+endpreamble
+preamble
+pp:#endif pp:#ifdef%20COMPILE_TVB
+endpreamble
+preamble
+abi:tvbString g::: abi:tvbString g:( g:const g:char g:* abi:nm g:) g:: abi:tvbDefinition g:( abi:nm
+g:) g:, abi:val g:( imm:3:u8:dec g:) g:{ abi:registerDef g:( g:) g:; g:}
+endpreamble
+preamble
+abi:tvbString g::: abi:tvbString g:( g:const g:char g:* abi:nm g:, g:const g:char g:* abi:v g:) g::
+abi:tvbDefinition g:( abi:nm g:) g:{ abi:setValue g:( abi:v g:) g:; abi:registerDef g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:tvbString g::: abi:setValue g:( g:const g:char g:* abi:v g:) g:{ abi:val g:= abi:v g:;
+g:}
+endpreamble
+preamble
+g:const g:char g:* abi:tvbString g::: abi:getRawValue g:( g:) g:{ g:return abi:val g:; g:}
+endpreamble
+preamble
+g:void abi:tvbString g::: abi:clear g:( g:) g:{ abi:val g:= imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:tvbString g::: abi:getValue g:( g:const g:char g:* g:) g:{ g:if g:( abi:val
+g:== abi:NULL g:) g:return str:3 g:; g:return abi:val g:; g:}
+endpreamble
+preamble
+abi:tvbNumber g::: abi:tvbNumber g:( g:const g:char g:* abi:nm g:) g:: abi:tvbString g:( abi:nm g:)
+g:{ g:}
+endpreamble
+preamble
+g:void abi:tvbNumber g::: abi:setValue g:( g:long abi:v g:) g:{ abi:sprintf g:( abi:buf g:, str:3a19
+g:, abi:v g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+g:void abi:tvbNumber g::: abi:setValue g:( g:unsigned g:long abi:v g:) g:{ abi:sprintf g:( abi:buf
+g:, str:3a1d g:, abi:v g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+g:void abi:tvbNumber g::: abi:setValue g:( g:int abi:v g:) g:{ abi:sprintf g:( abi:buf g:, str:3a21
+g:, abi:v g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+g:void abi:tvbNumber g::: abi:setValue g:( g:unsigned g:int abi:v g:) g:{ abi:sprintf g:( abi:buf
+g:, str:3a24 g:, abi:v g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+g:void abi:tvbNumber g::: abi:setValue g:( g:short abi:v g:) g:{ abi:sprintf g:( abi:buf g:,
+str:3a27 g:, abi:v g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+g:void abi:tvbNumber g::: abi:setValue g:( g:unsigned g:short abi:v g:) g:{ abi:sprintf g:( abi:buf
+g:, str:3a2b g:, abi:v g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+abi:tvbDate g::: abi:tvbDate g:( g:const g:char g:* abi:nm g:) g:: abi:tvbString g:( abi:nm g:) g:{
+g:}
+endpreamble
+preamble
+g:void abi:tvbDate g::: abi:setValue g:( g:unsigned g:short abi:date g:) g:{ abi:sprintf g:( abi:buf
+g:, str:3a2f g:, g:( abi:date g:>> imm:106:u8:dec g:) g:& imm:a:u8:hex g:, abi:date g:&
+imm:44:u8:hex g:, g:( g:( abi:date g:>> imm:46:u8:dec g:) g:& imm:108:u8:hex g:) g:+
+imm:2544:u16:dec g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+abi:tvbTime g::: abi:tvbTime g:( g:const g:char g:* abi:nm g:) g:: abi:tvbString g:( abi:nm g:) g:{
+g:}
+endpreamble
+preamble
+g:void abi:tvbTime g::: abi:setValue g:( g:unsigned g:short abi:time g:) g:{ abi:sprintf g:( abi:buf
+g:, str:3a44 g:, g:( abi:time g:>> imm:118:u8:dec g:) g:& imm:44:u8:hex g:, g:( abi:time g:>>
+imm:106:u8:dec g:) g:& imm:15be:u8:hex g:, g:( abi:time g:<< imm:3d:u8:dec g:) g:& imm:25d:u8:hex
+g:) g:; abi:val g:= abi:buf g:; g:}
+endpreamble
+preamble
+abi:tvbAllocString g::: abi:tvbAllocString g:( g:const g:char g:* abi:nm g:) g:: abi:tvbString g:(
+abi:nm g:) g:{ g:}
+endpreamble
+preamble
+abi:tvbAllocString g::: abi:tvbAllocString g:( g:const g:char g:* abi:nm g:, g:const g:char g:*
+abi:v g:) g:: abi:tvbString g:( abi:nm g:, abi:v g:) g:{ g:}
+endpreamble
+preamble
+abi:tvbAllocString g::: g:~ abi:tvbAllocString g:( g:) g:{ abi:clear g:( g:) g:; g:}
+endpreamble
+preamble
+g:void abi:tvbAllocString g::: abi:clear g:( g:) g:{ g:if g:( abi:val g:) g:{ g:delete g:[ g:] g:(
+g:char g:* g:) abi:val g:; abi:val g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+preamble
+abi:tvbUrlString g::: abi:tvbUrlString g:( g:const g:char g:* abi:nm g:) g:: abi:tvbAllocString g:(
+abi:nm g:) g:{ g:}
+endpreamble
+preamble
+abi:tvbUrlString g::: abi:tvbUrlString g:( g:const g:char g:* abi:nm g:, g:const g:char g:* abi:v
+g:) g:: abi:tvbAllocString g:( abi:nm g:, abi:v g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:tvbUrlString g::: abi:setValue g:( g:const g:char g:* abi:v g:) g:{ abi:clear g:( g:) g:;
+abi:val g:= abi:urlEncode g:( abi:v g:) g:; g:}
+endpreamble
+preamble
+abi:tvbHtmlString g::: abi:tvbHtmlString g:( g:const g:char g:* abi:nm g:) g:: abi:tvbAllocString
+g:( abi:nm g:) g:{ g:}
+endpreamble
+preamble
+abi:tvbHtmlString g::: abi:tvbHtmlString g:( g:const g:char g:* abi:nm g:, g:const g:char g:* abi:v
+g:) g:: abi:tvbAllocString g:( abi:nm g:, abi:v g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:tvbHtmlString g::: abi:setValue g:( g:const g:char g:* abi:v g:) g:{ abi:clear g:( g:)
+g:; abi:val g:= abi:htmlEncode g:( abi:v g:) g:; g:}
+endpreamble
+preamble
+abi:tvbMsgString g::: abi:tvbMsgString g:( g:const g:char g:* abi:nm g:) g:: abi:tvbAllocString g:(
+abi:nm g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:tvbMsgString g::: abi:setValue g:( g:void g:* abi:mbk g:, g:int abi:msgno g:) g:{
+abi:clear g:( g:) g:; abi:setmbk g:( abi:mbk g:) g:; g:char g:* abi:s g:= abi:stpans g:( abi:getasc
+g:( abi:msgno g:) g:) g:; abi:rstmbk g:( g:) g:; g:char g:* abi:copy g:= g:new g:char g:[ abi:strlen
+g:( abi:s g:) g:+ imm:3d:u8:dec g:] g:; abi:val g:= abi:strcpy g:( abi:copy g:, abi:s g:) g:; g:}
+endpreamble
+preamble
+abi:tvbChecked g::: abi:tvbChecked g:( g:const g:char g:* abi:nm g:) g:: abi:tvbString g:( abi:nm
+g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:tvbChecked g::: abi:setValue g:( g:bool abi:on g:) g:{ g:if g:( abi:on g:) g:( g:(
+abi:tvbString g:* g:) g:this g:) g:-> abi:setValue g:( str:3a59 g:) g:; g:else abi:clear g:( g:) g:;
+g:}
+endpreamble
+preamble
+abi:tvbSelected g::: abi:tvbSelected g:( g:const g:char g:* abi:nm g:) g:: abi:tvbString g:( abi:nm
+g:) g:{ g:}
+endpreamble
+preamble
+g:void abi:tvbSelected g::: abi:setValue g:( g:bool abi:on g:) g:{ g:if g:( abi:on g:) g:( g:(
+abi:tvbString g:* g:) g:this g:) g:-> abi:setValue g:( str:3a61 g:) g:; g:else abi:clear g:( g:) g:;
+g:}
+endpreamble
+preamble
+pp:#endif
+endpreamble
+endunit
+unit sesagent.cpp
+preamble
+pp:#include%20<ctype.h> pp:#include%20<string.h> pp:#include%20"wgserver.h"
+pp:#include%20"galsesah.h"
+endpreamble
+func addr:00401120 addr 00401120 ghidra_tokens_sha256 08978a3722dc6ab1
+c:0 abi:__sesagent c:2 r:4,2 c:8
+endfunc
+preamble
+g:static abi:sesAgent glb:0000 g:( str:35a4 g:, str:35b6 g:) g:;
+endpreamble
+preamble
+abi:sesAgent g::: abi:sesAgent g:( g:const g:char g:* abi:app g:, g:const g:char g:* abi:pfx g:) g::
+abi:acthAgent g:( abi:app g:, abi:pfx g:) g:{ abi:registerAgent g:( str:35be g:) g:; g:}
+endpreamble
+preamble
+abi:acthSynthesis g:* abi:sesAgent g::: abi:synthesize g:( abi:acthSession g:* abi:sess g:) g:{ g:if
+g:( abi:authAllowed g:( g:) g:) g:{ g:if g:( g:( g:unsigned g:char g:) abi:isTemplate g:( abi:sess
+g:, imm:3d:u8:dec g:) g:) g:{ g:if g:( abi:sameas g:( str:35cd g:, abi:sess g:-> abi:urlargv g:(
+imm:3:u8:dec g:) g:) g:|| abi:sameas g:( str:35d3 g:, abi:sess g:-> abi:urlargv g:( imm:3:u8:dec g:)
+g:) g:) g:{ g:return g:new abi:synLogon g:( abi:sess g:, imm:3d:u8:dec g:, g:false g:) g:; g:} g:if
+g:( abi:sameas g:( str:35d9 g:, abi:sess g:-> abi:urlargv g:( imm:3:u8:dec g:) g:) g:|| abi:sameas
+g:( str:35e0 g:, abi:sess g:-> abi:urlargv g:( imm:3:u8:dec g:) g:) g:) g:{ g:return g:new
+abi:synLogof g:( abi:sess g:) g:; g:} g:} g:if g:( g:( g:unsigned g:char g:) abi:isTemplate g:(
+abi:sess g:, imm:3:u8:dec g:) g:) g:{ g:return g:new abi:synLogon g:( abi:sess g:, imm:3:u8:dec g:,
+g:true g:) g:; g:} g:} g:return g:new abi:sesDefaultSynth g:( abi:sess g:) g:; g:}
+endpreamble
+preamble
+g:bool abi:sesAgent g::: abi:authAllowed g:( g:) g:{ g:unsigned g:int abi:len g:= imm:3:u8:dec g:;
+abi:acthGetOption g:( str:35e7 g:, g:& abi:len g:, imm:3:u8:dec g:) g:; g:char g:* abi:buf g:= g:new
+g:char g:[ abi:len g:] g:; abi:acthGetOption g:( str:35e7 g:, g:& abi:len g:, abi:buf g:) g:; g:bool
+abi:found g:= g:false g:; g:for g:( g:char g:* v:2 g:= abi:firstwd g:( abi:buf g:) g:; v:2 g:!=
+abi:NULL g:&& g:* v:2 g:!= imm:3:u8:char g:; v:2 g:= abi:nextwd g:( g:) g:) g:{ g:if g:( abi:sameas
+g:( str:3604 g:, v:2 g:) g:) g:{ abi:found g:= g:true g:; g:break g:; g:} g:} g:delete g:[ g:]
+abi:buf g:; g:return abi:found g:; g:}
+endpreamble
+preamble
+g:int abi:sesAgent g::: abi:isTemplate g:( abi:acthSession g:* abi:sess g:, g:int abi:idx g:) g:{
+g:int abi:argc g:= abi:sess g:-> abi:urlargc g:( g:) g:; g:if g:( abi:idx g:> imm:3:u8:dec g:&&
+abi:argc g:>= abi:idx g:) g:{ g:if g:( abi:strchr g:( abi:sess g:-> abi:urlargv g:( abi:idx g:-
+imm:3d:u8:dec g:) g:, imm:11d:u8:char g:) g:!= abi:NULL g:) g:return g:false g:; g:} g:if g:(
+abi:argc g:!= abi:idx g:&& g:( abi:argc g:!= abi:idx g:+ imm:3d:u8:dec g:|| abi:strchr g:( abi:sess
+g:-> abi:urlargv g:( abi:idx g:) g:, imm:11d:u8:char g:) g:== abi:NULL g:) g:) g:return g:false g:;
+g:return g:true g:; g:}
+endpreamble
+preamble
+abi:sesAgent g::: g:~ abi:sesAgent g:( g:) g:{ g:}
+endpreamble
+preamble
+g:bool abi:sesIsAbsURL g:( g:const g:char g:* abi:url g:) g:{ g:if g:( g:* abi:url g:==
+imm:a9a:u8:char g:) g:return g:true g:; g:while g:( abi:isalnum g:( g:( g:unsigned g:char g:) g:*
+abi:url g:) g:) abi:url g:++ g:; g:return g:* abi:url g:== imm:8ac:u8:char g:; g:}
+endpreamble
+endunit
+unit synbase.cpp
+preamble
+pp:#include%20"wgserver.h" pp:#include%20"galgsbl.h" pp:#include%20"galsesah.h"
+endpreamble
+func addr:004017cc addr 004017cc ghidra_tokens_sha256 c60b5b38af8a1f8b
+c:0 abi:__synbase c:2 r:4,2 c:8
+endfunc
+preamble
+g:static abi:dnfStep glb:0001 g:[ g:] g:= g:{ abi:dnfStep g:( abi:DNF_END g:, g:- imm:3d:u8:dec g:,
+imm:3:u8:dec g:, imm:3:u8:dec g:) g:} g:; abi:dnfMap glb:0002 g:( str:36dc g:, str:36f7 g:, glb:0001
+g:) g:;
+endpreamble
+preamble
+abi:synBase g::: abi:synBase g:( abi:acthSession g:* abi:s g:) g:: abi:acthSynthesis g:( abi:s g:)
+g:, abi:handler g:( imm:3:u8:dec g:) g:, abi:slice g:( imm:75:u8:dec g:) g:{ g:}
+endpreamble
+preamble
+g:bool abi:synBase g::: abi:canContinue g:( g:) g:{ g:return abi:hasRoom g:( g:) g:&& abi:slice g:.
+abi:begin g:( g:) g:; g:}
+endpreamble
+preamble
+g:bool abi:synBase g::: abi:moreOut g:( g:int abi:flag g:) g:{ g:return abi:flag g:== imm:3d:u8:dec
+g:&& abi:hasRoom g:( g:) g:&& abi:slice g:. abi:more g:( g:) g:; g:}
+endpreamble
+preamble
+g:bool abi:synBase g::: abi:hasRoom g:( g:) g:{ g:return abi:btuoba g:( abi:usrnum g:) g:>
+imm:3:u16:hex g:; g:}
+endpreamble
+preamble
+g:int abi:synBase g::: abi:proceed g:( g:) g:{ g:int v:3 g:= imm:3d:u8:dec g:; abi:dnfSetTemplateTvb
+g:( abi:handler g:) g:; g:if g:( abi:canContinue g:( g:) g:) g:{ g:do g:{ g:if g:( abi:handler g:->
+abi:process g:( g:) g:== g:- imm:8:u8:dec g:) v:3 g:= imm:3:u8:dec g:; g:} g:while g:( abi:moreOut
+g:( v:3 g:) g:) g:; g:} abi:dnfClearTemplateTvb g:( g:) g:; g:return v:3 g:; g:}
+endpreamble
+preamble
+abi:synBase g::: g:~ abi:synBase g:( g:) g:{ g:if g:( abi:handler g:) g:{ g:delete abi:handler g:;
+abi:handler g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+endunit
+unit synlogof.cpp
+preamble
+pp:#include%20<strstrea.h> pp:#include%20"wgserver.h" pp:#include%20"galgsbl.h"
+pp:#include%20"galsesah.h" pp:#ifndef%20COMPILE_TIMER
+endpreamble
+func addr:00402698 addr 00402698 ghidra_tokens_sha256 fb6f3c8fb41d1df2
+c:0 abi:__synlogof c:2 r:4,2 c:8
+endfunc
+preamble
+g:extern abi:dnfMap glb:0002 g:;
+endpreamble
+preamble
+abi:synLogof g::: abi:synLogof g:( abi:acthSession g:* abi:s g:) g:: abi:synBase g:( abi:s g:) g:{
+g:}
+endpreamble
+preamble
+g:int abi:synLogof g::: abi:proceed g:( g:) g:{ g:if g:( abi:handler g:== abi:NULL g:) g:{ g:if g:(
+abi:sess g:-> abi:urlargc g:( g:) g:== imm:3d:u8:dec g:&& abi:sess g:-> abi:forceDir g:( g:) g:)
+g:return imm:3:u8:dec g:; g:int v:3 g:; g:if g:( abi:sess g:-> abi:getUserAuthType g:( g:) g:==
+imm:4:u8:dec g:) v:3 g:= abi:doLogoff g:( str:36ed g:, g:true g:, str:37eb g:) g:; g:else v:3 g:=
+abi:doLogoff g:( str:3918 g:, g:false g:, str:37f5 g:) g:; g:if g:( v:3 g:!= imm:3d:u8:dec g:)
+g:return v:3 g:; g:} g:return abi:synBase g::: abi:proceed g:( g:) g:; g:}
+endpreamble
+preamble
+g:int abi:synLogof g::: abi:doLogoff g:( g:const g:char g:* abi:defTmpl g:, g:bool abi:checkArg g:,
+g:const g:char g:* abi:paramName g:) g:{ g:volatile g:int v:3 g:= imm:3d:u8:dec g:; g:const g:char
+g:* abi:target g:= abi:defTmpl g:; g:unsigned g:int abi:room g:; g:bool v:4 g:= g:false g:; g:if g:(
+abi:checkArg g:&& abi:sess g:-> abi:urlargc g:( g:) g:== imm:4:u8:dec g:) abi:target g:= abi:sess
+g:-> abi:urlargv g:( imm:3d:u8:dec g:) g:; abi:room g:= abi:sess g:-> abi:paramRoom g:(
+abi:paramName g:) g:; g:if g:( abi:room g:> imm:3d:u8:dec g:) g:{ abi:target g:= g:new g:char g:[
+abi:room g:] g:; v:4 g:= g:true g:; abi:sess g:-> abi:param g:( abi:paramName g:, g:( g:char g:* g:)
+abi:target g:, abi:room g:) g:; g:} g:if g:( abi:sesIsAbsURL g:( abi:target g:) g:) g:{ g:if g:( g:(
+g:int g:) g:* g:( g:unsigned g:char g:* g:) abi:target g:== imm:a9a:u8:char g:) g:{ abi:ostrstream
+abi:os g:; abi:os g:<< str:3811 g:<< abi:sess g:-> abi:host g:( g:) g:<< abi:target g:<< abi:ends
+g:; g:if g:( v:4 g:) g:delete g:[ g:] g:( g:char g:* g:) abi:target g:; abi:target g:= abi:os g:.
+abi:str g:( g:) g:; v:4 g:= g:true g:; g:} abi:sess g:-> abi:setStatus g:( str:3819 g:) g:; abi:sess
+g:-> abi:headerField g:( str:3826 g:, abi:target g:) g:; abi:sess g:-> abi:clrUser g:( g:) g:; g:*
+abi:out g:<< str:382f g:<< abi:crlf g:<< str:3836 g:<< abi:crlf g:<< str:3865 g:<< abi:crlf g:<<
+str:386c g:<< abi:target g:<< str:388d g:<< abi:target g:<< str:3890 g:<< abi:crlf g:<< str:3895 g:;
+v:3 g:= imm:3:u8:dec g:; g:} g:else g:{ g:char abi:path g:[ imm:1521:u16:dec g:] g:; abi:makePath
+g:( abi:path g:, str:39bd g:, abi:target g:, g:sizeof g:( abi:path g:) g:) g:; abi:handler g:=
+abi:dnfCreateHandler g:( abi:out g:, g:& glb:0002 g:, abi:path g:) g:; abi:sess g:-> abi:clrUser g:(
+g:) g:; g:} g:if g:( v:4 g:) g:delete g:[ g:] g:( g:char g:* g:) abi:target g:; g:return v:3 g:; g:}
+endpreamble
+preamble
+abi:synLogof g::: g:~ abi:synLogof g:( g:) g:{ g:}
+endpreamble
+preamble
+pp:#endif pp:#ifdef%20COMPILE_TIMER
+endpreamble
+preamble
+abi:hrtSlice g::: abi:hrtSlice g:( g:) g:: abi:elapsed g:( imm:3:u8:dec g:) g:{ g:}
+endpreamble
+preamble
+abi:hrtSlice g::: abi:hrtSlice g:( g:unsigned g:long abi:ms g:) g:: abi:elapsed g:( imm:3:u8:dec g:)
+g:{ abi:setLimit g:( abi:ms g:) g:; g:}
+endpreamble
+preamble
+g:void abi:hrtSlice g::: abi:setLimit g:( g:unsigned g:long abi:ms g:) g:{ abi:limit g:= g:( abi:ms
+g:<< imm:41:u8:dec g:) g:/ imm:1402:u16:dec g:; g:}
+endpreamble
+preamble
+g:bool abi:hrtSlice g::: abi:begin g:( g:) g:{ g:if g:( abi:elapsed g:>= abi:limit g:) g:{
+abi:elapsed g:-= abi:limit g:; g:return g:false g:; g:} abi:start g:= abi:hrtval g:( g:) g:-
+abi:elapsed g:; abi:elapsed g:= imm:3:u8:dec g:; g:return g:true g:; g:}
+endpreamble
+preamble
+g:bool abi:hrtSlice g::: abi:more g:( g:) g:{ g:unsigned g:long abi:dt g:= abi:hrtval g:( g:) g:-
+abi:start g:; g:if g:( abi:dt g:>= abi:limit g:) g:{ abi:elapsed g:= abi:dt g:- abi:limit g:;
+g:return g:false g:; g:} g:return g:true g:; g:}
+endpreamble
+preamble
+g:void abi:hrtSlice g::: abi:reset g:( g:) g:{ abi:elapsed g:= imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+pp:#endif
+endpreamble
+endunit
+unit synlogon.cpp
+preamble
+pp:#include%20<stdlib.h> pp:#include%20<string.h> pp:#include%20<strstrea.h>
+pp:#include%20"wgserver.h" pp:#include%20"galsesah.h"
+endpreamble
+func addr:00401a48 addr 00401a48 ghidra_tokens_sha256 a6e1f174ca5313ab
+c:0 abi:__synlogon c:2 r:4,2 c:8
+endfunc
+preamble
+g:extern abi:dnfMap glb:0002 g:; g:static abi:tvbString glb:0003 g:( str:37c0 g:) g:; g:static
+abi:tvbString glb:0004 g:( str:37cb g:) g:; g:static abi:tvbString glb:0005 g:( str:37d9 g:) g:;
+endpreamble
+preamble
+abi:synLogon g::: abi:synLogon g:( abi:acthSession g:* abi:s g:, g:int abi:idx g:, g:bool
+abi:chkExist g:) g:: abi:synBase g:( abi:s g:) g:, abi:onSuccess g:( imm:3:u8:dec g:) g:,
+abi:onError g:( imm:3:u8:dec g:) g:, abi:errTemplate g:( imm:3:u8:dec g:) g:, abi:argIdx g:( abi:idx
+g:) g:, abi:state g:( imm:3:u8:dec g:) g:, abi:errCode g:( imm:3:u8:dec g:) g:, abi:checkExisting
+g:( abi:chkExist g:) g:{ abi:uid g:[ imm:3:u8:dec g:] g:= imm:3:u8:char g:; abi:pwd g:[ imm:3:u8:dec
+g:] g:= imm:3:u8:char g:; g:}
+endpreamble
+preamble
+g:int abi:synLogon g::: abi:proceed g:( g:) g:{ g:int v:3 g:= imm:3d:u8:dec g:; g:if g:(
+abi:canContinue g:( g:) g:) g:{ g:do g:{ g:switch g:( abi:state g:) g:{ g:case imm:3:u8:dec g:: g:{
+g:if g:( abi:sess g:-> abi:urlargc g:( g:) g:== abi:argIdx g:&& abi:sess g:-> abi:forceDir g:( g:)
+g:) g:return imm:3:u8:dec g:; g:unsigned g:int abi:room g:; g:if g:( g:( abi:room g:= abi:sess g:->
+abi:paramRoom g:( str:37eb g:) g:) g:> imm:3d:u8:dec g:) g:{ abi:onSuccess g:= g:new g:char g:[
+abi:room g:] g:; abi:sess g:-> abi:param g:( str:37eb g:, abi:onSuccess g:, abi:room g:) g:; g:}
+g:if g:( g:( abi:room g:= abi:sess g:-> abi:paramRoom g:( str:37f5 g:) g:) g:> imm:3d:u8:dec g:) g:{
+abi:onError g:= g:new g:char g:[ abi:room g:] g:; abi:sess g:-> abi:param g:( str:37f5 g:,
+abi:onError g:, abi:room g:) g:; g:} g:if g:( abi:checkExisting g:&& abi:sess g:-> abi:getUser g:(
+g:) g:!= abi:NULL g:) g:{ abi:stlcpy g:( abi:uid g:, abi:sess g:-> abi:getUser g:( g:) g:-> abi:name
+g:( g:) g:, g:sizeof g:( abi:uid g:) g:) g:; abi:state g:= imm:4:u8:dec g:; g:} g:else g:{ abi:state
+g:= imm:3d:u8:dec g:; g:} g:break g:; g:} g:case imm:3d:u8:dec g:: g:{ g:struct abi:usracc abi:rec
+g:; abi:dfaSetBlk g:( abi:accbb g:) g:; g:if g:( g:! abi:sess g:-> abi:param g:( str:37fd g:,
+abi:uid g:, g:sizeof g:( abi:uid g:) g:) g:|| abi:uid g:[ imm:3:u8:dec g:] g:== imm:3:u8:char g:)
+g:{ abi:errCode g:= imm:3d:u8:dec g:; g:} g:else g:if g:( g:! abi:dfaAcqEQ g:( g:& abi:rec g:,
+abi:uid g:, imm:3:u8:dec g:) g:) g:{ abi:errCode g:= imm:4:u8:dec g:; g:} g:else g:if g:( g:!
+abi:sess g:-> abi:param g:( str:3801 g:, abi:pwd g:, g:sizeof g:( abi:pwd g:) g:) g:|| abi:pwd g:[
+imm:3:u8:dec g:] g:== imm:3:u8:char g:) g:{ abi:errCode g:= imm:148:u8:dec g:; g:} g:else g:if g:(
+g:! abi:sameas g:( abi:rec g:. abi:psword g:, abi:pwd g:) g:) g:{ abi:errCode g:= imm:8:u8:dec g:;
+g:} g:else g:{ abi:stlcpy g:( abi:uid g:, abi:rec g:. abi:userid g:, g:sizeof g:( abi:uid g:) g:)
+g:; abi:stlcpy g:( abi:pwd g:, abi:rec g:. abi:psword g:, g:sizeof g:( abi:pwd g:) g:) g:; g:}
+abi:state g:= imm:4:u8:dec g:; abi:dfaRstBlk g:( g:) g:; g:break g:; g:} g:case imm:4:u8:dec g::
+g:if g:( abi:errCode g:== imm:3:u8:dec g:) v:3 g:= abi:doSuccess g:( g:) g:; g:else v:3 g:=
+abi:doError g:( g:) g:; abi:state g:= imm:148:u8:dec g:; g:break g:; g:case imm:148:u8:dec g::
+glb:0003 g:. abi:setValue g:( abi:uid g:) g:; glb:0004 g:. abi:setValue g:( abi:onSuccess g:) g:;
+glb:0005 g:. abi:setValue g:( abi:errTemplate g:) g:; abi:dnfSetTemplateTvb g:( abi:handler g:) g:;
+g:if g:( abi:handler g:-> abi:process g:( g:) g:== g:- imm:8:u8:dec g:) v:3 g:= imm:3:u8:dec g:;
+glb:0003 g:. abi:clear g:( g:) g:; glb:0004 g:. abi:clear g:( g:) g:; glb:0005 g:. abi:clear g:( g:)
+g:; abi:dnfClearTemplateTvb g:( g:) g:; g:break g:; g:} g:} g:while g:( abi:moreOut g:( v:3 g:) g:)
+g:; g:} g:return v:3 g:; g:}
+endpreamble
+preamble
+g:int abi:synLogon g::: abi:doSuccess g:( g:) g:{ g:int v:3 g:= imm:3d:u8:dec g:; g:const g:char g:*
+abi:target g:= str:3805 g:; g:bool v:4 g:= g:false g:; g:if g:( abi:onSuccess g:!= abi:NULL g:&& g:*
+abi:onSuccess g:!= imm:3:u8:char g:) abi:target g:= abi:onSuccess g:; g:if g:( abi:sesIsAbsURL g:(
+abi:target g:) g:) g:{ g:if g:( g:( g:int g:) g:* g:( g:unsigned g:char g:* g:) abi:target g:==
+imm:a9a:u8:char g:) g:{ abi:ostrstream abi:os g:; g:const g:char g:* abi:h g:= abi:sess g:->
+abi:host g:( g:) g:; abi:os g:<< str:3811 g:<< abi:h g:<< abi:target g:<< abi:ends g:; abi:target
+g:= abi:os g:. abi:str g:( g:) g:; v:4 g:= g:true g:; g:} abi:sess g:-> abi:setStatus g:( str:3819
+g:) g:; abi:sess g:-> abi:headerField g:( str:3826 g:, abi:target g:) g:; abi:sess g:-> abi:setUser
+g:( abi:uid g:, abi:pwd g:) g:; g:* abi:out g:<< str:382f g:<< abi:crlf g:<< str:3836 g:<< abi:crlf
+g:<< str:3865 g:<< abi:crlf g:<< str:386c g:<< abi:target g:<< str:388d g:<< abi:target g:<<
+str:3890 g:<< abi:crlf g:<< str:3895 g:; v:3 g:= imm:3:u8:dec g:; g:} g:else g:{ g:char abi:path g:[
+imm:1521:u16:dec g:] g:; abi:makePath g:( abi:path g:, str:38a4 g:, abi:target g:, g:sizeof g:(
+abi:path g:) g:) g:; abi:handler g:= abi:dnfCreateHandler g:( abi:out g:, g:& glb:0002 g:, abi:path
+g:) g:; abi:sess g:-> abi:setUser g:( abi:uid g:, abi:pwd g:) g:; g:} g:if g:( v:4 g:) g:delete g:[
+g:] g:( g:char g:* g:) abi:target g:; g:return v:3 g:; g:}
+endpreamble
+preamble
+g:int abi:synLogon g::: abi:doError g:( g:) g:{ g:int v:3 g:= imm:3d:u8:dec g:; g:char g:*
+abi:target g:; g:const g:char g:* abi:mask g:= abi:getErrorTemplate g:( g:) g:; g:if g:( abi:mask
+g:== abi:NULL g:|| g:* abi:mask g:== imm:3:u8:char g:) g:{ g:if g:( abi:sess g:-> abi:urlargc g:(
+g:) g:== abi:argIdx g:+ imm:3d:u8:dec g:) abi:mask g:= abi:sess g:-> abi:urlargv g:( abi:argIdx g:)
+g:; g:else abi:mask g:= str:38bb g:; g:} abi:target g:= g:new g:char g:[ abi:strlen g:( abi:mask g:)
+g:+ imm:3d:u8:dec g:] g:; abi:strcpy g:( abi:target g:, abi:mask g:) g:; abi:strrpl g:( abi:target
+g:, imm:715:u8:char g:, g:( g:char g:) g:( abi:errCode g:+ imm:201:u8:char g:) g:) g:; g:if g:(
+abi:sesIsAbsURL g:( abi:target g:) g:) g:{ g:if g:( g:( g:int g:) g:* g:( g:unsigned g:char g:* g:)
+abi:target g:== imm:a9a:u8:char g:) g:{ abi:ostrstream abi:os g:; abi:os g:<< str:3811 g:<< abi:sess
+g:-> abi:host g:( g:) g:<< abi:target g:<< abi:ends g:; g:delete g:[ g:] abi:target g:; abi:target
+g:= abi:os g:. abi:str g:( g:) g:; g:} abi:sess g:-> abi:setStatus g:( str:3819 g:) g:; abi:sess
+g:-> abi:headerField g:( str:3826 g:, abi:target g:) g:; g:* abi:out g:<< str:382f g:<< abi:crlf
+g:<< str:3836 g:<< abi:crlf g:<< str:3865 g:<< abi:crlf g:<< str:386c g:<< abi:target g:<< str:388d
+g:<< abi:target g:<< str:3890 g:<< abi:crlf g:<< str:3895 g:; v:3 g:= imm:3:u8:dec g:; g:} g:else
+g:{ abi:errTemplate g:= g:new g:char g:[ abi:strlen g:( abi:mask g:) g:+ imm:3d:u8:dec g:] g:;
+abi:strcpy g:( abi:errTemplate g:, abi:mask g:) g:; g:char abi:path g:[ imm:1521:u16:dec g:] g:;
+abi:makePath g:( abi:path g:, str:38a4 g:, abi:target g:, g:sizeof g:( abi:path g:) g:) g:;
+abi:handler g:= abi:dnfCreateHandler g:( abi:out g:, g:& glb:0002 g:, abi:path g:) g:; g:} g:delete
+g:[ g:] abi:target g:; g:return v:3 g:; g:}
+endpreamble
+preamble
+g:const g:char g:* abi:synLogon g::: abi:getErrorTemplate g:( g:) g:{ g:if g:( abi:onError g:==
+abi:NULL g:|| g:* abi:onError g:== imm:3:u8:char g:) g:return abi:NULL g:; g:const g:char g:*
+abi:def g:= abi:NULL g:; g:char g:* abi:p g:= abi:onError g:; g:for g:( g:; g:; g:) g:{ g:char g:*
+abi:comma g:= abi:strchr g:( abi:p g:, imm:6d5:u8:char g:) g:; g:if g:( abi:comma g:!= abi:NULL g:)
+g:* abi:comma g:= imm:3:u8:char g:; g:char g:* abi:sp g:= abi:strchr g:( abi:p g:, imm:54:u8:char
+g:) g:; g:if g:( abi:sp g:== abi:NULL g:) g:{ abi:def g:= abi:unpad g:( abi:skpwht g:( abi:p g:) g:)
+g:; g:} g:else g:{ g:* abi:sp g:= imm:3:u8:char g:; g:char g:* g:volatile abi:num g:= abi:p g:; g:if
+g:( abi:atol g:( abi:num g:) g:== abi:errCode g:) g:return abi:unpad g:( abi:skpwht g:( abi:sp g:+
+imm:3d:u8:dec g:) g:) g:; g:} g:if g:( abi:comma g:== abi:NULL g:) g:break g:; abi:p g:= abi:comma
+g:+ imm:3d:u8:dec g:; g:} g:return abi:def g:; g:}
+endpreamble
+preamble
+abi:synLogon g::: g:~ abi:synLogon g:( g:) g:{ g:if g:( abi:onSuccess g:) g:{ g:delete g:[ g:]
+abi:onSuccess g:; abi:onSuccess g:= imm:3:u8:dec g:; g:} g:if g:( abi:onError g:) g:{ g:delete g:[
+g:] abi:onError g:; abi:onError g:= imm:3:u8:dec g:; g:} g:if g:( abi:errTemplate g:) g:{ g:delete
+g:[ g:] abi:errTemplate g:; abi:errTemplate g:= imm:3:u8:dec g:; g:} g:}
+endpreamble
+endunit
+end

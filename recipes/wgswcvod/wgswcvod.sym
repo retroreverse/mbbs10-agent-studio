@@ -1,0 +1,141 @@
+{
+  "schema": "byo-sym-v1",
+  "functions": {
+    "fn_0": "vodWriteFileOpen",
+    "fn_1": "vodFindWriteFile",
+    "fn_2": "vodAllocWriteSlot",
+    "fn_3": "vodCloseWrite",
+    "fn_4": "vodWriteBlock",
+    "fn_5": "vodWriteBlockAuto",
+    "fn_6": "vodAllocReadSlot",
+    "fn_7": "vodReadBlockHdr",
+    "fn_8": "vodReadBlockData",
+    "fn_9": "vodFreeReadBuf",
+    "fn_10": "vodAllocReadBuf",
+    "fn_11": "vodSeekAhead",
+    "fn_12": "vodSeekVideo",
+    "fn_13": "vodIsValidFile",
+    "fn_14": "vodOpenWrite",
+    "fn_15": "rounded",
+    "fn_16": "findReqByHandle",
+    "fn_17": "findReqByNameSeed",
+    "fn_18": "findHandleByNameSeed",
+    "fn_19": "addVodRequest",
+    "fn_20": "removeVodRequest",
+    "fn_21": "checkVodAvailable"
+  },
+  "globals": {
+    "g_0000": "VODWRITEFILE",
+    "g_0001": "VODREADFILE",
+    "g_0002": "writeFiles",
+    "g_0003": "readFiles",
+    "g_0004": "numWriteFiles",
+    "g_0005": "numReadFiles",
+    "g_0006": "VodStringLayout",
+    "g_0007": "reqHead",
+    "g_0008": "vodRefCounts",
+    "g_0009": "vodNamesByHandle"
+  },
+  "structs": {
+    "s0": "_VODWRITEFILE",
+    "s1": "_VODREADFILE"
+  },
+  "fields": {
+    "f0": "startTick",
+    "f1": "hFile",
+    "f2": "blockHdr",
+    "f3": "hMem"
+  },
+  "locals": {
+    "preamble": {
+      "v0": "HFILE",
+      "v1": "HGLOBAL",
+      "v2": "VOD_BLOCK_BYTES",
+      "v3": "targetTime"
+    },
+    "preamble_1": {
+      "v4": "OFSTRUCT",
+      "v5": "OpenFile",
+      "v6": "OF_CREATE",
+      "v7": "OF_WRITE",
+      "v8": "HFILE_ERROR",
+      "v9": "_hwrite"
+    },
+    "preamble_4": {
+      "v10": "slot"
+    },
+    "preamble_5": {
+      "v0": "HFILE",
+      "v11": "_lclose"
+    },
+    "preamble_6": {
+      "v9": "_hwrite",
+      "v2": "VOD_BLOCK_BYTES"
+    },
+    "preamble_8": {
+      "v4": "OFSTRUCT",
+      "v5": "OpenFile",
+      "v12": "OF_READ",
+      "v8": "HFILE_ERROR",
+      "v13": "_hread"
+    },
+    "preamble_9": {
+      "v0": "HFILE",
+      "v11": "_lclose",
+      "v31": "replacement"
+    },
+    "preamble_10": {
+      "v10": "slot"
+    },
+    "preamble_11": {
+      "v13": "_hread",
+      "v2": "VOD_BLOCK_BYTES",
+      "v22": "ret"
+    },
+    "preamble_12": {
+      "v13": "_hread"
+    },
+    "preamble_13": {
+      "v14": "elapsed",
+      "v23": "freeSpace",
+      "v24": "freeSlots",
+      "v25": "maxFrames",
+      "v26": "rem",
+      "v27": "frame"
+    },
+    "preamble_14": {
+      "v15": "GlobalUnlock",
+      "v16": "GlobalFree",
+      "v28": "newCap",
+      "v29": "newBuf"
+    },
+    "preamble_15": {
+      "v17": "GlobalAlloc",
+      "v18": "GMEM_FIXED",
+      "v19": "GlobalLock",
+      "v16": "GlobalFree"
+    },
+    "preamble_16": {
+      "v3": "targetTime",
+      "v20": "_llseek",
+      "v21": "FILE_CURRENT",
+      "v8": "HFILE_ERROR"
+    },
+    "preamble_17": {
+      "v20": "_llseek",
+      "v21": "FILE_CURRENT",
+      "v8": "HFILE_ERROR",
+      "v30": "drop"
+    },
+    "addr:0040242f": {
+      "v32": "strName"
+    },
+    "addr:004024f0": {
+      "v22": "ret"
+    },
+    "addr:0040257a": {
+      "v22": "ret"
+    }
+  },
+  "labels": {}
+}
