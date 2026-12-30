@@ -44,7 +44,11 @@ if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
 from byo_replay.codec import BinaryImage, apply_stage2, decode_patch  # noqa: E402
-from byo_replay.ghidra import check_engine, run_ghidra_batch_lift  # noqa: E402
+from byo_replay.ghidra import (  # noqa: E402
+    default_tools_dir,
+    ensure_engine,
+    run_ghidra_batch_lift,
+)
 from byo_replay.header_pass import load_abi_symbols  # noqa: E402
 from zpatch import (  # noqa: E402
     apply_patch_file,
@@ -54,7 +58,7 @@ from zpatch import (  # noqa: E402
     write_base_archive,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 _MSG_ENTRY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*\{")
 
@@ -467,6 +471,21 @@ def _generate_gcommlib_def(
     return len(entries)
 
 
+def _lift_cache_matches(ljson: Path, bin_f: Path) -> bool:
+    """Return True if a cached lift JSON exists and matches `bin_f`'s SHA-256."""
+    if not ljson.is_file():
+        return False
+    try:
+        data = json.loads(ljson.read_text("utf-8"))
+        cached_sha = data.get("binary_sha256")
+        if not cached_sha:
+            return True
+        actual_sha = hashlib.sha256(bin_f.read_bytes()).hexdigest()
+        return str(cached_sha).lower() == actual_sha.lower()
+    except Exception:
+        return False
+
+
 def run_studio(
     input_path: Path,
     output_path: Path,
@@ -474,8 +493,11 @@ def run_studio(
     recipes_dir: Optional[Path] = None,
     sdk_dir: Optional[Path] = None,
     ghidra_home: Optional[Path] = None,
+    java_home: Optional[Path] = None,
     project_dir: Optional[Path] = None,
     lifts_cache_dir: Optional[Path] = None,
+    auto_download: bool = True,
+    lift_workers: Optional[int] = None,
     setup_env: bool = False,
     overwrite: bool = False,
     log: Callable[[str], None] = print,
@@ -511,7 +533,8 @@ def run_studio(
         mods_root = stage_root / "modules"
         mods_root.mkdir(parents=True, exist_ok=True)
 
-        lifts_dir = lifts_cache_dir or (work / "lifts")
+        tools_root = default_tools_dir()
+        lifts_dir = lifts_cache_dir or (tools_root / "lifts_cache")
         lifts_dir.mkdir(parents=True, exist_ok=True)
 
         jobs: List[Tuple[Path, Path, Optional[List[str]]]] = []
@@ -531,18 +554,38 @@ def run_studio(
                 continue
             ljson = lifts_dir / f"{lkey}_lift.json"
             meta.append((rname, rdir, bin_f, ljson))
-            if not ljson.exists() and not any(j[1] == ljson for j in jobs):
+            if not _lift_cache_matches(ljson, bin_f) and not any(j[1] == ljson for j in jobs):
                 jobs.append((bin_f, ljson, None))
 
         if jobs:
-            eng = check_engine(ghidra_home=ghidra_home, project_dir=proj_dir)
+            eng = ensure_engine(
+                ghidra_home=ghidra_home,
+                java_home=java_home,
+                project_dir=proj_dir,
+                tools_dir=tools_root,
+                auto_download=auto_download,
+                log=log,
+                progress=progress,
+            )
             if not eng["ok"]:
                 raise RuntimeError(
                     f"Pinned Ghidra 12.2 PUBLIC + JDK 25+ required: "
                     f"{eng['ghidra']['message']} | {eng['jdk']['message']}"
                 )
-            log(f"Preparing {len(jobs)} binaries with Ghidra 12.2 PUBLIC ...")
-            run_ghidra_batch_lift(jobs, ghidra_home=ghidra_home, project_base=proj_dir)
+            resolved_gh = Path(eng["ghidra"]["home"])
+            resolved_jdk = Path(eng["jdk"]["home"]) if eng["jdk"].get("home") else java_home
+            workers = lift_workers if lift_workers is not None else min(4, max(1, (os.cpu_count() or 2) // 2))
+            log(f"Preparing {len(jobs)} binaries with Ghidra 12.2 PUBLIC (workers={workers}, cache={lifts_dir}) ...")
+            run_ghidra_batch_lift(
+                jobs,
+                ghidra_home=resolved_gh,
+                java_home=resolved_jdk,
+                project_base=proj_dir,
+                tools_dir=tools_root,
+                force=True,
+                workers=workers,
+                on_progress=progress or (lambda c, t, lbl: log(f"  [{c}/{t}] {lbl}")),
+            )
 
         replayed_mods: List[str] = []
         conflicts: List[str] = []
@@ -918,7 +961,7 @@ def _launch_gui() -> int:
     ttk.Button(ob, text="Folder...", command=lambda: out_var.set(filedialog.askdirectory() or out_var.get())).pack(side=tk.LEFT, padx=2)
     ttk.Button(ob, text="Save .zip...", command=lambda: out_var.set(filedialog.asksaveasfilename(defaultextension=".zip", initialfile="TheMajorBBSv10_R34_Source.zip") or out_var.get())).pack(side=tk.LEFT, padx=2)
 
-    ttk.Label(frm, text="Ghidra 12.2 PUBLIC Folder (optional, auto-detected if blank):").grid(row=4, column=0, sticky=tk.W, pady=(8, 0))
+    ttk.Label(frm, text="Ghidra 12.2 Folder (optional — auto-downloaded with portable JDK 25 if blank):").grid(row=4, column=0, sticky=tk.W, pady=(8, 0))
     ttk.Entry(frm, textvariable=gh_var, width=56).grid(row=5, column=0, sticky=tk.EW, padx=(0, 6))
     ttk.Button(frm, text="Browse...", command=lambda: gh_var.set(filedialog.askdirectory() or gh_var.get())).grid(row=5, column=1, sticky=tk.E)
 
@@ -987,8 +1030,11 @@ def main() -> int:
     ap.add_argument("--recipes", default=None, type=Path)
     ap.add_argument("--sdk-dir", default=None, type=Path)
     ap.add_argument("--ghidra-home", default=None, type=Path)
+    ap.add_argument("--java-home", default=None, type=Path, help="Optional JDK 25+ home (auto-downloaded into local portable cache if omitted)")
     ap.add_argument("--project-dir", default=None, type=Path)
     ap.add_argument("--lifts-cache", default=None, type=Path)
+    ap.add_argument("--no-auto-download", action="store_true", help="Disable automatic one-time download of portable Ghidra 12.2 + Temurin JDK 25")
+    ap.add_argument("--jobs", default=None, type=int, help="Parallel Ghidra headless lift workers (default: auto up to 4)")
     ap.add_argument("--setup-env", action="store_true", help="Back up stock binaries safely (never touches live .DAT/.MCV)")
     ap.add_argument("--overwrite", action="store_true", help="Overwrite locally modified files in an existing output folder (default: preserve and write .studio_updates/*.update.patch)")
 
@@ -1051,8 +1097,11 @@ def main() -> int:
         recipes_dir=args.recipes,
         sdk_dir=args.sdk_dir,
         ghidra_home=args.ghidra_home,
+        java_home=args.java_home,
         project_dir=args.project_dir,
         lifts_cache_dir=args.lifts_cache,
+        auto_download=not args.no_auto_download,
+        lift_workers=args.jobs,
         setup_env=args.setup_env,
         overwrite=args.overwrite,
     )

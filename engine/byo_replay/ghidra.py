@@ -11,21 +11,63 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
+import stat
 import subprocess
+import tarfile
 import tempfile
 import time
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 PINNED_GHIDRA_VERSION = "12.2"
 MIN_JDK_MAJOR = 25
 GHIDRA_RELEASE_URL = (
     "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build"
 )
-DEFAULT_GHIDRA_CACHE_DIR = Path.home() / ".cache" / "byo-replay" / "engines" / "ghidra-12.2-PUBLIC"
+GHIDRA_ZIP_URL = (
+    "https://github.com/NationalSecurityAgency/ghidra/releases/download/"
+    "Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip"
+)
+GHIDRA_ZIP_SHA256 = "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+
+# Pinned Eclipse Temurin 25 JDK portable archives (Adoptium official releases)
+_TEMURIN25_ASSETS: Dict[Tuple[str, str], Tuple[str, str, str]] = {
+    ("windows", "x64"): (
+        "https://github.com/adoptium/temurin25-binaries/releases/download/"
+        "jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+        "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+        "zip",
+    ),
+    ("linux", "x64"): (
+        "https://github.com/adoptium/temurin25-binaries/releases/download/"
+        "jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+        "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+        "tar.gz",
+    ),
+}
+
 _IS_WINDOWS = os.name == "nt"
+
+
+def default_tools_dir() -> Path:
+    """Return the per-user portable tools cache dir (no admin rights required)."""
+    env_dir = os.environ.get("MBBS10_TOOLS_DIR")
+    if env_dir:
+        return Path(env_dir).expanduser()
+    if _IS_WINDOWS:
+        base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+        return base / "mbbs10-studio" / "tools"
+    base = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache"))
+    return base / "mbbs10-studio" / "tools"
+
+
+DEFAULT_GHIDRA_CACHE_DIR = Path.home() / ".cache" / "byo-replay" / "engines" / "ghidra-12.2-PUBLIC"
 _DEFAULT_PROJECT_BASE = Path(tempfile.gettempdir() if _IS_WINDOWS else "/tmp") / "byo_replay_ghidra_proj"
 
 _DEFAULT_SEARCH_HOMES = [
@@ -57,61 +99,117 @@ def validate_ghidra_project_path(proj_path: Path) -> Path:
     return resolved
 
 
-def detect_jdk_version() -> Dict[str, Any]:
-    """Detect installed `java` binary and parse its major version."""
-    java_bin = shutil.which("java")
-    if not java_bin:
-        return {
-            "found": False,
-            "path": None,
-            "raw_version": None,
-            "major": None,
-            "ok": False,
-            "message": f"Java not found on PATH (JDK {MIN_JDK_MAJOR}+ required for Ghidra {PINNED_GHIDRA_VERSION}).",
-        }
+def _probe_jdk_bin(java_bin: Path) -> Dict[str, Any]:
+    """Check one candidate `java[.exe]` binary and confirm it belongs to a JDK >= MIN_JDK_MAJOR."""
+    javac_name = "javac.exe" if _IS_WINDOWS else "javac"
+    resolved = java_bin.resolve()
+    jdk_home = resolved.parent.parent if resolved.parent.name.lower() == "bin" else None
     try:
         proc = subprocess.run(
-            [java_bin, "-version"],
+            [str(java_bin), "-XshowSettings:properties", "-version"],
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=15,
         )
         out = (proc.stderr or "") + "\n" + (proc.stdout or "")
     except Exception as exc:
         return {
             "found": True,
-            "path": java_bin,
+            "path": str(java_bin),
+            "home": str(jdk_home) if jdk_home else None,
             "raw_version": None,
             "major": None,
+            "has_javac": False,
             "ok": False,
             "message": f"Failed to invoke {java_bin}: {exc}",
         }
+
+    m_home = re.search(r"^\s*java\.home\s*=\s*(.+?)\s*$", out, re.MULTILINE)
+    if m_home:
+        prop_home = Path(m_home.group(1).strip())
+        if prop_home.is_dir():
+            jdk_home = prop_home
+
+    has_javac = bool(
+        (jdk_home is not None and (jdk_home / "bin" / javac_name).is_file())
+        or (java_bin.parent / javac_name).is_file()
+    )
 
     m = re.search(r'version\s+"(\d+)(?:\.(\d+))?[^"]*"', out)
     if not m:
         return {
             "found": True,
-            "path": java_bin,
+            "path": str(java_bin),
+            "home": str(jdk_home) if jdk_home else None,
             "raw_version": out.strip().splitlines()[0] if out.strip() else "",
             "major": None,
+            "has_javac": has_javac,
             "ok": False,
             "message": f"Could not parse JDK version from: {out.strip()!r}",
         }
     major = int(m.group(1))
     raw_ver = m.group(0)
-    ok = major >= MIN_JDK_MAJOR
-    msg = (
-        f"JDK {major} detected at {java_bin} (meets JDK {MIN_JDK_MAJOR}+ requirement)"
-        if ok
-        else f"JDK {major} at {java_bin} is below required JDK {MIN_JDK_MAJOR}+"
-    )
+    ok = (major >= MIN_JDK_MAJOR) and has_javac
+    if ok:
+        msg = f"JDK {major} detected at {jdk_home or java_bin} (meets JDK {MIN_JDK_MAJOR}+ requirement)"
+    elif major < MIN_JDK_MAJOR:
+        msg = f"JDK {major} at {java_bin} is below required JDK {MIN_JDK_MAJOR}+"
+    else:
+        msg = f"Java {major} at {java_bin} is a JRE without {javac_name} (JDK {MIN_JDK_MAJOR}+ required)"
     return {
         "found": True,
-        "path": java_bin,
+        "path": str(java_bin),
+        "home": str(jdk_home) if jdk_home else None,
         "raw_version": raw_ver,
         "major": major,
+        "has_javac": has_javac,
         "ok": ok,
         "message": msg,
+    }
+
+
+def detect_jdk_version(
+    java_home: Optional[Path] = None,
+    tools_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Detect installed or cached portable JDK 25+."""
+    java_exe = "java.exe" if _IS_WINDOWS else "java"
+    tdir = tools_dir or default_tools_dir()
+    candidates: List[Path] = []
+    if java_home is not None:
+        candidates.append(java_home.expanduser() / "bin" / java_exe)
+    env_jh = os.environ.get("JAVA_HOME")
+    if env_jh:
+        candidates.append(Path(env_jh).expanduser() / "bin" / java_exe)
+    candidates.append(tdir / f"jdk-{MIN_JDK_MAJOR}" / "bin" / java_exe)
+    which_java = shutil.which("java")
+    if which_java:
+        candidates.append(Path(which_java))
+
+    seen: set[str] = set()
+    first_bad: Optional[Dict[str, Any]] = None
+    for cand in candidates:
+        key = str(cand)
+        if key in seen or not cand.is_file():
+            continue
+        seen.add(key)
+        info = _probe_jdk_bin(cand)
+        if info["ok"]:
+            return info
+        if first_bad is None:
+            first_bad = info
+
+    if first_bad is not None:
+        return first_bad
+    return {
+        "found": False,
+        "path": None,
+        "home": None,
+        "raw_version": None,
+        "major": None,
+        "has_javac": False,
+        "ok": False,
+        "message": f"JDK {MIN_JDK_MAJOR}+ not found on PATH, JAVA_HOME, or portable cache.",
     }
 
 
@@ -140,14 +238,19 @@ def _headless_launcher(home: Path) -> Optional[Path]:
     return None
 
 
-def find_ghidra_home(explicit_home: Optional[Path] = None) -> Optional[Path]:
+def find_ghidra_home(
+    explicit_home: Optional[Path] = None,
+    tools_dir: Optional[Path] = None,
+) -> Optional[Path]:
     """Locate a Ghidra installation with a Unix or Windows headless launcher."""
+    tdir = tools_dir or default_tools_dir()
     candidates: List[Path] = []
     if explicit_home is not None:
         candidates.append(explicit_home.expanduser())
     env_home = os.environ.get("GHIDRA_INSTALL_DIR") or os.environ.get("GHIDRA_HOME")
     if env_home:
         candidates.append(Path(env_home).expanduser())
+    candidates.append(tdir / f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC")
     candidates.extend(_DEFAULT_SEARCH_HOMES)
 
     for cand in candidates:
@@ -159,10 +262,13 @@ def find_ghidra_home(explicit_home: Optional[Path] = None) -> Optional[Path]:
 def check_engine(
     ghidra_home: Optional[Path] = None,
     project_dir: Optional[Path] = None,
+    java_home: Optional[Path] = None,
+    tools_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Verify local Ghidra 12.2 + JDK 25+ readiness and optional project path hygiene."""
-    jdk = detect_jdk_version()
-    home = find_ghidra_home(ghidra_home)
+    tdir = tools_dir or default_tools_dir()
+    jdk = detect_jdk_version(java_home=java_home, tools_dir=tdir)
+    home = find_ghidra_home(ghidra_home, tools_dir=tdir)
     gh_info: Dict[str, Any]
     if home is None:
         gh_info = {
@@ -173,11 +279,10 @@ def check_engine(
             "release_name": None,
             "ok": False,
             "release_url": GHIDRA_RELEASE_URL,
-            "cache_dir": str(DEFAULT_GHIDRA_CACHE_DIR),
+            "cache_dir": str(tdir / f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC"),
             "message": (
                 f"Ghidra {PINNED_GHIDRA_VERSION} not found. Download Apache-2.0 release from "
-                f"{GHIDRA_RELEASE_URL} and unpack to {DEFAULT_GHIDRA_CACHE_DIR} "
-                f"(or set GHIDRA_INSTALL_DIR)."
+                f"{GHIDRA_RELEASE_URL} or allow Studio auto-bootstrap."
             ),
         }
     else:
@@ -193,7 +298,7 @@ def check_engine(
             "release_name": rel,
             "ok": ok,
             "release_url": GHIDRA_RELEASE_URL,
-            "cache_dir": str(DEFAULT_GHIDRA_CACHE_DIR),
+            "cache_dir": str(tdir / f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC"),
             "message": (
                 f"Ghidra {ver} ({rel or 'PUBLIC'}) found at {home}"
                 if ok
@@ -219,6 +324,210 @@ def check_engine(
         "jdk": jdk,
         "project_path": {"ok": proj_ok, "message": proj_msg},
     }
+
+
+def _download_file(
+    url: str,
+    dest: Path,
+    *,
+    label: str,
+    expected_sha256: Optional[str] = None,
+    log: Callable[[str], None] = print,
+    progress: Optional[Callable[[int, int, str], None]] = None,
+) -> Path:
+    """Download `url` to `dest` with progress reporting and optional SHA-256 verification."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    req = urllib.request.Request(url, headers={"User-Agent": "mbbs10-agent-studio/1.0"})
+    log(f"Downloading {label} ...")
+    hasher = hashlib.sha256()
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp, tmp.open("wb") as fh:
+            total = int(resp.headers.get("Content-Length") or 0)
+            done = 0
+            last_pct = -10
+            while True:
+                chunk = resp.read(1024 * 1024)
+                if not chunk:
+                    break
+                fh.write(chunk)
+                hasher.update(chunk)
+                done += len(chunk)
+                if total > 0:
+                    pct = int((done * 100) / total)
+                    if pct >= last_pct + 10 or done == total:
+                        last_pct = pct
+                        mb_done = done / (1024 * 1024)
+                        mb_tot = total / (1024 * 1024)
+                        msg = f"{label}: {pct}% ({mb_done:.0f}/{mb_tot:.0f} MB)"
+                        if progress:
+                            progress(pct, 100, msg)
+                        else:
+                            log(f"  {msg}")
+        actual_sha = hasher.hexdigest().lower()
+        if expected_sha256 and actual_sha != expected_sha256.lower():
+            raise GhidraEngineError(
+                f"SHA-256 mismatch downloading {label}: expected {expected_sha256}, got {actual_sha}"
+            )
+        tmp.replace(dest)
+        return dest
+    except Exception:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+        raise
+
+
+def _extract_archive_preserving_modes(archive: Path, out_dir: Path, kind: str) -> Path:
+    """Extract a `.zip` or `.tar.gz` archive into `out_dir` and return the unpacked root dir."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if kind == "zip":
+        with zipfile.ZipFile(archive, "r") as zf:
+            for info in zf.infolist():
+                target = out_dir / info.filename
+                if info.is_dir():
+                    target.mkdir(parents=True, exist_ok=True)
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with zf.open(info, "r") as src, target.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                if not _IS_WINDOWS:
+                    mode = (info.external_attr >> 16) & 0o777
+                    if mode:
+                        os.chmod(target, mode)
+    else:
+        with tarfile.open(archive, "r:gz") as tf:
+            try:
+                tf.extractall(out_dir, filter="data")
+            except TypeError:
+                tf.extractall(out_dir)
+
+    entries = [p for p in out_dir.iterdir() if p.name != "__MACOSX"]
+    if len(entries) == 1 and entries[0].is_dir():
+        inner = entries[0]
+        # macOS Temurin bundles place bin/ inside Contents/Home
+        if (inner / "Contents" / "Home" / "bin").is_dir():
+            return inner / "Contents" / "Home"
+        return inner
+    return out_dir
+
+
+def _temurin_download_spec() -> Tuple[str, Optional[str], str]:
+    """Return `(url, expected_sha256, archive_kind)` for Eclipse Temurin JDK 25."""
+    sys_name = platform.system().lower()
+    mach = platform.machine().lower()
+    os_key = "windows" if sys_name.startswith("win") else ("mac" if sys_name == "darwin" else "linux")
+    arch_key = "aarch64" if mach in ("arm64", "aarch64") else "x64"
+    if (os_key, arch_key) in _TEMURIN25_ASSETS:
+        return _TEMURIN25_ASSETS[(os_key, arch_key)]
+    kind = "zip" if os_key == "windows" else "tar.gz"
+    url = (
+        f"https://api.adoptium.net/v3/binary/latest/{MIN_JDK_MAJOR}/ga/"
+        f"{os_key}/{arch_key}/jdk/hotspot/normal/eclipse"
+    )
+    return url, None, kind
+
+
+def _install_portable_archive(
+    url: str,
+    expected_sha256: Optional[str],
+    kind: str,
+    dest_dir: Path,
+    *,
+    label: str,
+    log: Callable[[str], None] = print,
+    progress: Optional[Callable[[int, int, str], None]] = None,
+) -> Path:
+    """Download, verify, and atomically install a portable archive to `dest_dir`."""
+    dest_dir.parent.mkdir(parents=True, exist_ok=True)
+    ext = ".zip" if kind == "zip" else ".tar.gz"
+    archive_path = dest_dir.parent / f".tmp_{dest_dir.name}{ext}"
+    stage_dir = dest_dir.parent / f"_stage_{dest_dir.name}_{os.getpid()}"
+    if stage_dir.exists():
+        shutil.rmtree(stage_dir, ignore_errors=True)
+    try:
+        _download_file(
+            url, archive_path, label=label, expected_sha256=expected_sha256, log=log, progress=progress
+        )
+        log(f"Extracting {label} into {dest_dir} ...")
+        unpacked_root = _extract_archive_preserving_modes(archive_path, stage_dir, kind)
+        if dest_dir.exists():
+            shutil.rmtree(dest_dir)
+        shutil.move(str(unpacked_root), str(dest_dir))
+        if not _IS_WINDOWS:
+            # Ensure Ghidra native decompiler + support scripts are executable on POSIX
+            for rel in ("support/analyzeHeadless", "support/launch.sh"):
+                p = dest_dir / rel
+                if p.is_file():
+                    p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+            for p in dest_dir.glob("Ghidra/Features/Decompiler/os/*/decompile"):
+                if p.is_file():
+                    p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        return dest_dir
+    finally:
+        if archive_path.exists():
+            try:
+                archive_path.unlink()
+            except OSError:
+                pass
+        if stage_dir.exists():
+            shutil.rmtree(stage_dir, ignore_errors=True)
+
+
+def ensure_engine(
+    *,
+    ghidra_home: Optional[Path] = None,
+    java_home: Optional[Path] = None,
+    project_dir: Optional[Path] = None,
+    tools_dir: Optional[Path] = None,
+    auto_download: bool = True,
+    log: Callable[[str], None] = print,
+    progress: Optional[Callable[[int, int, str], None]] = None,
+) -> Dict[str, Any]:
+    """Ensure Ghidra 12.2 PUBLIC + JDK 25+ are ready, auto-bootstrapping portable copies if missing."""
+    tdir = tools_dir or default_tools_dir()
+    status = check_engine(
+        ghidra_home=ghidra_home,
+        java_home=java_home,
+        project_dir=project_dir,
+        tools_dir=tdir,
+    )
+    if status["ok"] or not auto_download:
+        return status
+
+    if not status["jdk"]["ok"] and java_home is None:
+        url, sha, kind = _temurin_download_spec()
+        jdk_dest = tdir / f"jdk-{MIN_JDK_MAJOR}"
+        log(
+            f"JDK {MIN_JDK_MAJOR}+ not found locally — auto-installing portable Eclipse Temurin "
+            f"JDK {MIN_JDK_MAJOR} to {jdk_dest} (one-time download, no system changes) ..."
+        )
+        _install_portable_archive(
+            url, sha, kind, jdk_dest,
+            label=f"Portable Temurin JDK {MIN_JDK_MAJOR}",
+            log=log, progress=progress,
+        )
+
+    if not status["ghidra"]["ok"] and ghidra_home is None:
+        gh_dest = tdir / f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC"
+        log(
+            f"Ghidra {PINNED_GHIDRA_VERSION} PUBLIC not found locally — auto-installing portable "
+            f"Ghidra {PINNED_GHIDRA_VERSION} PUBLIC to {gh_dest} (one-time download, no system changes) ..."
+        )
+        _install_portable_archive(
+            GHIDRA_ZIP_URL, GHIDRA_ZIP_SHA256, "zip", gh_dest,
+            label=f"Ghidra {PINNED_GHIDRA_VERSION} PUBLIC",
+            log=log, progress=progress,
+        )
+
+    return check_engine(
+        ghidra_home=ghidra_home,
+        java_home=java_home,
+        project_dir=project_dir,
+        tools_dir=tdir,
+    )
 
 
 _EXPORT_SCRIPT_JAVA = r"""// Deterministic Ghidra 12.2 Function Decompiler Exporter (`ExportByoFunctions.java`)
@@ -383,44 +692,84 @@ def run_ghidra_batch_lift(
     ghidra_home: Optional[Path] = None,
     project_base: Path = _DEFAULT_PROJECT_BASE,
     force: bool = False,
+    java_home: Optional[Path] = None,
+    tools_dir: Optional[Path] = None,
+    workers: int = 1,
+    on_progress: Optional[Callable[[int, int, str], None]] = None,
 ) -> List[Dict[str, Any]]:
     """Lift (binary, output JSON, optional entry addresses) jobs in input order.
 
     Existing output JSONs act as caches unless forced. Uncached jobs share one
     engine check and project base, with a fresh temporary project per binary.
     """
-    launcher = None
-    results: List[Dict[str, Any]] = []
-    for binary_path, out_json, entry_addrs in binaries:
+    results: List[Optional[Dict[str, Any]]] = [None] * len(binaries)
+    pending: List[Tuple[int, Path, Path, Optional[Sequence[str]]]] = []
+    for idx, (binary_path, out_json, entry_addrs) in enumerate(binaries):
         if out_json.exists() and not force:
-            results.append(json.loads(out_json.read_text("utf-8")))
-            continue
-        if launcher is None:
-            status = check_engine(ghidra_home=ghidra_home, project_dir=project_base)
-            if not status["ok"]:
-                raise GhidraEngineError(
-                    f"Ghidra engine check failed: ghidra={status['ghidra']['message']}; "
-                    f"jdk={status['jdk']['message']}; project={status['project_path']['message']}"
+            results[idx] = json.loads(out_json.read_text("utf-8"))
+        else:
+            pending.append((idx, binary_path, out_json, entry_addrs))
+
+    if pending:
+        status = check_engine(
+            ghidra_home=ghidra_home,
+            java_home=java_home,
+            project_dir=project_base,
+            tools_dir=tools_dir,
+        )
+        if not status["ok"]:
+            raise GhidraEngineError(
+                f"Ghidra engine check failed: ghidra={status['ghidra']['message']}; "
+                f"jdk={status['jdk']['message']}; project={status['project_path']['message']}"
+            )
+        launcher = status["ghidra"]["analyze_headless"]
+        jdk_home = Path(status["jdk"]["home"]) if status["jdk"].get("home") else None
+        clean_base = validate_ghidra_project_path(project_base)
+        clean_base.mkdir(parents=True, exist_ok=True)
+
+        total_pending = len(pending)
+        if workers <= 1 or total_pending == 1:
+            for done_n, (idx, binary_path, out_json, entry_addrs) in enumerate(pending, 1):
+                if on_progress:
+                    on_progress(done_n, total_pending, f"Lifting {binary_path.name}")
+                results[idx] = _lift_binary(
+                    binary_path, out_json, entry_addrs, launcher, clean_base, jdk_home=jdk_home
                 )
-            launcher = status["ghidra"]["analyze_headless"]
-            clean_base = validate_ghidra_project_path(project_base)
-            clean_base.mkdir(parents=True, exist_ok=True)
-        results.append(_lift_binary(binary_path, out_json, entry_addrs, launcher, clean_base))
-    return results
+        else:
+            done_n = 0
+            with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+                fut_map = {
+                    ex.submit(
+                        _lift_binary, binary_path, out_json, entry_addrs, launcher, clean_base, jdk_home=jdk_home
+                    ): (idx, binary_path.name)
+                    for idx, binary_path, out_json, entry_addrs in pending
+                }
+                for fut in as_completed(fut_map):
+                    idx, bname = fut_map[fut]
+                    results[idx] = fut.result()
+                    done_n += 1
+                    if on_progress:
+                        on_progress(done_n, total_pending, f"Lifted {bname}")
+
+    return [r for r in results if r is not None]
 
 
-def _run_headless(cmd: List[str]) -> subprocess.CompletedProcess[str]:
+def _run_headless(cmd: List[str], jdk_home: Optional[Path] = None) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    if jdk_home is not None:
+        env["JAVA_HOME"] = str(jdk_home)
+        env["PATH"] = str(jdk_home / "bin") + os.pathsep + env.get("PATH", "")
     if _IS_WINDOWS and cmd[0].lower().endswith(".bat"):
         # The Ghidra batch launcher reparses paths with CALL and delayed expansion.
         if any(re.search(r'["%!\r\n]', arg) for arg in cmd):
             raise GhidraEngineError("Unsupported character in a Windows Ghidra headless path")
-        shell = os.environ.get("COMSPEC", "cmd.exe")
+        shell = env.get("COMSPEC", "cmd.exe")
         quoted = " ".join(f'"{arg}"' for arg in cmd)
         return subprocess.run(
             f'"{shell}" /d /v:off /s /c "{quoted}"', executable=shell,
-            capture_output=True, text=True, timeout=600,
+            capture_output=True, text=True, timeout=600, env=env,
         )
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=600, env=env)
 
 
 def _lift_binary(
@@ -429,6 +778,7 @@ def _lift_binary(
     entry_addrs: Optional[Sequence[str]],
     launcher: str,
     project_base: Path,
+    jdk_home: Optional[Path] = None,
 ) -> Dict[str, Any]:
     from .codec import tokenize_c, tokens_sha256
 
@@ -457,7 +807,7 @@ def _lift_binary(
         cmd.append("-deleteProject")
 
         t0 = time.monotonic()
-        proc = _run_headless(cmd)
+        proc = _run_headless(cmd, jdk_home=jdk_home)
         wall_s = round(time.monotonic() - t0, 2)
         if proc.returncode != 0 or not raw_out.exists():
             raise GhidraEngineError(

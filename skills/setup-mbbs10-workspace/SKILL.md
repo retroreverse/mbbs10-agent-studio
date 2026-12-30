@@ -10,11 +10,11 @@ description: Set up a safe, build-ready MajorBBS v10 R34 source workspace using 
    - If neither is present and the user approves, download the official MajorBBS v10 R34 zip from `https://www.themajorbbs.com/files/`.
 2. **Back up stock binaries (never touch live `.DAT` / `.MCV` / `.MSG` files):**
    - If targeting an installed `C:\BBSV10`, copy stock `*.exe` and `*.dll` into `C:\BBSV10\backups\stock_r34\` if not already backed up.
-3. **Run `mbbs10-agent-studio.exe` (headless CLI — no Python required):**
+3. **Run `mbbs10-agent-studio.exe` (headless CLI — zero manual Python, JDK, or Ghidra setup):**
    ```cmd
    mbbs10-agent-studio.exe --input C:\BBSV10 --output C:\BBSV10\src --setup-env
    ```
-   This generates the full C/C++ workspace, pre-generates all `.H` headers from the user's `.MSG` files, and writes per-module `build.cmd` + top-level `build_all.cmd`.
+   On first run, if Ghidra 12.2 PUBLIC or JDK 25+ isn't already installed, Studio automatically downloads and caches portable copies into `%LOCALAPPDATA%\mbbs10-studio\tools\` (with SHA-256 verification and zero system changes) and caches lifted metadata for fast repeat runs. It then generates the full C/C++ workspace, pre-generates all `.H` headers from the user's `.MSG` files, and writes per-module `build.cmd` + top-level `build_all.cmd`. *(Pass `--no-auto-download` with `--ghidra-home` / `--java-home` or `--lifts-cache` for offline environments.)*
 4. **Clone the official free MBBS v10 SDK headers (recommended — unlocks `wgserver.exe`, `worlnk.dll`, & all SDK-linked utilities):**
    ```cmd
    git clone --depth 1 https://github.com/themajorbbs/MBBS-v10-module-SDK.git C:\MBBS-v10-module-SDK

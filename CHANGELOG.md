@@ -3,6 +3,15 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.0.1] - 2026-12-30
+
+### Added
+- **Automatic First-Run Portable Ghidra 12.2 PUBLIC + Eclipse Temurin JDK 25 Bootstrapping:**
+  - Users no longer need to manually install Java/JDK or Ghidra. When neither is already installed locally, `mbbs10-agent-studio` automatically downloads, SHA-256 verifies, and atomically extracts portable **Eclipse Temurin JDK 25** and official **NSA Ghidra 12.2 PUBLIC** into a per-user portable cache (`%LOCALAPPDATA%\mbbs10-studio\tools\` on Windows, `~/.cache/mbbs10-studio/tools/` on Linux/macOS) with zero admin rights or system `PATH`/`JAVA_HOME` changes.
+  - Added persistent SHA-256-verified `lifts_cache` reuse across runs (so re-running Studio finishes in ~6 seconds instead of re-lifting all 147 binaries) and parallel headless lifting (`--jobs`, auto up to 4 workers).
+  - Added `--java-home`, `--no-auto-download`, and `--jobs` CLI flags, plus live download/lift progress in both CLI and GUI.
+  - Improved JDK detection to resolve the real `java.home` via `-XshowSettings:properties -version` (handling version-manager shims cleanly) and require `javac` so Ghidra headless never fails on JRE-only installations.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
