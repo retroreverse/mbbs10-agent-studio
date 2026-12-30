@@ -3,6 +3,11 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.0.2] - 2026-12-30
+
+### Fixed
+- **Standalone Windows EXE PyInstaller bundling & console output:** Added explicit top-level stdlib networking/SSL/archive imports in `mbbs10_studio.py` so `--onefile` PyInstaller builds bundle `urllib.request`, `ssl`, `tarfile`, and `concurrent.futures` cleanly, and switched auto-bootstrap status messages to pure ASCII for clean Windows `cmd.exe` output. Verified end-to-end on clean Windows 11 (no preinstalled Python, Java, or Ghidra).
+
 ## [1.0.1] - 2026-12-30
 
 ### Added

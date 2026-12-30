@@ -501,7 +501,7 @@ def ensure_engine(
         url, sha, kind = _temurin_download_spec()
         jdk_dest = tdir / f"jdk-{MIN_JDK_MAJOR}"
         log(
-            f"JDK {MIN_JDK_MAJOR}+ not found locally — auto-installing portable Eclipse Temurin "
+            f"JDK {MIN_JDK_MAJOR}+ not found locally -- auto-installing portable Eclipse Temurin "
             f"JDK {MIN_JDK_MAJOR} to {jdk_dest} (one-time download, no system changes) ..."
         )
         _install_portable_archive(
@@ -513,7 +513,7 @@ def ensure_engine(
     if not status["ghidra"]["ok"] and ghidra_home is None:
         gh_dest = tdir / f"ghidra-{PINNED_GHIDRA_VERSION}-PUBLIC"
         log(
-            f"Ghidra {PINNED_GHIDRA_VERSION} PUBLIC not found locally — auto-installing portable "
+            f"Ghidra {PINNED_GHIDRA_VERSION} PUBLIC not found locally -- auto-installing portable "
             f"Ghidra {PINNED_GHIDRA_VERSION} PUBLIC to {gh_dest} (one-time download, no system changes) ..."
         )
         _install_portable_archive(

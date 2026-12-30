@@ -14,19 +14,25 @@ zero Python required on the user's machine to build the BBS):
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import difflib
 import hashlib
+import http.client
 import json
 import os
 import platform
 import re
 import shutil
+import ssl
+import stat
 import struct
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 import time
+import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
@@ -58,7 +64,7 @@ from zpatch import (  # noqa: E402
     write_base_archive,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 _MSG_ENTRY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*\{")
 
