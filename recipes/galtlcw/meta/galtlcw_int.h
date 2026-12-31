@@ -1,3 +1,4 @@
+/* galtlcw_int.h - Internal structs, globals, and private prototypes for GALTLCW. */
 #ifndef GALTLCW_INT_H
 #define GALTLCW_INT_H
 

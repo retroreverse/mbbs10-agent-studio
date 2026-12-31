@@ -1,3 +1,4 @@
+/* galtcpip.h - MajorBBS v10 TCP/IP subsystem (GALTCPIP.DLL) imported socket and network APIs. */
 #ifndef GALTCPIP_H
 #define GALTCPIP_H
 

@@ -1,3 +1,4 @@
+/* threadshell.h - Module header declarations for WGSCMAPS (threadshell.h). */
 #ifndef WGSCMAPS_THREADSHELL_H
 #define WGSCMAPS_THREADSHELL_H
 

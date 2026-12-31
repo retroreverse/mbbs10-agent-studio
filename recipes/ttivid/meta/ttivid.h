@@ -1,3 +1,4 @@
+/* ttivid.h - Public exported API and structure declarations for TTIVID. */
 //  Message-number definitions derived from "ttivid.msg"  
 
 #define KEYBRO      1

@@ -1,3 +1,4 @@
+/* worlnk.h - Module header declarations for GALTLCW (worlnk.h). */
 #ifndef WORLNK_H
 #define WORLNK_H
 

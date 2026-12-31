@@ -1,3 +1,4 @@
+/* imporder.h - Borland C++ 5.0 import-table ordering declarations for deterministic .idata layout. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

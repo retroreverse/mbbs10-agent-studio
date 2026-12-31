@@ -1,3 +1,4 @@
+/* regutil.h - Module header declarations for WGSCNF (regutil.h). */
 #ifndef REGUTIL_H
 #define REGUTIL_H
 

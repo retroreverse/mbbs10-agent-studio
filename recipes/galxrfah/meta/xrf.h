@@ -1,3 +1,4 @@
+/* xrf.h - Cross-reference table and lookup declarations. */
 #ifndef XRF_H
 #define XRF_H
 #define xrfSearch acthUserXrf

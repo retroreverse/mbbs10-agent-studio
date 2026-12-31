@@ -1,3 +1,4 @@
+/* resource.h - Win32 dialog, menu, icon, and string resource identifier definitions. */
 #ifndef WGSMSX_RESOURCE_H
 #define WGSMSX_RESOURCE_H
 

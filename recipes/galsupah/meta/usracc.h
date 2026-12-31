@@ -1,3 +1,4 @@
+/* usracc.h - Module header declarations for GALSUPAH (usracc.h). */
 #ifndef SUP_USRACC_H
 #define SUP_USRACC_H
 #pragma pack(push, 1)

@@ -1,3 +1,4 @@
+/* threadshell.h - Module header declarations for WGSUMENU (threadshell.h). */
 #ifndef WGSUMENU_THREADSHELL_H
 #define WGSUMENU_THREADSHELL_H
 

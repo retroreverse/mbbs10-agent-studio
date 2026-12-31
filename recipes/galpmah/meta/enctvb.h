@@ -1,3 +1,4 @@
+/* enctvb.h - Active HTML encoded text-variable (encTvb) class declaration. */
 #ifdef WEB_FORMATTING
 #ifndef WEBXRF_H
 #define WEBXRF_H

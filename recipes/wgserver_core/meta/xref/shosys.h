@@ -1,3 +1,4 @@
+/* shosys.h - Module header declarations for WGSERVER_CORE (shosys.h). */
 #ifndef STUDIO_WGS_XREF_SHOSYS_H
 #define STUDIO_WGS_XREF_SHOSYS_H
 

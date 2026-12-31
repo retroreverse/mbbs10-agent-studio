@@ -1,3 +1,4 @@
+/* findbuf.h - Borland C++ 5.0 directory search buffer (ffblk) compatibility layout. */
 #ifndef _FFBLK_DEF
 #define _FFBLK_DEF
 struct ffblk {

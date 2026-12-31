@@ -1,3 +1,4 @@
+/* oprlow.h - Module header declarations for WGSERVER_CORE (oprlow.h). */
 #ifndef STUDIO_WGS_XREF_OPRLOW_H
 #define STUDIO_WGS_XREF_OPRLOW_H
 

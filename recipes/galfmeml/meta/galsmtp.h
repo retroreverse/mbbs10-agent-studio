@@ -1,3 +1,4 @@
+/* galsmtp.h - Module header declarations for GALFMEML (galsmtp.h). */
 #ifndef GALSMTP_H
 #define GALSMTP_H
 

@@ -1,3 +1,4 @@
+/* sysagt_dpk.h - Module header declarations for WGSERVER_CORE (sysagt_dpk.h). */
 #ifndef STUDIO_WGS_XREF_SYSAGT_DPK_H
 #define STUDIO_WGS_XREF_SYSAGT_DPK_H
 

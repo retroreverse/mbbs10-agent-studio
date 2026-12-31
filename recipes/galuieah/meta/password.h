@@ -1,3 +1,4 @@
+/* password.h - Module header declarations for GALUIEAH (password.h). */
 #ifndef PASSWORD_H
 #define PASSWORD_H
 

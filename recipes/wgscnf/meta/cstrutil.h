@@ -1,3 +1,4 @@
+/* cstrutil.h - Module header declarations for WGSCNF (cstrutil.h). */
 #ifndef CSTRUTIL_H
 #define CSTRUTIL_H
 

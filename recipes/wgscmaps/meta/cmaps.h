@@ -1,3 +1,4 @@
+/* cmaps.h - Module header declarations for WGSCMAPS (cmaps.h). */
 #ifndef WGSCMAPS_CMAPS_H
 #define WGSCMAPS_CMAPS_H
 

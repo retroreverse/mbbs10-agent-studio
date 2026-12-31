@@ -1,3 +1,4 @@
+/* galsupah.h - Public exported API and structure declarations for GALSUPAH. */
 //  Message-number definitions derived from "galsupah.msg"  
 
 #define NAMEHTML    1

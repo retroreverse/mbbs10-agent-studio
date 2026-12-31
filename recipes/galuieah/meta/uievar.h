@@ -1,3 +1,4 @@
+/* uievar.h - Module header declarations for GALUIEAH (uievar.h). */
 #ifndef UIEVAR_H
 #define UIEVAR_H
 

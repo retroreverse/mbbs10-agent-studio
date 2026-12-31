@@ -1,3 +1,4 @@
+/* galmsg.h - MajorBBS v10 Forums/Email subsystem (GALMSG.DLL) imported API declarations. */
 //  Message-number definitions derived from "galmsg.msg"  
 
 #define TAGKEY      1

@@ -1,3 +1,4 @@
+/* swtcls.h - Module header declarations for WGSERVER_CORE (swtcls.h). */
 #ifndef STUDIO_WGS_XREF_SWTCLS_H
 #define STUDIO_WGS_XREF_SWTCLS_H
 

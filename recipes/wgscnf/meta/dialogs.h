@@ -1,3 +1,4 @@
+/* dialogs.h - Module header declarations for WGSCNF (dialogs.h). */
 #ifndef DIALOGS_H
 #define DIALOGS_H
 

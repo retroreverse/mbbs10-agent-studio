@@ -1,3 +1,4 @@
+/* galmsg.h - MajorBBS v10 Forums/Email subsystem (GALMSG.DLL) imported API declarations. */
 #ifndef GALMSG_H
 #define GALMSG_H
 

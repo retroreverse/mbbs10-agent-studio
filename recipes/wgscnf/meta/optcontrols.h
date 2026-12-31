@@ -1,3 +1,4 @@
+/* optcontrols.h - Module header declarations for WGSCNF (optcontrols.h). */
 #ifndef OPTCONTROLS_H
 #define OPTCONTROLS_H
 

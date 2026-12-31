@@ -1,3 +1,4 @@
+/* wgswcvod.h - Module header declarations for GALWEBV (wgswcvod.h). */
 #ifndef WGSWCVOD_H
 #define WGSWCVOD_H
 

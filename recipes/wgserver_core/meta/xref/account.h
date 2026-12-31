@@ -1,3 +1,4 @@
+/* account.h - Module header declarations for WGSERVER_CORE (account.h). */
 #ifndef STUDIO_WGS_XREF_ACCOUNT_H
 #define STUDIO_WGS_XREF_ACCOUNT_H
 

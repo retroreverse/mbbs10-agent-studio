@@ -1,3 +1,4 @@
+/* galpnqah_int.h - Internal structs, globals, and private prototypes for GALPNQAH. */
 #ifndef GALPNQAH_INT_H
 #define GALPNQAH_INT_H
 

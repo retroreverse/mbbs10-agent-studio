@@ -1,3 +1,4 @@
+/* ftgini.h - Module header declarations for WGSERVER_CORE (ftgini.h). */
 #ifndef STUDIO_WGS_XREF_FTGINI_H
 #define STUDIO_WGS_XREF_FTGINI_H
 

@@ -1,3 +1,4 @@
+/* wiz_config.h - Module header declarations for WGSSWZD (wiz_config.h). */
 #ifndef WGSSWZD_WIZ_CONFIG_H
 #define WGSSWZD_WIZ_CONFIG_H
 

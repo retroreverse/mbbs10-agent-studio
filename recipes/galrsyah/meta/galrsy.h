@@ -1,3 +1,4 @@
+/* galrsy.h - Module header declarations for GALRSYAH (galrsy.h). */
 //  Message-number definitions derived from "galrsy.msg"  
 
 #define RSCKEY      1

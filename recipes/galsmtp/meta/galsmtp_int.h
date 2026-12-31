@@ -1,3 +1,4 @@
+/* galsmtp_int.h - Internal structs, globals, and private prototypes for GALSMTP. */
 #define SMTP_RECIPIENT_LIMIT 100
 /*
  * galsmtp_int.h -- Shared internal definitions, structures, and declarations

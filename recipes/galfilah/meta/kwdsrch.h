@@ -1,3 +1,4 @@
+/* kwdsrch.h - Module header declarations for GALFILAH (kwdsrch.h). */
 #ifndef KWDSRCH_H
 #define KWDSRCH_H
 

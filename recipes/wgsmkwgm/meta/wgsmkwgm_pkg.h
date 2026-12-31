@@ -1,3 +1,4 @@
+/* wgsmkwgm_pkg.h - Module header declarations for WGSMKWGM (wgsmkwgm_pkg.h). */
 #ifndef WGSMKWGM_PKG_H
 #define WGSMKWGM_PKG_H
 

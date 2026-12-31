@@ -1,3 +1,4 @@
+/* wizdef.h - Module header declarations for WGSSWZD (wizdef.h). */
 #ifndef WGSSWZD_WIZDEF_H
 #define WGSSWZD_WIZDEF_H
 

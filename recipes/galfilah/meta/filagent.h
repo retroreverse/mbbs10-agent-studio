@@ -1,3 +1,4 @@
+/* filagent.h - Module header declarations for GALFILAH (filagent.h). */
 #ifndef FILAGENT_H
 #define FILAGENT_H
 

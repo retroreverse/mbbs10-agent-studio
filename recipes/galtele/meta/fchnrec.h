@@ -1,3 +1,4 @@
+/* fchnrec.h - Module header declarations for GALTELE (fchnrec.h). */
 #ifndef FCHNREC_H
 #define FCHNREC_H
 

@@ -1,3 +1,4 @@
+/* accmcu.h - Module header declarations for WGSERVER_CORE (accmcu.h). */
 #ifndef STUDIO_WGS_XREF_ACCMCU_H
 #define STUDIO_WGS_XREF_ACCMCU_H
 

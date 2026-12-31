@@ -1,3 +1,4 @@
+/* webxrf.h - Web cross-reference helper declarations. */
 #ifndef WEBXRF_H
 #define WEBXRF_H
 

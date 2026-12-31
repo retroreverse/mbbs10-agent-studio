@@ -1,3 +1,4 @@
+/* synllibs.h - Module header declarations for GALFILAH (synllibs.h). */
 #ifndef SYNLLIBS_H
 #define SYNLLIBS_H
 

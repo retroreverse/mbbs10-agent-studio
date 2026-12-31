@@ -1,3 +1,4 @@
+/* tlcpriv.h - Module header declarations for GALTLC (tlcpriv.h). */
 #pragma once
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdlib.h>

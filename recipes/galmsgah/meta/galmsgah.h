@@ -1,3 +1,4 @@
+/* galmsgah.h - Active HTML messaging helper (GALMSGAH.DLL) imported class declarations. */
 #ifndef GALMSGAH_H
 #define GALMSGAH_H
 

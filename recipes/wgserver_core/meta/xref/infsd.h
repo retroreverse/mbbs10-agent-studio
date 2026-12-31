@@ -1,3 +1,4 @@
+/* infsd.h - Module header declarations for WGSERVER_CORE (infsd.h). */
 #ifndef STUDIO_WGS_XREF_INFSD_H
 #define STUDIO_WGS_XREF_INFSD_H
 

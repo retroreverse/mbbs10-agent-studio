@@ -1,3 +1,4 @@
+/* part01_int.h - Internal structs, globals, and private prototypes for WGSERVER_CORE. */
 #ifndef STUDIO_PART01_INT_H
 #define STUDIO_PART01_INT_H
 

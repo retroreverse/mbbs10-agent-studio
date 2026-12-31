@@ -1,3 +1,4 @@
+/* galreg.h - MajorBBS v10 Registry/Questionnaire module (GALREG.DLL) imported API declarations. */
 #ifndef GALREG_H
 #define GALREG_H
 

@@ -1,3 +1,4 @@
+/* wgsmtree_data.h - Static lookup tables and data declarations for WGSMTREE. */
 #ifndef WGSMTREE_DATA_H
 #define WGSMTREE_DATA_H
 

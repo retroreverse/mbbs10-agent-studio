@@ -1,3 +1,4 @@
+/* ftgxfr.h - Module header declarations for WGSERVER_CORE (ftgxfr.h). */
 #ifndef STUDIO_WGS_XREF_FTGXFR_H
 #define STUDIO_WGS_XREF_FTGXFR_H
 

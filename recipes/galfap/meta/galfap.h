@@ -1,3 +1,4 @@
+/* galfap.h - Public exported API and structure declarations for GALFAP. */
 //  Message-number definitions derived from "galfap.msg"  
 
 #define FAXSKY      1

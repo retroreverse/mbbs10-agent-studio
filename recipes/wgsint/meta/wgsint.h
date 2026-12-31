@@ -1,3 +1,4 @@
+/* wgsint.h - Public exported API and structure declarations for WGSINT. */
 #ifndef WGSINT_H
 #define WGSINT_H
 

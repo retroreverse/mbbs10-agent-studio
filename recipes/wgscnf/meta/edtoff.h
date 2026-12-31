@@ -1,3 +1,4 @@
+/* edtoff.h - Module header declarations for WGSCNF (edtoff.h). */
 #ifndef __EDTOFF_H
 #define __EDTOFF_H
 

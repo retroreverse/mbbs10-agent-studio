@@ -1,3 +1,4 @@
+/* ftgmenu.h - Module header declarations for WGSERVER_CORE (ftgmenu.h). */
 #ifndef STUDIO_WGS_XREF_FTGMENU_H
 #define STUDIO_WGS_XREF_FTGMENU_H
 

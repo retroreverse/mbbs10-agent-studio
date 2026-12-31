@@ -1,3 +1,4 @@
+/* ahgenrec.h - Module header declarations for GALPNQAH (ahgenrec.h). */
 #ifndef AHGENREC_H
 #define AHGENREC_H
 

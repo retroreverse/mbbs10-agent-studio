@@ -1,3 +1,4 @@
+/* wgswcvod.h - Public exported API and structure declarations for WGSWCVOD. */
 #ifndef WGSWCVOD_H
 #define WGSWCVOD_H
 

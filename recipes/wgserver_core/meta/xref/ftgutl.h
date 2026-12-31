@@ -1,3 +1,4 @@
+/* ftgutl.h - Module header declarations for WGSERVER_CORE (ftgutl.h). */
 #ifndef STUDIO_WGS_XREF_FTGUTL_H
 #define STUDIO_WGS_XREF_FTGUTL_H
 

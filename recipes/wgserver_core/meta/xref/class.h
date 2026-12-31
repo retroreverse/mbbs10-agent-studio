@@ -1,3 +1,4 @@
+/* class.h - Module header declarations for WGSERVER_CORE (class.h). */
 #ifndef STUDIO_WGS_XREF_CLASS_H
 #define STUDIO_WGS_XREF_CLASS_H
 

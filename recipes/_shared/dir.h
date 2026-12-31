@@ -1,3 +1,4 @@
+/* dir.h - Borland C++ 5.0 <dir.h> compatibility shim for MSVC builds. */
 #ifndef STUDIO_MSVC_DIR_H
 #define STUDIO_MSVC_DIR_H
 

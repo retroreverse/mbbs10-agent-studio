@@ -1,3 +1,4 @@
+/* shellcmd.h - Module header declarations for WGSUMENU (shellcmd.h). */
 #ifndef WGSUMENU_SHELLCMD_H
 #define WGSUMENU_SHELLCMD_H
 

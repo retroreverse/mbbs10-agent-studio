@@ -1,3 +1,4 @@
+/* scnedit.h - Module header declarations for WGSERVER_CORE (scnedit.h). */
 #ifndef STUDIO_WGS_XREF_SCNEDIT_H
 #define STUDIO_WGS_XREF_SCNEDIT_H
 

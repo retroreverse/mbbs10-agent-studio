@@ -1,3 +1,4 @@
+/* welog_data.h - Static lookup tables and data declarations for WGSWELOG. */
 #ifndef WELOG_DATA_H
 #define WELOG_DATA_H
 

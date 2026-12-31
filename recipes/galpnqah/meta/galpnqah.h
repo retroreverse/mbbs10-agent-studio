@@ -1,3 +1,4 @@
+/* galpnqah.h - Public exported API and structure declarations for GALPNQAH. */
 //  Message-number definitions derived from "galpnqah.msg"  
 
 #define HPNQKEY     1

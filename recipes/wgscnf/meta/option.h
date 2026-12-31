@@ -1,3 +1,4 @@
+/* option.h - Module header declarations for WGSCNF (option.h). */
 #ifndef OPTION_H
 #define OPTION_H
 

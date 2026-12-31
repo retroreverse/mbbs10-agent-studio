@@ -1,3 +1,4 @@
+/* galforah.h - Public exported API and structure declarations for GALFORAH. */
 #ifndef GALFORAH_H
 #define GALFORAH_H
 

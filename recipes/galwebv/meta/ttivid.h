@@ -1,3 +1,4 @@
+/* ttivid.h - Module header declarations for GALWEBV (ttivid.h). */
 #ifndef TTIVID_H
 #define TTIVID_H
 

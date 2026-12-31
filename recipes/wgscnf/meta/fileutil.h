@@ -1,3 +1,4 @@
+/* fileutil.h - Module header declarations for WGSCNF (fileutil.h). */
 #ifndef FILEUTIL_H
 #define FILEUTIL_H
 

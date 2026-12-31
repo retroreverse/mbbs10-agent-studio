@@ -1,3 +1,4 @@
+/* gsbl_imports.h - Module header declarations for WGSERVER_CORE (gsbl_imports.h). */
 #ifndef STUDIO_WGS_GSBL_IMPORTS_H
 #define STUDIO_WGS_GSBL_IMPORTS_H
 

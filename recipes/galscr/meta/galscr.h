@@ -1,3 +1,4 @@
+/* galscr.h - Public exported API and structure declarations for GALSCR. */
 #ifndef GALSCR_H
 #define GALSCR_H
 

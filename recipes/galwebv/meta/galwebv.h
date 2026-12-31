@@ -1,3 +1,4 @@
+/* galwebv.h - Public exported API and structure declarations for GALWEBV. */
 //  Message-number definitions derived from "galwebv.msg"  
 
 #define WVAUTH      1

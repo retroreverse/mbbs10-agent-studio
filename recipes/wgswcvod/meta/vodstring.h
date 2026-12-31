@@ -1,3 +1,4 @@
+/* vodstring.h - Module header declarations for WGSWCVOD (vodstring.h). */
 #ifndef VODSTRING_H
 #define VODSTRING_H
 

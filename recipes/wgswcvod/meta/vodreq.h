@@ -1,3 +1,4 @@
+/* vodreq.h - Module header declarations for WGSWCVOD (vodreq.h). */
 #ifndef VODREQ_H
 #define VODREQ_H
 

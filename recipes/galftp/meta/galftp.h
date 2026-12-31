@@ -1,3 +1,4 @@
+/* galftp.h - Public exported API and structure declarations for GALFTP. */
 //  Message-number definitions derived from "galftp.msg"  
 
 #define FTPCHG      1

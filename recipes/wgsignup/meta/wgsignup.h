@@ -1,3 +1,4 @@
+/* wgsignup.h - Public exported API and structure declarations for WGSIGNUP. */
 //  Message-number definitions derived from "wgsignup.msg"  
 
 #define CSNAAUID    1

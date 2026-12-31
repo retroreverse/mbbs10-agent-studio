@@ -1,3 +1,4 @@
+/* galtntd.h - Public exported API and structure declarations for GALTNTD. */
 //  Message-number definitions derived from "galtntd.msg"
 #ifndef GALTNTD_H
 #define GALTNTD_H

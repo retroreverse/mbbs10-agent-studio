@@ -1,3 +1,4 @@
+/* forutil.h - Module header declarations for GALFORAH (forutil.h). */
 #ifndef FORUTIL_H
 #define FORUTIL_H
 

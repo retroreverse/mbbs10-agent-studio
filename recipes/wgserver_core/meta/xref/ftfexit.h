@@ -1,3 +1,4 @@
+/* ftfexit.h - Module header declarations for WGSERVER_CORE (ftfexit.h). */
 #ifndef STUDIO_WGS_XREF_FTFEXIT_H
 #define STUDIO_WGS_XREF_FTFEXIT_H
 

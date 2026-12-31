@@ -1,3 +1,4 @@
+/* bstring.h - Module header declarations for GALWEBV (bstring.h). */
 #ifndef GALWEBV_BSTRING_H
 #define GALWEBV_BSTRING_H
 

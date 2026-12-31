@@ -1,3 +1,4 @@
+/* msvc_compat.h - MSVC x86 compatibility macros and intrinsic shims for deterministic builds. */
 #ifndef _STUDIO_MSVC_COMPAT_H_
 #define _STUDIO_MSVC_COMPAT_H_
 #if defined(_MSC_VER) && !defined(__BORLANDC__)

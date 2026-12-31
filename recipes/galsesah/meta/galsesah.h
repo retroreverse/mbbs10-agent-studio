@@ -1,3 +1,4 @@
+/* galsesah.h - Public exported API and structure declarations for GALSESAH. */
 #ifndef GALSESAH_H
 #define GALSESAH_H
 

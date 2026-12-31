@@ -1,3 +1,4 @@
+/* galacth.h - Active HTML framework (GALACTH.DLL) imported class and helper declarations. */
 #ifndef GALACTH_H
 #define GALACTH_H
 #define acthAuthInfo SessionExtraData

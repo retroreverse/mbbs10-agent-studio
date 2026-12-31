@@ -1,3 +1,4 @@
+/* filtvb.h - Module header declarations for GALFILAH (filtvb.h). */
 #ifndef FILTVB_H
 #define FILTVB_H
 

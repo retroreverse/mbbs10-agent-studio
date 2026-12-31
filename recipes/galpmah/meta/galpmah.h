@@ -1,3 +1,4 @@
+/* galpmah.h - Public exported API and structure declarations for GALPMAH. */
 //  Message-number definitions derived from "galpmah.msg"  
 
 #define HPMANKEY    1

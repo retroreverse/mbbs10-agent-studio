@@ -1,3 +1,4 @@
+/* wgsiutl.h - Public exported API and structure declarations for WGSIUTL. */
 #ifndef WGSIUTL_H
 #define WGSIUTL_H
 

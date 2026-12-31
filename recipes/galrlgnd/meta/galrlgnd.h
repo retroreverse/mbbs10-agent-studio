@@ -1,3 +1,4 @@
+/* galrlgnd.h - Public exported API and structure declarations for GALRLGND. */
 //  Message-number definitions derived from "galrlgnd.msg"  
 #ifndef GALRLGND_H
 #define GALRLGND_H

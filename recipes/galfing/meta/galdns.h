@@ -1,3 +1,4 @@
+/* galdns.h - MajorBBS v10 DNS resolver (GALDNS.DLL) imported API declarations. */
 #ifndef GALDNS_H
 #define GALDNS_H
 

@@ -1,3 +1,4 @@
+/* ahutil.h - Active HTML string, URL, and template utility class declarations. */
 #ifndef AHUTIL_H
 #define AHUTIL_H
 

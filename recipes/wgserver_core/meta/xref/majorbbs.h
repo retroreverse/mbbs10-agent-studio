@@ -1,3 +1,4 @@
+/* majorbbs.h - Module header declarations for WGSERVER_CORE (majorbbs.h). */
 #ifndef STUDIO_WGS_XREF_MAJORBBS_H
 #define STUDIO_WGS_XREF_MAJORBBS_H
 

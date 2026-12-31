@@ -1,3 +1,4 @@
+/* iniacc.h - Module header declarations for WGSERVER_CORE (iniacc.h). */
 #ifndef STUDIO_WGS_XREF_INIACC_H
 #define STUDIO_WGS_XREF_INIACC_H
 

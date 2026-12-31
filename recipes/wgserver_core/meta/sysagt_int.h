@@ -1,3 +1,4 @@
+/* sysagt_int.h - Internal structs, globals, and private prototypes for WGSERVER_CORE. */
 #ifndef STUDIO_SYSAGT_INT_H
 #define STUDIO_SYSAGT_INT_H
 

@@ -1,3 +1,4 @@
+/* wgsfse.h - Public exported API and structure declarations for WGSFSE. */
 #ifndef WGSFSE_H
 #define WGSFSE_H
 

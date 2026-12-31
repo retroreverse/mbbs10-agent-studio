@@ -1,3 +1,4 @@
+/* galtele.h - Module header declarations for GALTLCW (galtele.h). */
 //  Message-number definitions derived from "galtele.msg"  
 
 #define TELCCR      1

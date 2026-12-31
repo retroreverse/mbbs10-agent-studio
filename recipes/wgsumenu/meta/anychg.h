@@ -1,3 +1,4 @@
+/* anychg.h - Module header declarations for WGSUMENU (anychg.h). */
 #ifndef WGSUMENU_ANYCHG_H
 #define WGSUMENU_ANYCHG_H
 

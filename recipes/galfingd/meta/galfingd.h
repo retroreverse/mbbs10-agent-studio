@@ -1,3 +1,4 @@
+/* galfingd.h - Public exported API and structure declarations for GALFINGD. */
 //  Message-number definitions derived from "galfingd.msg"  
 
 #define FNGDREG     1   /* show Registry of Users info? */

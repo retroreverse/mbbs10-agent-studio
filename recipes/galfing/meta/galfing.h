@@ -1,3 +1,4 @@
+/* galfing.h - Public exported API and structure declarations for GALFING. */
 //  Message-number definitions derived from "galfing.msg"  
 #ifndef GALFING_H
 #define GALFING_H

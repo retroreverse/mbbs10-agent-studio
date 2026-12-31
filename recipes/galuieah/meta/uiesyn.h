@@ -1,3 +1,4 @@
+/* uiesyn.h - Module header declarations for GALUIEAH (uiesyn.h). */
 #ifndef UIESYN_H
 #define UIESYN_H
 

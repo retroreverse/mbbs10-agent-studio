@@ -1,3 +1,4 @@
+/* sysagt_ui.h - Module header declarations for WGSERVER_CORE (sysagt_ui.h). */
 #ifndef STUDIO_WGS_XREF_SYSAGT_UI_H
 #define STUDIO_WGS_XREF_SYSAGT_UI_H
 

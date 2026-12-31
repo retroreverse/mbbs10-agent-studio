@@ -1,3 +1,4 @@
+/* vodfile.h - Module header declarations for WGSWCVOD (vodfile.h). */
 #ifndef VODFILE_H
 #define VODFILE_H
 

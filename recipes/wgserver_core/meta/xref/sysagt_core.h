@@ -1,3 +1,4 @@
+/* sysagt_core.h - Module header declarations for WGSERVER_CORE (sysagt_core.h). */
 #ifndef STUDIO_WGS_XREF_SYSAGT_CORE_H
 #define STUDIO_WGS_XREF_SYSAGT_CORE_H
 

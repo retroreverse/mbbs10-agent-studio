@@ -1,3 +1,4 @@
+/* syndarc.h - Module header declarations for GALFILAH (syndarc.h). */
 #ifndef SYNDARC_H
 #define SYNDARC_H
 

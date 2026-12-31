@@ -1,3 +1,4 @@
+/* galemlah.h - Public exported API and structure declarations for GALEMLAH. */
 #ifndef GALEMLAH_H
 #define GALEMLAH_H
 

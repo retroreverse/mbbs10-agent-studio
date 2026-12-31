@@ -1,3 +1,4 @@
+/* credit.h - Module header declarations for WGSERVER_CORE (credit.h). */
 #ifndef STUDIO_WGS_XREF_CREDIT_H
 #define STUDIO_WGS_XREF_CREDIT_H
 

@@ -1,3 +1,4 @@
+/* mbbs_api.h - Module header declarations for WGSERVER_CORE (mbbs_api.h). */
 #ifndef STUDIO_WGS_XREF_MBBS_API_H
 #define STUDIO_WGS_XREF_MBBS_API_H
 

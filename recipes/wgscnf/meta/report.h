@@ -1,3 +1,4 @@
+/* report.h - Module header declarations for WGSCNF (report.h). */
 #ifndef REPORT_H
 #define REPORT_H
 

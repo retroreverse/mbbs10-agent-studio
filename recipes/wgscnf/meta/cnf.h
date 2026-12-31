@@ -1,3 +1,4 @@
+/* cnf.h - Module header declarations for WGSCNF (cnf.h). */
 #ifndef CNF_H
 #define CNF_H
 

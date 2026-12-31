@@ -1,3 +1,4 @@
+/* galrsyah.h - Public exported API and structure declarations for GALRSYAH. */
 #ifndef GALRSYAH_H
 #define GALRSYAH_H
 

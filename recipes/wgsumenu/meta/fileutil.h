@@ -1,3 +1,4 @@
+/* fileutil.h - Module header declarations for WGSUMENU (fileutil.h). */
 #ifndef WGSUMENU_FILEUTIL_H
 #define WGSUMENU_FILEUTIL_H
 

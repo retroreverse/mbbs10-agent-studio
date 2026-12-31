@@ -1,3 +1,4 @@
+/* evlog.h - Module header declarations for WGSERVER_CORE (evlog.h). */
 #ifndef STUDIO_WGS_XREF_EVLOG_H
 #define STUDIO_WGS_XREF_EVLOG_H
 

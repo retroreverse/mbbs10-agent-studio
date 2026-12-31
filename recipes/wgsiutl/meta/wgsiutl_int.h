@@ -1,3 +1,4 @@
+/* wgsiutl_int.h - Internal structs, globals, and private prototypes for WGSIUTL. */
 #ifndef WGSIUTL_INT_H
 #define WGSIUTL_INT_H
 

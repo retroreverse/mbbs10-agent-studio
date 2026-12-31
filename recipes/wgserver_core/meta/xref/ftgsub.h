@@ -1,3 +1,4 @@
+/* ftgsub.h - Module header declarations for WGSERVER_CORE (ftgsub.h). */
 #ifndef STUDIO_WGS_XREF_FTGSUB_H
 #define STUDIO_WGS_XREF_FTGSUB_H
 

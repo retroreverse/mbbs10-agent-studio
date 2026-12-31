@@ -1,3 +1,4 @@
+/* chan.h - Module header declarations for WGSERVER_CORE (chan.h). */
 #ifndef STUDIO_WGS_XREF_CHAN_H
 #define STUDIO_WGS_XREF_CHAN_H
 

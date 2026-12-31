@@ -1,3 +1,4 @@
+/* galfilah_int.h - Internal structs, globals, and private prototypes for GALFILAH. */
 #ifndef GALFILAH_INT_H
 #define GALFILAH_INT_H
 

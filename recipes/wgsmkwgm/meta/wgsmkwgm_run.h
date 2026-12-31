@@ -1,3 +1,4 @@
+/* wgsmkwgm_run.h - Module header declarations for WGSMKWGM (wgsmkwgm_run.h). */
 #ifndef WGSMKWGM_RUN_H
 #define WGSMKWGM_RUN_H
 

@@ -1,3 +1,4 @@
+/* wgserver.h - MajorBBS v10 core host (WGSERVER.EXE) imported API declarations. */
 #ifndef WGSERVER_H
 #define WGSERVER_H
 

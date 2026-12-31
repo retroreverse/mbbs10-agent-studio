@@ -1,3 +1,4 @@
+/* galtntd.h - Module header declarations for GALRLGN (galtntd.h). */
 #ifndef GALTNTD_H
 #define GALTNTD_H
 

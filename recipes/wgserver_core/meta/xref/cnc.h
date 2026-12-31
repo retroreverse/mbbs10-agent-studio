@@ -1,3 +1,4 @@
+/* cnc.h - Module header declarations for WGSERVER_CORE (cnc.h). */
 #ifndef STUDIO_WGS_XREF_CNC_H
 #define STUDIO_WGS_XREF_CNC_H
 

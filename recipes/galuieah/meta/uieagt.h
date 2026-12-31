@@ -1,3 +1,4 @@
+/* uieagt.h - Module header declarations for GALUIEAH (uieagt.h). */
 #ifndef UIEAGT_H
 #define UIEAGT_H
 

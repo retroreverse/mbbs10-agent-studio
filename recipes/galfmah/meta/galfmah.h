@@ -1,3 +1,4 @@
+/* galfmah.h - Public exported API and structure declarations for GALFMAH. */
 #ifndef FMAH_DEFS
 #define FMAH_DEFS
 //  Message-number definitions derived from "galfmah.msg"  

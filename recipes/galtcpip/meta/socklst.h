@@ -1,3 +1,4 @@
+/* socklst.h - Module header declarations for GALTCPIP (socklst.h). */
 #ifndef SOCKLST_H
 #define SOCKLST_H
 

@@ -1,3 +1,4 @@
+/* galalias.h - MajorBBS v10 user alias service (GALALIAS.DLL) imported API declarations. */
 #ifndef GALALIAS_H
 #define GALALIAS_H
 

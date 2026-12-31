@@ -1,3 +1,4 @@
+/* stdafx.h - Module header declarations for WGSCNF (stdafx.h). */
 #ifndef STDAFX_H
 #define STDAFX_H
 

@@ -1,3 +1,4 @@
+/* galtele_int.h - Internal structs, globals, and private prototypes for GALTELE. */
 #ifndef GALTELE_INT_H
 #define GALTELE_INT_H
 #define GALTELE_INTERNAL

@@ -1,3 +1,4 @@
+/* tlcahusr.h - Module header declarations for GALTELE (tlcahusr.h). */
 #ifndef TLCAHUSR_H
 #define TLCAHUSR_H
 

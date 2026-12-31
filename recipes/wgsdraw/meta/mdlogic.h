@@ -1,3 +1,4 @@
+/* mdlogic.h - Module header declarations for WGSDRAW (mdlogic.h). */
 #ifndef WGSDRAW_MDLOGIC_H
 #define WGSDRAW_MDLOGIC_H
 

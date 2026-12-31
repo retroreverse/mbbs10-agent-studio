@@ -1,3 +1,4 @@
+/* wgsrpt_data.h - Static lookup tables and data declarations for WGSRPT. */
 #ifndef WGSRPT_DATA_H
 #define WGSRPT_DATA_H
 

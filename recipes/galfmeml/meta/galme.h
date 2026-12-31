@@ -1,3 +1,4 @@
+/* galme.h - MajorBBS v10 Mail/Menu Engine (GALME.DLL) imported API declarations. */
 #ifndef GALME_H
 #define GALME_H
 

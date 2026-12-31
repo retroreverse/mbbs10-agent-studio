@@ -1,3 +1,4 @@
+/* wgs_int.h - Internal structs, globals, and private prototypes for WGSERVER_CORE. */
 #ifndef STUDIO_WGS_INT_H
 #define STUDIO_WGS_INT_H
 

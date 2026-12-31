@@ -1,3 +1,4 @@
+/* bc5_util_gme.h - Borland C++ 5.0 / MSVC GME import-variable compatibility wrapper. */
 #ifndef BC5_UTIL_GME_H
 #define BC5_UTIL_GME_H
 

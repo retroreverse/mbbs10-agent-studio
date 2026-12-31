@@ -1,3 +1,4 @@
+/* uiemsg.h - Module header declarations for GALUIEAH (uiemsg.h). */
 #ifndef UIEMSG_H
 #define UIEMSG_H
 

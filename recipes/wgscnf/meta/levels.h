@@ -1,3 +1,4 @@
+/* levels.h - Module header declarations for WGSCNF (levels.h). */
 #ifndef LEVELS_H
 #define LEVELS_H
 

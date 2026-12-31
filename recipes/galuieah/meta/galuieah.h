@@ -1,3 +1,4 @@
+/* galuieah.h - Public exported API and structure declarations for GALUIEAH. */
 //  Message-number definitions derived from "galuieah.msg"  
 
 #define HUIEKEY     1

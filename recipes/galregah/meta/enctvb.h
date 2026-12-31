@@ -1,3 +1,4 @@
+/* enctvb.h - Active HTML encoded text-variable (encTvb) class declaration. */
 #ifndef ENCTVB_H
 #define ENCTVB_H
 #define tvbEncString basicTvb

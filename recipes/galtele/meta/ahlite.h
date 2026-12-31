@@ -1,3 +1,4 @@
+/* ahlite.h - Module header declarations for GALTELE (ahlite.h). */
 #ifndef AHLITE_H
 #define AHLITE_H
 

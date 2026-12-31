@@ -1,3 +1,4 @@
+/* uinpriv.h - Module header declarations for GALUIE (uinpriv.h). */
 #pragma once
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>

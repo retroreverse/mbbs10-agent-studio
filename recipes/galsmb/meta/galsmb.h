@@ -1,3 +1,4 @@
+/* galsmb.h - MajorBBS v10 SMB/NetBIOS helper (GALSMB.DLL) imported API declarations. */
 #ifndef GALSMB_H
 #define GALSMB_H
 

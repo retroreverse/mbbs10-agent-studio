@@ -1,3 +1,4 @@
+/* galftpd.h - Public exported API and structure declarations for GALFTPD. */
 //  Message-number definitions derived from "galftpd.msg"  
 
 #define FTPKEY      1

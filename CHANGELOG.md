@@ -3,6 +3,19 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.2.0] - 2026-12-31
+
+### Added
+- **Complete Playbook §5.1.2 Documentation Pass Across All 147 Modules (Zero Raw Source in Git, 48/48 MSVC Gate Verified):**
+  - **+5,431 New Zero-IP `.cmt` Entries (`19,634` Total across `159/159` Recipes → `24,467` Comment Lines / `8.52%` Density):**
+    - **Struct/record field EOL comments:** `83 / 1,418` (`5.9%`) → **`1,418 / 1,418` (`100.0%`)**.
+    - **Top-level global variable EOL comments:** `24 / 3,817` (`0.6%`) → **`3,640 / 3,825` (`95.2%`)**.
+    - **Function docblocks (including `480` preamble functions):** **`11,141 / 11,172` (`99.7%`)**.
+    - **File header banners:** **`622 / 622` C/C++ files (`100.0%`)** + **`504 / 504` `meta/*.h` headers (`100.0%`)** (`+332` header banners added).
+  - **Zero-IP & Syntax Audits:** All `159/159` `.cmt` files passed `audit_cmt` (`ok=True`, `code_lines=0`, `warnings=0`, pure 7-bit ASCII); `0` syntax or backslash-continuation issues across all `622` C/C++ files.
+  - **Security Patches (`001`–`007`):** All `7/7` Zero-IP `.zpatch` files re-anchored and verified `applied_clean` + materialized cleanly.
+  - **Full 48-DLL MSVC Rebuild Gate:** **`48 / 48` PASSED (`0` failed)** — all `47/47` byte-exact standalone MSVC DLLs (`43` MSVC `14.29`, `3` MSVC `14.44`, `1` MSVC `14.28`) at literal **`cmp -s` exit 0** (exact stock R34 SHA-256), plus `worlnk.dll` at exact `19 B` diff.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added

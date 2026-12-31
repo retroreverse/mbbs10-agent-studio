@@ -1,3 +1,4 @@
+/* galreg.h - MajorBBS v10 Registry/Questionnaire module (GALREG.DLL) imported API declarations. */
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdlib.h>
 #include <ctype.h>

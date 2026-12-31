@@ -1,3 +1,4 @@
+/* wiz_account.h - Module header declarations for WGSSWZD (wiz_account.h). */
 #ifndef WGSSWZD_WIZ_ACCOUNT_H
 #define WGSSWZD_WIZ_ACCOUNT_H
 

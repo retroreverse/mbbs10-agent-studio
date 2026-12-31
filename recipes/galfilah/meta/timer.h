@@ -1,3 +1,4 @@
+/* timer.h - Active HTML / module timer helper declarations. */
 #ifndef TIMER_H
 #define TIMER_H
 

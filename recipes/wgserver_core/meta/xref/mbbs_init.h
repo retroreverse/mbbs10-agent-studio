@@ -1,3 +1,4 @@
+/* mbbs_init.h - Module header declarations for WGSERVER_CORE (mbbs_init.h). */
 #ifndef STUDIO_WGS_XREF_MBBS_INIT_H
 #define STUDIO_WGS_XREF_MBBS_INIT_H
 

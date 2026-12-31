@@ -1,3 +1,4 @@
+/* ftginp.h - Module header declarations for WGSERVER_CORE (ftginp.h). */
 #ifndef STUDIO_WGS_XREF_FTGINP_H
 #define STUDIO_WGS_XREF_FTGINP_H
 

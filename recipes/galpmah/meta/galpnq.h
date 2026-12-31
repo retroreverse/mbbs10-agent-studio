@@ -1,3 +1,4 @@
+/* galpnq.h - Module header declarations for GALPMAH (galpnq.h). */
 #ifndef GALPNQ_H
 #define GALPNQ_H
 

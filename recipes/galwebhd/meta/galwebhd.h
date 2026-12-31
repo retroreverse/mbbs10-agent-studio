@@ -1,3 +1,4 @@
+/* galwebhd.h - Public exported API and structure declarations for GALWEBHD. */
 //  Message-number definitions derived from "galwebhd.msg"  
 
 #define AUTHTYPE    1

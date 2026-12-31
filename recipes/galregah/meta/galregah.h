@@ -1,3 +1,4 @@
+/* galregah.h - Public exported API and structure declarations for GALREGAH. */
 //  Message-number definitions derived from "galregah.msg"  
 
 #define HREGKEY     1

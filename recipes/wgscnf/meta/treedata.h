@@ -1,3 +1,4 @@
+/* treedata.h - Module header declarations for WGSCNF (treedata.h). */
 #ifndef TREEDATA_H
 #define TREEDATA_H
 

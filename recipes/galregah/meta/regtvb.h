@@ -1,3 +1,4 @@
+/* regtvb.h - Module header declarations for GALREGAH (regtvb.h). */
 #ifndef REGTVB_H
 #define REGTVB_H
 

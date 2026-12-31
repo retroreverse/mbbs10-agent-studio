@@ -1,3 +1,4 @@
+/* galacth_int.h - Internal structs, globals, and private prototypes for GALACTH. */
 #ifndef GALACTH_INT_H
 #define GALACTH_INT_H
 

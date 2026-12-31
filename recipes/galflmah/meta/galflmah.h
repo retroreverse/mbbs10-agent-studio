@@ -1,3 +1,4 @@
+/* galflmah.h - Public exported API and structure declarations for GALFLMAH. */
 //  Message-number definitions derived from "galflmah.msg"  
 
 #define HLMANKEY    1

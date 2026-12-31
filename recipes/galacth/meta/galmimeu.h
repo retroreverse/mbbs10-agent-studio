@@ -1,3 +1,4 @@
+/* galmimeu.h - MIME encoding/decoding utilities (GALMIMEU.DLL) imported API declarations. */
 #ifndef GALMIMEU_H
 #define GALMIMEU_H
 

@@ -1,3 +1,4 @@
+/* smblock.h - Module header declarations for GALSMB (smblock.h). */
 #ifndef SMBLOCK_H
 #define SMBLOCK_H
 

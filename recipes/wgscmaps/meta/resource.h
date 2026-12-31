@@ -1,3 +1,4 @@
+/* resource.h - Win32 dialog, menu, icon, and string resource identifier definitions. */
 #ifndef WGSCMAPS_RESOURCE_H
 #define WGSCMAPS_RESOURCE_H
 

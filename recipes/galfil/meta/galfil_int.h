@@ -1,3 +1,4 @@
+/* galfil_int.h - Internal structs, globals, and private prototypes for GALFIL. */
 #ifndef GALFIL_INT_H
 #define GALFIL_INT_H
 

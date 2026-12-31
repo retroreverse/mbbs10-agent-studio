@@ -1,3 +1,4 @@
+/* transsyn.h - Module header declarations for GALUIEAH (transsyn.h). */
 #ifndef TRANSSYN_H
 #define TRANSSYN_H
 

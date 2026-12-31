@@ -1,3 +1,4 @@
+/* galscwah.h - Module header declarations for GALWEBHD (galscwah.h). */
 //  Message-number definitions derived from "galscwah.msg"  
 
 #ifndef GALSCWAH_H

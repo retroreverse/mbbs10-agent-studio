@@ -1,3 +1,4 @@
+/* xfer_data.h - Static lookup tables and data declarations for WGSERVER_CORE. */
 #ifndef STUDIO_WGS_XREF_XFER_DATA_H
 #define STUDIO_WGS_XREF_XFER_DATA_H
 

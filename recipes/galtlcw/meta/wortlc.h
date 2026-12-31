@@ -1,3 +1,4 @@
+/* wortlc.h - Module header declarations for GALTLCW (wortlc.h). */
 //  Message-number definitions derived from "wortlc.msg"  
 
 #define DOBNOT      1

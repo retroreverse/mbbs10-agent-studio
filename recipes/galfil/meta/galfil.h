@@ -1,3 +1,4 @@
+/* galfil.h - MajorBBS v10 File Library (GALFIL.DLL) imported API declarations. */
 //  Message-number definitions derived from "galfil.msg"  
 
 #define CSLKEY      1

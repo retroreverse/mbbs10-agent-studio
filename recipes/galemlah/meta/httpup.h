@@ -1,3 +1,4 @@
+/* httpup.h - Active HTML HTTP multipart file upload helper declarations. */
 #ifndef HTTPUP_H
 #define HTTPUP_H
 

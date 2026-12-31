@@ -1,3 +1,4 @@
+/* galtext.h - MajorBBS v10 text variable engine (GALTEXT.DLL) imported API declarations. */
 #ifndef GALTEXT_H
 #define GALTEXT_H
 

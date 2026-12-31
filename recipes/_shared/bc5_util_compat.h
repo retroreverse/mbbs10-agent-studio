@@ -1,3 +1,4 @@
+/* bc5_util_compat.h - Borland C++ 5.0 to MSVC console and utility compatibility shims. */
 #ifndef BC5_UTIL_COMPAT_H
 #define BC5_UTIL_COMPAT_H
 

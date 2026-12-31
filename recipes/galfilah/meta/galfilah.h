@@ -1,3 +1,4 @@
+/* galfilah.h - Public exported API and structure declarations for GALFILAH. */
 //  Message-number definitions derived from "galfilah.msg"  
 
 #define HLIBKEY     1

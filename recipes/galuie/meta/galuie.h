@@ -1,3 +1,4 @@
+/* galuie.h - Public exported API and structure declarations for GALUIE. */
 #ifndef GALUIE_H
 #define GALUIE_H
 

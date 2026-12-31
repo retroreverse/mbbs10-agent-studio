@@ -1,3 +1,4 @@
+/* ahtrans.h - Module header declarations for GALTELE (ahtrans.h). */
 #ifndef AHTRANS_H
 #define AHTRANS_H
 

@@ -1,3 +1,4 @@
+/* galtele.h - Public exported API and structure declarations for GALTELE. */
 //  Message-number definitions derived from "galtele.msg"  
 
 #define TELCCR      1

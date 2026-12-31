@@ -1,3 +1,4 @@
+/* galscwah.h - Public exported API and structure declarations for GALSCWAH. */
 //  Message-number definitions derived from "galscwah.msg"  
 
 #ifndef GALSCWAH_H
