@@ -49,6 +49,7 @@ from .ghidra import (
     run_ghidra_lift,
     validate_ghidra_project_path,
 )
+from .humanize import humanize_source
 from .inspector import (
     audit_cmt,
     audit_recipe,
@@ -79,6 +80,7 @@ __all__ = [
     "decode_patch",
     "render_decoded_files",
     "apply_stage2",
+    "humanize_source",
     "encode_function_ops",
     "encode_recipe",
     "audit_tmpatch",

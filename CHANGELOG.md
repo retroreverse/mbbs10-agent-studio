@@ -3,6 +3,18 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- **Stage-2c Deterministic C/C++ Source Humanizer (`engine/byo_replay/humanize.py`) — Zero Binary Regression:**
+  - **Type-Preserving Hex → Decimal:** Converts non-bitmask human integers (`0x200` → `512`, `0x118` → `280`, `0x37` → `55`) across all 622 generated C/C++ files (`11,552` → `1,985`, `-9,567` hex literals converted) while preserving hex for data tables (`107,622`), bitwise masks (`2,419`), flags, addresses, and control bytes (`0x1B`, `0x7F`, `0xFF`).
+  - **ASCII Char Literals:** Converts printable `'\xNN'` escapes (`0` remaining) and numeric ASCII comparisons/assignments on char expressions (`*s == 0x22` → `*s == '"'`, `'\r'`, `'\n'`, `'\t'`, `'\0'`).
+  - **Zero-IP `.MSG` Prompt/Option Symbolization:** Generates `msginc/*.H` from the user's own `.MSG` files before module replay and symbolizes unshadowed raw numeric `.MSG` IDs at replay time without storing any `.MSG` names in Git.
+  - **Clean Idiomatic C/C++ Spacing:** Normalizes operator and `} else` spacing across `26,700+` sites (`if (*s == '"')`, `} else if (...)`) while preserving exact line counts and comment anchors.
+  - **Dropped Remaining Disassembly Address Tags:** Removed all `91` `/* 10001D10 */` address comments from `galgsbl.cmt` (`79`) and `wgsprv.cmt` (`12`).
+  - **Full 48-DLL MSVC Rebuild Gate Passed:** Independently rebuilt all **47/47** byte-exact standalone MSVC DLLs (`43` MSVC `14.29`, `3` MSVC `14.44`, `1` MSVC `14.28`) straight from Stage-2c humanized output at literal **`cmp -s` exit 0** (exact stock R34 SHA-256), plus `worlnk.dll` at exact `19 B` diff (`0` regressions).
+  - **Security Patches Re-Anchored:** All **7/7** opt-in Zero-IP security `.zpatch` files (`001`–`007`) re-anchored and verified `applied_clean`.
+
 ## [1.0.3] - 2026-12-30
 
 ### Changed

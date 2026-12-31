@@ -50,6 +50,7 @@ if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
 from byo_replay.codec import BinaryImage, apply_stage2, decode_patch  # noqa: E402
+from byo_replay.humanize import humanize_source  # noqa: E402
 from byo_replay.ghidra import (  # noqa: E402
     default_tools_dir,
     ensure_engine,
@@ -64,7 +65,7 @@ from zpatch import (  # noqa: E402
     write_base_archive,
 )
 
-__version__ = "1.0.3"
+__version__ = "1.1.0"
 
 _MSG_ENTRY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*\{")
 
@@ -596,6 +597,28 @@ def run_studio(
         replayed_mods: List[str] = []
         conflicts: List[str] = []
         base_files: Dict[str, bytes] = {}
+
+        # Pre-generate .H headers from user's .MSG files before replay so Stage-2c
+        # humanization can symbolize raw .MSG prompt/option IDs with zero bundled IP.
+        msg_h_count = _generate_msg_headers(
+            bbs_dir, stage_root / "msginc", stage_root, overwrite=overwrite, conflicts=conflicts
+        )
+        log(f"Pre-generated {msg_h_count} message header (.H) files in msginc/ (no Python needed to build).")
+        msg_defs_by_stem: Dict[str, Dict[int, str]] = {}
+        msg_def_re = re.compile(r"^#define\s+([A-Za-z_][A-Za-z0-9_]*)\s+(\d+)\b")
+        msginc_dir = stage_root / "msginc"
+        if msginc_dir.is_dir():
+            for hp in sorted(msginc_dir.iterdir()):
+                if not hp.is_file() or hp.suffix.lower() != ".h":
+                    continue
+                defs: Dict[int, str] = {}
+                for ln in hp.read_text("latin1", errors="ignore").splitlines():
+                    m_def = msg_def_re.match(ln)
+                    if m_def:
+                        defs[int(m_def.group(2))] = m_def.group(1)
+                if defs:
+                    msg_defs_by_stem[hp.stem.lower()] = defs
+
         total = len(meta)
         for idx, (rname, rdir, bin_f, ljson) in enumerate(meta, 1):
             if progress:
@@ -621,16 +644,27 @@ def run_studio(
                 mod_out = mods_root / rname
                 replayed_mods.append(rname)
 
+            meta_dir = rdir / "meta"
+            local_headers = (
+                {mf.name.lower() for mf in meta_dir.rglob("*") if mf.is_file() and mf.suffix.lower() == ".h"}
+                if meta_dir.is_dir()
+                else set()
+            )
             mod_out.mkdir(parents=True, exist_ok=True)
             for fname, text in out_files.items():
                 clean = _FILENAME_CLEANUP.get(fname, fname)
+                text = humanize_source(
+                    clean,
+                    text,
+                    msg_defs_by_stem=msg_defs_by_stem,
+                    local_headers=local_headers,
+                )
                 crlf_bytes = text.replace("\r\n", "\n").replace("\n", "\r\n").encode("latin1", errors="replace")
                 dest_p = mod_out / clean
                 base_files[dest_p.relative_to(stage_root).as_posix()] = crlf_bytes
                 _safe_write_bytes(dest_p, crlf_bytes, stage_root, overwrite=overwrite, conflicts=conflicts)
 
             # Copy zero-IP build metadata (.def, .ord, .h, build.cmd, and subdirs like xref/) if bundled in recipe/meta/
-            meta_dir = rdir / "meta"
             if meta_dir.is_dir():
                 target_meta = (mods_root / "wgserver") if rname.startswith("wgserver_") else mod_out
                 res_stem = "wgserver" if rname.startswith("wgserver_") else (rname[:-4] if rname.endswith("_exe") else rname)
@@ -669,12 +703,6 @@ def run_studio(
 
         if s_root.is_dir():
             shutil.copytree(s_root, stage_root / "sdkinc", dirs_exist_ok=True)
-
-        # Pre-generate .H headers from user's .MSG files (zero Python needed at build time!)
-        msg_h_count = _generate_msg_headers(
-            bbs_dir, stage_root / "msginc", stage_root, overwrite=overwrite, conflicts=conflicts
-        )
-        log(f"Pre-generated {msg_h_count} message header (.H) files in msginc/ (no Python needed to build).")
 
         # Generate shared gcommlib.def + gcommlib_bc5.def import tables directly from user's stock WGSERVER.EXE
         _generate_gcommlib_def(
