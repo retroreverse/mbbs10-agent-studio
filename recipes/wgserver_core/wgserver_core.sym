@@ -115,8 +115,9 @@
   "structs": {
     "s0": "svc_thread_param",
     "s1": "wgs_wnd_data",
-    "s2": "about_data",
-    "s3": "about_init_param"
+    "s2": "wgs_ui_args",
+    "s3": "about_data",
+    "s4": "about_init_param"
   },
   "fields": {
     "f0": "lpServiceName",
@@ -167,23 +168,7 @@
   "locals": {
     "preamble_7": {
       "v0": "mbk",
-      "v198": "szKey",
-      "v199": "hKey",
-      "v200": "dwDisp",
-      "v201": "dwType",
-      "v202": "dwSize",
-      "v203": "dwVal",
-      "v278": "bConsole",
-      "v189": "lstrcpyA",
-      "v206": "lstrcatA",
-      "v207": "RegCreateKeyExA",
-      "v208": "HKEY_LOCAL_MACHINE",
-      "v219": "KEY_ALL_ACCESS",
-      "v210": "ERROR_SUCCESS",
-      "v211": "RegQueryValueExA",
-      "v212": "REG_DWORD",
-      "v221": "RegSetValueExA",
-      "v215": "RegCloseKey"
+      "v260": "HBITMAP"
     },
     "preamble_14": {
       "v1": "lof",
@@ -251,16 +236,15 @@
       "v135": "GWL_USERDATA",
       "v132": "SendMessageA",
       "v222": "WM_SIZE",
-      "v223": "MAKELPARAM",
-      "v224": "SetWindowPos",
-      "v225": "SWP_NOZORDER",
-      "v226": "SWP_NOMOVE",
-      "v227": "SWP_NOREDRAW",
-      "v228": "SIZE_MINIMIZED",
-      "v229": "SetWindowTextA",
-      "v230": "SIZE_MAXIMIZED",
-      "v231": "SIZE_RESTORED",
-      "v232": "DefWindowProcA"
+      "v223": "SetWindowPos",
+      "v224": "SWP_NOZORDER",
+      "v225": "SWP_NOMOVE",
+      "v226": "SWP_NOREDRAW",
+      "v227": "SIZE_MINIMIZED",
+      "v228": "SetWindowTextA",
+      "v229": "SIZE_MAXIMIZED",
+      "v230": "SIZE_RESTORED",
+      "v231": "DefWindowProcA"
     },
     "addr:004255d0": {
       "v13": "psk2"
@@ -270,11 +254,23 @@
     },
     "preamble_8": {
       "v14": "rou",
-      "v93": "dwThreadId",
-      "v279": "AllocConsole",
-      "v280": "SetConsoleCtrlHandler",
-      "v110": "CreateEventA",
-      "v91": "WaitForSingleObject"
+      "v198": "szKey",
+      "v199": "hKey",
+      "v200": "dwDisp",
+      "v201": "dwType",
+      "v202": "dwSize",
+      "v203": "dwVal",
+      "v278": "bConsole",
+      "v189": "lstrcpyA",
+      "v206": "lstrcatA",
+      "v207": "RegCreateKeyExA",
+      "v208": "HKEY_LOCAL_MACHINE",
+      "v219": "KEY_ALL_ACCESS",
+      "v210": "ERROR_SUCCESS",
+      "v211": "RegQueryValueExA",
+      "v212": "REG_DWORD",
+      "v221": "RegSetValueExA",
+      "v215": "RegCloseKey"
     },
     "preamble_11": {
       "v15": "sv_eximod",
@@ -376,8 +372,8 @@
       "v56": "com",
       "v57": "s2",
       "v58": "chbase",
-      "v59": "incr",
-      "v60": "err",
+      "v59": "err",
+      "v60": "incr",
       "v61": "q"
     },
     "addr:0042be20": {
@@ -460,17 +456,7 @@
       "v118": "SetEvent",
       "v95": "SetThreadPriority",
       "v119": "THREAD_PRIORITY_HIGHEST",
-      "v91": "WaitForSingleObject",
-      "v90": "lpParam",
-      "v252": "HACCEL",
-      "v253": "hAccel",
-      "v254": "InitCommonControls",
-      "v255": "LoadAcceleratorsA",
-      "v163": "MAKEINTRESOURCEA",
-      "v256": "GetMessageA",
-      "v257": "TranslateAcceleratorA",
-      "v258": "TranslateMessage",
-      "v259": "DispatchMessageA"
+      "v91": "WaitForSingleObject"
     },
     "preamble_6": {
       "v120": "hMapFile",
@@ -483,7 +469,18 @@
       "v127": "UnmapViewOfFile",
       "v88": "SERVICE_STOPPED",
       "v83": "ERROR_SERVICE_SPECIFIC_ERROR",
-      "v260": "HBITMAP"
+      "v90": "lpParam",
+      "v251": "args",
+      "v252": "HACCEL",
+      "v253": "hAccel",
+      "v254": "InitCommonControls",
+      "v118": "SetEvent",
+      "v255": "LoadAcceleratorsA",
+      "v163": "MAKEINTRESOURCEA",
+      "v256": "GetMessageA",
+      "v257": "TranslateAcceleratorA",
+      "v258": "TranslateMessage",
+      "v259": "DispatchMessageA"
     },
     "preamble": {
       "v19": "INT_PTR",
@@ -609,12 +606,12 @@
     "fn_29": {
       "v129": "hWnd",
       "v130": "wParam",
-      "v233": "WM_DESTROY",
-      "v234": "WINDOWPLACEMENT",
-      "v235": "wp",
-      "v236": "GetWindowPlacement",
-      "v237": "PostQuitMessage",
-      "v232": "DefWindowProcA",
+      "v232": "WM_DESTROY",
+      "v233": "WINDOWPLACEMENT",
+      "v234": "wp",
+      "v235": "GetWindowPlacement",
+      "v236": "PostQuitMessage",
+      "v231": "DefWindowProcA",
       "v222": "WM_SIZE",
       "v213": "LOWORD",
       "v214": "HIWORD",
@@ -633,28 +630,28 @@
       "v170": "MF_BYPOSITION",
       "v171": "MF_GRAYED",
       "v172": "DrawMenuBar",
-      "v238": "WM_QUERYENDSESSION",
+      "v237": "WM_QUERYENDSESSION",
       "v112": "MB_OK",
-      "v239": "WM_SYSCOLORCHANGE",
+      "v238": "WM_SYSCOLORCHANGE",
       "v132": "SendMessageA",
-      "v240": "InvalidateRect",
-      "v241": "WM_COMMAND",
-      "v242": "DialogBoxParamA",
+      "v239": "InvalidateRect",
+      "v240": "WM_COMMAND",
+      "v241": "DialogBoxParamA",
       "v163": "MAKEINTRESOURCEA",
       "v194": "DLGPROC",
-      "v243": "WinHelpA",
-      "v244": "HELP_FINDER",
-      "v245": "HELP_CONTEXT",
-      "v246": "WM_TIMER",
+      "v242": "WinHelpA",
+      "v243": "HELP_FINDER",
+      "v244": "HELP_CONTEXT",
+      "v245": "WM_TIMER",
       "v157": "szBuf",
       "v186": "wsprintfA",
-      "v247": "SB_SETTEXTA",
+      "v246": "SB_SETTEXTA",
       "v189": "lstrcpyA",
-      "v248": "pInfo",
-      "v249": "MF_ENABLED",
-      "v229": "SetWindowTextA",
-      "v250": "SetTimer",
-      "v251": "DestroyWindow"
+      "v247": "pInfo",
+      "v248": "MF_ENABLED",
+      "v228": "SetWindowTextA",
+      "v249": "SetTimer",
+      "v250": "DestroyWindow"
     },
     "fn_38": {
       "v261": "hwnd",
@@ -674,10 +671,10 @@
       "v218": "SM_CYSCREEN",
       "v192": "GetWindowRect",
       "v268": "GetParent",
-      "v224": "SetWindowPos",
+      "v223": "SetWindowPos",
       "v269": "SWP_NOSIZE",
-      "v225": "SWP_NOZORDER",
-      "v227": "SWP_NOREDRAW",
+      "v224": "SWP_NOZORDER",
+      "v226": "SWP_NOREDRAW",
       "v270": "LoadBitmapA",
       "v163": "MAKEINTRESOURCEA",
       "v271": "GetObjectA",
@@ -696,10 +693,18 @@
       "v276": "REG_SZ",
       "v215": "RegCloseKey",
       "v186": "wsprintfA",
-      "v229": "SetWindowTextA",
+      "v228": "SetWindowTextA",
       "v277": "GetDlgItem"
     },
     "preamble_9": {
+      "v251": "args",
+      "v93": "dwThreadId",
+      "v279": "AllocConsole",
+      "v280": "SetConsoleCtrlHandler",
+      "v110": "CreateEventA",
+      "v91": "WaitForSingleObject"
+    },
+    "preamble_10": {
       "v157": "szBuf",
       "v281": "GetDateFormatA",
       "v181": "LOCALE_SYSTEM_DEFAULT",
@@ -708,13 +713,13 @@
       "v206": "lstrcatA",
       "v132": "SendMessageA"
     },
-    "preamble_10": {
-      "v132": "SendMessageA"
-    },
     "preamble_12": {
       "v132": "SendMessageA"
     },
     "preamble_13": {
+      "v132": "SendMessageA"
+    },
+    "preamble_15": {
       "v132": "SendMessageA"
     }
   },

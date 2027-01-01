@@ -3,6 +3,16 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.3.2] - 2027-01-01
+
+### Improved
+- **`WGSERVER.EXE` Parity Pushed to `1,630 / 1,678` (`97.14%` / `97.97%` Effective, `176 / 194` = `90.72%` Exact Objects):**
+  - Cracked **`+9` additional verified matches** (`+10` effective including `_ftfkm_handle_packet` at `2,925 / 2,925` bytes equal modulo relocations) with `0` regressions and `1,354 / 1,354` exact exports:
+    - **New 100%-exact objects (`+4`, now `176 / 194` = `90.72%`):** `cnc.c` (`19/19`), `wgsgui.c` (`17/17`), `mbbs_init.c` (`8/8`), and `ftfxy.c` (`29/29`), plus `ftfkm.c` (`34/34` effective) and `actchk.c` (`100%` of all real functions).
+    - **Newly matched functions:** `_actchk_unpack_code` (`actchk.c`), `_mtgchn` (`cnc.c`), `_wgsgui_main_wndproc@16` & `_wgsgui_ui_thread_proc@4` (`wgsgui.c`), `_mbbs_init_channel_handlers` (`mbbs_init.c`), `_ftfxy_send_char` (`ftfxy.c`), `_ftfkm_recv_eof_pkt` (`ftfkm.c`), and `_sysagt_set_usr_scnwidth` & `_sysagt_set_usr_scnlength` (`sysagt_ui.c`).
+  - Only **17 real unmatched functions** remain across the entire `510 KB` `WGSERVER.EXE` (`3` in `14.44` Library, `14` in `14.50` Core — `98.99%` real function parity).
+  - All `13/13` `wgserver_*` Zero-IP recipes re-encoded, cold-replay verified at exact `1,630 / 1,678`, and all `7/7` security `.zpatch` files materialized cleanly.
+
 ## [1.3.1] - 2027-01-01
 
 ### Improved

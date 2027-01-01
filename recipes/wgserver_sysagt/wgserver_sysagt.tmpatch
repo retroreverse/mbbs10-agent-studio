@@ -2416,7 +2416,7 @@ abi:uap g:-> abi:daystt g:= g:( abi:SHORT g:) g:* abi:p g:; g:} g:return imm:3d:
 abi:prf g:( str:5ed5c g:) g:; g:return imm:3:u8:dec g:; g:}
 endpreamble
 preamble
-abi:INT abi:sysagt_set_usr_scnwidth g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap g:)
+g:static g:__inline abi:INT fn:118 g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap g:)
 g:{ g:if g:( g:* g:( abi:USHORT g:* g:) abi:val g:== abi:uap g:-> abi:scnwid g:) g:{ g:return
 imm:3d:u8:dec g:; g:} g:if g:( g:! abi:haskey g:( abi:uiekytbl g:[ imm:178:u8:dec g:] g:) g:&& g:!
 abi:UI_IS_SYSOP g:( g:) g:) g:{ abi:prf g:( str:5ed60 g:) g:; abi:prfmsg g:( imm:2bd:u8:dec g:,
@@ -2427,18 +2427,26 @@ str:5ed60 g:) g:; abi:prfmsg g:( imm:48:u8:dec g:, imm:e8:u8:dec g:, imm:53f:u8:
 imm:3:u8:dec g:; g:}
 endpreamble
 preamble
-abi:INT abi:sysagt_set_usr_scnlength g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap
-g:) g:{ abi:GBOOL abi:ok g:; g:if g:( g:* g:( abi:SHORT g:* g:) abi:val g:== g:( abi:UCHAR g:)
-abi:uap g:-> abi:scnbrk g:) g:{ g:return imm:3d:u8:dec g:; g:} g:if g:( g:* g:( abi:SHORT g:* g:)
-abi:val g:== imm:14e:u8:dec g:) g:{ abi:ok g:= abi:haskey g:( abi:uiekytbl g:[ imm:46:u8:dec g:] g:)
-g:; g:} g:else g:{ abi:ok g:= abi:haskey g:( abi:uiekytbl g:[ imm:2be:u8:dec g:] g:) g:; g:} g:if
-g:( g:! abi:ok g:&& g:! abi:UI_IS_SYSOP g:( g:) g:) g:{ abi:prf g:( str:5ed80 g:) g:; abi:prfmsg g:(
+abi:INT abi:sysagt_set_usr_scnwidth g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap g:)
+g:{ g:return fn:118 g:( abi:val g:, abi:uap g:) g:; g:}
+endpreamble
+preamble
+g:static g:__inline abi:INT fn:119 g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap g:)
+g:{ abi:GBOOL abi:ok g:; g:if g:( g:* g:( abi:SHORT g:* g:) abi:val g:== g:( abi:UCHAR g:) abi:uap
+g:-> abi:scnbrk g:) g:{ g:return imm:3d:u8:dec g:; g:} g:if g:( g:* g:( abi:SHORT g:* g:) abi:val
+g:== imm:14e:u8:dec g:) g:{ abi:ok g:= abi:haskey g:( abi:uiekytbl g:[ imm:46:u8:dec g:] g:) g:; g:}
+g:else g:{ abi:ok g:= abi:haskey g:( abi:uiekytbl g:[ imm:2be:u8:dec g:] g:) g:; g:} g:if g:( g:!
+abi:ok g:&& g:! abi:UI_IS_SYSOP g:( g:) g:) g:{ abi:prf g:( str:5ed80 g:) g:; abi:prfmsg g:(
 imm:2bd:u8:dec g:, str:5ed84 g:) g:; g:return imm:3:u8:dec g:; g:} g:if g:( g:( g:* g:( abi:SHORT
 g:* g:) abi:val g:>= imm:4:u8:dec g:&& g:* g:( abi:SHORT g:* g:) abi:val g:<= imm:505:u8:dec g:)
 g:|| g:* g:( abi:SHORT g:* g:) abi:val g:== imm:14e:u8:dec g:) g:{ abi:uap g:-> abi:scnbrk g:= g:(
 abi:UCHAR g:) g:* g:( abi:SHORT g:* g:) abi:val g:; g:return imm:3d:u8:dec g:; g:} abi:prf g:(
 str:5ed80 g:) g:; abi:prfmsg g:( imm:10a:u8:dec g:, imm:4:u8:dec g:, imm:505:u8:dec g:) g:; g:return
 imm:3:u8:dec g:; g:}
+endpreamble
+preamble
+abi:INT abi:sysagt_set_usr_scnlength g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap
+g:) g:{ g:return fn:119 g:( abi:val g:, abi:uap g:) g:; g:}
 endpreamble
 preamble
 abi:INT abi:sysagt_set_usr_fsescnlen g:( abi:VOID g:* abi:val g:, g:struct abi:usracc g:* abi:uap
@@ -2526,7 +2534,7 @@ abi:i g:++ g:) g:{ abi:uap g:-> abi:access g:[ abi:i g:] g:= g:* abi:src g:++ g:
 imm:3d:u8:dec g:; g:}
 endpreamble
 preamble
-g:static g:__forceinline abi:INT fn:118 g:( g:void g:) g:{ abi:getgen g:( g:& abi:genbuf g:,
+g:static g:__forceinline abi:INT fn:120 g:( g:void g:) g:{ abi:getgen g:( g:& abi:genbuf g:,
 abi:ui_usaptr g:-> abi:userid g:) g:; g:return g:( abi:USHORT g:) abi:lngfnd g:( abi:genbuf g:.
 abi:lngnam g:) g:; g:}
 endpreamble
@@ -2592,8 +2600,8 @@ g:; g:if g:( abi:clsptr g:== abi:NULL g:) g:{ g:* g:( abi:CHAR g:* g:) g:( abi:p
 g:) g:= glb:001e g:; g:} g:else g:{ g:* g:( abi:CHAR g:* g:) g:( abi:p g:+ imm:3c:u16:hex g:) g:=
 glb:0003 g:= g:( abi:clsptr g:-> abi:flags g:& imm:15f:u16:hex g:) g:? imm:cf7:u8:char g::
 imm:18d0:u8:char g:; g:} glb:001b g:= abi:ui_online g:? g:( abi:USHORT g:) abi:ui_usrptr g:->
-abi:lingo g:: fn:118 g:( g:) g:; g:* g:( abi:USHORT g:* g:) g:( abi:p g:+ imm:781c:u16:hex g:) g:=
-glb:001b g:; g:{ abi:UINT abi:lingo g:= g:( abi:USHORT g:) fn:118 g:( g:) g:; glb:001b g:= g:(
+abi:lingo g:: fn:120 g:( g:) g:; g:* g:( abi:USHORT g:* g:) g:( abi:p g:+ imm:781c:u16:hex g:) g:=
+glb:001b g:; g:{ abi:UINT abi:lingo g:= g:( abi:USHORT g:) fn:120 g:( g:) g:; glb:001b g:= g:(
 abi:USHORT g:) abi:lingo g:; g:* g:( abi:USHORT g:* g:) g:( abi:p g:+ imm:4d40:u16:hex g:) g:= g:(
 abi:USHORT g:) abi:lingo g:; g:} g:* g:( abi:USHORT g:* g:) g:( abi:p g:+ imm:18460:u16:hex g:) g:=
 abi:ui_usaptr g:-> abi:flags g:; g:{ abi:USHORT g:* abi:src g:= abi:ui_usaptr g:-> abi:access g:;
@@ -2602,7 +2610,7 @@ g:{ g:( g:( abi:USHORT g:* g:) g:( abi:p g:+ imm:42c4:u16:dec g:) g:) g:[ abi:j 
 g:++ g:; g:} g:} g:}
 endpreamble
 preamble
-g:static g:__forceinline abi:INT fn:119 g:( g:struct abi:usracc g:* abi:uap g:, abi:CHAR g:*
+g:static g:__forceinline abi:INT fn:121 g:( g:struct abi:usracc g:* abi:uap g:, abi:CHAR g:*
 abi:newcls g:, abi:LONG abi:days g:) g:{ g:if g:( abi:swtcls_hook g:!= abi:NULL g:) g:{ g:return g:(
 abi:USHORT g:) abi:swtcls_hook g:( abi:uap g:, abi:newcls g:, abi:days g:) g:; g:} g:return
 imm:3d:u8:dec g:; g:}
@@ -2635,7 +2643,7 @@ g:[ imm:160:u8:dec g:] g:; g:if g:( abi:UI_IS_MASTER g:( g:) g:) g:{ abi:stlcpy 
 g:-> abi:curcls g:, g:sizeof g:( v:46 g:) g:) g:; abi:b2ccpy g:( abi:newcls g:, abi:p g:+
 imm:417:u8:dec g:, g:sizeof g:( abi:newcls g:) g:) g:; g:if g:( g:* abi:skpwht g:( abi:newcls g:)
 g:!= imm:3:u8:char g:&& g:! abi:sameas g:( v:46 g:, abi:newcls g:) g:&& g:! g:( abi:USHORT g:)
-fn:119 g:( abi:uap g:, abi:newcls g:, abi:days g:) g:) g:{ g:return imm:3:u8:dec g:; g:} g:} g:}
+fn:121 g:( abi:uap g:, abi:newcls g:, abi:days g:) g:) g:{ g:return imm:3:u8:dec g:; g:} g:} g:}
 g:if g:( g:! g:( abi:GBOOL g:) abi:sysagt_write_user_lang g:( g:* g:( abi:SHORT g:* g:) g:( abi:p
 g:+ imm:4d40:u16:dec g:) g:, imm:3:u8:dec g:) g:) g:return imm:3:u8:dec g:; g:return imm:3d:u8:dec
 g:; g:}
