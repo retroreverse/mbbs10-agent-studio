@@ -36,12 +36,26 @@
     "fn_32": "fsd_process_output_seq",
     "fn_33": "fsd_step_field_focus",
     "fn_34": "fsd_finish_state",
-    "fn_35": "fsd_restore_user_term",
-    "fn_36": "fsd_is_session_active",
-    "fn_37": "fsd_handle_bbs_event",
-    "fn_38": "fsd_noop_bbs_handler",
-    "fn_39": "fsd_cleanup_user_session",
-    "fn_40": "fsd_shutdown_bbs_bufs"
+    "fn_35": "fsd_emit_cursor_move",
+    "fn_36": "fsd_answer_char",
+    "fn_37": "fsd_next_input_char",
+    "fn_38": "fsd_scan_option",
+    "fn_39": "fsd_match_field_name",
+    "fn_40": "fsd_parse_field_specs",
+    "fn_41": "fsd_set_field_flags",
+    "fn_42": "fsd_check_field_type",
+    "fn_43": "fsd_check_field_minimum",
+    "fn_44": "fsd_check_field_maximum",
+    "fn_45": "fsd_wrap_field_index",
+    "fn_46": "fsd_print_template_span",
+    "fn_47": "fsd_clip_length",
+    "fn_48": "fsd_begin_template_screen",
+    "fn_49": "fsd_restore_user_term",
+    "fn_50": "fsd_is_session_active",
+    "fn_51": "fsd_handle_bbs_event",
+    "fn_52": "fsd_noop_bbs_handler",
+    "fn_53": "fsd_cleanup_user_session",
+    "fn_54": "fsd_shutdown_bbs_bufs"
   },
   "globals": {
     "g_0000": "fsd_in_async_cb",
@@ -74,9 +88,8 @@
     "g_001b": "bldptr",
     "g_001c": "nambuf",
     "g_001d": "tmperr",
-    "g_001e": "fsd_user_table",
-    "g_001f": "fsd_msg_block",
-    "g_0020": "fsd_mod_state"
+    "g_001e": "tpl",
+    "g_001f": "seg"
   },
   "structs": {},
   "fields": {},
@@ -94,7 +107,7 @@
     "preamble_3": {
       "v6": "gtobuf"
     },
-    "preamble_5": {
+    "preamble_6": {
       "v6": "gtobuf"
     },
     "fn_6": {
@@ -108,17 +121,16 @@
       "v13": "hlp_len",
       "v14": "max_hlp",
       "v15": "truncated",
-      "v57": "old_usr",
-      "v58": "old_scb",
-      "v59": "old_ain"
+      "v51": "old_usr",
+      "v52": "old_scb",
+      "v53": "old_ain"
     },
     "fn_7": {
       "v1": "whole",
       "v16": "ret"
     },
     "fn_8": {
-      "v2": "fld",
-      "v6": "gtobuf"
+      "v2": "fld"
     },
     "fn_11": {
       "v17": "xwid",
@@ -127,11 +139,14 @@
     "fn_13": {
       "v5": "q"
     },
+    "preamble_10": {
+      "v1": "whole",
+      "v19": "olen"
+    },
     "fn_14": {
       "v1": "whole"
     },
     "addr:00411630": {
-      "v19": "nlen",
       "v20": "vlen"
     },
     "addr:00411850": {
@@ -162,110 +177,102 @@
       "v21": "rem",
       "v5": "q"
     },
+    "preamble_13": {
+      "v27": "errs"
+    },
     "addr:00412b00": {
       "v27": "errs",
-      "v5": "q",
-      "v28": "xw"
+      "v28": "xw",
+      "v5": "q"
+    },
+    "preamble_16": {
+      "v8": "saved"
+    },
+    "preamble_17": {
+      "v8": "saved"
     },
     "addr:00412e10": {
       "v29": "vfy",
       "v30": "ent",
-      "v31": "state_was_buf",
+      "v31": "next_fld",
       "v32": "fld_changed",
       "v33": "chg",
-      "v8": "saved",
-      "v34": "lmin",
-      "v35": "lmax",
-      "v36": "lval",
-      "v37": "lim"
+      "v34": "lim"
     },
     "addr:004135a0": {
-      "v22": "old_fldptr",
-      "v6": "gtobuf"
+      "v22": "old_fldptr"
     },
     "fn_15": {
       "v8": "saved"
     },
     "fn_18": {
       "v2": "fld",
-      "v38": "nfld",
-      "v6": "gtobuf"
+      "v35": "nfld"
+    },
+    "preamble_18": {
+      "v2": "fld"
     },
     "fn_19": {
       "v2": "fld",
-      "v3": "fallback"
+      "v3": "fallback",
+      "v36": "nxt"
     },
     "fn_20": {
-      "v1": "whole",
-      "v39": "olen"
+      "v1": "whole"
     },
-    "fn_21": {
-      "v40": "tpl",
+    "preamble_19": {
       "v8": "saved"
     },
     "fn_22": {
-      "v41": "ap",
-      "v42": "va_start",
-      "v43": "va_end"
-    },
-    "addr:00413e90": {
-      "v6": "gtobuf"
+      "v37": "ap",
+      "v38": "va_start",
+      "v39": "va_end"
     },
     "fn_28": {
       "v26": "newlen",
       "v25": "oldlen",
-      "v44": "tail",
-      "v33": "chg",
-      "v45": "diff"
+      "v40": "tail",
+      "v33": "chg"
+    },
+    "preamble_21": {
+      "v8": "saved"
     },
     "fn_30": {
-      "v46": "ansave",
-      "v47": "seg",
-      "v48": "ystart",
+      "v41": "ansave",
       "v27": "errs",
-      "v49": "prev_c",
-      "v50": "in_fld"
+      "v42": "prev_c",
+      "v43": "in_fld"
     },
     "addr:00414700": {
-      "v51": "prev_end",
-      "v52": "next_start",
-      "v53": "end_off"
+      "v44": "prev_end",
+      "v45": "next_start",
+      "v46": "end_off",
+      "v47": "endp"
     },
     "fn_33": {
-      "v38": "nfld"
+      "v35": "nfld"
     },
     "fn_34": {
       "v4": "newstate"
     },
-    "fn_37": {
-      "v54": "av"
+    "fn_51": {
+      "v48": "av"
     },
     "addr:00414d40": {
-      "v55": "scb",
-      "v45": "diff",
-      "v56": "mbl"
+      "v49": "scb",
+      "v50": "mbl"
     },
     "addr:004151f0": {
       "v16": "ret"
     },
     "addr:004152b0": {
-      "v60": "old_usrnum",
-      "v27": "errs",
-      "v40": "tpl"
+      "v54": "old_usrnum",
+      "v27": "errs"
     },
-    "fn_35": {
-      "v61": "clr",
-      "v62": "rst"
+    "fn_49": {
+      "v55": "clr",
+      "v56": "rst"
     }
   },
-  "labels": {
-    "addr:00412870": {
-      "L0": "next_fld"
-    },
-    "addr:00412e10": {
-      "L0": "next_fld",
-      "L1": "chk_alt",
-      "L2": "accept_ok"
-    }
-  }
+  "labels": {}
 }

@@ -25,23 +25,26 @@
     "fn_21": "spgset",
     "fn_22": "spgsetUid",
     "fn_23": "stripParens",
-    "fn_24": "inipag",
-    "fn_25": "prot_init_serial_groups",
-    "fn_26": "signup_process_state"
+    "fn_24": "supdraw"
   },
   "globals": {
     "g_0000": "uidmsg",
     "g_0001": "supaud",
     "g_0002": "supbel",
     "g_0003": "supadr",
-    "g_0004": "supfse",
-    "g_0005": "supans",
-    "g_0006": "supcrd",
-    "g_0007": "bdaybuf",
-    "g_0008": "supfp",
+    "g_0004": "opr_supfse",
+    "g_0005": "opr_supans",
+    "g_0006": "opr_supcrd",
+    "g_0007": "opr_bdaybuf",
+    "g_0008": "opr_supfp",
     "g_0009": "screenLimit",
     "g_000a": "bdate",
-    "g_000b": "dbytes_buf"
+    "g_000b": "dbytes_buf",
+    "g_000c": "supfse",
+    "g_000d": "supans",
+    "g_000e": "supcrd",
+    "g_000f": "bdaybuf",
+    "g_0010": "supfp"
   },
   "structs": {
     "s0": "supvda",
@@ -66,67 +69,63 @@
     "f15": "fBinary",
     "f16": "fParity",
     "f17": "fOutxCtsFlow",
-    "f18": "fOutxDsrFlow",
-    "f19": "fDtrControl",
-    "f20": "fDsrSensitivity",
-    "f21": "fOutX",
-    "f22": "fInX",
-    "f23": "fNull",
-    "f24": "fRtsControl",
-    "f25": "ByteSize",
-    "f26": "Parity",
-    "f27": "StopBits",
-    "f28": "ReadIntervalTimeout",
-    "f29": "ReadTotalTimeoutMultiplier",
-    "f30": "ReadTotalTimeoutConstant",
-    "f31": "hEvent"
+    "f18": "fDtrControl",
+    "f19": "fOutX",
+    "f20": "fInX",
+    "f21": "fRtsControl",
+    "f22": "ByteSize",
+    "f23": "Parity",
+    "f24": "StopBits",
+    "f25": "ReadIntervalTimeout",
+    "f26": "ReadTotalTimeoutMultiplier",
+    "f27": "ReadTotalTimeoutConstant",
+    "f28": "dwCurrentTxQueue",
+    "f29": "hEvent"
   },
   "locals": {
     "addr:00435a00": {
       "v0": "nowtick"
     },
-    "addr:00435b20": {
-      "v1": "opr_vsrc_buf",
-      "v2": "opr_vdst_buf"
-    },
     "fn_9": {
-      "v3": "matches",
-      "v4": "matched"
+      "v1": "matches",
+      "v2": "matched"
     },
     "addr:00437480": {
-      "v5": "q"
+      "v3": "q"
     },
     "fn_17": {
-      "v6": "colon"
+      "v4": "colon"
     },
     "preamble": {
-      "v7": "OVERLAPPED"
+      "v5": "OVERLAPPED"
     },
     "fn_0": {
-      "v8": "nwritten",
-      "v9": "commErr",
-      "v10": "COMSTAT",
-      "v11": "comstat",
-      "v12": "errtxt",
-      "v13": "slot",
-      "v14": "ClearCommError",
-      "v15": "WriteFile",
-      "v16": "ERROR_IO_PENDING",
+      "v6": "nwritten",
+      "v7": "commErr",
+      "v8": "COMSTAT",
+      "v9": "comstat",
+      "v10": "errtxt",
+      "v11": "slot",
+      "v12": "ClearCommError",
+      "v13": "WriteFile",
+      "v14": "ERROR_IO_PENDING",
       "v66": "err"
     },
     "fn_2": {
-      "v12": "errtxt",
-      "v17": "DCB",
-      "v18": "dcb",
-      "v19": "COMMTIMEOUTS",
-      "v20": "cto",
-      "v21": "COMMPROP",
-      "v22": "CreateFileA",
-      "v23": "GENERIC_READ",
-      "v24": "GENERIC_WRITE",
-      "v25": "OPEN_EXISTING",
-      "v26": "FILE_FLAG_OVERLAPPED",
-      "v27": "GetCommState",
+      "v10": "errtxt",
+      "v15": "DCB",
+      "v16": "dcb",
+      "v17": "COMMTIMEOUTS",
+      "v18": "cto",
+      "v19": "COMMPROP",
+      "v20": "CreateFileA",
+      "v21": "GENERIC_READ",
+      "v22": "GENERIC_WRITE",
+      "v23": "OPEN_EXISTING",
+      "v24": "FILE_FLAG_OVERLAPPED",
+      "v25": "GetCommState",
+      "v26": "DTR_CONTROL_ENABLE",
+      "v27": "RTS_CONTROL_HANDSHAKE",
       "v28": "SetCommState",
       "v29": "GetCommTimeouts",
       "v30": "MAXDWORD",
@@ -134,12 +133,12 @@
       "v32": "SetupComm",
       "v33": "GetCommProperties",
       "v34": "CreateEventA",
-      "v88": "saved"
+      "v90": "saved"
     },
     "preamble_2": {
-      "v35": "startchn",
-      "v36": "baseport",
-      "v12": "errtxt",
+      "v35": "baseport",
+      "v36": "startchn",
+      "v10": "errtxt",
       "v37": "chidx",
       "v38": "rem",
       "v39": "IsCharAlphaA",
@@ -147,14 +146,14 @@
       "v41": "HEAP_NO_SERIALIZE"
     },
     "fn_3": {
-      "v17": "DCB",
-      "v18": "dcb",
-      "v27": "GetCommState",
+      "v15": "DCB",
+      "v16": "dcb",
+      "v25": "GetCommState",
       "v28": "SetCommState",
-      "v87": "vda"
+      "v89": "vda"
     },
     "fn_4": {
-      "v12": "errtxt",
+      "v10": "errtxt",
       "v42": "PurgeComm",
       "v43": "PURGE_TXABORT",
       "v44": "PURGE_RXABORT",
@@ -162,30 +161,30 @@
       "v46": "PURGE_RXCLEAR",
       "v47": "EscapeCommFunction",
       "v48": "CLRDTR",
-      "v71": "dbuf",
-      "v72": "ybuf",
+      "v72": "dbuf",
+      "v73": "ybuf",
       "v63": "mo",
       "v64": "dy"
     },
     "fn_5": {
       "v49": "mstat",
-      "v9": "commErr",
-      "v10": "COMSTAT",
-      "v11": "comstat",
+      "v7": "commErr",
       "v50": "nread",
-      "v12": "errtxt",
+      "v8": "COMSTAT",
+      "v9": "comstat",
+      "v10": "errtxt",
       "v47": "EscapeCommFunction",
       "v51": "SETDTR",
       "v52": "GetCommModemStatus",
       "v53": "MS_RLSD_ON",
-      "v14": "ClearCommError",
+      "v12": "ClearCommError",
       "v54": "ReadFile"
     },
     "fn_6": {
-      "v8": "nwritten",
+      "v6": "nwritten",
       "v55": "allocsz",
       "v56": "cursz",
-      "v12": "errtxt",
+      "v10": "errtxt",
       "v57": "HeapAlloc",
       "v58": "GetOverlappedResult",
       "v59": "ERROR_IO_INCOMPLETE",
@@ -206,50 +205,60 @@
       "v67": "all_case",
       "v68": "cap_next"
     },
+    "addr:00439930": {
+      "v69": "now_date"
+    },
     "fn_1": {
-      "v69": "next_msg",
-      "v70": "saved_prfptr"
+      "v70": "next_msg",
+      "v71": "saved_prfptr"
     },
     "addr:00439df0": {
-      "v71": "dbuf",
-      "v72": "ybuf",
+      "v72": "dbuf",
+      "v73": "ybuf",
       "v63": "mo",
       "v64": "dy"
     },
     "addr:0043a350": {
-      "v73": "linc",
-      "v74": "crduse",
-      "v75": "fse",
-      "v76": "dlim",
-      "v77": "xmt",
-      "v78": "sexc",
-      "v79": "dayl",
-      "v80": "limc",
-      "v81": "limd"
+      "v74": "linc",
+      "v75": "crduse",
+      "v76": "fse",
+      "v77": "dlim",
+      "v78": "xmt",
+      "v79": "sexc",
+      "v80": "dayl",
+      "v81": "limc",
+      "v82": "limd"
     },
     "addr:0043a6e0": {
-      "v82": "psw2",
-      "v83": "lng",
-      "v84": "saved_ask",
-      "v85": "syst",
+      "v83": "psw2",
+      "v84": "lng",
+      "v85": "saved_ask",
+      "v86": "syst",
       "v63": "mo",
       "v64": "dy",
       "v65": "td",
-      "v86": "bbuf",
-      "v78": "sexc",
-      "v87": "vda"
+      "v87": "bbuf",
+      "v79": "sexc",
+      "v88": "yn",
+      "v89": "vda"
     },
     "addr:0043b0e0": {
       "v63": "mo",
       "v64": "dy"
-    },
-    "preamble_1": {
-      "v87": "vda"
     }
   },
   "labels": {
+    "addr:004397f0": {
+      "L0": "conv"
+    },
     "addr:00439930": {
-      "L0": "skip_cls"
+      "L1": "skip_cls"
+    },
+    "addr:0043a6e0": {
+      "L2": "newpsw"
+    },
+    "fn_5": {
+      "L3": "bad"
     }
   }
 }

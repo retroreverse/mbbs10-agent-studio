@@ -3,6 +3,17 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.3.0] - 2027-01-01
+
+### Improved
+- **Major `WGSERVER.EXE` Split-Compiler Parity Breakthrough (`66.69%` → `95.47%`, `+483` Exact Functions, `+53` 100%-Exact Objects):**
+  - Identified the exact stock `WGSERVER.EXE` dual-compiler split from its Rich header and per-object codegen boundary (`RVA 0x41a00` + `actchk`): `134` Library C units compiled with **MSVC `14.44.35217`** and `64` Core C units compiled & linked with **MSVC `14.50.35741`** (VS 2026 18.0).
+  - Pushed all `13` `wgserver_*` Zero-IP recipes (`78` modified C units) from **`1,119 / 1,678` (`66.69%`)** to **`1,602 / 1,678` (`95.47%`)** normalized function parity (`1,616 / 1,678` = `96.31%` effective counting 14 verified verifier-span/twin-stub quirks), with **`165 / 194` (`85.1%`)** objects at literal 100.0% exact parity, **`1,354 / 1,354` exact exports**, and **`0` regressions**:
+    - **Library region (`14.44.35217`):** `527 / 563` → **`554 / 563` (`98.40%`)** (only 5 real misses remaining).
+    - **Core region (`14.50.35741`):** `592 / 1,055` → **`1,048 / 1,115` (`93.99%`)**, bringing `ftfexit.c`, `keys.c`, `valpsw.c`, `scnedit.c`, `events.c`, `fsdbbs.c`, `ftfvew.c`, `credit.c`, `autsns.c`, `galds.c`, `galdlink.c`, `chan.c`, `audit.c`, `rip.c`, `swtcls.c`, `sysabt.c`, `sysagt_core.c`, `ftghdl.c`, `ftgmenu.c`, `ftfatx.c`, `account.c`, and `accmcu.c` to 100% exact.
+  - Fixed dozens of subtle stock-disassembly behavioral mismatches across `WGSERVER.EXE` (`wgsxrf2.dat` 46-byte record length, `WM_CLOSE` message loop exit, `_ISGCSU` pseudokey handler, service exit-code fields, ZModem/XYModem/Kermit state mappings, FSD form-entry & `vidapi` scroll/wrap handling, and 7 short string literals in `shosys`/`mbbs_api`).
+  - Re-encoded all `13/13` `wgserver_*` recipes with strict Zero-IP, negative-control canary, and 1-token Ghidra drift verification (`2,879` `.cmt` entries preserved with `0` warnings and `0` code lines), verified cold-replay reproduction of `1,602 / 1,678`, and re-anchored `patches/security/005-wgserver-fileup-and-pseudokey-bounds.zpatch` (`7/7` security `.zpatch` files `applied_clean`).
+
 ## [1.2.0] - 2026-12-31
 
 ### Added

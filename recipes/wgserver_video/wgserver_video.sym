@@ -3,33 +3,33 @@
   "functions": {
     "fn_0": "sys_query_vm_basic",
     "fn_1": "sys_query_vm_region",
-    "fn_2": "aboutos_dump_vm_regions",
-    "fn_3": "wgs_stat_draw_menu",
-    "fn_4": "wgs_stat_load_screen",
-    "fn_5": "wgs_main_occasional",
-    "fn_6": "wgs_main_key_handler",
-    "fn_7": "wgs_main_repaint",
-    "fn_8": "wgs_update_rsptime",
-    "fn_9": "wgs_get_help_filename",
-    "fn_10": "wgs_prompt_msg_input",
-    "fn_11": "wgs_prompt_push_state",
-    "fn_12": "vid_draw_load_graph",
-    "fn_13": "vid_draw_fkey_labels",
-    "fn_14": "wgs_prompt_reset",
-    "fn_15": "wgs_prompt_execute",
-    "fn_16": "wgs_format_rsptime",
-    "fn_17": "aud_scroll_trail",
-    "fn_18": "wgs_prompt_handle_key",
-    "fn_19": "wgs_cycle_measure_rsp",
-    "fn_20": "wgs_users_key_handler",
-    "fn_21": "wgs_users_repaint",
-    "fn_22": "wgs_users_draw_col",
-    "fn_23": "wgs_users_draw_chan",
-    "fn_24": "wgs_stat_key_handler",
-    "fn_25": "wgs_stat_cycle",
-    "fn_26": "wgs_stat_repaint",
-    "fn_27": "wgs_stat_finish",
-    "fn_28": "wgs_stat_occasional",
+    "fn_2": "wgs_stat_draw_menu",
+    "fn_3": "wgs_stat_load_screen",
+    "fn_4": "wgs_main_occasional",
+    "fn_5": "wgs_main_key_handler",
+    "fn_6": "wgs_main_repaint",
+    "fn_7": "wgs_update_rsptime",
+    "fn_8": "wgs_get_help_filename",
+    "fn_9": "wgs_prompt_msg_input",
+    "fn_10": "wgs_prompt_push_state",
+    "fn_11": "vid_draw_load_graph",
+    "fn_12": "vid_draw_fkey_labels",
+    "fn_13": "wgs_prompt_reset",
+    "fn_14": "wgs_prompt_execute",
+    "fn_15": "wgs_format_rsptime",
+    "fn_16": "aud_scroll_trail",
+    "fn_17": "wgs_prompt_handle_key",
+    "fn_18": "wgs_cycle_measure_rsp",
+    "fn_19": "wgs_users_key_handler",
+    "fn_20": "wgs_users_repaint",
+    "fn_21": "wgs_users_draw_col",
+    "fn_22": "wgs_users_draw_chan",
+    "fn_23": "wgs_stat_key_handler",
+    "fn_24": "wgs_stat_cycle",
+    "fn_25": "wgs_stat_repaint",
+    "fn_26": "wgs_stat_finish",
+    "fn_27": "wgs_stat_occasional",
+    "fn_28": "wgs_users_paint_chan",
     "fn_29": "prep4r",
     "fn_30": "doansi",
     "fn_31": "donewl",
@@ -43,7 +43,10 @@
     "fn_39": "wrcurp",
     "fn_40": "scrbuf2video",
     "fn_41": "updatevideo",
-    "fn_42": "hndl_rout"
+    "fn_42": "hndl_rout",
+    "fn_43": "curcoord",
+    "fn_44": "cellcoord",
+    "fn_45": "vidblit"
   },
   "globals": {
     "g_0000": "SIZE_T",
@@ -97,15 +100,14 @@
     "g_0030": "hbstk",
     "g_0031": "hconsole_in",
     "g_0032": "hconsole_out",
-    "g_0033": "con_default",
-    "g_0034": "row2update",
-    "g_0035": "scrbuffer",
-    "g_0036": "scrbuf_chr",
-    "g_0037": "scrbuf_col",
-    "g_0038": "fVideoEnabled",
-    "g_0039": "TimesInited",
-    "g_003a": "pxoff",
-    "g_003b": "pyoff"
+    "g_0033": "COORD",
+    "g_0034": "con_default",
+    "g_0035": "row2update",
+    "g_0036": "scrbuffer",
+    "g_0037": "scrbuf_chr",
+    "g_0038": "scrbuf_col",
+    "g_0039": "fVideoEnabled",
+    "g_003a": "TimesInited"
   },
   "structs": {
     "s0": "edit_node"
@@ -155,9 +157,8 @@
       "v49": "clear_cursor",
       "v50": "delta",
       "v32": "si",
-      "v87": "COORD",
-      "v88": "CONSOLE_CURSOR_INFO",
-      "v89": "dwCtrlType"
+      "v75": "CONSOLE_CURSOR_INFO",
+      "v76": "dwCtrlType"
     },
     "fn_0": {
       "v1": "PMEMORY_BASIC_INFORMATION",
@@ -196,9 +197,9 @@
       "v26": "lft",
       "v27": "FileTimeToLocalFileTime",
       "v28": "FileTimeToSystemTime",
-      "v90": "CONSOLE_SCREEN_BUFFER_INFO",
-      "v91": "csbi",
-      "v92": "GetConsoleScreenBufferInfo",
+      "v77": "CONSOLE_SCREEN_BUFFER_INFO",
+      "v78": "csbi",
+      "v79": "GetConsoleScreenBufferInfo",
       "v46": "dx"
     },
     "addr:0043f340": {
@@ -221,251 +222,216 @@
       "v45": "LOWORD"
     },
     "preamble_4": {
-      "v51": "occ"
+      "v51": "occ",
+      "v81": "SetConsoleCursorPosition"
     },
     "preamble_5": {
       "v52": "slot",
-      "v53": "avg"
+      "v53": "avg",
+      "v82": "written",
+      "v83": "coord",
+      "v84": "cells",
+      "v85": "WriteConsoleOutputCharacterA",
+      "v86": "WriteConsoleOutputAttribute"
     },
-    "fn_6": {
+    "fn_5": {
       "v54": "maxrec",
-      "v55": "aud_last_entry_num",
-      "v56": "top"
+      "v55": "top"
     },
     "preamble_7": {
-      "v57": "diff",
-      "v58": "wgsgui_update_line_count",
-      "v46": "dx",
-      "v32": "si"
-    },
-    "addr:0043c160": {
-      "v59": "sys_get_mem_avail",
-      "v60": "sys_format_bytes",
-      "v61": "sys_get_disk_free"
+      "v56": "diff"
     },
     "addr:0043c410": {
-      "v62": "_kbhit"
+      "v57": "_kbhit"
     },
     "addr:0043c720": {
-      "v63": "was_kilipg",
-      "v64": "saved_usr"
+      "v58": "was_kilipg",
+      "v59": "saved_usr"
     },
-    "addr:0043c880": {
-      "v65": "aud_read_entry"
-    },
-    "addr:0043c950": {
-      "v66": "aud_bottom_pos",
-      "v55": "aud_last_entry_num"
+    "fn_11": {
+      "v60": "rem",
+      "v61": "s0",
+      "v62": "s1",
+      "v63": "s2",
+      "v48": "row"
     },
     "fn_12": {
-      "v67": "rem",
-      "v68": "s0",
-      "v69": "s1",
-      "v70": "s2",
       "v48": "row"
     },
     "fn_13": {
-      "v48": "row"
-    },
-    "addr:0043d040": {
-      "v71": "wgsgui_post_status_text"
-    },
-    "addr:0043d180": {
-      "v71": "wgsgui_post_status_text"
-    },
-    "fn_14": {
       "v49": "clear_cursor"
     },
+    "fn_14": {
+      "v64": "kp",
+      "v65": "is_paid"
+    },
     "fn_15": {
-      "v72": "kp",
-      "v73": "is_paid"
+      "v66": "ms"
     },
     "fn_16": {
-      "v74": "ms"
-    },
-    "fn_17": {
       "v50": "delta",
       "v54": "maxrec",
-      "v55": "aud_last_entry_num",
-      "v75": "newtop"
-    },
-    "addr:0043db90": {
-      "v71": "wgsgui_post_status_text"
+      "v67": "newtop"
     },
     "addr:0043dda0": {
-      "v76": "ap",
-      "v77": "chnstr",
-      "v78": "oldrec",
-      "v79": "va_start",
-      "v80": "va_end",
-      "v81": "ENOSPC",
-      "v82": "wgsgui_log_module_event"
-    },
-    "fn_22": {
-      "v83": "cell",
-      "v84": "colbyte",
-      "v85": "chbyte"
-    },
-    "fn_23": {
-      "v83": "cell",
-      "v84": "colbyte",
-      "v85": "chbyte"
+      "v68": "ap",
+      "v69": "chnstr",
+      "v70": "oldrec",
+      "v71": "va_start",
+      "v72": "va_end",
+      "v73": "ENOSPC"
     },
     "addr:0043b560": {
-      "v86": "prev_space"
-    },
-    "preamble_2": {
-      "v87": "COORD",
-      "v93": "SetConsoleCursorPosition"
+      "v74": "prev_space"
     },
     "preamble_3": {
-      "v94": "written",
-      "v87": "COORD",
-      "v95": "coord",
-      "v96": "cells",
-      "v97": "WriteConsoleOutputCharacterA",
-      "v98": "WriteConsoleOutputAttribute"
+      "v80": "cell"
     },
     "preamble_6": {
-      "v46": "dx",
-      "v32": "si"
-    },
-    "preamble_8": {
-      "v46": "dx",
-      "v32": "si"
+      "v82": "written",
+      "v83": "coord",
+      "v84": "cells",
+      "v85": "WriteConsoleOutputCharacterA",
+      "v86": "WriteConsoleOutputAttribute"
     },
     "preamble_9": {
-      "v48": "row",
-      "v99": "q",
       "v46": "dx",
       "v32": "si"
     },
     "preamble_10": {
       "v46": "dx",
-      "v32": "si"
+      "v32": "si",
+      "v87": "q"
     },
     "preamble_11": {
+      "v46": "dx",
       "v32": "si",
-      "v46": "dx"
+      "v87": "q"
     },
     "preamble_12": {
-      "v100": "andmsk",
-      "v101": "orbits",
-      "v102": "uc",
-      "v46": "dx",
-      "v103": "saved_dx",
-      "v104": "w_full",
-      "v105": "w_rem",
       "v48": "row",
-      "v99": "q",
-      "v32": "si",
-      "v56": "top",
-      "v106": "bot"
+      "v87": "q",
+      "v46": "dx",
+      "v32": "si"
     },
     "preamble_13": {
-      "v107": "MessageBeep",
       "v46": "dx",
       "v32": "si"
     },
     "preamble_14": {
-      "v89": "dwCtrlType",
-      "v108": "CTRL_C_EVENT",
-      "v109": "CTRL_BREAK_EVENT",
-      "v110": "CTRL_SHUTDOWN_EVENT",
-      "v111": "CTRL_CLOSE_EVENT",
-      "v112": "CTRL_LOGOFF_EVENT",
-      "v113": "MessageBoxA",
-      "v114": "MB_OK",
-      "v115": "MB_ICONERROR",
-      "v116": "MB_TASKMODAL",
-      "v117": "MB_SETFOREGROUND"
+      "v32": "si",
+      "v46": "dx"
     },
-    "addr:004408f0": {
-      "v90": "CONSOLE_SCREEN_BUFFER_INFO",
-      "v91": "csbi",
-      "v87": "COORD",
-      "v118": "SMALL_RECT",
-      "v119": "sr",
-      "v120": "CreateFileA",
-      "v121": "GENERIC_READ",
-      "v122": "GENERIC_WRITE",
-      "v123": "FILE_SHARE_READ",
-      "v124": "FILE_SHARE_WRITE",
-      "v125": "OPEN_EXISTING",
-      "v126": "FILE_ATTRIBUTE_NORMAL",
-      "v127": "GetConsoleMode",
-      "v128": "ENABLE_ECHO_INPUT",
-      "v129": "ENABLE_PROCESSED_INPUT",
-      "v130": "SetConsoleMode",
-      "v131": "SetConsoleCtrlHandler",
-      "v92": "GetConsoleScreenBufferInfo",
-      "v132": "GetConsoleCursorInfo",
-      "v133": "SetConsoleScreenBufferSize",
-      "v134": "SetConsoleWindowInfo",
-      "v135": "SetConsoleTextAttribute",
-      "v136": "AreFileApisANSI",
-      "v137": "SetFileApisToOEM",
-      "v138": "origin",
-      "v139": "ReadConsoleOutputCharacterA",
-      "v140": "ReadConsoleOutputAttribute"
-    },
-    "addr:0043fbe0": {
-      "v130": "SetConsoleMode",
-      "v131": "SetConsoleCtrlHandler",
-      "v133": "SetConsoleScreenBufferSize",
-      "v141": "SetConsoleCursorInfo",
-      "v135": "SetConsoleTextAttribute",
-      "v142": "SetFileApisToANSI",
-      "v137": "SetFileApisToOEM"
-    },
-    "addr:00441680": {
-      "v94": "written",
-      "v87": "COORD",
-      "v95": "coord",
-      "v96": "cells",
-      "v97": "WriteConsoleOutputCharacterA",
-      "v98": "WriteConsoleOutputAttribute"
-    },
-    "addr:0043fe60": {
-      "v88": "CONSOLE_CURSOR_INFO",
-      "v143": "cci",
-      "v141": "SetConsoleCursorInfo"
+    "preamble_15": {
+      "v88": "andmsk",
+      "v89": "orbits",
+      "v46": "dx",
+      "v48": "row",
+      "v32": "si",
+      "v55": "top",
+      "v90": "bot"
     },
     "preamble_16": {
+      "v91": "MessageBeep",
       "v46": "dx",
       "v32": "si"
     },
+    "preamble_17": {
+      "v76": "dwCtrlType",
+      "v92": "CTRL_BREAK_EVENT",
+      "v93": "CTRL_CLOSE_EVENT",
+      "v94": "MessageBoxA",
+      "v95": "MB_OK",
+      "v96": "MB_ICONERROR",
+      "v97": "MB_TASKMODAL",
+      "v98": "MB_SETFOREGROUND",
+      "v99": "CTRL_C_EVENT",
+      "v100": "CTRL_LOGOFF_EVENT",
+      "v101": "CTRL_SHUTDOWN_EVENT"
+    },
+    "addr:004408f0": {
+      "v77": "CONSOLE_SCREEN_BUFFER_INFO",
+      "v78": "csbi",
+      "v102": "SMALL_RECT",
+      "v103": "sr",
+      "v104": "CreateFileA",
+      "v105": "GENERIC_READ",
+      "v106": "GENERIC_WRITE",
+      "v107": "FILE_SHARE_READ",
+      "v108": "FILE_SHARE_WRITE",
+      "v109": "OPEN_EXISTING",
+      "v110": "FILE_ATTRIBUTE_NORMAL",
+      "v111": "GetConsoleMode",
+      "v112": "ENABLE_PROCESSED_INPUT",
+      "v113": "ENABLE_MOUSE_INPUT",
+      "v114": "SetConsoleMode",
+      "v115": "SetConsoleCtrlHandler",
+      "v116": "PHANDLER_ROUTINE",
+      "v79": "GetConsoleScreenBufferInfo",
+      "v117": "GetConsoleCursorInfo",
+      "v118": "SetConsoleScreenBufferSize",
+      "v119": "SetConsoleWindowInfo",
+      "v120": "SetConsoleTextAttribute",
+      "v121": "AreFileApisANSI",
+      "v122": "SetFileApisToOEM",
+      "v123": "origin",
+      "v124": "ReadConsoleOutputCharacterA",
+      "v125": "ReadConsoleOutputAttribute"
+    },
+    "addr:0043fbe0": {
+      "v114": "SetConsoleMode",
+      "v115": "SetConsoleCtrlHandler",
+      "v116": "PHANDLER_ROUTINE",
+      "v118": "SetConsoleScreenBufferSize",
+      "v126": "SetConsoleCursorInfo",
+      "v120": "SetConsoleTextAttribute",
+      "v127": "SetFileApisToANSI",
+      "v122": "SetFileApisToOEM"
+    },
+    "addr:00441550": {
+      "v3": "ret"
+    },
+    "addr:0043fe60": {
+      "v75": "CONSOLE_CURSOR_INFO",
+      "v128": "cci",
+      "v126": "SetConsoleCursorInfo"
+    },
+    "preamble_19": {
+      "v32": "si",
+      "v46": "dx"
+    },
     "addr:00441310": {
-      "v76": "ap",
-      "v79": "va_start",
-      "v80": "va_end",
+      "v68": "ap",
+      "v71": "va_start",
+      "v72": "va_end",
       "v32": "si",
       "v46": "dx"
     },
     "addr:00441140": {
-      "v76": "ap",
-      "v79": "va_start",
-      "v80": "va_end",
+      "v68": "ap",
+      "v71": "va_start",
+      "v72": "va_end",
       "v32": "si",
       "v46": "dx"
     },
     "addr:00440730": {
-      "v76": "ap",
-      "v79": "va_start",
-      "v80": "va_end",
+      "v68": "ap",
+      "v71": "va_start",
+      "v72": "va_end",
       "v32": "si",
       "v46": "dx"
-    },
-    "addr:0043fa10": {
-      "v144": "sysinf_check_active_events"
     }
   },
   "labels": {
-    "fn_18": {
-      "L0": "case_6_13_enter"
+    "fn_9": {
+      "L0": "moved",
+      "L1": "reset"
+    },
+    "fn_17": {
+      "L2": "case_6_13_enter"
     },
     "addr:0043b560": {
-      "L1": "check_end"
+      "L3": "check_end"
     }
   }
 }
