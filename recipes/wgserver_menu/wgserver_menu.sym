@@ -3,14 +3,14 @@
   "functions": {
     "fn_0": "menu_winui_init_log_listbox",
     "fn_1": "menu_winui_about_on_close",
-    "fn_2": "menu_winui_about_on_command",
-    "fn_3": "menu_winui_about_on_drawitem",
-    "fn_4": "wgs_monitor_key_handler",
-    "fn_5": "winui_init_log_listbox",
-    "fn_6": "winui_about_on_close",
-    "fn_7": "winui_about_on_command",
-    "fn_8": "winui_about_on_drawitem",
-    "fn_9": "winui_about_on_initdialog",
+    "fn_2": "menu_enter_module_page",
+    "fn_3": "menu_winui_about_on_command",
+    "fn_4": "menu_winui_about_on_drawitem",
+    "fn_5": "wgs_monitor_key_handler",
+    "fn_6": "winui_init_log_listbox",
+    "fn_7": "winui_about_on_close",
+    "fn_8": "winui_about_on_command",
+    "fn_9": "winui_about_on_drawitem",
     "fn_10": "winui_about_dlgproc",
     "fn_11": "winui_logwnd_append_event",
     "fn_12": "winui_logwnd_on_command",
@@ -46,12 +46,12 @@
     "g_0014": "fnt",
     "g_0015": "sty",
     "g_0016": "shomal_escape",
-    "g_0017": "HBRUSH"
+    "g_0017": "HBRUSH",
+    "g_0018": "winui_about_on_initdialog"
   },
   "structs": {
     "s0": "about_data",
-    "s1": "logwnd_data",
-    "s2": "about_init_param"
+    "s1": "logwnd_data"
   },
   "fields": {
     "f0": "hbm1",
@@ -75,14 +75,10 @@
     "f18": "rcItem",
     "f19": "top",
     "f20": "bottom",
-    "f21": "regnum",
-    "f22": "regstr",
-    "f23": "bmWidth",
-    "f24": "bmHeight",
-    "f25": "iImage",
-    "f26": "pszText",
-    "f27": "idFrom",
-    "f28": "hwndFrom"
+    "f21": "iImage",
+    "f22": "pszText",
+    "f23": "idFrom",
+    "f24": "hwndFrom"
   },
   "locals": {
     "preamble_2": {
@@ -122,7 +118,7 @@
       "v19": "nl",
       "v20": "row"
     },
-    "preamble_11": {
+    "preamble_12": {
       "v21": "oldlen"
     },
     "addr:00433eb0": {
@@ -135,7 +131,7 @@
       "v24": "HBITMAP",
       "v25": "COLORREF"
     },
-    "fn_5": {
+    "fn_6": {
       "v26": "hwnd",
       "v27": "hList",
       "v28": "HFONT",
@@ -159,7 +155,7 @@
       "v46": "ReleaseDC",
       "v47": "LB_SETTABSTOPS"
     },
-    "fn_6": {
+    "fn_7": {
       "v26": "hwnd",
       "v48": "GetWindowLongA",
       "v49": "GWL_USERDATA",
@@ -167,7 +163,7 @@
       "v51": "LocalFree",
       "v52": "EndDialog"
     },
-    "fn_7": {
+    "fn_8": {
       "v26": "hwnd",
       "v53": "hwndCtl",
       "v54": "codeNotify",
@@ -175,7 +171,7 @@
       "v37": "SendMessageA",
       "v56": "WM_CLOSE"
     },
-    "fn_8": {
+    "fn_9": {
       "v26": "hwnd",
       "v57": "DRAWITEMSTRUCT",
       "v58": "hdcMem",
@@ -191,169 +187,129 @@
       "v64": "SRCPAINT",
       "v65": "DeleteDC"
     },
-    "fn_9": {
+    "preamble_1": {
       "v26": "hwnd",
-      "v66": "hwndFocus",
-      "v67": "scrW",
-      "v68": "scrH",
-      "v69": "RECT",
-      "v70": "BITMAP",
-      "v71": "bm",
-      "v72": "ver",
-      "v73": "subver",
-      "v74": "LocalAlloc",
-      "v75": "LPTR",
-      "v76": "SetWindowLongA",
-      "v49": "GWL_USERDATA",
-      "v77": "GetSystemMetrics",
-      "v78": "SM_CXSCREEN",
-      "v79": "SM_CYSCREEN",
-      "v80": "GetWindowRect",
-      "v81": "GetParent",
-      "v82": "SetWindowPos",
-      "v83": "SWP_NOSIZE",
-      "v84": "SWP_NOZORDER",
-      "v85": "SWP_NOREDRAW",
-      "v86": "LoadBitmapA",
-      "v87": "MAKEINTRESOURCEA",
-      "v88": "GetObjectA",
-      "v89": "CreateWindowExA",
-      "v90": "WS_CHILD",
-      "v91": "WS_VISIBLE",
-      "v92": "BS_OWNERDRAW",
-      "v93": "HMENU",
-      "v94": "hKey",
-      "v95": "cbData",
-      "v96": "RegOpenKeyExA",
-      "v97": "HKEY_LOCAL_MACHINE",
-      "v98": "KEY_READ",
-      "v99": "ERROR_SUCCESS",
-      "v100": "RegQueryValueExA",
-      "v101": "REG_SZ",
-      "v102": "RegCloseKey",
-      "v103": "wsprintfA",
-      "v104": "SetWindowTextA",
-      "v36": "GetDlgItem"
+      "v66": "hwndFocus"
     },
     "fn_10": {
       "v26": "hwnd",
-      "v105": "wParam",
-      "v106": "WM_DRAWITEM",
-      "v107": "SetDlgMsgResult",
-      "v108": "HANDLE_WM_DRAWITEM",
+      "v67": "wParam",
+      "v68": "WM_DRAWITEM",
+      "v69": "SetDlgMsgResult",
+      "v70": "HANDLE_WM_DRAWITEM",
       "v56": "WM_CLOSE",
-      "v109": "HANDLE_WM_CLOSE",
-      "v110": "WM_INITDIALOG",
-      "v111": "HANDLE_WM_INITDIALOG",
-      "v112": "WM_COMMAND",
-      "v113": "HANDLE_WM_COMMAND"
+      "v71": "HANDLE_WM_CLOSE",
+      "v72": "WM_INITDIALOG",
+      "v73": "HANDLE_WM_INITDIALOG",
+      "v74": "WM_COMMAND",
+      "v75": "HANDLE_WM_COMMAND"
     },
     "fn_11": {
       "v26": "hwnd",
       "v27": "hList",
       "v36": "GetDlgItem",
-      "v114": "prevLast",
+      "v76": "prevLast",
       "v37": "SendMessageA",
-      "v115": "WM_SETREDRAW",
-      "v116": "LB_ADDSTRING",
-      "v117": "LB_GETCOUNT",
-      "v118": "LB_GETCURSEL",
-      "v119": "LB_SETCURSEL",
-      "v120": "LB_GETTOPINDEX",
-      "v121": "LB_DELETESTRING",
-      "v122": "LB_SETTOPINDEX"
+      "v77": "WM_SETREDRAW",
+      "v78": "LB_ADDSTRING",
+      "v79": "LB_GETCOUNT",
+      "v80": "LB_GETCURSEL",
+      "v81": "LB_SETCURSEL",
+      "v82": "LB_GETTOPINDEX",
+      "v83": "LB_DELETESTRING",
+      "v84": "LB_SETTOPINDEX"
     },
     "fn_12": {
       "v26": "hwnd",
       "v53": "hwndCtl",
       "v54": "codeNotify",
-      "v123": "caption",
-      "v124": "LBN_DBLCLK",
+      "v85": "caption",
+      "v86": "LBN_DBLCLK",
       "v37": "SendMessageA",
-      "v118": "LB_GETCURSEL",
-      "v125": "LB_GETTEXT",
-      "v126": "LB_ERR",
+      "v80": "LB_GETCURSEL",
+      "v87": "LB_GETTEXT",
+      "v88": "LB_ERR",
       "v44": "lstrlenA",
-      "v127": "MessageBoxA",
-      "v128": "MB_OK"
+      "v89": "MessageBoxA",
+      "v90": "MB_OK"
     },
     "fn_13": {
       "v26": "hwnd",
       "v30": "hdc",
-      "v129": "hwndChild",
+      "v91": "hwndChild",
       "v48": "GetWindowLongA",
       "v49": "GWL_USERDATA",
       "v40": "SelectObject",
-      "v130": "SetTextColor",
-      "v131": "SetBkColor"
+      "v92": "SetTextColor",
+      "v93": "SetBkColor"
     },
     "fn_14": {
       "v26": "hwnd",
       "v66": "hwndFocus",
-      "v132": "hTab",
-      "v133": "TCITEMA",
-      "v134": "tie",
-      "v69": "RECT",
-      "v135": "tw",
-      "v136": "th",
-      "v74": "LocalAlloc",
-      "v75": "LPTR",
-      "v76": "SetWindowLongA",
+      "v94": "hTab",
+      "v95": "TCITEMA",
+      "v96": "tie",
+      "v97": "RECT",
+      "v98": "tw",
+      "v99": "th",
+      "v100": "LocalAlloc",
+      "v101": "LPTR",
+      "v102": "SetWindowLongA",
       "v49": "GWL_USERDATA",
-      "v137": "GetSysColor",
-      "v138": "COLOR_WINDOWTEXT",
-      "v139": "COLOR_BTNFACE",
-      "v140": "CreateSolidBrush",
+      "v103": "GetSysColor",
+      "v104": "COLOR_WINDOWTEXT",
+      "v105": "COLOR_BTNFACE",
+      "v106": "CreateSolidBrush",
       "v36": "GetDlgItem",
-      "v141": "TCIF_TEXT",
-      "v142": "TCIF_IMAGE",
+      "v107": "TCIF_TEXT",
+      "v108": "TCIF_IMAGE",
       "v37": "SendMessageA",
-      "v143": "TCM_INSERTITEMA",
-      "v144": "ShowWindow",
-      "v145": "SW_SHOW",
-      "v80": "GetWindowRect",
-      "v146": "OffsetRect",
-      "v147": "TCM_ADJUSTRECT",
-      "v82": "SetWindowPos",
-      "v83": "SWP_NOSIZE",
-      "v84": "SWP_NOZORDER"
+      "v109": "TCM_INSERTITEMA",
+      "v110": "ShowWindow",
+      "v111": "SW_SHOW",
+      "v112": "GetWindowRect",
+      "v113": "OffsetRect",
+      "v114": "TCM_ADJUSTRECT",
+      "v115": "SetWindowPos",
+      "v116": "SWP_NOSIZE",
+      "v117": "SWP_NOZORDER"
     },
     "fn_15": {
       "v26": "hwnd",
-      "v148": "NMHDR",
-      "v149": "TCN_SELCHANGE",
+      "v118": "NMHDR",
+      "v119": "TCN_SELCHANGE",
       "v37": "SendMessageA",
-      "v150": "TCM_GETCURSEL",
-      "v144": "ShowWindow",
+      "v120": "TCM_GETCURSEL",
+      "v110": "ShowWindow",
       "v36": "GetDlgItem",
-      "v151": "SW_HIDE",
-      "v145": "SW_SHOW",
-      "v81": "GetParent"
+      "v121": "SW_HIDE",
+      "v111": "SW_SHOW",
+      "v122": "GetParent"
     },
     "fn_16": {
       "v26": "hwnd",
       "v48": "GetWindowLongA",
       "v49": "GWL_USERDATA",
-      "v82": "SetWindowPos",
+      "v115": "SetWindowPos",
       "v36": "GetDlgItem",
-      "v152": "SWP_NOMOVE",
-      "v84": "SWP_NOZORDER",
-      "v85": "SWP_NOREDRAW",
-      "v153": "InvalidateRect"
+      "v123": "SWP_NOMOVE",
+      "v117": "SWP_NOZORDER",
+      "v124": "SWP_NOREDRAW",
+      "v125": "InvalidateRect"
     },
     "fn_17": {
       "v26": "hwnd",
       "v48": "GetWindowLongA",
       "v49": "GWL_USERDATA",
-      "v137": "GetSysColor",
-      "v138": "COLOR_WINDOWTEXT",
-      "v139": "COLOR_BTNFACE",
+      "v103": "GetSysColor",
+      "v104": "COLOR_WINDOWTEXT",
+      "v105": "COLOR_BTNFACE",
       "v50": "DeleteObject",
-      "v140": "CreateSolidBrush",
-      "v153": "InvalidateRect",
+      "v106": "CreateSolidBrush",
+      "v125": "InvalidateRect",
       "v37": "SendMessageA",
       "v36": "GetDlgItem",
-      "v154": "WM_SYSCOLORCHANGE"
+      "v126": "WM_SYSCOLORCHANGE"
     },
     "fn_18": {
       "v26": "hwnd",
@@ -362,28 +318,28 @@
       "v43": "LOCALE_SYSTEM_DEFAULT",
       "v36": "GetDlgItem",
       "v37": "SendMessageA",
-      "v116": "LB_ADDSTRING",
-      "v117": "LB_GETCOUNT",
-      "v121": "LB_DELETESTRING",
-      "v155": "IsWindowVisible",
-      "v81": "GetParent"
+      "v78": "LB_ADDSTRING",
+      "v79": "LB_GETCOUNT",
+      "v83": "LB_DELETESTRING",
+      "v127": "IsWindowVisible",
+      "v122": "GetParent"
     },
     "fn_19": {
       "v26": "hwnd",
-      "v105": "wParam",
-      "v112": "WM_COMMAND",
-      "v107": "SetDlgMsgResult",
-      "v113": "HANDLE_WM_COMMAND",
-      "v154": "WM_SYSCOLORCHANGE",
-      "v156": "HANDLE_WM_SYSCOLORCHANGE",
-      "v157": "WM_SIZE",
-      "v158": "HANDLE_WM_SIZE",
-      "v159": "WM_NOTIFY",
-      "v160": "HANDLE_WM_NOTIFY",
-      "v110": "WM_INITDIALOG",
-      "v111": "HANDLE_WM_INITDIALOG",
-      "v161": "WM_CTLCOLORLISTBOX",
-      "v162": "HANDLE_WM_CTLCOLORLISTBOX"
+      "v67": "wParam",
+      "v74": "WM_COMMAND",
+      "v69": "SetDlgMsgResult",
+      "v75": "HANDLE_WM_COMMAND",
+      "v126": "WM_SYSCOLORCHANGE",
+      "v128": "HANDLE_WM_SYSCOLORCHANGE",
+      "v129": "WM_SIZE",
+      "v130": "HANDLE_WM_SIZE",
+      "v131": "WM_NOTIFY",
+      "v132": "HANDLE_WM_NOTIFY",
+      "v72": "WM_INITDIALOG",
+      "v73": "HANDLE_WM_INITDIALOG",
+      "v133": "WM_CTLCOLORLISTBOX",
+      "v134": "HANDLE_WM_CTLCOLORLISTBOX"
     }
   },
   "labels": {
@@ -393,19 +349,16 @@
     "addr:00432d20": {
       "L1": "err_out"
     },
-    "addr:00433080": {
-      "L2": "check_fail"
-    },
     "addr:00434060": {
-      "L3": "find_mod"
+      "L2": "find_mod"
     },
     "addr:00434220": {
-      "L4": "flush_or_done",
-      "L5": "send_it",
-      "L6": "at_end"
+      "L3": "flush_or_done",
+      "L4": "send_it",
+      "L5": "at_end"
     },
-    "preamble_12": {
-      "L7": "strip"
+    "preamble_13": {
+      "L6": "strip"
     }
   }
 }

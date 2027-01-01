@@ -177,11 +177,11 @@ abi:INT r:2,2 abi:VOID r:5,2 abi:INT abi:i g:, abi:n r:20,3 g:for c:3 abi:i r:20
 abi:nterms c:9 abi:i g:++ r:5,2 r:31,2 r:42,2 abi:i c:5 g:-> abi:usrcls g:!= r:69,3 abi:n g:++
 r:75,2 r:95,2 abi:n r:75,2
 endfunc
-func addr:00404340 addr 00404340 ghidra_tokens_sha256 ad9bd34a892eb2ac
-abi:VOID abi:cred_log_forgiven_debt c:3 g:struct abi:usracc g:* abi:uptr r:6,4
-abi:acc_debt_report_fp c:11 abi:NULL r:6,2 abi:fprintf c:3 abi:acc_debt_report_fp r:18,3 abi:uptr
-g:-> abi:userid c:18 g:- abi:uptr g:-> abi:creds r:22,3 c:24
-endfunc
+preamble
+abi:VOID abi:cred_log_forgiven_debt g:( g:struct abi:usracc g:* abi:uptr g:) g:{ g:if g:(
+abi:acc_debt_report_fp g:!= abi:NULL g:) g:{ abi:fprintf g:( abi:acc_debt_report_fp g:, str:5d238
+g:, abi:uptr g:-> abi:userid g:, g:- abi:uptr g:-> abi:creds g:) g:; g:} g:}
+endpreamble
 func addr:004043f0 addr 004043f0 ghidra_tokens_sha256 b828a5fd0b452838
 abi:INT r:2,2 g:const abi:CHAR g:* abi:tckstg c:6 abi:GBOOL abi:real r:9,4 abi:acnmb r:14,5 abi:real
 r:20,6 abi:tckstg r:27,6 c:37 r:33,4 c:39
@@ -229,14 +229,15 @@ str:5d124 c:36 abi:puac c:7 r:72,5 abi:puac g:-> abi:birthd r:44,4 abi:memcmp c:
 abi:data c:36 abi:puac c:36 g:sizeof c:3 g:struct abi:usracc r:85,2 c:116 c:35 r:119,4 abi:puac
 r:72,3 r:130,4 c:74
 endfunc
-func addr:00406a70 addr 00406a70 ghidra_tokens_sha256 63e4019b40679a4d
-abi:VOID abi:acc_copy_editable c:3 g:struct abi:usracc c:5 abi:dst c:7 g:const g:struct abi:usracc
-c:5 abi:src r:11,2 r:27,2 abi:dst c:7 abi:src c:7 abi:offsetof c:3 g:struct abi:usracc c:7
-abi:credat c:11 r:34,2 abi:dst g:-> abi:flags c:46 abi:src g:-> abi:flags r:60,3 abi:dst g:->
-abi:birthd c:7 abi:src g:-> abi:birthd c:7 abi:DATSIZ r:107,4 g:! r:100,2 abi:src g:-> abi:curcls
-c:7 abi:dst g:-> abi:curcls c:11 g:&& r:126,2 abi:src g:-> abi:curcls c:11 c:134 abi:NULL r:140,4
-abi:dst r:145,3 abi:src g:-> abi:curcls r:149,8
-endfunc
+preamble
+abi:VOID abi:acc_copy_editable g:( g:struct abi:usracc g:* abi:dst g:, g:const g:struct abi:usracc
+g:* abi:src g:) g:{ abi:memmove g:( abi:dst g:, abi:src g:, abi:offsetof g:( g:struct abi:usracc g:,
+abi:credat g:) g:) g:; abi:dst g:-> abi:flags g:= abi:src g:-> abi:flags g:; abi:stzcpy g:( abi:dst
+g:-> abi:birthd g:, abi:src g:-> abi:birthd g:, abi:DATSIZ g:) g:; g:if g:( g:! abi:sameas g:(
+abi:src g:-> abi:curcls g:, abi:dst g:-> abi:curcls g:) g:&& abi:fndcls g:( abi:src g:-> abi:curcls
+g:) g:!= abi:NULL g:) g:{ abi:swtcls g:( abi:dst g:, imm:3d:u8:dec g:, abi:src g:-> abi:curcls g:,
+imm:4:u8:dec g:, imm:3:u8:dec g:) g:; g:} g:}
+endpreamble
 endunit
 unit audit.c
 preamble
@@ -1970,7 +1971,7 @@ c:396 fn:97 c:3 r:316,3 g:break c:10 g:case f:120:dec c:396 fn:97 c:3 c:141 r:20
 g:case f:516:dec c:396 fn:97 c:3 c:38 r:20,2 g:break c:10 g:case f:451:dec c:396 fn:97 c:3 c:472
 r:20,2 g:break c:10 g:case f:350:dec c:396 fn:98 c:3 r:377,2 f:211:dec r:20,2 g:break c:10 g:case
 f:211:dec c:396 fn:99 c:3 abi:key r:20,2 g:break c:10 g:default r:566,3 abi:key c:25 f:601:dec g:<=
-f:597:dec r:6,2 c:30 lbl:3 r:64,4 abi:key c:119 f:211:dec r:557,2 abi:key g:>= f:618:char c:613
+f:597:dec r:6,2 c:30 lbl:3 r:64,4 abi:key c:119 f:211:char r:557,2 abi:key g:>= f:618:char c:613
 abi:key g:<= f:621:char r:556,3 abi:key g:>= f:633:dec c:613 abi:key g:<= f:636:dec r:556,2 abi:key
 c:25 f:649:dec g:<= f:645:dec r:6,2 fn:99 c:3 abi:key r:63,3 g:break c:10 g:case f:244:dec c:396
 g:case f:507:dec c:396 g:case f:555:dec c:396 g:case f:561:dec c:396 fn:99 c:3 abi:key r:231,11 c:3

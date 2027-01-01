@@ -11,7 +11,7 @@ This ledger tracks the exact binary parity status of every first-party **MajorBB
 | **MSVC DLLs** (`14.29` / `14.44` / `14.28`) | 50 | **47** (`cmp -s` exit `0`, SHA-256 identical) | 3 | `worlnk.dll` is `19 B` diff (`99.983%`), `galgsbl.dll` is `0 B` raw `.text`, `wgsmsgc.dll` links 46 pre-compiled `19.27` `gcommlib` OBJs |
 | **Legacy MSVC 6.0 / MFC DLLs** | 2 | 0 | 2 | `wgsprv.dll`, `wgsutil.dll` — recompiled cleanly on modern MSVC |
 | **Borland C++ 5.00 / 5.01 DLLs** | 30 | **20** (`0 B` whole-PE after clearing 4 B timestamp) | 10 | All **30/30** have 100% exact stock import & export tables |
-| **Core Host (`WGSERVER.EXE`)** | 1 | 0 | 1 | `198` C units across 14 subsystems, `1,354/1,354` exact exports, **`1,602/1,678` (`95.47%`)** split-compiler (`14.44` + `14.50`) parity (`165/194` objects at 100%, `554/563` = `98.40%` library parity) |
+| **Core Host (`WGSERVER.EXE`)** | 1 | 0 | 1 | `198` C units across 14 subsystems, `1,354/1,354` exact exports, **`1,621/1,678` (`96.60%`)** split-compiler (`14.44` + `14.50`) parity (`172/194` objects at 100%, `558/569` = `98.07%` library parity; only 26 real unmatched funcs left) |
 | **Borland C++ 5.00 Utility & Service EXEs** | 51 | — | 51 | `14/49` console/GUI EXEs at `100.00%` MAP parity, `30/49` ≥ `90%`, `37/49` ≥ `80%`, plus `wgssvc` & `wgswelog` |
 | **MSVC / MFC Utility EXEs** | 13 | 0 | 13 | `setuphlp`, `wgsappgo`, `wgscolor` (core 100% / 90.6%, static `19.27` `gcommlib`) + 10 legacy MFC admin utilities |
 | **Total** | **147** | **67 whole-PE exact** | **80** | **100%** of first-party MajorBBS v10 R34 binaries covered with strict Zero-IP recipes |
@@ -96,9 +96,9 @@ Every DLL below was cold-replayed from `mbbs10-agent-studio` and verified at lit
 - **`wgserver.exe`** (510,976 B — stock links `140` MSVC `14.44.35217` library OBJs + `48` MSVC `14.50.35725` core OBJs with `14.50` `LINK.EXE`):
   - **198 / 198 C translation units** across all 14 subsystems, building & linking cleanly with `MBBS_SDK_INC`.
   - **`1,354 / 1,354` exact R34 exports**, `0` source-level import differences.
-  - **`1,602 / 1,678` (`95.47%`)** normalized function matches overall (**`1,616 / 1,678` = `96.31%`** effective counting 14 verified verifier-span/twin-stub quirks), with **`165 / 194` (`85.1%`)** objects at literal **100.0%** exact normalized parity!
-  - **MSVC `14.44.35217` Library Region (`134` C units, `RVA >= 0x41a00` + `actchk`):** **`554 / 563` (`98.40%`)** matched (only 5 real misses remaining).
-  - **MSVC `14.50.35741` Core Region (`64` C units, `RVA < 0x41a00`):** **`1,048 / 1,115` (`93.99%`)** matched, including 100%-exact `ftfexit.c`, `keys.c`, `valpsw.c`, `scnedit.c`, `events.c`, `fsdbbs.c`, `ftfvew.c`, `credit.c`, `autsns.c`, `galds.c`, `galdlink.c`, `chan.c`, `audit.c`, `rip.c`, `swtcls.c`, `sysabt.c`, `sysagt_core.c`, `ftghdl.c`, `ftgmenu.c`, `ftfatx.c`, `account.c`, and `accmcu.c`.
+  - **`1,621 / 1,678` (`96.60%`)** normalized function matches overall (**`1,634 / 1,678` = `97.38%`** effective counting 13 verified verifier-span/twin-stub quirks — only **26 real unmatched functions** left out of 1,678!), with **`172 / 194` (`88.66%`)** objects at literal **100.0%** exact normalized parity!
+  - **MSVC `14.44.35217` Library Region (`135` C units, `RVA >= 0x41a00` + `actchk` + `aprmod`):** **`558 / 569` (`98.07%`)** matched (only **4 real misses** remaining: `_actchk_unpack_code`, `_trrcvp`, `_edtval`, `_dfaOpen`).
+  - **MSVC `14.50.35741` Core Region (`63` C units, `RVA < 0x41a00`):** **`1,063 / 1,109` (`95.85%`)** matched, with `shosys.c`, `ftfzmd.c`, `mbbs_api.c`, `winui.c`, `cvtapi.c`, `vbdatim.c`, `aprmod.c`, `ftfexit.c`, `keys.c`, `valpsw.c`, `scnedit.c`, `events.c`, `fsdbbs.c`, `ftfvew.c`, `credit.c`, `autsns.c`, `galds.c`, `galdlink.c`, `chan.c`, `audit.c`, `rip.c`, `swtcls.c`, `sysabt.c`, `sysagt_core.c`, `ftghdl.c`, `ftgmenu.c`, `ftfatx.c`, `account.c`, and `accmcu.c` all at 100% exact (plus `majorbbs.c` 94/95 and `sysagt_dpk.c` 92/97 at 100% of all real functions).
   - Stock R34 behavior preserved; opt-in hardening lives in `patches/security/005-wgserver-fileup-and-pseudokey-bounds.zpatch`.
 
 ---

@@ -3,6 +3,16 @@
 All notable changes to **MajorBBS v10 Agent Studio** (`mbbs10-agent-studio`) are documented here.
 This project follows Semantic Versioning (`MAJOR.MINOR.PATCH`); each release gets a new Git tag and GitHub Release asset rather than overwriting prior versions.
 
+## [1.3.1] - 2027-01-01
+
+### Improved
+- **`WGSERVER.EXE` Parity Pushed to `1,621 / 1,678` (`96.60%` / `97.38%` Effective, `172 / 194` Exact Objects):**
+  - Cracked **`+19` additional stubborn functions** across `18` C units with `0` regressions and `1,354 / 1,354` exact exports:
+    - **New 100%-exact objects (`+7`, now `172 / 194` = `88.66%`):** `shosys.c` (`40/40`), `ftfzmd.c` (`22/22`), `mbbs_api.c` (`25/25`), `winui.c` (`15/15`), `cvtapi.c` (`18/18`), `vbdatim.c` (`9/9`), and `aprmod.c` (`6/6` on MSVC `14.44`).
+    - **All real functions matched in `majorbbs.c` (`94/95`) and `sysagt_dpk.c` (`92/97`):** cracked `_WinMain@16`, `_bbs_show_users_online`, `_bbs_global_recent_cmd`, and `_sysagt_get_usr_permlang`, plus `_gopage` (`menuing.c`), `_shwusr`/`_signup` (`signup.c`), `_fsdinc` (`fsd.c`), `_ftfxy_recv_char` (`ftfxy.c`), and `_lincst` (`mbbs_init.c`).
+  - Only **26 real unmatched functions** remain across the entire `510 KB` `WGSERVER.EXE` (`4` in `14.44` Library, `22` in `14.50` Core).
+  - All `13/13` `wgserver_*` Zero-IP recipes re-encoded, cold-replay verified, and all `7/7` security `.zpatch` files materialized cleanly.
+
 ## [1.3.0] - 2027-01-01
 
 ### Improved
